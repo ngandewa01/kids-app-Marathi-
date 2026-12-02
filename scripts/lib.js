@@ -14,6 +14,7 @@ const REQUIRED_UI = [
 const LOCALE_TAG = /^[a-z]{2,3}(-[A-Z]{2})?$/;
 const APP_ID = /^[a-z0-9-]+$/;
 const HEX_COLOR = /^#[0-9a-fA-F]{6}$/;
+const REGION = /^IN(-[A-Z]{2})?$/; // "IN" for all of India, or an ISO 3166-2 code such as IN-MH
 const MIN_ITEMS_PER_CATEGORY = 3; // quiz shows 1 correct + 2 wrong options
 
 const isNonEmptyString = (v) => typeof v === 'string' && v.trim().length > 0;
@@ -109,6 +110,7 @@ function validateApps(apps, locales) {
   const errors = [];
   if (!Array.isArray(apps) || apps.length === 0) return ['apps.json: "apps" must be a non-empty array'];
   const ids = new Set();
+  const localesUsed = new Set();
   for (const app of apps) {
     const p = `app ${JSON.stringify(app.id)}`;
     if (!isNonEmptyString(app.id) || !APP_ID.test(app.id)) {
@@ -117,7 +119,12 @@ function validateApps(apps, locales) {
     if (ids.has(app.id)) errors.push(`${p}: duplicate app id`);
     ids.add(app.id);
     if (!locales[app.locale]) errors.push(`${p}: no locales/${app.locale}.json for locale "${app.locale}"`);
-    if (!isNonEmptyString(app.region)) errors.push(`${p}: region is missing`);
+    // One app per language: states that share a language share one app.
+    if (localesUsed.has(app.locale)) errors.push(`${p}: locale "${app.locale}" already has an app`);
+    localesUsed.add(app.locale);
+    if (!Array.isArray(app.regions) || app.regions.length === 0 || !app.regions.every((r) => REGION.test(r))) {
+      errors.push(`${p}: regions must be a non-empty list of codes such as ["IN-MH"]`);
+    }
     if (!HEX_COLOR.test(app.themeColor || '')) errors.push(`${p}: themeColor must look like #rrggbb`);
     if (!HEX_COLOR.test(app.backgroundColor || '')) errors.push(`${p}: backgroundColor must look like #rrggbb`);
   }
@@ -140,7 +147,7 @@ function buildAppConfig(app, content, locale) {
   return {
     id: app.id,
     lang: app.locale,
-    region: app.region,
+    regions: app.regions,
     ui: locale.ui,
     categories: content.categories.map((cat) => ({
       id: cat.id,

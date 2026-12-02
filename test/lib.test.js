@@ -10,7 +10,7 @@ const project = lib.loadProject();
 function miniProject() {
   return {
     apps: [{
-      id: 'demo', locale: 'xx-XX', region: 'XX',
+      id: 'demo', locale: 'xx-XX', regions: ['IN-XX'],
       themeColor: '#123456', backgroundColor: '#ffffff',
     }],
     content: {
@@ -93,6 +93,25 @@ test('a category with fewer than 3 items is reported', () => {
   assert.ok(errors.some((e) => e.includes('at least 3 items')), errors.join('\n'));
 });
 
+test('two apps cannot share one language', () => {
+  const p = miniProject();
+  p.apps.push({ ...p.apps[0], id: 'demo-2' });
+  const errors = lib.validateProject(p);
+  assert.ok(errors.some((e) => e.includes('already has an app')), errors.join('\n'));
+});
+
+test('regions must be valid India codes', () => {
+  const p = miniProject();
+  p.apps[0].regions = ['MH'];
+  const errors = lib.validateProject(p);
+  assert.ok(errors.some((e) => e.includes('regions must be')), errors.join('\n'));
+});
+
+test('every language in the project has exactly one app', () => {
+  const localesWithApps = project.apps.map((a) => a.locale).sort();
+  assert.deepEqual(localesWithApps, Object.keys(project.locales).sort());
+});
+
 test('an app that points at a missing locale is reported', () => {
   const p = miniProject();
   p.apps[0].locale = 'yy-YY';
@@ -119,7 +138,7 @@ test('Marathi config uses Marathi text and the shared item ids', () => {
   const app = project.apps.find((a) => a.id === 'marathi');
   const cfg = lib.buildAppConfig(app, project.content, project.locales[app.locale]);
   assert.equal(cfg.lang, 'mr-IN');
-  assert.equal(cfg.region, 'IN-MH');
+  assert.deepEqual(cfg.regions, ['IN-MH']);
   const numbers = cfg.categories.find((c) => c.id === 'numbers');
   assert.deepEqual(numbers.items[0], { id: 'number-1', name: 'एक', symbol: '१' });
   const english = project.apps.find((a) => a.id === 'english');

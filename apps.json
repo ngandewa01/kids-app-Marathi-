@@ -1,16 +1,79 @@
 {
   "apps": [
     {
-      "id": "marathi",
-      "locale": "mr-IN",
-      "region": "IN-MH",
+      "id": "hindi",
+      "locale": "hi-IN",
+      "regions": ["IN-UP", "IN-BR", "IN-MP", "IN-RJ", "IN-HR", "IN-DL", "IN-JH", "IN-CG", "IN-UT", "IN-HP"],
       "themeColor": "#ff7043",
       "backgroundColor": "#fff8e1"
     },
     {
+      "id": "marathi",
+      "locale": "mr-IN",
+      "regions": ["IN-MH"],
+      "themeColor": "#e53935",
+      "backgroundColor": "#fff3e0"
+    },
+    {
+      "id": "bengali",
+      "locale": "bn-IN",
+      "regions": ["IN-WB", "IN-TR"],
+      "themeColor": "#43a047",
+      "backgroundColor": "#f1f8e9"
+    },
+    {
+      "id": "telugu",
+      "locale": "te-IN",
+      "regions": ["IN-AP", "IN-TG"],
+      "themeColor": "#8e24aa",
+      "backgroundColor": "#f3e5f5"
+    },
+    {
+      "id": "tamil",
+      "locale": "ta-IN",
+      "regions": ["IN-TN", "IN-PY"],
+      "themeColor": "#f4511e",
+      "backgroundColor": "#fbe9e7"
+    },
+    {
+      "id": "kannada",
+      "locale": "kn-IN",
+      "regions": ["IN-KA"],
+      "themeColor": "#fbc02d",
+      "backgroundColor": "#fffde7"
+    },
+    {
+      "id": "malayalam",
+      "locale": "ml-IN",
+      "regions": ["IN-KL", "IN-LD"],
+      "themeColor": "#00897b",
+      "backgroundColor": "#e0f2f1"
+    },
+    {
+      "id": "gujarati",
+      "locale": "gu-IN",
+      "regions": ["IN-GJ"],
+      "themeColor": "#d81b60",
+      "backgroundColor": "#fce4ec"
+    },
+    {
+      "id": "punjabi",
+      "locale": "pa-IN",
+      "regions": ["IN-PB", "IN-CH"],
+      "themeColor": "#3949ab",
+      "backgroundColor": "#e8eaf6"
+    },
+    {
+      "id": "odia",
+      "locale": "or-IN",
+      "regions": ["IN-OR"],
+      "themeColor": "#6d4c41",
+      "backgroundColor": "#efebe9"
+    },
+    {
       "id": "english",
       "locale": "en-IN",
-      "region": "IN",
+      "regions": ["IN"],
       "themeColor": "#1e88e5",
       "backgroundColor": "#e3f2fd"
     }

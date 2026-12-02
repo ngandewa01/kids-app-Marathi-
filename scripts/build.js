@@ -50,7 +50,7 @@ function main() {
     );
     fs.writeFileSync(path.join(outDir, 'icon.svg'), lib.buildIconSvg(app));
 
-    console.log(`built ${app.id} (${app.locale}, ${app.region}) -> dist/${app.id}/`);
+    console.log(`built ${app.id} (${app.locale}, ${app.regions.join(', ')}) -> dist/${app.id}/`);
   }
 }
 
