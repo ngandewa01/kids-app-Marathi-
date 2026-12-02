@@ -53,6 +53,13 @@ language data comes from the same `locales/` and `content/` files as the web bui
 
 ## Build steps
 
+0. Install the Android SDK once per machine (safe to run again):
+   ```sh
+   bash scripts/setup-android.sh
+   export ANDROID_HOME=/opt/android-sdk
+   ```
+   In a cloud session, the environment setup script runs this automatically when the repo is present.
+
 1. Generate the Android inputs (run after any change to `locales/`, `content/`, or `apps.json`):
    ```sh
    npm run android:assets
