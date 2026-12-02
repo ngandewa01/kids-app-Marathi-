@@ -1,6 +1,5 @@
 package com.kidsapp.app.ui
 
-import androidx.compose.foundation.HorizontalPager
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -10,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -80,9 +80,10 @@ fun LearnScreen(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center,
                 ) {
-                    if (item.symbol != null && item.emoji != null) {
+                    val symbol = item.symbol
+                    if (symbol != null && item.emoji != null) {
                         Text(
-                            text = item.symbol,
+                            text = symbol,
                             fontSize = 64.sp,
                             fontWeight = androidx.compose.ui.text.font.FontWeight.ExtraBold,
                             color = MaterialTheme.colorScheme.primary,

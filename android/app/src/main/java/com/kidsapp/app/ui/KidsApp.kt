@@ -43,7 +43,7 @@ fun KidsApp(vm: AppViewModel = viewModel()) {
                 },
                 label = "route",
             ) { current ->
-                val back = { vm.back() }
+                val back: () -> Unit = { vm.back() }
                 when (current) {
                     Route.Home -> HomeScreen(
                         content = content,
