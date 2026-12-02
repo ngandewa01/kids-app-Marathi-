@@ -4,4 +4,4 @@ node_modules/
 android/**/build/
 android/**/.gradle/
 android/**/.kotlin/
-android/local.properties
+android/**/local.properties
