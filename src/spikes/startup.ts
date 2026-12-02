@@ -1,7 +1,9 @@
 /**
- * When the JavaScript side of the app started, in milliseconds since the JS runtime began
- * (performance.now()). This is not the full cold-start time: it leaves out the time the
- * operating system takes to start the app process.
+ * Times from the JavaScript side of the app. performance.now() on Android counts from when the
+ * phone started, not from when the app started, so only the gap between two readings means
+ * anything. This is the time from the app's code loading to the first screen being drawn. It is
+ * not the full cold-start time, which also includes the operating system starting the app
+ * (measure that from outside with: adb shell am start -W <package>/.MainActivity).
  */
 export const timings = {
   moduleLoadedMs: performance.now(),
@@ -10,4 +12,9 @@ export const timings = {
 
 export function markFirstRender(): void {
   if (timings.firstRenderMs === 0) timings.firstRenderMs = performance.now();
+}
+
+/** Milliseconds from the code loading to the first screen, or null before the first render. */
+export function loadToFirstRenderMs(): number | null {
+  return timings.firstRenderMs === 0 ? null : Math.round(timings.firstRenderMs - timings.moduleLoadedMs);
 }

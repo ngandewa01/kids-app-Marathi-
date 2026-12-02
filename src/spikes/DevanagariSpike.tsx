@@ -1,5 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
-import { useFonts, NotoSansDevanagari_400Regular, NotoSansDevanagari_700Bold } from '@expo-google-fonts/noto-sans-devanagari';
+import { useFonts } from 'expo-font';
+import { NotoSansDevanagari_400Regular } from '@expo-google-fonts/noto-sans-devanagari/400Regular';
+import { NotoSansDevanagari_700Bold } from '@expo-google-fonts/noto-sans-devanagari/700Bold';
 import { Section } from './Section';
 import { colors, space } from '../theme';
 
