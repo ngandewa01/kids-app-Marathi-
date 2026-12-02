@@ -40,7 +40,8 @@
           "recordAudioAndroid": false,
           "enableBackgroundPlayback": false
         }
-      ]
+      ],
+      "expo-dev-client"
     ]
   }
 }

@@ -38,12 +38,20 @@ export const ContentSchema = z
     const itemIds = new Set<string>();
     content.categories.forEach((category, ci) => {
       if (categoryIds.has(category.id)) {
-        ctx.addIssue({ code: 'custom', path: ['categories', ci, 'id'], message: `duplicate category id ${category.id}` });
+        ctx.addIssue({
+          code: 'custom',
+          path: ['categories', ci, 'id'],
+          message: `duplicate category id ${category.id}`,
+        });
       }
       categoryIds.add(category.id);
       category.items.forEach((item, ii) => {
         if (itemIds.has(item.id)) {
-          ctx.addIssue({ code: 'custom', path: ['categories', ci, 'items', ii, 'id'], message: `duplicate item id ${item.id}` });
+          ctx.addIssue({
+            code: 'custom',
+            path: ['categories', ci, 'items', ii, 'id'],
+            message: `duplicate item id ${item.id}`,
+          });
         }
         itemIds.add(item.id);
       });

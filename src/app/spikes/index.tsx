@@ -1,13 +1,13 @@
 import { Redirect } from 'expo-router';
 import { SafeAreaView, ScrollView, StyleSheet, Text } from 'react-native';
-import { AudioSpike } from '../../spikes/AudioSpike';
-import { DeviceInfo } from '../../spikes/DeviceInfo';
-import { DevanagariSpike } from '../../spikes/DevanagariSpike';
-import { LottieSpike } from '../../spikes/LottieSpike';
-import { PerfSpike } from '../../spikes/PerfSpike';
-import { RiveSpike } from '../../spikes/RiveSpike';
-import { SPIKES_ENABLED } from '../../spikes/enabled';
-import { colors, space } from '../../theme';
+import { AudioSpike } from '../../dev/spikes/AudioSpike';
+import { DeviceInfo } from '../../dev/spikes/DeviceInfo';
+import { DevanagariSpike } from '../../dev/spikes/DevanagariSpike';
+import { LottieSpike } from '../../dev/spikes/LottieSpike';
+import { PerfSpike } from '../../dev/spikes/PerfSpike';
+import { RiveSpike } from '../../dev/spikes/RiveSpike';
+import { SPIKES_ENABLED } from '../../dev/spikes/enabled';
+import { colors, space } from '../../ui/theme';
 
 /** Milestone 0: compatibility checks for libraries and fonts, run on a real phone. Developer only. */
 export default function Spikes() {

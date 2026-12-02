@@ -11,11 +11,19 @@ on:
       - 'app.json'
       - 'package.json'
       - 'package-lock.json'
-      - '.npmrc'
       - 'tsconfig.json'
       - '.github/workflows/android-apk.yml'
   # A "Run workflow" button on the Actions tab, for building on demand.
   workflow_dispatch:
+    inputs:
+      include_dev_tools:
+        description: 'Include the developer-only compatibility screen (Milestone 0 checks)'
+        type: boolean
+        default: false
+      dev_client:
+        description: 'Build a development-client APK (debug) instead of a release APK'
+        type: boolean
+        default: false
 
 # A newer push to the same branch cancels an older build still running.
 concurrency:
@@ -62,14 +70,24 @@ jobs:
       # without a development server. Signed with the debug key, for testing only.
       # Built for 64-bit ARM only (nearly every current Android phone): faster and smaller.
       - name: Build the release APK
+        if: ${{ !inputs.dev_client }}
         working-directory: android
         env:
-          # Milestone 0: includes the developer-only compatibility screen. Not for release.
-          EXPO_PUBLIC_ENABLE_SPIKES: '1'
+          # The developer-only compatibility screen is off unless this manual option is ticked.
+          EXPO_PUBLIC_ENABLE_SPIKES: ${{ inputs.include_dev_tools && '1' || '0' }}
         run: ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a --build-cache
+
+      # Development client: proves expo-dev-client compiles. Needs a computer running Metro to use.
+      - name: Build the development-client APK
+        if: ${{ inputs.dev_client }}
+        working-directory: android
+        env:
+          EXPO_PUBLIC_ENABLE_SPIKES: ${{ inputs.include_dev_tools && '1' || '0' }}
+        run: ./gradlew assembleDebug -PreactNativeArchitectures=arm64-v8a --build-cache
 
       # Prints what the APK asks the phone for, so privacy-sensitive permissions can be checked.
       - name: Report APK facts
+        if: ${{ !inputs.dev_client }}
         run: |
           APK=android/app/build/outputs/apk/release/app-release.apk
           AAPT2="$ANDROID_HOME/build-tools/36.0.0/aapt2"
@@ -85,7 +103,15 @@ jobs:
           } | tee -a "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v4
+        if: ${{ !inputs.dev_client }}
         with:
           name: kids-learning-apk
           path: android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ inputs.dev_client }}
+        with:
+          name: kids-learning-dev-client-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error

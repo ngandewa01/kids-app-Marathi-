@@ -1,80 +1,54 @@
-# Marathi Kids Learning
+# Kids learning app
 
-A colourful, offline-first learning app for children aged 2–8, starting with Marathi.
-Built as one shared learning platform with separate language apps, following the
-product plan ("Marathi Kids Learning — Product Plan", Version 1.0).
+A children's learning app for ages 2–8, Marathi first, built with Expo (React Native,
+TypeScript) for Android and iOS. One application supports several language packs.
 
-## Stack (from the plan)
+Status: **Milestone 1 (foundation) is implemented**; Milestone 0 (compatibility checks) is not
+closed. See `docs/IMPLEMENTATION_PLAN.md`, `docs/decisions.md`, `docs/architecture.md` and
+`docs/MILESTONE_0_REPORT.md`. There are no lessons or games yet.
 
-- React Native + Expo SDK 58 + TypeScript (Android and iOS from one codebase)
-- Expo Router for navigation (`src/app/`)
-- React Native Reanimated for motion
-- SQLite (`expo-sqlite`) for offline profile, stars and settings
-- Zustand for app state, Zod for content validation
-- Expo Speech for voice; Lottie and Rive are planned for character animation
-
-## Run it
+## Commands
 
 ```sh
-npm install
-npx expo start          # then open in Expo Go, or a development build
-npm run check           # typecheck + tests
-npx expo export --platform android   # bundle check (also ios)
+npm ci                  # install exactly what package-lock.json says
+npm run check           # type check + lint + formatting check + all tests
+npm run typecheck       # TypeScript only
+npm run lint            # ESLint, including the layer rules
+npm run format          # format with Prettier (format:check only checks)
+npm test                # Jest tests
+npm run validate:content   # content and Devanagari checks only
+npm run export:android  # bundle for Android (proves it builds)
+npm run export:ios      # bundle for iOS
+npx expo start          # development server (needs a development build on the phone)
 ```
 
-Development builds for real devices use EAS (`eas build`); see Expo's docs.
+## Builds
 
-## Project layout
+- **CI** (`.github/workflows/ci.yml`) runs all checks on every push, plus both bundles and an iOS
+  project generation check.
+- **Android APK** (`.github/workflows/android-apk.yml`) builds an arm64 release APK when app files
+  change. Run it by hand from the Actions tab to tick "include developer tools" (the Milestone 0
+  checks screen) or "development client".
+- iOS native builds are not set up here: they need EAS or a Mac, and developer accounts that are
+  not yet confirmed. `eas.json` has development, preview and production profiles but no account or
+  project details.
+
+## Layout
 
 ```
-src/app/            screens (Expo Router): index, welcome, profile, home,
-                    category/[id], learn/[id], quiz/[id], rewards, parent
-src/components/     KidButton, Stars, LetterCard, ParentGate
-src/content/        schema.ts (Zod), load.ts, marathi.json (Marathi content)
-src/engine/         quiz.ts, progress.ts, speech.ts — pure rules, unit-tested
-src/storage/db.ts   SQLite: profile, best stars, settings
-src/state/store.ts  Zustand store
-src/audio/speak.ts  speaks a letter, a pause, then its word
-__tests__/          content, quiz, stars, badges, speech tests
+src/app/        screens and navigation (Expo Router)
+src/ui/         design tokens, text, buttons, cards, state screens, error boundary
+src/domain/     pure rules: quiz, progress, speech
+src/content/    content schema, Devanagari check, language pack registry, Marathi content
+src/i18n/       typed language files and the translate function
+src/dev/        developer-only Milestone 0 checks
+docs/           plan, decisions, architecture, milestone reports
 ```
 
-## Content
+Layer rules (for example, `domain` may not import React Native) are enforced by lint.
 
-Each language is one content file, checked against `src/content/schema.ts` when it loads.
-The Marathi file has the चार्ट alphabet (स्वर 15, व्यंजने 34), numbers, colours, fruits,
-vegetables, vehicles, birds and animals. To add a language, add a content file that passes
-the schema and a language entry in `src/content/load.ts`.
+## Placeholders
 
-## Status
-
-Built:
-- Start flow: welcome, child profile (name and age), home with continue card and topic tiles
-- Learning: topic page, learn (swipe cards, tap to hear), quiz (retry without penalty, stars)
-- Rewards: badge and stars per topic
-- Parent area behind a grown-up check: progress, sound and voice switches, long-press reset
-- Offline storage and validated content
-
-Not built yet (from the plan):
-- 3D characters (Gajju, Chintu, Gauri, Mithu) and their animations (Rive, Lottie)
-- Tracing, matching, drag-and-drop and other activity types
-- Recorded voices (currently the phone's text-to-speech)
-- Premium, advertising, and store listing work
-- Full child-privacy and store compliance review
-
-## Decisions still open (from the plan)
-
-- Final product and brand name, app icon, and bundle identifiers (currently
-  `com.kidslearning.marathi`)
-- Final character names and approved model sheets
-- Colours, typography and design tokens (current values are placeholders in `src/theme`)
-- Lesson counts and curriculum mapping by age
-- Voice artists and pronunciation review
-- Free versus premium boundaries, and advertising
-- Minimum Android and iOS versions
-
-## Notes
-
-- The Marathi wording and example words come from the chart and need a native speaker
-  and an early-childhood teacher to review.
-- Parental gate: a simple sum check. It keeps children out of the parent area; it is not a
-  security lock.
+The app name, colours, bundle identifiers (`com.kidslearning.marathi`), icons and all character
+artwork are placeholders. Marathi and English interface text are working drafts that need review by
+a native speaker.

@@ -1,0 +1,53 @@
+name: Checks
+
+on:
+  push:
+    branches: [ccr-d65178b3-2vrto8]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies (strict, no peer-dependency workaround)
+        run: npm ci
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Lint (includes the layer rules)
+        run: npm run lint
+
+      - name: Formatting
+        run: npm run format:check
+
+      - name: Tests
+        run: npm test
+
+      - name: Content validation
+        run: npm run validate:content
+
+      - name: Bundle for Android
+        run: npm run export:android
+
+      - name: Bundle for iOS
+        run: npm run export:ios
+
+      # Confirms the iOS project can be generated. It does not build or run it: that needs EAS or a Mac.
+      - name: Generate the iOS project
+        run: npx expo prebuild --platform ios --no-install
+        env:
+          CI: '1'

@@ -1,6 +1,6 @@
 # Implementation plan
 
-Status: **approved** (Milestone 0 in progress). Work proceeds one milestone at a time. After each
+Status: **approved** (Milestone 1 approved; Milestone 0 is **not closed**). Work proceeds one milestone at a time. After each
 milestone: what was built, files changed, test and build results, remaining issues, and the
 recommended next milestone, then stop for approval.
 
@@ -86,12 +86,11 @@ Estimates are rough, for one engineer, and exclude waiting on art, audio and rev
 ## Open decisions
 
 1. Reuse the Expo shell and pure rule code, or discard everything. (Recommended: reuse.)
-2. One multi-language app, or a separate app per language. **Decided: both.** The same codebase
-   builds a universal app and per-language apps (see "App variants" below).
-3. Expo/EAS, Apple Developer and Google Play accounts, and their owner. **Decided: the product
-   owner will own all three accounts.** (Setting them up is a task for the owner; see
-   "Account setup" below.)
-4. Final app name, bundle IDs, icon, and character names and model sheets.
+2. One multi-language app, or a separate app per language. **Decided: one application supporting
+   multiple language packs.** Separate per-language apps are not approved at this stage.
+3. Expo/EAS, Apple Developer and Google Play accounts, and their owner. **Unconfirmed.**
+4. Final app name, bundle IDs, icon, and character names and model sheets. **Unconfirmed:** the
+   current name and `com.kidslearning.marathi` are placeholders.
 5. Animation approach: Rive, Lottie or images (decided after Milestone 0).
 6. Narrator and Gajju voice casting, scripts, recording standard.
 7. Lesson counts, order per age band, and any school-board alignment.
@@ -104,57 +103,20 @@ Estimates are rough, for one engineer, and exclude waiting on art, audio and rev
 14. Privacy policy, terms and support contact: who writes them.
 15. Parent dashboard: definition of "learning time" and data retention.
 
-## Account setup (owner's tasks, decided)
+## Decisions recorded after the Milestone 1 clarifications
 
-The product owner owns the Expo, Google Play and Apple Developer accounts. Things to check when
-setting them up, none of which blocks Milestones 1 to 3:
+See `docs/decisions.md` for the authoritative list. In short:
 
-- **Expo**: an account is needed for EAS cloud builds and for the app's project ID. The free
-  plan may queue builds; paid plans change that. Confirm current terms on Expo's site.
-- **Google Play Console**: a one-time registration fee. Google's rules for new accounts, including
-  testing requirements before a first production release, change over time, so check the current
-  Play Console requirements before planning a release date.
-- **Apple Developer Program**: an annual fee. An organisation account (rather than an individual
-  one) needs a D-U-N-S number, which can take time to obtain.
-- **Child-directed apps**: both stores have extra rules for apps aimed at children (Google Play
-  Families policy, Apple Kids Category). These are flagged for qualified review.
-- Store listings, privacy policy and data-safety forms are the owner's responsibility, with legal
-  review where required.
+- One application with multiple language packs. Separate language apps, and build "variants" for
+  them, are **not** part of the plan. The architecture keeps language packs independent, so a
+  separate app per language could still be added later if it is approved.
+- Hand-written SQL with a migration runner; no ORM.
+- Typed language files and a simple localization layer; no `i18next`.
+- Rive stays optional; placeholders and lightweight animation first.
+- Minimum OS versions stay at the SDK defaults (Android 7.0, iOS 16.4) unless changed.
+- Account ownership, app name and bundle identifiers are **unconfirmed**.
 
-## App variants (decided: universal app and per-language apps, from one codebase)
-
-Languages are independent **language packs** (`content-packs/<lang>/`: curriculum, strings, audio
-manifest, credits). An **app variant** is a small configuration that chooses which packs an app
-contains and how it is identified.
-
-| Variant | Packs included | Language switcher | Identity |
-|---|---|---|---|
-| `universal` | all available packs | shown | one store listing, one bundle ID |
-| `mr`, `hi`, `en`, … | one pack | hidden | own name, icon, bundle ID and store listing |
-
-How it works:
-- A variant is chosen at build time with `APP_VARIANT` (for example `APP_VARIANT=mr`). `app.config.ts`
-  reads it to set the app name, icon, bundle ID and Android package.
-- The language packs bundled into the app come from the variant, so a per-language app contains
-  only its own text, images and audio.
-- The universal app can fetch additional language packs as downloadable content (Milestone 12).
-  Until then it bundles every pack it ships with.
-- Shared code never mentions a language: the engine, design system, characters and games are the
-  same in every variant.
-- EAS build profiles and the GitHub Actions workflow take the variant as a parameter, so each
-  variant builds with one command.
-
-Consequences to plan for:
-- **Separate progress.** Apps with different bundle IDs have separate storage. A child using the
-  universal app and a per-language app would have two separate histories. Backup and sync are
-  deferred, so this stays a known limitation.
-- **More store work.** Every variant is its own store listing, with its own review, privacy and
-  data-safety forms, screenshots and updates. Each added language app multiplies that work.
-- **Build time and cost** grow with the number of variants. Build only the variant that changed.
-- **Bundle IDs and package names** must be fixed per variant before the first release, because
-  they cannot be changed afterwards. This depends on open decision 4 (final names).
-- **First targets:** `mr` (Marathi app) and `universal` (initially containing only Marathi), so
-  the variant mechanism is proven from the start.
-
-Added to Milestone 1: the variant configuration, `app.config.ts`, language-pack loading by
-variant, and a CI build matrix.
+Milestone 1 scope as approved: dev-client and EAS profiles, project structure, design tokens and
+typography, typed localization, error and loading states, lint and formatting, CI checks. The
+database, profiles, parent area, lessons, audio, characters and Home screen belong to later
+milestones.
