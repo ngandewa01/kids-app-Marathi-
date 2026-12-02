@@ -86,7 +86,8 @@ Estimates are rough, for one engineer, and exclude waiting on art, audio and rev
 ## Open decisions
 
 1. Reuse the Expo shell and pure rule code, or discard everything. (Recommended: reuse.)
-2. One multi-language app, or a separate app per language.
+2. One multi-language app, or a separate app per language. **Decided: both.** The same codebase
+   builds a universal app and per-language apps (see "App variants" below).
 3. Expo/EAS, Apple Developer and Google Play accounts, and their owner. **Decided: the product
    owner will own all three accounts.** (Setting them up is a task for the owner; see
    "Account setup" below.)
@@ -119,3 +120,41 @@ setting them up, none of which blocks Milestones 1 to 3:
   Families policy, Apple Kids Category). These are flagged for qualified review.
 - Store listings, privacy policy and data-safety forms are the owner's responsibility, with legal
   review where required.
+
+## App variants (decided: universal app and per-language apps, from one codebase)
+
+Languages are independent **language packs** (`content-packs/<lang>/`: curriculum, strings, audio
+manifest, credits). An **app variant** is a small configuration that chooses which packs an app
+contains and how it is identified.
+
+| Variant | Packs included | Language switcher | Identity |
+|---|---|---|---|
+| `universal` | all available packs | shown | one store listing, one bundle ID |
+| `mr`, `hi`, `en`, … | one pack | hidden | own name, icon, bundle ID and store listing |
+
+How it works:
+- A variant is chosen at build time with `APP_VARIANT` (for example `APP_VARIANT=mr`). `app.config.ts`
+  reads it to set the app name, icon, bundle ID and Android package.
+- The language packs bundled into the app come from the variant, so a per-language app contains
+  only its own text, images and audio.
+- The universal app can fetch additional language packs as downloadable content (Milestone 12).
+  Until then it bundles every pack it ships with.
+- Shared code never mentions a language: the engine, design system, characters and games are the
+  same in every variant.
+- EAS build profiles and the GitHub Actions workflow take the variant as a parameter, so each
+  variant builds with one command.
+
+Consequences to plan for:
+- **Separate progress.** Apps with different bundle IDs have separate storage. A child using the
+  universal app and a per-language app would have two separate histories. Backup and sync are
+  deferred, so this stays a known limitation.
+- **More store work.** Every variant is its own store listing, with its own review, privacy and
+  data-safety forms, screenshots and updates. Each added language app multiplies that work.
+- **Build time and cost** grow with the number of variants. Build only the variant that changed.
+- **Bundle IDs and package names** must be fixed per variant before the first release, because
+  they cannot be changed afterwards. This depends on open decision 4 (final names).
+- **First targets:** `mr` (Marathi app) and `universal` (initially containing only Marathi), so
+  the variant mechanism is proven from the start.
+
+Added to Milestone 1: the variant configuration, `app.config.ts`, language-pack loading by
+variant, and a CI build matrix.
