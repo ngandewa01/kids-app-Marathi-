@@ -87,7 +87,9 @@ Estimates are rough, for one engineer, and exclude waiting on art, audio and rev
 
 1. Reuse the Expo shell and pure rule code, or discard everything. (Recommended: reuse.)
 2. One multi-language app, or a separate app per language.
-3. Expo/EAS, Apple Developer and Google Play accounts, and their owner.
+3. Expo/EAS, Apple Developer and Google Play accounts, and their owner. **Decided: the product
+   owner will own all three accounts.** (Setting them up is a task for the owner; see
+   "Account setup" below.)
 4. Final app name, bundle IDs, icon, and character names and model sheets.
 5. Animation approach: Rive, Lottie or images (decided after Milestone 0).
 6. Narrator and Gajju voice casting, scripts, recording standard.
@@ -100,3 +102,20 @@ Estimates are rough, for one engineer, and exclude waiting on art, audio and rev
 13. Crash reporting: none, or a privacy-reviewed option.
 14. Privacy policy, terms and support contact: who writes them.
 15. Parent dashboard: definition of "learning time" and data retention.
+
+## Account setup (owner's tasks, decided)
+
+The product owner owns the Expo, Google Play and Apple Developer accounts. Things to check when
+setting them up, none of which blocks Milestones 1 to 3:
+
+- **Expo**: an account is needed for EAS cloud builds and for the app's project ID. The free
+  plan may queue builds; paid plans change that. Confirm current terms on Expo's site.
+- **Google Play Console**: a one-time registration fee. Google's rules for new accounts, including
+  testing requirements before a first production release, change over time, so check the current
+  Play Console requirements before planning a release date.
+- **Apple Developer Program**: an annual fee. An organisation account (rather than an individual
+  one) needs a D-U-N-S number, which can take time to obtain.
+- **Child-directed apps**: both stores have extra rules for apps aimed at children (Google Play
+  Families policy, Apple Kids Category). These are flagged for qualified review.
+- Store listings, privacy policy and data-safety forms are the owner's responsibility, with legal
+  review where required.
