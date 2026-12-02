@@ -2,6 +2,7 @@ import { SafeAreaView, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { KidButton } from '../components/KidButton';
 import { loadContent } from '../content/load';
+import { SPIKES_ENABLED } from '../spikes/enabled';
 import { colors, space } from '../theme';
 
 export default function Welcome() {
@@ -14,6 +15,9 @@ export default function Welcome() {
         <Text style={styles.title}>{content.appName}</Text>
         <Text style={styles.subtitle}>{content.ui.welcome}</Text>
       </View>
+      {SPIKES_ENABLED ? (
+        <KidButton label="Developer: Milestone 0 checks" color={colors.muted} onPress={() => router.push('/spikes')} />
+      ) : null}
       <KidButton label="सुरू करूया" onPress={() => router.push('/profile')} style={styles.cta} />
     </SafeAreaView>
   );

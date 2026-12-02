@@ -63,6 +63,9 @@ jobs:
       # Built for 64-bit ARM only (nearly every current Android phone): faster and smaller.
       - name: Build the release APK
         working-directory: android
+        env:
+          # Milestone 0: includes the developer-only compatibility screen. Not for release.
+          EXPO_PUBLIC_ENABLE_SPIKES: '1'
         run: ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a --build-cache
 
       - uses: actions/upload-artifact@v4
