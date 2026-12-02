@@ -81,7 +81,7 @@ fun QuizScreen(
     fun choose(option: Item) {
         when (session.answer(option)) {
             AnswerResult.CORRECT -> {
-                val name = session.current?.target?.name.orEmpty()
+                val name = session.current?.target?.spoken.orEmpty()
                 feedback.cheer(soundOn)
                 feedback.say(name, voiceOn)
                 celebrate++
@@ -159,7 +159,8 @@ fun QuizScreen(
                     PromptCard(
                         item = q.target,
                         listenLabel = "🔊 " + content.text("listen"),
-                        onListen = { feedback.say(q.target.name, voiceOn) },
+                        onListen = { feedback.say(q.target.spoken, voiceOn) },
+                        spin = celebrate,
                     )
                 }
 
@@ -217,7 +218,7 @@ fun QuizScreen(
 }
 
 @Composable
-private fun PromptCard(item: Item, listenLabel: String, onListen: () -> Unit) {
+private fun PromptCard(item: Item, listenLabel: String, onListen: () -> Unit, spin: Int) {
     Card(
         modifier = Modifier
             .fillMaxWidth()
@@ -232,7 +233,11 @@ private fun PromptCard(item: Item, listenLabel: String, onListen: () -> Unit) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            BouncingPicture(text = item.picture, fontSize = if (item.emoji != null) 92.sp else 110.sp)
+            BouncingPicture(
+                text = item.picture,
+                fontSize = if (item.emoji != null) 92.sp else 110.sp,
+                modifier = Modifier.spinOn(spin),
+            )
         }
     }
 }
@@ -251,7 +256,7 @@ private fun ResultPane(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        BouncingPicture(text = "🏆", fontSize = 96.sp)
+        BouncingPicture(text = "🏆", fontSize = 96.sp, modifier = Modifier.popIn(Unit))
         Text(
             text = content.text("finished"),
             style = MaterialTheme.typography.headlineMedium,

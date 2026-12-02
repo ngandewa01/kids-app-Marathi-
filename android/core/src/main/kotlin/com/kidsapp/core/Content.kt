@@ -38,6 +38,9 @@ data class Item(
 
     /** What the child looks at: the emoji if there is one, otherwise the written symbol. */
     val picture: String get() = emoji?.takeIf { it.isNotEmpty() } ?: symbol.orEmpty()
+
+    /** What to say aloud: a letter with its example word ("अ अननस"), otherwise just the name. */
+    val spoken: String get() = if (!symbol.isNullOrEmpty() && !emoji.isNullOrEmpty()) "$symbol $name" else name
 }
 
 object ContentParser {

@@ -173,10 +173,10 @@ private val ConfettiColors = listOf(
 
 /** A burst of colored dots that fly up and fall. Each new [trigger] value fires one burst. */
 @Composable
-fun Confetti(trigger: Int, modifier: Modifier = Modifier) {
+fun Confetti(trigger: Int, modifier: Modifier = Modifier, count: Int = 70) {
     val progress = remember { Animatable(1f) }
     val particles = remember(trigger) {
-        List(70) {
+        List(count) {
             Particle(
                 vx = Random.nextFloat() * 1.2f - 0.6f,
                 vy = -(0.25f + Random.nextFloat() * 0.5f),
@@ -205,6 +205,56 @@ fun Confetti(trigger: Int, modifier: Modifier = Modifier) {
                 )
             }
         }
+    }
+}
+
+/** Wiggles the element each time [trigger] changes. Used as tap feedback on picture cards. */
+@Composable
+fun Modifier.wiggle(trigger: Int): Modifier {
+    val angle = remember { Animatable(0f) }
+    LaunchedEffect(trigger) {
+        if (trigger > 0) {
+            angle.animateTo(
+                0f,
+                keyframes {
+                    durationMillis = 520
+                    0f at 0
+                    -16f at 80
+                    13f at 180
+                    -9f at 280
+                    5f at 380
+                    0f at 520
+                },
+            )
+        }
+    }
+    return this.graphicsLayer { rotationZ = angle.value }
+}
+
+/** Spins the element once each time [trigger] changes. Celebrates a correct answer. */
+@Composable
+fun Modifier.spinOn(trigger: Int): Modifier {
+    val angle = remember { Animatable(0f) }
+    LaunchedEffect(trigger) {
+        if (trigger > 0) {
+            angle.snapTo(0f)
+            angle.animateTo(360f, tween(durationMillis = 750, easing = FastOutSlowInEasing))
+        }
+    }
+    return this.graphicsLayer { rotationZ = angle.value }
+}
+
+/** Pops the element in from small and slightly overshoots, each time [key] changes. */
+@Composable
+fun Modifier.popIn(key: Any?): Modifier {
+    val scale = remember { Animatable(0.4f) }
+    LaunchedEffect(key) {
+        scale.snapTo(0.4f)
+        scale.animateTo(1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessLow))
+    }
+    return this.graphicsLayer {
+        scaleX = scale.value
+        scaleY = scale.value
     }
 }
 
