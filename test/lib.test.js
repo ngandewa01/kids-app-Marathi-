@@ -143,11 +143,10 @@ test('Marathi config uses Marathi text and the shared item ids', () => {
   assert.deepEqual(numbers.items[0], { id: 'number-1', name: 'एक', symbol: '१' });
   const english = project.apps.find((a) => a.id === 'english');
   const engCfg = lib.buildAppConfig(english, project.content, project.locales[english.locale]);
-  // Same content, same item ids, different language.
-  assert.deepEqual(
-    cfg.categories.map((c) => c.items.map((i) => i.id)),
-    engCfg.categories.map((c) => c.items.map((i) => i.id)),
-  );
+  // Same shared topics, same item ids, different language. (Marathi has its own alphabet groups.)
+  const ids = (c, cat) => c.categories.find((x) => x.id === cat).items.map((i) => i.id);
+  assert.deepEqual(ids(cfg, 'numbers'), ids(engCfg, 'numbers'));
+  assert.deepEqual(ids(cfg, 'animals'), ids(engCfg, 'animals'));
 });
 
 test('renderTemplate escapes values and rejects unknown placeholders', () => {

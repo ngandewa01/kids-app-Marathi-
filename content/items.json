@@ -1,6 +1,141 @@
 {
   "categories": [
     {
+      "id": "swar",
+      "emoji": "🅰️",
+      "only": [
+        "mr-IN"
+      ],
+      "items": [
+        {
+          "id": "swar-1"
+        },
+        {
+          "id": "swar-2"
+        },
+        {
+          "id": "swar-3"
+        },
+        {
+          "id": "swar-4"
+        },
+        {
+          "id": "swar-5"
+        },
+        {
+          "id": "swar-6"
+        },
+        {
+          "id": "swar-7"
+        },
+        {
+          "id": "swar-8"
+        },
+        {
+          "id": "swar-9"
+        },
+        {
+          "id": "swar-10"
+        },
+        {
+          "id": "swar-11"
+        }
+      ]
+    },
+    {
+      "id": "vyanjan",
+      "emoji": "🔤",
+      "only": [
+        "mr-IN"
+      ],
+      "items": [
+        {
+          "id": "vyanjan-1"
+        },
+        {
+          "id": "vyanjan-2"
+        },
+        {
+          "id": "vyanjan-3"
+        },
+        {
+          "id": "vyanjan-4"
+        },
+        {
+          "id": "vyanjan-5"
+        },
+        {
+          "id": "vyanjan-6"
+        },
+        {
+          "id": "vyanjan-7"
+        },
+        {
+          "id": "vyanjan-8"
+        },
+        {
+          "id": "vyanjan-9"
+        },
+        {
+          "id": "vyanjan-10"
+        },
+        {
+          "id": "vyanjan-11"
+        },
+        {
+          "id": "vyanjan-12"
+        },
+        {
+          "id": "vyanjan-13"
+        },
+        {
+          "id": "vyanjan-14"
+        },
+        {
+          "id": "vyanjan-15"
+        },
+        {
+          "id": "vyanjan-16"
+        },
+        {
+          "id": "vyanjan-17"
+        },
+        {
+          "id": "vyanjan-18"
+        },
+        {
+          "id": "vyanjan-19"
+        },
+        {
+          "id": "vyanjan-20"
+        },
+        {
+          "id": "vyanjan-21"
+        },
+        {
+          "id": "vyanjan-22"
+        },
+        {
+          "id": "vyanjan-23"
+        },
+        {
+          "id": "vyanjan-24"
+        },
+        {
+          "id": "vyanjan-25"
+        },
+        {
+          "id": "vyanjan-26"
+        },
+        {
+          "id": "vyanjan-27"
+        },
+        {
+          "id": "vyanjan-28"
+        }
+      ]
+    },
+    {
       "id": "alphabet",
       "emoji": "🔤",
       "items": [
@@ -34,6 +169,9 @@
         {
           "id": "alphabet-10"
         }
+      ],
+      "except": [
+        "mr-IN"
       ]
     },
     {

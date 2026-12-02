@@ -66,6 +66,15 @@ function validateContent(content) {
   return errors;
 }
 
+// Categories a language gets. 'only' limits a category to these languages; 'except' leaves them out.
+function categoriesFor(content, localeTag) {
+  return content.categories.filter((c) => {
+    if (Array.isArray(c.only) && !c.only.includes(localeTag)) return false;
+    if (Array.isArray(c.except) && c.except.includes(localeTag)) return false;
+    return true;
+  });
+}
+
 function validateLocale(name, locale, content) {
   const errors = [];
   const p = `locale ${name}`;
@@ -79,7 +88,8 @@ function validateLocale(name, locale, content) {
 
   const cats = locale.categories || {};
   const items = locale.items || {};
-  for (const cat of content.categories) {
+  const applicable = categoriesFor(content, name);
+  for (const cat of applicable) {
     if (!isNonEmptyString(cats[cat.id])) errors.push(`${p}: categories.${cat.id} is missing`);
     for (const item of cat.items) {
       const t = items[item.id];
@@ -96,8 +106,8 @@ function validateLocale(name, locale, content) {
   }
 
   // Catch typos: keys that do not match anything in the shared content.
-  const knownItems = new Set(content.categories.flatMap((c) => c.items.map((i) => i.id)));
-  const knownCats = new Set(content.categories.map((c) => c.id));
+  const knownItems = new Set(applicable.flatMap((c) => c.items.map((i) => i.id)));
+  const knownCats = new Set(applicable.map((c) => c.id));
   for (const id of Object.keys(items)) {
     if (!knownItems.has(id)) errors.push(`${p}: items.${id} does not exist in content/items.json`);
   }
@@ -150,7 +160,7 @@ function buildAppConfig(app, content, locale) {
     lang: app.locale,
     regions: app.regions,
     ui: locale.ui,
-    categories: content.categories.map((cat) => ({
+    categories: categoriesFor(content, app.locale).map((cat) => ({
       id: cat.id,
       emoji: cat.emoji || '',
       title: locale.categories[cat.id],
@@ -212,6 +222,7 @@ function buildIconSvg(app) {
 
 module.exports = {
   ROOT,
+  categoriesFor,
   REQUIRED_UI,
   loadProject,
   validateProject,

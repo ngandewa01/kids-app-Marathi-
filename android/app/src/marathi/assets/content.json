@@ -29,69 +29,250 @@
   },
   "categories": [
     {
-      "id": "alphabet",
-      "emoji": "🔤",
-      "title": "अक्षरे",
+      "id": "swar",
+      "emoji": "🅰️",
+      "title": "स्वर",
       "items": [
         {
-          "id": "alphabet-1",
+          "id": "swar-1",
           "name": "अननस",
           "emoji": "🍍",
           "symbol": "अ"
         },
         {
-          "id": "alphabet-2",
+          "id": "swar-2",
           "name": "आंबा",
           "emoji": "🥭",
           "symbol": "आ"
         },
         {
-          "id": "alphabet-3",
+          "id": "swar-3",
           "name": "इंजिन",
           "emoji": "🚂",
           "symbol": "इ"
         },
         {
-          "id": "alphabet-4",
+          "id": "swar-4",
+          "name": "ईख",
+          "emoji": "🌾",
+          "symbol": "ई"
+        },
+        {
+          "id": "swar-5",
           "name": "उंदीर",
           "emoji": "🐭",
           "symbol": "उ"
         },
         {
-          "id": "alphabet-5",
+          "id": "swar-6",
           "name": "ऊन",
           "emoji": "🧶",
           "symbol": "ऊ"
         },
         {
-          "id": "alphabet-6",
+          "id": "swar-7",
+          "name": "एडका",
+          "emoji": "🐏",
+          "symbol": "ए"
+        },
+        {
+          "id": "swar-8",
+          "name": "ऐनक",
+          "emoji": "👓",
+          "symbol": "ऐ"
+        },
+        {
+          "id": "swar-9",
+          "name": "ओठ",
+          "emoji": "👄",
+          "symbol": "ओ"
+        },
+        {
+          "id": "swar-10",
+          "name": "औषध",
+          "emoji": "💊",
+          "symbol": "औ"
+        },
+        {
+          "id": "swar-11",
+          "name": "अंगठा",
+          "emoji": "👍",
+          "symbol": "अं"
+        }
+      ]
+    },
+    {
+      "id": "vyanjan",
+      "emoji": "🔤",
+      "title": "व्यंजन",
+      "items": [
+        {
+          "id": "vyanjan-1",
           "name": "कमळ",
           "emoji": "🪷",
           "symbol": "क"
         },
         {
-          "id": "alphabet-7",
+          "id": "vyanjan-2",
+          "name": "खरगोश",
+          "emoji": "🐰",
+          "symbol": "ख"
+        },
+        {
+          "id": "vyanjan-3",
+          "name": "गाय",
+          "emoji": "🐄",
+          "symbol": "ग"
+        },
+        {
+          "id": "vyanjan-4",
+          "name": "घड्याळ",
+          "emoji": "⏰",
+          "symbol": "घ"
+        },
+        {
+          "id": "vyanjan-5",
+          "name": "चमचा",
+          "emoji": "🥄",
+          "symbol": "च"
+        },
+        {
+          "id": "vyanjan-6",
+          "name": "छत्री",
+          "emoji": "☂️",
+          "symbol": "छ"
+        },
+        {
+          "id": "vyanjan-7",
+          "name": "जहाज",
+          "emoji": "🚢",
+          "symbol": "ज"
+        },
+        {
+          "id": "vyanjan-8",
+          "name": "झाड",
+          "emoji": "🌳",
+          "symbol": "झ"
+        },
+        {
+          "id": "vyanjan-9",
+          "name": "टरबूज",
+          "emoji": "🍉",
+          "symbol": "ट"
+        },
+        {
+          "id": "vyanjan-10",
+          "name": "डोंगर",
+          "emoji": "⛰️",
+          "symbol": "ड"
+        },
+        {
+          "id": "vyanjan-11",
+          "name": "ढोल",
+          "emoji": "🥁",
+          "symbol": "ढ"
+        },
+        {
+          "id": "vyanjan-12",
+          "name": "तारा",
+          "emoji": "⭐",
+          "symbol": "त"
+        },
+        {
+          "id": "vyanjan-13",
+          "name": "थाळी",
+          "emoji": "🍽️",
+          "symbol": "थ"
+        },
+        {
+          "id": "vyanjan-14",
+          "name": "दूध",
+          "emoji": "🥛",
+          "symbol": "द"
+        },
+        {
+          "id": "vyanjan-15",
+          "name": "धनुष्य",
+          "emoji": "🏹",
+          "symbol": "ध"
+        },
+        {
+          "id": "vyanjan-16",
+          "name": "नारळ",
+          "emoji": "🥥",
+          "symbol": "न"
+        },
+        {
+          "id": "vyanjan-17",
           "name": "पतंग",
           "emoji": "🪁",
           "symbol": "प"
         },
         {
-          "id": "alphabet-8",
-          "name": "सूर्य",
-          "emoji": "☀️",
-          "symbol": "स"
+          "id": "vyanjan-18",
+          "name": "फुलपाखरू",
+          "emoji": "🦋",
+          "symbol": "फ"
         },
         {
-          "id": "alphabet-9",
+          "id": "vyanjan-19",
           "name": "बदक",
           "emoji": "🦆",
           "symbol": "ब"
         },
         {
-          "id": "alphabet-10",
+          "id": "vyanjan-20",
+          "name": "भुंगा",
+          "emoji": "🐝",
+          "symbol": "भ"
+        },
+        {
+          "id": "vyanjan-21",
           "name": "मोर",
           "emoji": "🦚",
           "symbol": "म"
+        },
+        {
+          "id": "vyanjan-22",
+          "name": "यान",
+          "emoji": "🚀",
+          "symbol": "य"
+        },
+        {
+          "id": "vyanjan-23",
+          "name": "रिक्षा",
+          "emoji": "🛺",
+          "symbol": "र"
+        },
+        {
+          "id": "vyanjan-24",
+          "name": "लिंबू",
+          "emoji": "🍋",
+          "symbol": "ल"
+        },
+        {
+          "id": "vyanjan-25",
+          "name": "वाघ",
+          "emoji": "🐯",
+          "symbol": "व"
+        },
+        {
+          "id": "vyanjan-26",
+          "name": "शिंपला",
+          "emoji": "🐚",
+          "symbol": "श"
+        },
+        {
+          "id": "vyanjan-27",
+          "name": "सूर्य",
+          "emoji": "☀️",
+          "symbol": "स"
+        },
+        {
+          "id": "vyanjan-28",
+          "name": "हत्ती",
+          "emoji": "🐘",
+          "symbol": "ह"
         }
       ]
     },
