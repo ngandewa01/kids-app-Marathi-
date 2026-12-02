@@ -47,7 +47,7 @@ class Feedback(context: Context, languageTag: String) {
     fun sayItem(item: Item, enabled: Boolean) {
         if (!enabled || !speechReady) return
         val symbol = item.symbol
-        if (!symbol.isNullOrEmpty() && !item.emoji.isNullOrEmpty()) {
+        if (!symbol.isNullOrEmpty() && item.hasPicture) {
             tts.speak(symbol, TextToSpeech.QUEUE_FLUSH, null, "kids-letter")
             tts.playSilentUtterance(PAUSE_MS, TextToSpeech.QUEUE_ADD, "kids-pause")
             tts.speak(item.name, TextToSpeech.QUEUE_ADD, null, "kids-word")

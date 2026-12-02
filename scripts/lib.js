@@ -176,6 +176,30 @@ function buildAppConfig(app, content, locale) {
   };
 }
 
+// Pictures: images/<locale>/<item-id>.png, if present. Returns { itemId: 'images/<item-id>.png' }.
+function findImages(root, localeTag, itemIds) {
+  const found = {};
+  const dir = path.join(root, 'images', localeTag);
+  for (const id of itemIds) {
+    if (fs.existsSync(path.join(dir, `${id}.png`))) found[id] = `images/${id}.png`;
+  }
+  return found;
+}
+
+// Adds an 'image' path to each item that has a picture file. Returns the config.
+function applyImages(config, found) {
+  for (const cat of config.categories) {
+    for (const item of cat.items) {
+      if (found[item.id]) item.image = found[item.id];
+    }
+  }
+  return config;
+}
+
+function itemIdsOf(config) {
+  return config.categories.flatMap((c) => c.items.map((i) => i.id));
+}
+
 function escapeHtml(value) {
   return String(value)
     .replace(/&/g, '&amp;')
@@ -223,6 +247,9 @@ function buildIconSvg(app) {
 module.exports = {
   ROOT,
   categoriesFor,
+  findImages,
+  applyImages,
+  itemIdsOf,
   REQUIRED_UI,
   loadProject,
   validateProject,

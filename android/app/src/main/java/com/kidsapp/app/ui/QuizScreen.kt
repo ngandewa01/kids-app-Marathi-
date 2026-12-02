@@ -233,11 +233,11 @@ private fun PromptCard(item: Item, listenLabel: String, onListen: () -> Unit, sp
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            BouncingPicture(
-                text = item.picture,
-                fontSize = if (item.emoji != null) 92.sp else 110.sp,
-                modifier = Modifier.spinOn(spin),
-            )
+            if (item.hasPicture) {
+                ItemPicture(item = item, emojiSize = 92.sp, imageSize = 170.dp, modifier = Modifier.spinOn(spin))
+            } else {
+                BouncingPicture(text = item.picture, fontSize = 110.sp, modifier = Modifier.spinOn(spin))
+            }
         }
     }
 }

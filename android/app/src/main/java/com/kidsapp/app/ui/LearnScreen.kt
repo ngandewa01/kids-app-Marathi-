@@ -92,19 +92,32 @@ private fun LearnCard(item: Item, listenLabel: String, onSpeak: () -> Unit) {
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
             ) {
-                if (symbol != null) {
+                val hasPicture = item.hasPicture
+                if (hasPicture) {
+                    if (symbol != null) {
+                        Text(
+                            text = symbol,
+                            fontSize = 46.sp,
+                            fontWeight = FontWeight.ExtraBold,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                    }
+                    ItemPicture(
+                        item = item,
+                        emojiSize = 58.sp,
+                        imageSize = 120.dp,
+                        modifier = Modifier.popIn(item.id).wiggle(taps),
+                    )
+                } else if (symbol != null) {
+                    // No picture: the letter or digit itself is the big thing on the card.
                     Text(
                         text = symbol,
-                        fontSize = 46.sp,
+                        fontSize = 96.sp,
                         fontWeight = FontWeight.ExtraBold,
                         color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.popIn(item.id).wiggle(taps),
                     )
                 }
-                BouncingPicture(
-                    text = item.picture,
-                    fontSize = if (symbol != null) 44.sp else 58.sp,
-                    modifier = Modifier.popIn(item.id).wiggle(taps),
-                )
                 Spacer(Modifier.size(6.dp))
                 Text(
                     text = item.name,

@@ -2,6 +2,9 @@ package com.kidsapp.app.ui
 
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.Canvas
+import android.content.Context
+import android.graphics.BitmapFactory
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.clickable
@@ -31,6 +34,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.contentDescription
@@ -42,6 +48,7 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kidsapp.core.Badge
+import com.kidsapp.core.Item
 import kotlin.random.Random
 
 /** Tap target that springs down when pressed and back up when released. Keeps the ripple. */
@@ -87,6 +94,27 @@ fun BouncingPicture(text: String, fontSize: TextUnit, modifier: Modifier = Modif
         modifier = modifier.graphicsLayer { translationY = lift },
     )
 }
+
+/**
+ * Shows an item's picture: its image file if there is one, otherwise its emoji. Items with
+ * neither (a letter with no picture yet) show nothing; the caller shows the letter itself.
+ */
+@Composable
+fun ItemPicture(item: Item, emojiSize: TextUnit, imageSize: Dp, modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    val path = item.image
+    val bitmap = remember(path) { path?.let { loadAssetImage(context, it) } }
+    val emoji = item.emoji.orEmpty()
+    when {
+        bitmap != null -> Image(bitmap = bitmap, contentDescription = null, modifier = modifier.size(imageSize))
+        emoji.isNotEmpty() -> BouncingPicture(text = emoji, fontSize = emojiSize, modifier = modifier)
+        else -> Unit
+    }
+}
+
+private fun loadAssetImage(context: Context, path: String): ImageBitmap? = runCatching {
+    context.assets.open(path).use { BitmapFactory.decodeStream(it) }?.asImageBitmap()
+}.getOrNull()
 
 /** Earned stars filled in, unearned ones faded. No animation, for small tiles. */
 @Composable

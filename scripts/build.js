@@ -35,6 +35,15 @@ function main() {
 
     // Language-specific parts.
     const config = lib.buildAppConfig(app, project.content, locale);
+    // Pictures for letters and words, if images/<locale>/<id>.png exists.
+    const pictures = lib.findImages(ROOT, app.locale, lib.itemIdsOf(config));
+    lib.applyImages(config, pictures);
+    if (Object.keys(pictures).length) {
+      fs.mkdirSync(path.join(outDir, 'images'), { recursive: true });
+      for (const rel of Object.values(pictures)) {
+        fs.copyFileSync(path.join(ROOT, 'images', app.locale, path.basename(rel)), path.join(outDir, rel));
+      }
+    }
     fs.writeFileSync(path.join(outDir, 'config.js'), `window.APP_CONFIG = ${JSON.stringify(config, null, 2)};\n`);
     fs.writeFileSync(
       path.join(outDir, 'index.html'),

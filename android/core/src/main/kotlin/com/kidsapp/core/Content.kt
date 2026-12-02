@@ -32,7 +32,12 @@ data class Item(
     val name: String,
     val emoji: String? = null,
     val symbol: String? = null,
+    /** Asset path of a picture (for example images/swar-1.png), when one exists for this item. */
+    val image: String? = null,
 ) {
+    /** True when the item has a picture to show: an image file or an emoji. */
+    val hasPicture: Boolean get() = image != null || !emoji.isNullOrEmpty()
+
     /** Letters and digits can be traced with a finger. Pictures cannot. */
     val isTraceable: Boolean get() = !symbol.isNullOrEmpty()
 

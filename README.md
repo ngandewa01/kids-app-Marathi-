@@ -80,6 +80,20 @@ Web version (for a browser preview):
 npm run check     # build the web apps and run the tests
 ```
 
+## Pictures
+
+Letters and words use real pictures, not emoji. Put one image per item in the folder for its language:
+
+```
+images/mr-IN/swar-9.png     ऐ — ऐरावत
+images/mr-IN/vyanjan-1.png  क — कमळ
+```
+
+- File name: the item id from `content/items.json` (for example `swar-9`), in PNG.
+- Size: square, about 512 × 512 px, transparent background.
+- If a file is missing, the app shows the letter and word without a picture. Nothing breaks.
+- Both the Android and web builds pick up these files: run `npm run check` and `npm run android:assets`.
+
 ## Adding a language
 
 1. Create `locales/<tag>.json` (copy `locales/en-IN.json`). It needs every key in

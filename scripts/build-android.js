@@ -35,6 +35,13 @@ function main() {
     fs.mkdirSync(valuesDir, { recursive: true });
 
     const config = lib.buildAppConfig(app, project.content, locale);
+    const pictures = lib.findImages(ROOT, app.locale, lib.itemIdsOf(config));
+    lib.applyImages(config, pictures);
+    for (const rel of Object.values(pictures)) {
+      const dest = path.join(assetsDir, rel);
+      fs.mkdirSync(path.dirname(dest), { recursive: true });
+      fs.copyFileSync(path.join(ROOT, 'images', app.locale, path.basename(rel)), dest);
+    }
     fs.writeFileSync(path.join(assetsDir, 'content.json'), JSON.stringify(config, null, 2) + '\n');
 
     fs.writeFileSync(

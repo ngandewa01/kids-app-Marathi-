@@ -54,7 +54,7 @@
 
   // A letter is said on its own, then its word, so the two don't run together.
   function speakItem(item) {
-    if (item.symbol && item.emoji) {
+    if (item.symbol && (item.image || item.emoji)) {
       speak(item.symbol, false);
       speak(item.name, true);
     } else {
@@ -124,13 +124,26 @@
           className: 'card', type: 'button',
           onClick: function () { speakItem(item); }
         }, [
-          item.symbol ? h('div', { className: 'symbol' }, [item.symbol]) : null,
-          item.emoji ? h('div', { className: 'emoji' }, [item.emoji]) : null,
+          item.symbol && hasPicture(item) ? h('div', { className: 'symbol' }, [item.symbol]) : null,
+          pictureNode(item, ''),
+          !hasPicture(item) && item.symbol ? h('div', { className: 'symbol hero' }, [item.symbol]) : null,
           h('div', { className: 'name' }, [item.name]),
           h('div', { className: 'listen' }, ['🔊 ' + ui.listen])
         ]);
       }))
     ]);
+  }
+
+  // A picture is an image file when the build found one, otherwise the emoji.
+  function hasPicture(item) {
+    return Boolean(item.image || item.emoji);
+  }
+
+  function pictureNode(item, extraClass) {
+    if (item.image) {
+      return h('img', { className: 'pic ' + extraClass, src: item.image, alt: '' });
+    }
+    return item.emoji ? h('div', { className: 'emoji ' + extraClass }, [item.emoji]) : null;
   }
 
   function startQuiz(categoryId) {
@@ -185,8 +198,8 @@
 
   function quizView() {
     var item = state.queue[state.index];
-    var promptNode = item.emoji
-      ? h('div', { className: 'emoji hero' }, [item.emoji])
+    var promptNode = hasPicture(item)
+      ? pictureNode(item, 'hero')
       : h('div', { className: 'symbol hero' }, [item.symbol]);
 
     return h('section', null, [

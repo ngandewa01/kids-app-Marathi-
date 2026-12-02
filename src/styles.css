@@ -198,6 +198,17 @@ button:disabled {
   line-height: 1.1;
 }
 
+.pic {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+}
+
+.pic.hero {
+  width: 220px;
+  height: 220px;
+}
+
 .emoji.hero {
   font-size: 7rem;
   line-height: 1.1;
