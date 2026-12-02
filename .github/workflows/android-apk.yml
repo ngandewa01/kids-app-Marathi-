@@ -68,6 +68,18 @@ jobs:
           EXPO_PUBLIC_ENABLE_SPIKES: '1'
         run: ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a --build-cache
 
+      # Prints what the APK asks the phone for, so privacy-sensitive permissions can be checked.
+      - name: Report APK facts
+        run: |
+          APK=android/app/build/outputs/apk/release/app-release.apk
+          AAPT2="$ANDROID_HOME/build-tools/36.0.0/aapt2"
+          {
+            echo "### APK facts"
+            echo "Size: $(du -h "$APK" | cut -f1)"
+            echo "#### Permissions"
+            "$AAPT2" dump permissions "$APK"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
       - uses: actions/upload-artifact@v4
         with:
           name: kids-learning-apk
