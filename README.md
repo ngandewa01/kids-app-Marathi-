@@ -1,111 +1,80 @@
-# Kids Learning App for Indian States (Android)
+# Marathi Kids Learning
 
-One codebase builds a separate Android app for each language. Every app has the
-same learning content and games, in its own language, with its own name, theme
-colors, and package. Each app lists the states where its language is used.
+A colourful, offline-first learning app for children aged 2–8, starting with Marathi.
+Built as one shared learning platform with separate language apps, following the
+product plan ("Marathi Kids Learning — Product Plan", Version 1.0).
 
-| App (flavor) | Language | States / regions | Package |
-|---|---|---|---|
-| `hindi` | Hindi (`hi-IN`) | UP, Bihar, MP, Rajasthan, Haryana, Delhi, Jharkhand, Chhattisgarh, Uttarakhand, Himachal | `com.kidsapp.hindi` |
-| `marathi` | Marathi (`mr-IN`) | Maharashtra | `com.kidsapp.marathi` |
-| `bengali` | Bengali (`bn-IN`) | West Bengal, Tripura | `com.kidsapp.bengali` |
-| `telugu` | Telugu (`te-IN`) | Andhra Pradesh, Telangana | `com.kidsapp.telugu` |
-| `tamil` | Tamil (`ta-IN`) | Tamil Nadu, Puducherry | `com.kidsapp.tamil` |
-| `kannada` | Kannada (`kn-IN`) | Karnataka | `com.kidsapp.kannada` |
-| `malayalam` | Malayalam (`ml-IN`) | Kerala, Lakshadweep | `com.kidsapp.malayalam` |
-| `gujarati` | Gujarati (`gu-IN`) | Gujarat | `com.kidsapp.gujarati` |
-| `punjabi` | Punjabi (`pa-IN`) | Punjab, Chandigarh | `com.kidsapp.punjabi` |
-| `odia` | Odia (`or-IN`) | Odisha | `com.kidsapp.odia` |
-| `english` | English (`en-IN`) | All India | `com.kidsapp.english` |
+## Stack (from the plan)
 
-Rule: **one app per language.** Two apps cannot share a language. The build checks this.
+- React Native + Expo SDK 58 + TypeScript (Android and iOS from one codebase)
+- Expo Router for navigation (`src/app/`)
+- React Native Reanimated for motion
+- SQLite (`expo-sqlite`) for offline profile, stars and settings
+- Zustand for app state, Zod for content validation
+- Expo Speech for voice; Lottie and Rive are planned for character animation
 
-## What the app does
+## Run it
 
-- **Home:** colorful topic tiles that slide in one by one, each with 0–3 stars, plus a
-  total-star badge (🌱 🥉 🥈 🥇).
-- **Learn:** swipe through the cards. Each card scales as it moves and says its name aloud.
-- **Quiz:** pick the right name for a picture. A wrong tap fades that option and the child
-  tries again. A right answer brings confetti and a chime, then the next question.
-  Stars are earned for first-try answers.
-- **Trace:** draw over a faint letter or digit, with a spoken name. Offered only for topics
-  with symbols (letters and numbers).
-- **Settings (⚙️):** sound and voice switches. Progress is reset only by a long press, so a
-  child cannot do it by accident.
-- Progress is saved on the device. Nothing is sent anywhere.
-
-## Repository layout
-
-```
-apps.json                 the apps: language, states, theme colors
-content/items.json        shared content: topics and item ids (no text)
-locales/<lang>.json       all text for one language: UI, topic titles, item names
-scripts/lib.js            validation and build helpers (shared by both builds)
-scripts/build-android.js  Android inputs -> android/app/src/<app>/{assets,res}
-android/core/             pure Kotlin: quiz engine, stars, progress, badges (tested on JVM)
-android/app/              Android app: Jetpack Compose UI, 11 product flavors
+```sh
+npm install
+npx expo start          # then open in Expo Go, or a development build
+npm run check           # typecheck + tests
+npx expo export --platform android   # bundle check (also ios)
 ```
 
-The Android app reads `content.json` and `strings.xml` from each flavor, so the
-language data comes from the same `locales/` and `content/` files.
+Development builds for real devices use EAS (`eas build`); see Expo's docs.
 
-## Build steps
-
-0. Install the Android SDK once per machine (safe to run again):
-   ```sh
-   bash scripts/setup-android.sh
-   export ANDROID_HOME=/opt/android-sdk
-   ```
-   In a cloud session, the environment setup script runs this automatically when the repo is present.
-
-1. Generate the Android inputs (run after any change to `locales/`, `content/`, or `apps.json`):
-   ```sh
-   npm run android:assets
-   ```
-2. Run the tests (the core logic runs without the Android SDK):
-   ```sh
-   npm run check
-   ```
-   Core logic tests:
-   ```sh
-   cd android/core && ./gradlew test
-   ```
-3. Build an app in Android Studio: open `android/app`, choose a build variant such as
-   `marathiDebug`, and run. From the command line:
-   ```sh
-   cd android/app && ./gradlew assembleMarathiDebug
-   ```
-   Each language has its own variant: `hindiRelease`, `teluguRelease`, and so on.
-
-## Pictures
-
-Letters and words use real pictures, not emoji. Put one image per item in the folder for its language:
+## Project layout
 
 ```
-images/mr-IN/swar-9.png     ऐ — ऐरावत
-images/mr-IN/vyanjan-1.png  क — कमळ
+src/app/            screens (Expo Router): index, welcome, profile, home,
+                    category/[id], learn/[id], quiz/[id], rewards, parent
+src/components/     KidButton, Stars, LetterCard, ParentGate
+src/content/        schema.ts (Zod), load.ts, marathi.json (Marathi content)
+src/engine/         quiz.ts, progress.ts, speech.ts — pure rules, unit-tested
+src/storage/db.ts   SQLite: profile, best stars, settings
+src/state/store.ts  Zustand store
+src/audio/speak.ts  speaks a letter, a pause, then its word
+__tests__/          content, quiz, stars, badges, speech tests
 ```
 
-- File name: the item id from `content/items.json` (for example `swar-9`), in PNG.
-- Size: square, about 512 × 512 px, transparent background.
-- If a file is missing, the app shows the letter and word without a picture. Nothing breaks.
-- Run `npm run android:assets` to copy them into the Android app.
+## Content
 
-## Adding a language
+Each language is one content file, checked against `src/content/schema.ts` when it loads.
+The Marathi file has the चार्ट alphabet (स्वर 15, व्यंजने 34), numbers, colours, fruits,
+vegetables, vehicles, birds and animals. To add a language, add a content file that passes
+the schema and a language entry in `src/content/load.ts`.
 
-1. Create `locales/<tag>.json` (copy `locales/en-IN.json`). It needs every key in
-   `REQUIRED_UI` in `scripts/lib.js`, a title for every topic, and a name for every item.
-2. Add an entry to `apps.json`. Each language gets one entry.
-3. Run `npm run check` and `npm run android:assets`. The build lists any missing or
-   misspelled keys, so an incomplete language cannot ship.
+## Status
 
-## Before you publish
+Built:
+- Start flow: welcome, child profile (name and age), home with continue card and topic tiles
+- Learning: topic page, learn (swipe cards, tap to hear), quiz (retry without penalty, stars)
+- Rewards: badge and stars per topic
+- Parent area behind a grown-up check: progress, sound and voice switches, long-press reset
+- Offline storage and validated content
 
-- **Package names** use `com.kidsapp`. Change it to your own domain before publishing.
-- **Translations** are drafts. Have a native speaker and an early-childhood teacher
-  review every language. Check the alphabet words especially.
-- **Speech** uses the phone's voice for that language. If a phone has no voice for the
-  language, the app stays silent instead of reading Indic text in the wrong voice.
-  Many phones need the language's text-to-speech data installed.
-- **Icons:** the launcher icon is a simple star. Replace it with final artwork.
-- **Release signing** is not set up yet.
+Not built yet (from the plan):
+- 3D characters (Gajju, Chintu, Gauri, Mithu) and their animations (Rive, Lottie)
+- Tracing, matching, drag-and-drop and other activity types
+- Recorded voices (currently the phone's text-to-speech)
+- Premium, advertising, and store listing work
+- Full child-privacy and store compliance review
+
+## Decisions still open (from the plan)
+
+- Final product and brand name, app icon, and bundle identifiers (currently
+  `com.kidslearning.marathi`)
+- Final character names and approved model sheets
+- Colours, typography and design tokens (current values are placeholders in `src/theme`)
+- Lesson counts and curriculum mapping by age
+- Voice artists and pronunciation review
+- Free versus premium boundaries, and advertising
+- Minimum Android and iOS versions
+
+## Notes
+
+- The Marathi wording and example words come from the chart and need a native speaker
+  and an early-childhood teacher to review.
+- Parental gate: a simple sum check. It keeps children out of the parent area; it is not a
+  security lock.
