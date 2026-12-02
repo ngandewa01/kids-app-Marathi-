@@ -38,16 +38,27 @@
   }
 
   // Text-to-speech in the app's language. Silently does nothing if the device has no voice.
-  function speak(text) {
+  // Speaks text in the app's language. Set queue to add to what is already being spoken.
+  function speak(text, queue) {
     try {
       if (!('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
+      if (!queue) window.speechSynthesis.cancel();
       var utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = cfg.lang;
       utterance.rate = 0.85;
       window.speechSynthesis.speak(utterance);
     } catch (e) {
       // Speech is optional; the app works without it.
+    }
+  }
+
+  // A letter is said on its own, then its word, so the two don't run together.
+  function speakItem(item) {
+    if (item.symbol && item.emoji) {
+      speak(item.symbol, false);
+      speak(item.name, true);
+    } else {
+      speak(item.name, false);
     }
   }
 
@@ -111,7 +122,7 @@
       h('div', { className: 'grid items' }, cat.items.map(function (item) {
         return h('button', {
           className: 'card', type: 'button',
-          onClick: function () { speak(item.name); }
+          onClick: function () { speakItem(item); }
         }, [
           item.symbol ? h('div', { className: 'symbol' }, [item.symbol]) : null,
           item.emoji ? h('div', { className: 'emoji' }, [item.emoji]) : null,

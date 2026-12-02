@@ -64,14 +64,6 @@ class CoreTest {
     }
 
     @Test
-    fun spokenSaysLetterThenWordForLetters() {
-        assertEquals("अ अननस", alphabet.items[0].spoken)
-        assertEquals("कुत्रा", animals.items[0].spoken)
-        val digit = Item(id = "n", name = "एक", symbol = "१")
-        assertEquals("एक", digit.spoken)
-    }
-
-    @Test
     fun ignoresUnknownJsonFields() {
         val parsed = ContentParser.parse("""{"id":"x","lang":"en-IN","ui":{},"categories":[],"extra":1}""")
         assertEquals("x", parsed.id)

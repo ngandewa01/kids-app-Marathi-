@@ -81,9 +81,9 @@ fun QuizScreen(
     fun choose(option: Item) {
         when (session.answer(option)) {
             AnswerResult.CORRECT -> {
-                val name = session.current?.target?.spoken.orEmpty()
+                val target = session.current?.target
                 feedback.cheer(soundOn)
-                feedback.say(name, voiceOn)
+                if (target != null) feedback.sayItem(target, voiceOn)
                 celebrate++
                 revision++
                 scope.launch {
@@ -159,7 +159,7 @@ fun QuizScreen(
                     PromptCard(
                         item = q.target,
                         listenLabel = "🔊 " + content.text("listen"),
-                        onListen = { feedback.say(q.target.spoken, voiceOn) },
+                        onListen = { feedback.sayItem(q.target, voiceOn) },
                         spin = celebrate,
                     )
                 }

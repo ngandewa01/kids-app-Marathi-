@@ -61,7 +61,7 @@ fun TraceScreen(
     val item = items[index.coerceIn(0, items.lastIndex)]
     val strokes = remember(item.id) { mutableStateListOf<Offset?>() }
 
-    LaunchedEffect(item.id) { feedback.say(item.spoken, voiceOn) }
+    LaunchedEffect(item.id) { feedback.sayItem(item, voiceOn) }
 
     val ink = MaterialTheme.colorScheme.primary
     val guide = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)
@@ -137,7 +137,7 @@ fun TraceScreen(
                 Button(
                     onClick = {
                         feedback.cheer(soundOn)
-                        feedback.say(item.spoken, voiceOn)
+                        feedback.sayItem(item, voiceOn)
                         celebrate++
                         index = if (index < items.lastIndex) index + 1 else 0
                     },

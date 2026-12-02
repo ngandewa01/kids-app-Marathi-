@@ -2,6 +2,7 @@ package com.kidsapp.app.ui
 
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -127,23 +128,27 @@ fun StarsReveal(stars: Int, max: Int = 3, size: TextUnit = 48.sp) {
     }
 }
 
-/** Top bar with a large back button. Back is a big target, easy for small fingers. */
+/** Brand-colored header with a large back button, matching the web version's orange bar. */
 @Composable
 fun TopBar(title: String, backLabel: String, onBack: () -> Unit, trailing: @Composable () -> Unit = {}) {
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.primary)
+            .padding(horizontal = 8.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         IconButton(onClick = onBack, modifier = Modifier.size(56.dp)) {
             Icon(
                 imageVector = Icons.Filled.ArrowBack,
                 contentDescription = backLabel,
-                tint = MaterialTheme.colorScheme.onBackground,
+                tint = MaterialTheme.colorScheme.onPrimary,
             )
         }
         Text(
             text = title,
             style = MaterialTheme.typography.titleLarge,
+            color = MaterialTheme.colorScheme.onPrimary,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f).padding(end = 8.dp),

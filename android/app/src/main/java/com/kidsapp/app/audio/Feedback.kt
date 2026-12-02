@@ -4,7 +4,10 @@ import android.content.Context
 import android.media.AudioManager
 import android.media.ToneGenerator
 import android.speech.tts.TextToSpeech
+import com.kidsapp.core.Item
 import java.util.Locale
+
+private const val PAUSE_MS = 450L
 
 /**
  * Sounds and spoken words. Every call checks the parent's sound/voice switch first.
@@ -34,6 +37,22 @@ class Feedback(context: Context, languageTag: String) {
     fun say(text: String, enabled: Boolean) {
         if (enabled && speechReady && text.isNotBlank()) {
             tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "kids-word")
+        }
+    }
+
+    /**
+     * Says a letter, pauses briefly, then says its word ("अ ... अननस"), so the two don't run together.
+     * Plain items (numbers, colors, animals) just say their name.
+     */
+    fun sayItem(item: Item, enabled: Boolean) {
+        if (!enabled || !speechReady) return
+        val symbol = item.symbol
+        if (!symbol.isNullOrEmpty() && !item.emoji.isNullOrEmpty()) {
+            tts.speak(symbol, TextToSpeech.QUEUE_FLUSH, null, "kids-letter")
+            tts.playSilentUtterance(PAUSE_MS, TextToSpeech.QUEUE_ADD, "kids-pause")
+            tts.speak(item.name, TextToSpeech.QUEUE_ADD, null, "kids-word")
+        } else {
+            say(item.name, enabled)
         }
     }
 
