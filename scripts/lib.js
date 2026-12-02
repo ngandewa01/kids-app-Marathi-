@@ -9,6 +9,7 @@ const ROOT = path.join(__dirname, '..');
 const REQUIRED_UI = [
   'appName', 'welcome', 'learn', 'quiz', 'home', 'back', 'chooseCategory',
   'listen', 'next', 'score', 'whichIsIt', 'correct', 'tryAgain', 'finished', 'playAgain',
+  'trace', 'clear', 'settings', 'holdToReset', 'sound', 'voice',
 ];
 
 const LOCALE_TAG = /^[a-z]{2,3}(-[A-Z]{2})?$/;

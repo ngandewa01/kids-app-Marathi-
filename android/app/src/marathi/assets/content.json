@@ -1,0 +1,458 @@
+{
+  "id": "marathi",
+  "lang": "mr-IN",
+  "regions": [
+    "IN-MH"
+  ],
+  "ui": {
+    "appName": "बालमित्र मराठी",
+    "welcome": "चला, मजा करत शिकूया!",
+    "learn": "शिका",
+    "quiz": "खेळ",
+    "home": "मुख्यपृष्ठ",
+    "back": "मागे",
+    "chooseCategory": "विषय निवडा",
+    "listen": "ऐका",
+    "next": "पुढे",
+    "score": "गुण",
+    "whichIsIt": "हे कोणते आहे?",
+    "correct": "बरोबर! शाबास!",
+    "tryAgain": "पुन्हा प्रयत्न करा",
+    "finished": "छान! खेळ संपला.",
+    "playAgain": "पुन्हा खेळा",
+    "trace": "ट्रेस करा",
+    "clear": "पुसा",
+    "settings": "सेटिंग्ज",
+    "holdToReset": "प्रगती पुसण्यासाठी जास्त वेळ दाबा",
+    "sound": "ध्वनी",
+    "voice": "आवाज"
+  },
+  "categories": [
+    {
+      "id": "alphabet",
+      "emoji": "🔤",
+      "title": "अक्षरे",
+      "items": [
+        {
+          "id": "alphabet-1",
+          "name": "अननस",
+          "emoji": "🍍",
+          "symbol": "अ"
+        },
+        {
+          "id": "alphabet-2",
+          "name": "आंबा",
+          "emoji": "🥭",
+          "symbol": "आ"
+        },
+        {
+          "id": "alphabet-3",
+          "name": "इंजिन",
+          "emoji": "🚂",
+          "symbol": "इ"
+        },
+        {
+          "id": "alphabet-4",
+          "name": "उंदीर",
+          "emoji": "🐭",
+          "symbol": "उ"
+        },
+        {
+          "id": "alphabet-5",
+          "name": "ऊन",
+          "emoji": "🧶",
+          "symbol": "ऊ"
+        },
+        {
+          "id": "alphabet-6",
+          "name": "कमळ",
+          "emoji": "🪷",
+          "symbol": "क"
+        },
+        {
+          "id": "alphabet-7",
+          "name": "पतंग",
+          "emoji": "🪁",
+          "symbol": "प"
+        },
+        {
+          "id": "alphabet-8",
+          "name": "सूर्य",
+          "emoji": "☀️",
+          "symbol": "स"
+        },
+        {
+          "id": "alphabet-9",
+          "name": "बदक",
+          "emoji": "🦆",
+          "symbol": "ब"
+        },
+        {
+          "id": "alphabet-10",
+          "name": "मोर",
+          "emoji": "🦚",
+          "symbol": "म"
+        }
+      ]
+    },
+    {
+      "id": "numbers",
+      "emoji": "🔢",
+      "title": "अंक",
+      "items": [
+        {
+          "id": "number-1",
+          "name": "एक",
+          "symbol": "१"
+        },
+        {
+          "id": "number-2",
+          "name": "दोन",
+          "symbol": "२"
+        },
+        {
+          "id": "number-3",
+          "name": "तीन",
+          "symbol": "३"
+        },
+        {
+          "id": "number-4",
+          "name": "चार",
+          "symbol": "४"
+        },
+        {
+          "id": "number-5",
+          "name": "पाच",
+          "symbol": "५"
+        },
+        {
+          "id": "number-6",
+          "name": "सहा",
+          "symbol": "६"
+        },
+        {
+          "id": "number-7",
+          "name": "सात",
+          "symbol": "७"
+        },
+        {
+          "id": "number-8",
+          "name": "आठ",
+          "symbol": "८"
+        },
+        {
+          "id": "number-9",
+          "name": "नऊ",
+          "symbol": "९"
+        },
+        {
+          "id": "number-10",
+          "name": "दहा",
+          "symbol": "१०"
+        }
+      ]
+    },
+    {
+      "id": "colors",
+      "emoji": "🎨",
+      "title": "रंग",
+      "items": [
+        {
+          "id": "color-red",
+          "name": "लाल",
+          "emoji": "🟥"
+        },
+        {
+          "id": "color-blue",
+          "name": "निळा",
+          "emoji": "🟦"
+        },
+        {
+          "id": "color-green",
+          "name": "हिरवा",
+          "emoji": "🟩"
+        },
+        {
+          "id": "color-yellow",
+          "name": "पिवळा",
+          "emoji": "🟨"
+        },
+        {
+          "id": "color-orange",
+          "name": "नारिंगी",
+          "emoji": "🟧"
+        },
+        {
+          "id": "color-purple",
+          "name": "जांभळा",
+          "emoji": "🟪"
+        },
+        {
+          "id": "color-brown",
+          "name": "तपकिरी",
+          "emoji": "🟫"
+        },
+        {
+          "id": "color-black",
+          "name": "काळा",
+          "emoji": "⬛"
+        },
+        {
+          "id": "color-white",
+          "name": "पांढरा",
+          "emoji": "⬜"
+        }
+      ]
+    },
+    {
+      "id": "fruits",
+      "emoji": "🍎",
+      "title": "फळे",
+      "items": [
+        {
+          "id": "fruit-apple",
+          "name": "सफरचंद",
+          "emoji": "🍎"
+        },
+        {
+          "id": "fruit-banana",
+          "name": "केळे",
+          "emoji": "🍌"
+        },
+        {
+          "id": "fruit-grapes",
+          "name": "द्राक्ष",
+          "emoji": "🍇"
+        },
+        {
+          "id": "fruit-mango",
+          "name": "आंबा",
+          "emoji": "🥭"
+        },
+        {
+          "id": "fruit-orange",
+          "name": "संत्रे",
+          "emoji": "🍊"
+        },
+        {
+          "id": "fruit-watermelon",
+          "name": "कलिंगड",
+          "emoji": "🍉"
+        },
+        {
+          "id": "fruit-coconut",
+          "name": "नारळ",
+          "emoji": "🥥"
+        }
+      ]
+    },
+    {
+      "id": "animals",
+      "emoji": "🐾",
+      "title": "प्राणी",
+      "items": [
+        {
+          "id": "animal-dog",
+          "name": "कुत्रा",
+          "emoji": "🐶"
+        },
+        {
+          "id": "animal-cat",
+          "name": "मांजर",
+          "emoji": "🐱"
+        },
+        {
+          "id": "animal-cow",
+          "name": "गाय",
+          "emoji": "🐄"
+        },
+        {
+          "id": "animal-horse",
+          "name": "घोडा",
+          "emoji": "🐴"
+        },
+        {
+          "id": "animal-elephant",
+          "name": "हत्ती",
+          "emoji": "🐘"
+        },
+        {
+          "id": "animal-lion",
+          "name": "सिंह",
+          "emoji": "🦁"
+        },
+        {
+          "id": "animal-tiger",
+          "name": "वाघ",
+          "emoji": "🐯"
+        },
+        {
+          "id": "animal-fish",
+          "name": "मासा",
+          "emoji": "🐟"
+        },
+        {
+          "id": "animal-monkey",
+          "name": "माकड",
+          "emoji": "🐵"
+        },
+        {
+          "id": "animal-frog",
+          "name": "बेडूक",
+          "emoji": "🐸"
+        },
+        {
+          "id": "animal-rabbit",
+          "name": "ससा",
+          "emoji": "🐰"
+        },
+        {
+          "id": "animal-bird",
+          "name": "पक्षी",
+          "emoji": "🐦"
+        }
+      ]
+    },
+    {
+      "id": "vegetables",
+      "emoji": "🥕",
+      "title": "भाज्या",
+      "items": [
+        {
+          "id": "veg-carrot",
+          "name": "गाजर",
+          "emoji": "🥕"
+        },
+        {
+          "id": "veg-brinjal",
+          "name": "वांगी",
+          "emoji": "🍆"
+        },
+        {
+          "id": "veg-cucumber",
+          "name": "काकडी",
+          "emoji": "🥒"
+        },
+        {
+          "id": "veg-tomato",
+          "name": "टोमॅटो",
+          "emoji": "🍅"
+        },
+        {
+          "id": "veg-onion",
+          "name": "कांदा",
+          "emoji": "🧅"
+        },
+        {
+          "id": "veg-potato",
+          "name": "बटाटा",
+          "emoji": "🥔"
+        },
+        {
+          "id": "veg-corn",
+          "name": "मका",
+          "emoji": "🌽"
+        },
+        {
+          "id": "veg-chilli",
+          "name": "मिरची",
+          "emoji": "🌶️"
+        }
+      ]
+    },
+    {
+      "id": "vehicles",
+      "emoji": "🚗",
+      "title": "वाहने",
+      "items": [
+        {
+          "id": "vehicle-car",
+          "name": "गाडी",
+          "emoji": "🚗"
+        },
+        {
+          "id": "vehicle-bus",
+          "name": "बस",
+          "emoji": "🚌"
+        },
+        {
+          "id": "vehicle-train",
+          "name": "रेल्वे",
+          "emoji": "🚆"
+        },
+        {
+          "id": "vehicle-airplane",
+          "name": "विमान",
+          "emoji": "✈️"
+        },
+        {
+          "id": "vehicle-bicycle",
+          "name": "सायकल",
+          "emoji": "🚲"
+        },
+        {
+          "id": "vehicle-boat",
+          "name": "बोट",
+          "emoji": "⛵"
+        },
+        {
+          "id": "vehicle-auto",
+          "name": "रिक्षा",
+          "emoji": "🛺"
+        },
+        {
+          "id": "vehicle-tractor",
+          "name": "ट्रॅक्टर",
+          "emoji": "🚜"
+        }
+      ]
+    },
+    {
+      "id": "birds",
+      "emoji": "🦜",
+      "title": "पक्षी",
+      "items": [
+        {
+          "id": "bird-parrot",
+          "name": "पोपट",
+          "emoji": "🦜"
+        },
+        {
+          "id": "bird-owl",
+          "name": "घुबड",
+          "emoji": "🦉"
+        },
+        {
+          "id": "bird-duck",
+          "name": "बदक",
+          "emoji": "🦆"
+        },
+        {
+          "id": "bird-eagle",
+          "name": "गरुड",
+          "emoji": "🦅"
+        },
+        {
+          "id": "bird-swan",
+          "name": "हंस",
+          "emoji": "🦢"
+        },
+        {
+          "id": "bird-hen",
+          "name": "कोंबडी",
+          "emoji": "🐔"
+        },
+        {
+          "id": "bird-peacock",
+          "name": "मोर",
+          "emoji": "🦚"
+        },
+        {
+          "id": "bird-dove",
+          "name": "कबुतर",
+          "emoji": "🕊️"
+        }
+      ]
+    }
+  ]
+}

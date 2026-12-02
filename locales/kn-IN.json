@@ -14,67 +14,270 @@
     "correct": "ಸರಿ! ಶಾಬಾಶ್!",
     "tryAgain": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
     "finished": "ಚೆನ್ನಾಗಿದೆ! ಆಟ ಮುಗಿಯಿತು.",
-    "playAgain": "ಮತ್ತೆ ಆಡಿ"
+    "playAgain": "ಮತ್ತೆ ಆಡಿ",
+    "trace": "ಟ್ರೇಸ್ ಮಾಡಿ",
+    "clear": "ಅಳಿಸಿ",
+    "settings": "ಸೆಟ್ಟಿಂಗ್ಸ್",
+    "holdToReset": "ಪ್ರಗತಿ ಅಳಿಸಲು ಹೆಚ್ಚು ಹೊತ್ತು ಒತ್ತಿ",
+    "sound": "ಶಬ್ದ",
+    "voice": "ಮಾತು"
   },
   "categories": {
     "alphabet": "ಅಕ್ಷರಗಳು",
     "numbers": "ಅಂಕಿಗಳು",
     "colors": "ಬಣ್ಣಗಳು",
     "fruits": "ಹಣ್ಣುಗಳು",
-    "animals": "ಪ್ರಾಣಿಗಳು"
+    "animals": "ಪ್ರಾಣಿಗಳು",
+    "vegetables": "ತರಕಾರಿಗಳು",
+    "vehicles": "ವಾಹನಗಳು",
+    "birds": "ಪಕ್ಷಿಗಳು"
   },
   "items": {
-    "alphabet-1": { "symbol": "ಆ", "emoji": "🐘", "name": "ಆನೆ" },
-    "alphabet-2": { "symbol": "ಇ", "emoji": "🐭", "name": "ಇಲಿ" },
-    "alphabet-3": { "symbol": "ಉ", "emoji": "💍", "name": "ಉಂಗುರ" },
-    "alphabet-4": { "symbol": "ಊ", "emoji": "🍽️", "name": "ಊಟ" },
-    "alphabet-5": { "symbol": "ಎ", "emoji": "🍃", "name": "ಎಲೆ" },
-    "alphabet-6": { "symbol": "ಒ", "emoji": "🐪", "name": "ಒಂಟೆ" },
-    "alphabet-7": { "symbol": "ಕ", "emoji": "🐵", "name": "ಕೋತಿ" },
-    "alphabet-8": { "symbol": "ಬ", "emoji": "🍌", "name": "ಬಾಳೆಹಣ್ಣು" },
-    "alphabet-9": { "symbol": "ಮ", "emoji": "🥭", "name": "ಮಾವು" },
-    "alphabet-10": { "symbol": "ಹ", "emoji": "🐦", "name": "ಹಕ್ಕಿ" },
-
-    "number-1": { "symbol": "೧", "name": "ಒಂದು" },
-    "number-2": { "symbol": "೨", "name": "ಎರಡು" },
-    "number-3": { "symbol": "೩", "name": "ಮೂರು" },
-    "number-4": { "symbol": "೪", "name": "ನಾಲ್ಕು" },
-    "number-5": { "symbol": "೫", "name": "ಐದು" },
-    "number-6": { "symbol": "೬", "name": "ಆರು" },
-    "number-7": { "symbol": "೭", "name": "ಏಳು" },
-    "number-8": { "symbol": "೮", "name": "ಎಂಟು" },
-    "number-9": { "symbol": "೯", "name": "ಒಂಬತ್ತು" },
-    "number-10": { "symbol": "೧೦", "name": "ಹತ್ತು" },
-
-    "color-red": { "name": "ಕೆಂಪು" },
-    "color-blue": { "name": "ನೀಲಿ" },
-    "color-green": { "name": "ಹಸಿರು" },
-    "color-yellow": { "name": "ಹಳದಿ" },
-    "color-orange": { "name": "ಕಿತ್ತಳೆ" },
-    "color-purple": { "name": "ನೇರಳೆ" },
-    "color-brown": { "name": "ಕಂದು" },
-    "color-black": { "name": "ಕಪ್ಪು" },
-    "color-white": { "name": "ಬಿಳಿ" },
-
-    "fruit-apple": { "name": "ಸೇಬು" },
-    "fruit-banana": { "name": "ಬಾಳೆಹಣ್ಣು" },
-    "fruit-grapes": { "name": "ದ್ರಾಕ್ಷಿ" },
-    "fruit-mango": { "name": "ಮಾವು" },
-    "fruit-orange": { "name": "ಕಿತ್ತಳೆ" },
-    "fruit-watermelon": { "name": "ಕಲ್ಲಂಗಡಿ" },
-    "fruit-coconut": { "name": "ತೆಂಗಿನಕಾಯಿ" },
-
-    "animal-dog": { "name": "ನಾಯಿ" },
-    "animal-cat": { "name": "ಬೆಕ್ಕು" },
-    "animal-cow": { "name": "ಹಸು" },
-    "animal-horse": { "name": "ಕುದುರೆ" },
-    "animal-elephant": { "name": "ಆನೆ" },
-    "animal-lion": { "name": "ಸಿಂಹ" },
-    "animal-tiger": { "name": "ಹುಲಿ" },
-    "animal-fish": { "name": "ಮೀನು" },
-    "animal-monkey": { "name": "ಕೋತಿ" },
-    "animal-frog": { "name": "ಕಪ್ಪೆ" },
-    "animal-rabbit": { "name": "ಮೊಲ" },
-    "animal-bird": { "name": "ಹಕ್ಕಿ" }
+    "alphabet-1": {
+      "symbol": "ಆ",
+      "emoji": "🐘",
+      "name": "ಆನೆ"
+    },
+    "alphabet-2": {
+      "symbol": "ಇ",
+      "emoji": "🐭",
+      "name": "ಇಲಿ"
+    },
+    "alphabet-3": {
+      "symbol": "ಉ",
+      "emoji": "💍",
+      "name": "ಉಂಗುರ"
+    },
+    "alphabet-4": {
+      "symbol": "ಊ",
+      "emoji": "🍽️",
+      "name": "ಊಟ"
+    },
+    "alphabet-5": {
+      "symbol": "ಎ",
+      "emoji": "🍃",
+      "name": "ಎಲೆ"
+    },
+    "alphabet-6": {
+      "symbol": "ಒ",
+      "emoji": "🐪",
+      "name": "ಒಂಟೆ"
+    },
+    "alphabet-7": {
+      "symbol": "ಕ",
+      "emoji": "🐵",
+      "name": "ಕೋತಿ"
+    },
+    "alphabet-8": {
+      "symbol": "ಬ",
+      "emoji": "🍌",
+      "name": "ಬಾಳೆಹಣ್ಣು"
+    },
+    "alphabet-9": {
+      "symbol": "ಮ",
+      "emoji": "🥭",
+      "name": "ಮಾವು"
+    },
+    "alphabet-10": {
+      "symbol": "ಹ",
+      "emoji": "🐦",
+      "name": "ಹಕ್ಕಿ"
+    },
+    "number-1": {
+      "symbol": "೧",
+      "name": "ಒಂದು"
+    },
+    "number-2": {
+      "symbol": "೨",
+      "name": "ಎರಡು"
+    },
+    "number-3": {
+      "symbol": "೩",
+      "name": "ಮೂರು"
+    },
+    "number-4": {
+      "symbol": "೪",
+      "name": "ನಾಲ್ಕು"
+    },
+    "number-5": {
+      "symbol": "೫",
+      "name": "ಐದು"
+    },
+    "number-6": {
+      "symbol": "೬",
+      "name": "ಆರು"
+    },
+    "number-7": {
+      "symbol": "೭",
+      "name": "ಏಳು"
+    },
+    "number-8": {
+      "symbol": "೮",
+      "name": "ಎಂಟು"
+    },
+    "number-9": {
+      "symbol": "೯",
+      "name": "ಒಂಬತ್ತು"
+    },
+    "number-10": {
+      "symbol": "೧೦",
+      "name": "ಹತ್ತು"
+    },
+    "color-red": {
+      "name": "ಕೆಂಪು"
+    },
+    "color-blue": {
+      "name": "ನೀಲಿ"
+    },
+    "color-green": {
+      "name": "ಹಸಿರು"
+    },
+    "color-yellow": {
+      "name": "ಹಳದಿ"
+    },
+    "color-orange": {
+      "name": "ಕಿತ್ತಳೆ"
+    },
+    "color-purple": {
+      "name": "ನೇರಳೆ"
+    },
+    "color-brown": {
+      "name": "ಕಂದು"
+    },
+    "color-black": {
+      "name": "ಕಪ್ಪು"
+    },
+    "color-white": {
+      "name": "ಬಿಳಿ"
+    },
+    "fruit-apple": {
+      "name": "ಸೇಬು"
+    },
+    "fruit-banana": {
+      "name": "ಬಾಳೆಹಣ್ಣು"
+    },
+    "fruit-grapes": {
+      "name": "ದ್ರಾಕ್ಷಿ"
+    },
+    "fruit-mango": {
+      "name": "ಮಾವು"
+    },
+    "fruit-orange": {
+      "name": "ಕಿತ್ತಳೆ"
+    },
+    "fruit-watermelon": {
+      "name": "ಕಲ್ಲಂಗಡಿ"
+    },
+    "fruit-coconut": {
+      "name": "ತೆಂಗಿನಕಾಯಿ"
+    },
+    "animal-dog": {
+      "name": "ನಾಯಿ"
+    },
+    "animal-cat": {
+      "name": "ಬೆಕ್ಕು"
+    },
+    "animal-cow": {
+      "name": "ಹಸು"
+    },
+    "animal-horse": {
+      "name": "ಕುದುರೆ"
+    },
+    "animal-elephant": {
+      "name": "ಆನೆ"
+    },
+    "animal-lion": {
+      "name": "ಸಿಂಹ"
+    },
+    "animal-tiger": {
+      "name": "ಹುಲಿ"
+    },
+    "animal-fish": {
+      "name": "ಮೀನು"
+    },
+    "animal-monkey": {
+      "name": "ಕೋತಿ"
+    },
+    "animal-frog": {
+      "name": "ಕಪ್ಪೆ"
+    },
+    "animal-rabbit": {
+      "name": "ಮೊಲ"
+    },
+    "animal-bird": {
+      "name": "ಹಕ್ಕಿ"
+    },
+    "veg-carrot": {
+      "name": "ಕ್ಯಾರೆಟ್"
+    },
+    "veg-brinjal": {
+      "name": "ಬದನೆಕಾಯಿ"
+    },
+    "veg-cucumber": {
+      "name": "ಸೌತೆಕಾಯಿ"
+    },
+    "veg-tomato": {
+      "name": "ಟೊಮೆಟೊ"
+    },
+    "veg-onion": {
+      "name": "ಈರುಳ್ಳಿ"
+    },
+    "veg-potato": {
+      "name": "ಆಲೂಗಡ್ಡೆ"
+    },
+    "veg-corn": {
+      "name": "ಜೋಳ"
+    },
+    "veg-chilli": {
+      "name": "ಮೆಣಸಿನಕಾಯಿ"
+    },
+    "vehicle-car": {
+      "name": "ಕಾರು"
+    },
+    "vehicle-bus": {
+      "name": "ಬಸ್ಸು"
+    },
+    "vehicle-train": {
+      "name": "ರೈಲು"
+    },
+    "vehicle-airplane": {
+      "name": "ವಿಮಾನ"
+    },
+    "vehicle-bicycle": {
+      "name": "ಸೈಕಲ್"
+    },
+    "vehicle-boat": {
+      "name": "ದೋಣಿ"
+    },
+    "vehicle-auto": {
+      "name": "ಆಟೋ"
+    },
+    "vehicle-tractor": {
+      "name": "ಟ್ರ್ಯಾಕ್ಟರ್"
+    },
+    "bird-parrot": {
+      "name": "ಗಿಳಿ"
+    },
+    "bird-owl": {
+      "name": "ಗೂಬೆ"
+    },
+    "bird-duck": {
+      "name": "ಬಾತುಕೋಳಿ"
+    },
+    "bird-eagle": {
+      "name": "ಹದ್ದು"
+    },
+    "bird-swan": {
+      "name": "ಹಂಸ"
+    },
+    "bird-hen": {
+      "name": "ಕೋಳಿ"
+    },
+    "bird-peacock": {
+      "name": "ನವಿಲು"
+    },
+    "bird-dove": {
+      "name": "ಪಾರಿವಾಳ"
+    }
   }
 }

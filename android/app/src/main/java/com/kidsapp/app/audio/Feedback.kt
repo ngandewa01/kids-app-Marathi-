@@ -1,0 +1,58 @@
+package com.kidsapp.app.audio
+
+import android.content.Context
+import android.media.AudioManager
+import android.media.ToneGenerator
+import android.speech.tts.TextToSpeech
+import java.util.Locale
+
+/**
+ * Sounds and spoken words. Every call checks the parent's sound/voice switch first.
+ *
+ * Speech uses the device's voice for this app's language. If the device has no voice for
+ * that language, speech stays silent rather than reading Indic text in the wrong voice.
+ */
+class Feedback(context: Context, languageTag: String) {
+
+    private val tone: ToneGenerator? = try {
+        ToneGenerator(AudioManager.STREAM_MUSIC, 70)
+    } catch (e: RuntimeException) {
+        null
+    }
+
+    private var speechReady = false
+
+    // The init callback runs later on the main thread, after this property is assigned.
+    private val tts: TextToSpeech = TextToSpeech(context.applicationContext) { status ->
+        if (status == TextToSpeech.SUCCESS) {
+            val result = tts.setLanguage(Locale.forLanguageTag(languageTag))
+            speechReady = result != TextToSpeech.LANG_MISSING_DATA &&
+                result != TextToSpeech.LANG_NOT_SUPPORTED
+        }
+    }
+
+    fun say(text: String, enabled: Boolean) {
+        if (enabled && speechReady && text.isNotBlank()) {
+            tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "kids-word")
+        }
+    }
+
+    /** A soft pop when something is tapped. */
+    fun pop(enabled: Boolean) = play(enabled, ToneGenerator.TONE_PROP_BEEP)
+
+    /** A happy chime for a correct answer. */
+    fun cheer(enabled: Boolean) = play(enabled, ToneGenerator.TONE_PROP_ACK)
+
+    /** A gentle low tone for a wrong answer. It never sounds like a buzzer. */
+    fun oops(enabled: Boolean) = play(enabled, ToneGenerator.TONE_PROP_NACK)
+
+    private fun play(enabled: Boolean, tone: Int) {
+        if (enabled) this.tone?.startTone(tone, 120)
+    }
+
+    fun release() {
+        tone?.release()
+        tts.stop()
+        tts.shutdown()
+    }
+}

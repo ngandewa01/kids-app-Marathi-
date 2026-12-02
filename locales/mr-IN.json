@@ -14,67 +14,270 @@
     "correct": "बरोबर! शाबास!",
     "tryAgain": "पुन्हा प्रयत्न करा",
     "finished": "छान! खेळ संपला.",
-    "playAgain": "पुन्हा खेळा"
+    "playAgain": "पुन्हा खेळा",
+    "trace": "ट्रेस करा",
+    "clear": "पुसा",
+    "settings": "सेटिंग्ज",
+    "holdToReset": "प्रगती पुसण्यासाठी जास्त वेळ दाबा",
+    "sound": "ध्वनी",
+    "voice": "आवाज"
   },
   "categories": {
     "alphabet": "अक्षरे",
     "numbers": "अंक",
     "colors": "रंग",
     "fruits": "फळे",
-    "animals": "प्राणी"
+    "animals": "प्राणी",
+    "vegetables": "भाज्या",
+    "vehicles": "वाहने",
+    "birds": "पक्षी"
   },
   "items": {
-    "alphabet-1": { "symbol": "अ", "emoji": "🍍", "name": "अननस" },
-    "alphabet-2": { "symbol": "आ", "emoji": "🥭", "name": "आंबा" },
-    "alphabet-3": { "symbol": "इ", "emoji": "🚂", "name": "इंजिन" },
-    "alphabet-4": { "symbol": "उ", "emoji": "🐭", "name": "उंदीर" },
-    "alphabet-5": { "symbol": "ऊ", "emoji": "🧶", "name": "ऊन" },
-    "alphabet-6": { "symbol": "क", "emoji": "🪷", "name": "कमळ" },
-    "alphabet-7": { "symbol": "प", "emoji": "🪁", "name": "पतंग" },
-    "alphabet-8": { "symbol": "स", "emoji": "☀️", "name": "सूर्य" },
-    "alphabet-9": { "symbol": "ब", "emoji": "🦆", "name": "बदक" },
-    "alphabet-10": { "symbol": "म", "emoji": "🦚", "name": "मोर" },
-
-    "number-1": { "symbol": "१", "name": "एक" },
-    "number-2": { "symbol": "२", "name": "दोन" },
-    "number-3": { "symbol": "३", "name": "तीन" },
-    "number-4": { "symbol": "४", "name": "चार" },
-    "number-5": { "symbol": "५", "name": "पाच" },
-    "number-6": { "symbol": "६", "name": "सहा" },
-    "number-7": { "symbol": "७", "name": "सात" },
-    "number-8": { "symbol": "८", "name": "आठ" },
-    "number-9": { "symbol": "९", "name": "नऊ" },
-    "number-10": { "symbol": "१०", "name": "दहा" },
-
-    "color-red": { "name": "लाल" },
-    "color-blue": { "name": "निळा" },
-    "color-green": { "name": "हिरवा" },
-    "color-yellow": { "name": "पिवळा" },
-    "color-orange": { "name": "नारिंगी" },
-    "color-purple": { "name": "जांभळा" },
-    "color-brown": { "name": "तपकिरी" },
-    "color-black": { "name": "काळा" },
-    "color-white": { "name": "पांढरा" },
-
-    "fruit-apple": { "name": "सफरचंद" },
-    "fruit-banana": { "name": "केळे" },
-    "fruit-grapes": { "name": "द्राक्ष" },
-    "fruit-mango": { "name": "आंबा" },
-    "fruit-orange": { "name": "संत्रे" },
-    "fruit-watermelon": { "name": "कलिंगड" },
-    "fruit-coconut": { "name": "नारळ" },
-
-    "animal-dog": { "name": "कुत्रा" },
-    "animal-cat": { "name": "मांजर" },
-    "animal-cow": { "name": "गाय" },
-    "animal-horse": { "name": "घोडा" },
-    "animal-elephant": { "name": "हत्ती" },
-    "animal-lion": { "name": "सिंह" },
-    "animal-tiger": { "name": "वाघ" },
-    "animal-fish": { "name": "मासा" },
-    "animal-monkey": { "name": "माकड" },
-    "animal-frog": { "name": "बेडूक" },
-    "animal-rabbit": { "name": "ससा" },
-    "animal-bird": { "name": "पक्षी" }
+    "alphabet-1": {
+      "symbol": "अ",
+      "emoji": "🍍",
+      "name": "अननस"
+    },
+    "alphabet-2": {
+      "symbol": "आ",
+      "emoji": "🥭",
+      "name": "आंबा"
+    },
+    "alphabet-3": {
+      "symbol": "इ",
+      "emoji": "🚂",
+      "name": "इंजिन"
+    },
+    "alphabet-4": {
+      "symbol": "उ",
+      "emoji": "🐭",
+      "name": "उंदीर"
+    },
+    "alphabet-5": {
+      "symbol": "ऊ",
+      "emoji": "🧶",
+      "name": "ऊन"
+    },
+    "alphabet-6": {
+      "symbol": "क",
+      "emoji": "🪷",
+      "name": "कमळ"
+    },
+    "alphabet-7": {
+      "symbol": "प",
+      "emoji": "🪁",
+      "name": "पतंग"
+    },
+    "alphabet-8": {
+      "symbol": "स",
+      "emoji": "☀️",
+      "name": "सूर्य"
+    },
+    "alphabet-9": {
+      "symbol": "ब",
+      "emoji": "🦆",
+      "name": "बदक"
+    },
+    "alphabet-10": {
+      "symbol": "म",
+      "emoji": "🦚",
+      "name": "मोर"
+    },
+    "number-1": {
+      "symbol": "१",
+      "name": "एक"
+    },
+    "number-2": {
+      "symbol": "२",
+      "name": "दोन"
+    },
+    "number-3": {
+      "symbol": "३",
+      "name": "तीन"
+    },
+    "number-4": {
+      "symbol": "४",
+      "name": "चार"
+    },
+    "number-5": {
+      "symbol": "५",
+      "name": "पाच"
+    },
+    "number-6": {
+      "symbol": "६",
+      "name": "सहा"
+    },
+    "number-7": {
+      "symbol": "७",
+      "name": "सात"
+    },
+    "number-8": {
+      "symbol": "८",
+      "name": "आठ"
+    },
+    "number-9": {
+      "symbol": "९",
+      "name": "नऊ"
+    },
+    "number-10": {
+      "symbol": "१०",
+      "name": "दहा"
+    },
+    "color-red": {
+      "name": "लाल"
+    },
+    "color-blue": {
+      "name": "निळा"
+    },
+    "color-green": {
+      "name": "हिरवा"
+    },
+    "color-yellow": {
+      "name": "पिवळा"
+    },
+    "color-orange": {
+      "name": "नारिंगी"
+    },
+    "color-purple": {
+      "name": "जांभळा"
+    },
+    "color-brown": {
+      "name": "तपकिरी"
+    },
+    "color-black": {
+      "name": "काळा"
+    },
+    "color-white": {
+      "name": "पांढरा"
+    },
+    "fruit-apple": {
+      "name": "सफरचंद"
+    },
+    "fruit-banana": {
+      "name": "केळे"
+    },
+    "fruit-grapes": {
+      "name": "द्राक्ष"
+    },
+    "fruit-mango": {
+      "name": "आंबा"
+    },
+    "fruit-orange": {
+      "name": "संत्रे"
+    },
+    "fruit-watermelon": {
+      "name": "कलिंगड"
+    },
+    "fruit-coconut": {
+      "name": "नारळ"
+    },
+    "animal-dog": {
+      "name": "कुत्रा"
+    },
+    "animal-cat": {
+      "name": "मांजर"
+    },
+    "animal-cow": {
+      "name": "गाय"
+    },
+    "animal-horse": {
+      "name": "घोडा"
+    },
+    "animal-elephant": {
+      "name": "हत्ती"
+    },
+    "animal-lion": {
+      "name": "सिंह"
+    },
+    "animal-tiger": {
+      "name": "वाघ"
+    },
+    "animal-fish": {
+      "name": "मासा"
+    },
+    "animal-monkey": {
+      "name": "माकड"
+    },
+    "animal-frog": {
+      "name": "बेडूक"
+    },
+    "animal-rabbit": {
+      "name": "ससा"
+    },
+    "animal-bird": {
+      "name": "पक्षी"
+    },
+    "veg-carrot": {
+      "name": "गाजर"
+    },
+    "veg-brinjal": {
+      "name": "वांगी"
+    },
+    "veg-cucumber": {
+      "name": "काकडी"
+    },
+    "veg-tomato": {
+      "name": "टोमॅटो"
+    },
+    "veg-onion": {
+      "name": "कांदा"
+    },
+    "veg-potato": {
+      "name": "बटाटा"
+    },
+    "veg-corn": {
+      "name": "मका"
+    },
+    "veg-chilli": {
+      "name": "मिरची"
+    },
+    "vehicle-car": {
+      "name": "गाडी"
+    },
+    "vehicle-bus": {
+      "name": "बस"
+    },
+    "vehicle-train": {
+      "name": "रेल्वे"
+    },
+    "vehicle-airplane": {
+      "name": "विमान"
+    },
+    "vehicle-bicycle": {
+      "name": "सायकल"
+    },
+    "vehicle-boat": {
+      "name": "बोट"
+    },
+    "vehicle-auto": {
+      "name": "रिक्षा"
+    },
+    "vehicle-tractor": {
+      "name": "ट्रॅक्टर"
+    },
+    "bird-parrot": {
+      "name": "पोपट"
+    },
+    "bird-owl": {
+      "name": "घुबड"
+    },
+    "bird-duck": {
+      "name": "बदक"
+    },
+    "bird-eagle": {
+      "name": "गरुड"
+    },
+    "bird-swan": {
+      "name": "हंस"
+    },
+    "bird-hen": {
+      "name": "कोंबडी"
+    },
+    "bird-peacock": {
+      "name": "मोर"
+    },
+    "bird-dove": {
+      "name": "कबुतर"
+    }
   }
 }

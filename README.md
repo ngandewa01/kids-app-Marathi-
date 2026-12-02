@@ -1,69 +1,93 @@
-# Kids Learning App (multi-language, multi-region)
+# Kids Learning App for Indian States (Android)
 
-One codebase builds a separate installable app for each language and region.
-Every app has the **same content** (letters, numbers, colors, fruits, animals,
-and the same quiz), and only the **language and text** change.
+One codebase builds a separate Android app for each language. Every app has the
+same learning content and games, in its own language, with its own name, theme
+colors, and package. Each app lists the states where its language is used.
 
-Current apps:
+| App (flavor) | Language | States / regions | Package |
+|---|---|---|---|
+| `hindi` | Hindi (`hi-IN`) | UP, Bihar, MP, Rajasthan, Haryana, Delhi, Jharkhand, Chhattisgarh, Uttarakhand, Himachal | `com.kidsapp.hindi` |
+| `marathi` | Marathi (`mr-IN`) | Maharashtra | `com.kidsapp.marathi` |
+| `bengali` | Bengali (`bn-IN`) | West Bengal, Tripura | `com.kidsapp.bengali` |
+| `telugu` | Telugu (`te-IN`) | Andhra Pradesh, Telangana | `com.kidsapp.telugu` |
+| `tamil` | Tamil (`ta-IN`) | Tamil Nadu, Puducherry | `com.kidsapp.tamil` |
+| `kannada` | Kannada (`kn-IN`) | Karnataka | `com.kidsapp.kannada` |
+| `malayalam` | Malayalam (`ml-IN`) | Kerala, Lakshadweep | `com.kidsapp.malayalam` |
+| `gujarati` | Gujarati (`gu-IN`) | Gujarat | `com.kidsapp.gujarati` |
+| `punjabi` | Punjabi (`pa-IN`) | Punjab, Chandigarh | `com.kidsapp.punjabi` |
+| `odia` | Odia (`or-IN`) | Odisha | `com.kidsapp.odia` |
+| `english` | English (`en-IN`) | All India | `com.kidsapp.english` |
 
-| App id    | Language        | Region  | Build output       |
-|-----------|-----------------|---------|--------------------|
-| `marathi` | Marathi (`mr-IN`) | IN-MH | `dist/marathi/`    |
-| `english` | English (`en-IN`) | IN    | `dist/english/`    |
+Rule: **one app per language.** Two apps cannot share a language. The build checks this.
 
-## How it fits together
+## What the app does
+
+- **Home:** colorful topic tiles that slide in one by one, each with 0–3 stars, plus a
+  total-star badge (🌱 🥉 🥈 🥇).
+- **Learn:** swipe through the cards. Each card scales as it moves and says its name aloud.
+- **Quiz:** pick the right name for a picture. A wrong tap fades that option and the child
+  tries again. A right answer brings confetti and a chime, then the next question.
+  Stars are earned for first-try answers.
+- **Trace:** draw over a faint letter or digit, with a spoken name. Offered only for topics
+  with symbols (letters and numbers).
+- **Settings (⚙️):** sound and voice switches. Progress is reset only by a long press, so a
+  child cannot do it by accident.
+- Progress is saved on the device. Nothing is sent anywhere.
+
+## Repository layout
 
 ```
-apps.json              which apps to build (id, language, region, theme colors)
-content/items.json     shared content: categories and item ids (no text)
-locales/<lang>.json    all text for one language: UI strings, category titles, item names
-src/                   shared app code (HTML template, app.js, styles.css); identical for every language
-scripts/build.js       validates everything, then writes dist/<app-id>/
-scripts/lib.js         validation and build helpers
-test/lib.test.js       tests for validation and build output
+apps.json                 the apps: language, states, theme colors
+content/items.json        shared content: topics and item ids (no text)
+locales/<lang>.json       all text for one language: UI, topic titles, item names
+scripts/lib.js            validation and build helpers (shared by both builds)
+scripts/build.js          web build -> dist/<app>/  (PWA, for a browser preview)
+scripts/build-android.js  Android inputs -> android/app/src/<app>/{assets,res}
+android/core/             pure Kotlin: quiz engine, stars, progress, badges (tested on JVM)
+android/app/              Android app: Jetpack Compose UI, 11 product flavors
+src/                      web version of the same app (plain HTML/JS)
 ```
 
-Content is keyed by item id (for example `animal-dog`). Each locale provides the
-name for those ids. Where a word needs a picture, the emoji is shared. Alphabet
-items are the exception: the letter and its example word change with the
-language, so the Marathi locale supplies its own `emoji` and `symbol` for them.
+The Android app reads `content.json` and `strings.xml` from each flavor, so the
+language data comes from the same `locales/` and `content/` files as the web build.
 
-## Commands
+## Build steps
 
-```sh
-npm run build   # validate and build every app into dist/
-npm test        # run tests
-npm run check   # build + test
-npm run serve   # serve dist/ on http://localhost:8080 (needs network for npx)
-```
-
-Build output is static files, so each app can be hosted on any static host, or
-opened directly in a browser: `dist/marathi/index.html`.
-
-## Adding a new language or region
-
-1. **Create the locale file** `locales/<tag>.json`, for example `locales/hi-IN.json`
-   for Hindi. Copy `locales/en-IN.json` as a starting point. It needs:
-   - `ui`: every key listed in `REQUIRED_UI` in `scripts/lib.js`
-   - `categories`: a title for each category in `content/items.json`
-   - `items`: a `name` for each item id. Add `symbol` and/or `emoji` where needed.
-2. **Register the app** by adding an entry to `apps.json`:
-   ```json
-   { "id": "hindi", "locale": "hi-IN", "region": "IN", "themeColor": "#ff9800", "backgroundColor": "#fff3e0" }
+1. Generate the Android inputs (run after any change to `locales/`, `content/`, or `apps.json`):
+   ```sh
+   npm run android:assets
    ```
-3. Run `npm run check`. The build stops with a clear list of any missing or
-   misspelled keys, so incomplete translations cannot ship.
+2. Test the core logic (runs without the Android SDK):
+   ```sh
+   cd android/core && ./gradlew test
+   ```
+3. Build an app in Android Studio: open `android/app`, choose a build variant such as
+   `marathiDebug`, and run. From the command line:
+   ```sh
+   cd android/app && ./gradlew :app:assembleMarathiDebug
+   ```
+   Each language has its own variant: `hindiRelease`, `teluguRelease`, and so on.
 
-To add content (for example, a new fruit), add the item to `content/items.json`,
-then add its `name` to **every** locale file. The build fails until all languages
-have it.
+Web version (for a browser preview):
+```sh
+npm run check     # build the web apps and run the tests
+```
 
-## Notes
+## Adding a language
 
-- The text-to-speech "Listen" button asks the device for a voice in the app's
-  language (`lang` in `config.js`). If the device has no voice for that language,
-  the button does nothing and the app still works.
-- Each app gets its own name, icon, theme color, and `lang` attribute, so it can
-  be installed on a phone home screen as a separate app.
-- Marathi text should be reviewed by a native speaker with early-childhood
-  teaching experience before release.
+1. Create `locales/<tag>.json` (copy `locales/en-IN.json`). It needs every key in
+   `REQUIRED_UI` in `scripts/lib.js`, a title for every topic, and a name for every item.
+2. Add an entry to `apps.json`. Each language gets one entry.
+3. Run `npm run check` and `npm run android:assets`. The build lists any missing or
+   misspelled keys, so an incomplete language cannot ship.
+
+## Before you publish
+
+- **Package names** use `com.kidsapp`. Change it to your own domain before publishing.
+- **Translations** are drafts. Have a native speaker and an early-childhood teacher
+  review every language. Check the alphabet words especially.
+- **Speech** uses the phone's voice for that language. If a phone has no voice for the
+  language, the app stays silent instead of reading Indic text in the wrong voice.
+  Many phones need the language's text-to-speech data installed.
+- **Icons:** the launcher icon is a simple star. Replace it with final artwork.
+- **Release signing** is not set up yet.

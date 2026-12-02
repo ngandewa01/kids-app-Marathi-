@@ -14,67 +14,270 @@
     "correct": "ശരി! ഷാബാഷ്!",
     "tryAgain": "വീണ്ടും ശ്രമിക്കൂ",
     "finished": "മിടുക്ക്! കളി അവസാനിച്ചു.",
-    "playAgain": "വീണ്ടും കളിക്കൂ"
+    "playAgain": "വീണ്ടും കളിക്കൂ",
+    "trace": "ട്രേസ് ചെയ്യൂ",
+    "clear": "മായ്ക്കൂ",
+    "settings": "സെറ്റിങ്സ്",
+    "holdToReset": "പുരോഗതി മായ്ക്കാൻ അമർത്തിപ്പിടിക്കൂ",
+    "sound": "ശബ്ദം",
+    "voice": "സംസാരം"
   },
   "categories": {
     "alphabet": "അക്ഷരങ്ങൾ",
     "numbers": "അക്കങ്ങൾ",
     "colors": "നിറങ്ങൾ",
     "fruits": "പഴങ്ങൾ",
-    "animals": "മൃഗങ്ങൾ"
+    "animals": "മൃഗങ്ങൾ",
+    "vegetables": "പച്ചക്കറികൾ",
+    "vehicles": "വാഹനങ്ങൾ",
+    "birds": "പക്ഷികൾ"
   },
   "items": {
-    "alphabet-1": { "symbol": "അ", "emoji": "🐿️", "name": "അണ്ണാൻ" },
-    "alphabet-2": { "symbol": "ആ", "emoji": "🐘", "name": "ആന" },
-    "alphabet-3": { "symbol": "ഇ", "emoji": "🍃", "name": "ഇല" },
-    "alphabet-4": { "symbol": "ഉ", "emoji": "🐜", "name": "ഉറുമ്പ്" },
-    "alphabet-5": { "symbol": "എ", "emoji": "🐭", "name": "എലി" },
-    "alphabet-6": { "symbol": "ഏ", "emoji": "🪜", "name": "ഏണി" },
-    "alphabet-7": { "symbol": "ഒ", "emoji": "🐪", "name": "ഒട്ടകം" },
-    "alphabet-8": { "symbol": "ക", "emoji": "🐯", "name": "കടുവ" },
-    "alphabet-9": { "symbol": "പ", "emoji": "🐱", "name": "പൂച്ച" },
-    "alphabet-10": { "symbol": "മ", "emoji": "🦚", "name": "മയിൽ" },
-
-    "number-1": { "symbol": "൧", "name": "ഒന്ന്" },
-    "number-2": { "symbol": "൨", "name": "രണ്ട്" },
-    "number-3": { "symbol": "൩", "name": "മൂന്ന്" },
-    "number-4": { "symbol": "൪", "name": "നാല്" },
-    "number-5": { "symbol": "൫", "name": "അഞ്ച്" },
-    "number-6": { "symbol": "൬", "name": "ആറ്" },
-    "number-7": { "symbol": "൭", "name": "ഏഴ്" },
-    "number-8": { "symbol": "൮", "name": "എട്ട്" },
-    "number-9": { "symbol": "൯", "name": "ഒമ്പത്" },
-    "number-10": { "symbol": "൧൦", "name": "പത്ത്" },
-
-    "color-red": { "name": "ചുവപ്പ്" },
-    "color-blue": { "name": "നീല" },
-    "color-green": { "name": "പച്ച" },
-    "color-yellow": { "name": "മഞ്ഞ" },
-    "color-orange": { "name": "ഓറഞ്ച്" },
-    "color-purple": { "name": "പർപ്പിൾ" },
-    "color-brown": { "name": "തവിട്ട്" },
-    "color-black": { "name": "കറുപ്പ്" },
-    "color-white": { "name": "വെളുപ്പ്" },
-
-    "fruit-apple": { "name": "ആപ്പിൾ" },
-    "fruit-banana": { "name": "വാഴപ്പഴം" },
-    "fruit-grapes": { "name": "മുന്തിരി" },
-    "fruit-mango": { "name": "മാമ്പഴം" },
-    "fruit-orange": { "name": "ഓറഞ്ച്" },
-    "fruit-watermelon": { "name": "തണ്ണിമത്തൻ" },
-    "fruit-coconut": { "name": "തേങ്ങ" },
-
-    "animal-dog": { "name": "നായ" },
-    "animal-cat": { "name": "പൂച്ച" },
-    "animal-cow": { "name": "പശു" },
-    "animal-horse": { "name": "കുതിര" },
-    "animal-elephant": { "name": "ആന" },
-    "animal-lion": { "name": "സിംഹം" },
-    "animal-tiger": { "name": "കടുവ" },
-    "animal-fish": { "name": "മീൻ" },
-    "animal-monkey": { "name": "കുരങ്ങ്" },
-    "animal-frog": { "name": "തവള" },
-    "animal-rabbit": { "name": "മുയൽ" },
-    "animal-bird": { "name": "പക്ഷി" }
+    "alphabet-1": {
+      "symbol": "അ",
+      "emoji": "🐿️",
+      "name": "അണ്ണാൻ"
+    },
+    "alphabet-2": {
+      "symbol": "ആ",
+      "emoji": "🐘",
+      "name": "ആന"
+    },
+    "alphabet-3": {
+      "symbol": "ഇ",
+      "emoji": "🍃",
+      "name": "ഇല"
+    },
+    "alphabet-4": {
+      "symbol": "ഉ",
+      "emoji": "🐜",
+      "name": "ഉറുമ്പ്"
+    },
+    "alphabet-5": {
+      "symbol": "എ",
+      "emoji": "🐭",
+      "name": "എലി"
+    },
+    "alphabet-6": {
+      "symbol": "ഏ",
+      "emoji": "🪜",
+      "name": "ഏണി"
+    },
+    "alphabet-7": {
+      "symbol": "ഒ",
+      "emoji": "🐪",
+      "name": "ഒട്ടകം"
+    },
+    "alphabet-8": {
+      "symbol": "ക",
+      "emoji": "🐯",
+      "name": "കടുവ"
+    },
+    "alphabet-9": {
+      "symbol": "പ",
+      "emoji": "🐱",
+      "name": "പൂച്ച"
+    },
+    "alphabet-10": {
+      "symbol": "മ",
+      "emoji": "🦚",
+      "name": "മയിൽ"
+    },
+    "number-1": {
+      "symbol": "൧",
+      "name": "ഒന്ന്"
+    },
+    "number-2": {
+      "symbol": "൨",
+      "name": "രണ്ട്"
+    },
+    "number-3": {
+      "symbol": "൩",
+      "name": "മൂന്ന്"
+    },
+    "number-4": {
+      "symbol": "൪",
+      "name": "നാല്"
+    },
+    "number-5": {
+      "symbol": "൫",
+      "name": "അഞ്ച്"
+    },
+    "number-6": {
+      "symbol": "൬",
+      "name": "ആറ്"
+    },
+    "number-7": {
+      "symbol": "൭",
+      "name": "ഏഴ്"
+    },
+    "number-8": {
+      "symbol": "൮",
+      "name": "എട്ട്"
+    },
+    "number-9": {
+      "symbol": "൯",
+      "name": "ഒമ്പത്"
+    },
+    "number-10": {
+      "symbol": "൧൦",
+      "name": "പത്ത്"
+    },
+    "color-red": {
+      "name": "ചുവപ്പ്"
+    },
+    "color-blue": {
+      "name": "നീല"
+    },
+    "color-green": {
+      "name": "പച്ച"
+    },
+    "color-yellow": {
+      "name": "മഞ്ഞ"
+    },
+    "color-orange": {
+      "name": "ഓറഞ്ച്"
+    },
+    "color-purple": {
+      "name": "പർപ്പിൾ"
+    },
+    "color-brown": {
+      "name": "തവിട്ട്"
+    },
+    "color-black": {
+      "name": "കറുപ്പ്"
+    },
+    "color-white": {
+      "name": "വെളുപ്പ്"
+    },
+    "fruit-apple": {
+      "name": "ആപ്പിൾ"
+    },
+    "fruit-banana": {
+      "name": "വാഴപ്പഴം"
+    },
+    "fruit-grapes": {
+      "name": "മുന്തിരി"
+    },
+    "fruit-mango": {
+      "name": "മാമ്പഴം"
+    },
+    "fruit-orange": {
+      "name": "ഓറഞ്ച്"
+    },
+    "fruit-watermelon": {
+      "name": "തണ്ണിമത്തൻ"
+    },
+    "fruit-coconut": {
+      "name": "തേങ്ങ"
+    },
+    "animal-dog": {
+      "name": "നായ"
+    },
+    "animal-cat": {
+      "name": "പൂച്ച"
+    },
+    "animal-cow": {
+      "name": "പശു"
+    },
+    "animal-horse": {
+      "name": "കുതിര"
+    },
+    "animal-elephant": {
+      "name": "ആന"
+    },
+    "animal-lion": {
+      "name": "സിംഹം"
+    },
+    "animal-tiger": {
+      "name": "കടുവ"
+    },
+    "animal-fish": {
+      "name": "മീൻ"
+    },
+    "animal-monkey": {
+      "name": "കുരങ്ങ്"
+    },
+    "animal-frog": {
+      "name": "തവള"
+    },
+    "animal-rabbit": {
+      "name": "മുയൽ"
+    },
+    "animal-bird": {
+      "name": "പക്ഷി"
+    },
+    "veg-carrot": {
+      "name": "കാരറ്റ്"
+    },
+    "veg-brinjal": {
+      "name": "വഴുതന"
+    },
+    "veg-cucumber": {
+      "name": "വെള്ളരി"
+    },
+    "veg-tomato": {
+      "name": "തക്കാളി"
+    },
+    "veg-onion": {
+      "name": "ഉള്ളി"
+    },
+    "veg-potato": {
+      "name": "ഉരുളക്കിഴങ്ങ്"
+    },
+    "veg-corn": {
+      "name": "ചോളം"
+    },
+    "veg-chilli": {
+      "name": "മുളക്"
+    },
+    "vehicle-car": {
+      "name": "കാർ"
+    },
+    "vehicle-bus": {
+      "name": "ബസ്"
+    },
+    "vehicle-train": {
+      "name": "തീവണ്ടി"
+    },
+    "vehicle-airplane": {
+      "name": "വിമാനം"
+    },
+    "vehicle-bicycle": {
+      "name": "സൈക്കിൾ"
+    },
+    "vehicle-boat": {
+      "name": "വള്ളം"
+    },
+    "vehicle-auto": {
+      "name": "ഓട്ടോ"
+    },
+    "vehicle-tractor": {
+      "name": "ട്രാക്ടർ"
+    },
+    "bird-parrot": {
+      "name": "തത്ത"
+    },
+    "bird-owl": {
+      "name": "മൂങ്ങ"
+    },
+    "bird-duck": {
+      "name": "താറാവ്"
+    },
+    "bird-eagle": {
+      "name": "പരുന്ത്"
+    },
+    "bird-swan": {
+      "name": "അരയന്നം"
+    },
+    "bird-hen": {
+      "name": "കോഴി"
+    },
+    "bird-peacock": {
+      "name": "മയിൽ"
+    },
+    "bird-dove": {
+      "name": "പ്രാവ്"
+    }
   }
 }

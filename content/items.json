@@ -4,78 +4,316 @@
       "id": "alphabet",
       "emoji": "🔤",
       "items": [
-        { "id": "alphabet-1" },
-        { "id": "alphabet-2" },
-        { "id": "alphabet-3" },
-        { "id": "alphabet-4" },
-        { "id": "alphabet-5" },
-        { "id": "alphabet-6" },
-        { "id": "alphabet-7" },
-        { "id": "alphabet-8" },
-        { "id": "alphabet-9" },
-        { "id": "alphabet-10" }
+        {
+          "id": "alphabet-1"
+        },
+        {
+          "id": "alphabet-2"
+        },
+        {
+          "id": "alphabet-3"
+        },
+        {
+          "id": "alphabet-4"
+        },
+        {
+          "id": "alphabet-5"
+        },
+        {
+          "id": "alphabet-6"
+        },
+        {
+          "id": "alphabet-7"
+        },
+        {
+          "id": "alphabet-8"
+        },
+        {
+          "id": "alphabet-9"
+        },
+        {
+          "id": "alphabet-10"
+        }
       ]
     },
     {
       "id": "numbers",
       "emoji": "🔢",
       "items": [
-        { "id": "number-1" },
-        { "id": "number-2" },
-        { "id": "number-3" },
-        { "id": "number-4" },
-        { "id": "number-5" },
-        { "id": "number-6" },
-        { "id": "number-7" },
-        { "id": "number-8" },
-        { "id": "number-9" },
-        { "id": "number-10" }
+        {
+          "id": "number-1"
+        },
+        {
+          "id": "number-2"
+        },
+        {
+          "id": "number-3"
+        },
+        {
+          "id": "number-4"
+        },
+        {
+          "id": "number-5"
+        },
+        {
+          "id": "number-6"
+        },
+        {
+          "id": "number-7"
+        },
+        {
+          "id": "number-8"
+        },
+        {
+          "id": "number-9"
+        },
+        {
+          "id": "number-10"
+        }
       ]
     },
     {
       "id": "colors",
       "emoji": "🎨",
       "items": [
-        { "id": "color-red", "emoji": "🟥" },
-        { "id": "color-blue", "emoji": "🟦" },
-        { "id": "color-green", "emoji": "🟩" },
-        { "id": "color-yellow", "emoji": "🟨" },
-        { "id": "color-orange", "emoji": "🟧" },
-        { "id": "color-purple", "emoji": "🟪" },
-        { "id": "color-brown", "emoji": "🟫" },
-        { "id": "color-black", "emoji": "⬛" },
-        { "id": "color-white", "emoji": "⬜" }
+        {
+          "id": "color-red",
+          "emoji": "🟥"
+        },
+        {
+          "id": "color-blue",
+          "emoji": "🟦"
+        },
+        {
+          "id": "color-green",
+          "emoji": "🟩"
+        },
+        {
+          "id": "color-yellow",
+          "emoji": "🟨"
+        },
+        {
+          "id": "color-orange",
+          "emoji": "🟧"
+        },
+        {
+          "id": "color-purple",
+          "emoji": "🟪"
+        },
+        {
+          "id": "color-brown",
+          "emoji": "🟫"
+        },
+        {
+          "id": "color-black",
+          "emoji": "⬛"
+        },
+        {
+          "id": "color-white",
+          "emoji": "⬜"
+        }
       ]
     },
     {
       "id": "fruits",
       "emoji": "🍎",
       "items": [
-        { "id": "fruit-apple", "emoji": "🍎" },
-        { "id": "fruit-banana", "emoji": "🍌" },
-        { "id": "fruit-grapes", "emoji": "🍇" },
-        { "id": "fruit-mango", "emoji": "🥭" },
-        { "id": "fruit-orange", "emoji": "🍊" },
-        { "id": "fruit-watermelon", "emoji": "🍉" },
-        { "id": "fruit-coconut", "emoji": "🥥" }
+        {
+          "id": "fruit-apple",
+          "emoji": "🍎"
+        },
+        {
+          "id": "fruit-banana",
+          "emoji": "🍌"
+        },
+        {
+          "id": "fruit-grapes",
+          "emoji": "🍇"
+        },
+        {
+          "id": "fruit-mango",
+          "emoji": "🥭"
+        },
+        {
+          "id": "fruit-orange",
+          "emoji": "🍊"
+        },
+        {
+          "id": "fruit-watermelon",
+          "emoji": "🍉"
+        },
+        {
+          "id": "fruit-coconut",
+          "emoji": "🥥"
+        }
       ]
     },
     {
       "id": "animals",
       "emoji": "🐾",
       "items": [
-        { "id": "animal-dog", "emoji": "🐶" },
-        { "id": "animal-cat", "emoji": "🐱" },
-        { "id": "animal-cow", "emoji": "🐄" },
-        { "id": "animal-horse", "emoji": "🐴" },
-        { "id": "animal-elephant", "emoji": "🐘" },
-        { "id": "animal-lion", "emoji": "🦁" },
-        { "id": "animal-tiger", "emoji": "🐯" },
-        { "id": "animal-fish", "emoji": "🐟" },
-        { "id": "animal-monkey", "emoji": "🐵" },
-        { "id": "animal-frog", "emoji": "🐸" },
-        { "id": "animal-rabbit", "emoji": "🐰" },
-        { "id": "animal-bird", "emoji": "🐦" }
+        {
+          "id": "animal-dog",
+          "emoji": "🐶"
+        },
+        {
+          "id": "animal-cat",
+          "emoji": "🐱"
+        },
+        {
+          "id": "animal-cow",
+          "emoji": "🐄"
+        },
+        {
+          "id": "animal-horse",
+          "emoji": "🐴"
+        },
+        {
+          "id": "animal-elephant",
+          "emoji": "🐘"
+        },
+        {
+          "id": "animal-lion",
+          "emoji": "🦁"
+        },
+        {
+          "id": "animal-tiger",
+          "emoji": "🐯"
+        },
+        {
+          "id": "animal-fish",
+          "emoji": "🐟"
+        },
+        {
+          "id": "animal-monkey",
+          "emoji": "🐵"
+        },
+        {
+          "id": "animal-frog",
+          "emoji": "🐸"
+        },
+        {
+          "id": "animal-rabbit",
+          "emoji": "🐰"
+        },
+        {
+          "id": "animal-bird",
+          "emoji": "🐦"
+        }
+      ]
+    },
+    {
+      "id": "vegetables",
+      "emoji": "🥕",
+      "items": [
+        {
+          "id": "veg-carrot",
+          "emoji": "🥕"
+        },
+        {
+          "id": "veg-brinjal",
+          "emoji": "🍆"
+        },
+        {
+          "id": "veg-cucumber",
+          "emoji": "🥒"
+        },
+        {
+          "id": "veg-tomato",
+          "emoji": "🍅"
+        },
+        {
+          "id": "veg-onion",
+          "emoji": "🧅"
+        },
+        {
+          "id": "veg-potato",
+          "emoji": "🥔"
+        },
+        {
+          "id": "veg-corn",
+          "emoji": "🌽"
+        },
+        {
+          "id": "veg-chilli",
+          "emoji": "🌶️"
+        }
+      ]
+    },
+    {
+      "id": "vehicles",
+      "emoji": "🚗",
+      "items": [
+        {
+          "id": "vehicle-car",
+          "emoji": "🚗"
+        },
+        {
+          "id": "vehicle-bus",
+          "emoji": "🚌"
+        },
+        {
+          "id": "vehicle-train",
+          "emoji": "🚆"
+        },
+        {
+          "id": "vehicle-airplane",
+          "emoji": "✈️"
+        },
+        {
+          "id": "vehicle-bicycle",
+          "emoji": "🚲"
+        },
+        {
+          "id": "vehicle-boat",
+          "emoji": "⛵"
+        },
+        {
+          "id": "vehicle-auto",
+          "emoji": "🛺"
+        },
+        {
+          "id": "vehicle-tractor",
+          "emoji": "🚜"
+        }
+      ]
+    },
+    {
+      "id": "birds",
+      "emoji": "🦜",
+      "items": [
+        {
+          "id": "bird-parrot",
+          "emoji": "🦜"
+        },
+        {
+          "id": "bird-owl",
+          "emoji": "🦉"
+        },
+        {
+          "id": "bird-duck",
+          "emoji": "🦆"
+        },
+        {
+          "id": "bird-eagle",
+          "emoji": "🦅"
+        },
+        {
+          "id": "bird-swan",
+          "emoji": "🦢"
+        },
+        {
+          "id": "bird-hen",
+          "emoji": "🐔"
+        },
+        {
+          "id": "bird-peacock",
+          "emoji": "🦚"
+        },
+        {
+          "id": "bird-dove",
+          "emoji": "🕊️"
+        }
       ]
     }
   ]

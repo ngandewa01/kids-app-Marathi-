@@ -6,8 +6,9 @@
   "scripts": {
     "build": "node scripts/build.js",
     "test": "node --test test/lib.test.js",
-    "check": "node scripts/build.js && node --test test/lib.test.js",
-    "serve": "npx --yes http-server dist -p 8080 -c-1"
+    "check": "node scripts/build.js && node --test test/lib.test.js && node scripts/build-android.js",
+    "serve": "npx --yes http-server dist -p 8080 -c-1",
+    "android:assets": "node scripts/build-android.js"
   },
   "engines": {
     "node": ">=18"

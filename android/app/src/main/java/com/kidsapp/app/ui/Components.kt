@@ -1,0 +1,213 @@
+package com.kidsapp.app.ui
+
+import androidx.compose.animation.core.*
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.kidsapp.core.Badge
+import kotlin.random.Random
+
+/** Tap target that springs down when pressed and back up when released. Keeps the ripple. */
+@Composable
+fun Modifier.bouncyClickable(enabled: Boolean = true, onClick: () -> Unit): Modifier {
+    val source = remember { MutableInteractionSource() }
+    val pressed by source.collectIsPressedAsState()
+    val scale by animateFloatAsState(
+        targetValue = if (pressed) 0.93f else 1f,
+        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium),
+        label = "press",
+    )
+    return this
+        .graphicsLayer {
+            scaleX = scale
+            scaleY = scale
+        }
+        .clickable(
+            interactionSource = source,
+            indication = LocalIndication.current,
+            enabled = enabled,
+            onClick = onClick,
+        )
+}
+
+/** A picture (emoji or letter) that gently bobs up and down to attract attention. */
+@Composable
+fun BouncingPicture(text: String, fontSize: TextUnit, modifier: Modifier = Modifier) {
+    val transition = rememberInfiniteTransition(label = "bob")
+    val lift by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = -14f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 900, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse,
+        ),
+        label = "lift",
+    )
+    Text(
+        text = text,
+        fontSize = fontSize,
+        textAlign = TextAlign.Center,
+        modifier = modifier.graphicsLayer { translationY = lift },
+    )
+}
+
+/** Earned stars filled in, unearned ones faded. No animation, for small tiles. */
+@Composable
+fun StarRow(stars: Int, max: Int = 3, size: TextUnit = 18.sp) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        repeat(max) { i ->
+            Text(
+                text = "⭐",
+                fontSize = size,
+                modifier = Modifier.graphicsLayer { alpha = if (i < stars) 1f else 0.25f },
+            )
+        }
+    }
+}
+
+/** Stars that pop in one after another. Used on result screens. */
+@Composable
+fun StarsReveal(stars: Int, max: Int = 3, size: TextUnit = 48.sp) {
+    var shown by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { shown = true }
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        repeat(max) { i ->
+            val earned = i < stars
+            val scale by animateFloatAsState(
+                targetValue = if (shown && earned) 1f else 0.6f,
+                animationSpec = tween(durationMillis = 450, delayMillis = i * 250),
+                label = "star$i",
+            )
+            Text(
+                text = "⭐",
+                fontSize = size,
+                modifier = Modifier.graphicsLayer {
+                    scaleX = scale
+                    scaleY = scale
+                    alpha = if (earned) 1f else 0.25f
+                },
+            )
+        }
+    }
+}
+
+/** Top bar with a large back button. Back is a big target, easy for small fingers. */
+@Composable
+fun TopBar(title: String, backLabel: String, onBack: () -> Unit, trailing: @Composable () -> Unit = {}) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        IconButton(onClick = onBack, modifier = Modifier.size(56.dp)) {
+            Icon(
+                imageVector = Icons.Filled.ArrowBack,
+                contentDescription = backLabel,
+                tint = MaterialTheme.colorScheme.onBackground,
+            )
+        }
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleLarge,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f).padding(end = 8.dp),
+        )
+        trailing()
+    }
+}
+
+fun Badge.icon(): String = when (this) {
+    Badge.NONE -> "🌱"
+    Badge.BRONZE -> "🥉"
+    Badge.SILVER -> "🥈"
+    Badge.GOLD -> "🥇"
+}
+
+private data class Particle(
+    val vx: Float,
+    val vy: Float,
+    val dot: Float,
+    val color: Color,
+)
+
+private val ConfettiColors = listOf(
+    Color(0xFFFF7043), Color(0xFFFFCA28), Color(0xFF66BB6A),
+    Color(0xFF42A5F5), Color(0xFFAB47BC), Color(0xFFEC407A),
+)
+
+/** A burst of colored dots that fly up and fall. Each new [trigger] value fires one burst. */
+@Composable
+fun Confetti(trigger: Int, modifier: Modifier = Modifier) {
+    val progress = remember { Animatable(1f) }
+    val particles = remember(trigger) {
+        List(70) {
+            Particle(
+                vx = Random.nextFloat() * 1.2f - 0.6f,
+                vy = -(0.25f + Random.nextFloat() * 0.5f),
+                dot = 8f + Random.nextFloat() * 10f,
+                color = ConfettiColors.random(),
+            )
+        }
+    }
+    LaunchedEffect(trigger) {
+        if (trigger > 0) {
+            progress.snapTo(0f)
+            progress.animateTo(1f, tween(durationMillis = 1800, easing = LinearEasing))
+        }
+    }
+    Canvas(modifier.fillMaxSize()) {
+        val t = progress.value
+        if (t < 1f) {
+            particles.forEach { p ->
+                val x = size.width * (0.5f + p.vx * t)
+                val y = size.height * (0.45f + p.vy * t + 1.1f * t * t)
+                drawCircle(
+                    color = p.color,
+                    radius = p.dot * (1f - 0.5f * t),
+                    center = Offset(x, y),
+                    alpha = 1f - t,
+                )
+            }
+        }
+    }
+}
+
+/** Gives a tile or card a spoken label for screen readers. */
+@Stable
+fun Modifier.semanticsLabel(label: String): Modifier = this.semantics { contentDescription = label }

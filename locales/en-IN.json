@@ -14,67 +14,270 @@
     "correct": "Correct! Well done!",
     "tryAgain": "Try again",
     "finished": "Great job! All done.",
-    "playAgain": "Play again"
+    "playAgain": "Play again",
+    "trace": "Trace",
+    "clear": "Clear",
+    "settings": "Settings",
+    "holdToReset": "Press and hold to reset progress",
+    "sound": "Sound",
+    "voice": "Voice"
   },
   "categories": {
     "alphabet": "Letters",
     "numbers": "Numbers",
     "colors": "Colors",
     "fruits": "Fruits",
-    "animals": "Animals"
+    "animals": "Animals",
+    "vegetables": "Vegetables",
+    "vehicles": "Vehicles",
+    "birds": "Birds"
   },
   "items": {
-    "alphabet-1": { "symbol": "A", "emoji": "🍎", "name": "Apple" },
-    "alphabet-2": { "symbol": "B", "emoji": "⚽", "name": "Ball" },
-    "alphabet-3": { "symbol": "C", "emoji": "🐱", "name": "Cat" },
-    "alphabet-4": { "symbol": "D", "emoji": "🐶", "name": "Dog" },
-    "alphabet-5": { "symbol": "E", "emoji": "🥚", "name": "Egg" },
-    "alphabet-6": { "symbol": "F", "emoji": "🐟", "name": "Fish" },
-    "alphabet-7": { "symbol": "G", "emoji": "🍇", "name": "Grapes" },
-    "alphabet-8": { "symbol": "H", "emoji": "🏠", "name": "House" },
-    "alphabet-9": { "symbol": "I", "emoji": "🧊", "name": "Ice" },
-    "alphabet-10": { "symbol": "J", "emoji": "🧃", "name": "Juice" },
-
-    "number-1": { "symbol": "1", "name": "One" },
-    "number-2": { "symbol": "2", "name": "Two" },
-    "number-3": { "symbol": "3", "name": "Three" },
-    "number-4": { "symbol": "4", "name": "Four" },
-    "number-5": { "symbol": "5", "name": "Five" },
-    "number-6": { "symbol": "6", "name": "Six" },
-    "number-7": { "symbol": "7", "name": "Seven" },
-    "number-8": { "symbol": "8", "name": "Eight" },
-    "number-9": { "symbol": "9", "name": "Nine" },
-    "number-10": { "symbol": "10", "name": "Ten" },
-
-    "color-red": { "name": "Red" },
-    "color-blue": { "name": "Blue" },
-    "color-green": { "name": "Green" },
-    "color-yellow": { "name": "Yellow" },
-    "color-orange": { "name": "Orange" },
-    "color-purple": { "name": "Purple" },
-    "color-brown": { "name": "Brown" },
-    "color-black": { "name": "Black" },
-    "color-white": { "name": "White" },
-
-    "fruit-apple": { "name": "Apple" },
-    "fruit-banana": { "name": "Banana" },
-    "fruit-grapes": { "name": "Grapes" },
-    "fruit-mango": { "name": "Mango" },
-    "fruit-orange": { "name": "Orange" },
-    "fruit-watermelon": { "name": "Watermelon" },
-    "fruit-coconut": { "name": "Coconut" },
-
-    "animal-dog": { "name": "Dog" },
-    "animal-cat": { "name": "Cat" },
-    "animal-cow": { "name": "Cow" },
-    "animal-horse": { "name": "Horse" },
-    "animal-elephant": { "name": "Elephant" },
-    "animal-lion": { "name": "Lion" },
-    "animal-tiger": { "name": "Tiger" },
-    "animal-fish": { "name": "Fish" },
-    "animal-monkey": { "name": "Monkey" },
-    "animal-frog": { "name": "Frog" },
-    "animal-rabbit": { "name": "Rabbit" },
-    "animal-bird": { "name": "Bird" }
+    "alphabet-1": {
+      "symbol": "A",
+      "emoji": "🍎",
+      "name": "Apple"
+    },
+    "alphabet-2": {
+      "symbol": "B",
+      "emoji": "⚽",
+      "name": "Ball"
+    },
+    "alphabet-3": {
+      "symbol": "C",
+      "emoji": "🐱",
+      "name": "Cat"
+    },
+    "alphabet-4": {
+      "symbol": "D",
+      "emoji": "🐶",
+      "name": "Dog"
+    },
+    "alphabet-5": {
+      "symbol": "E",
+      "emoji": "🥚",
+      "name": "Egg"
+    },
+    "alphabet-6": {
+      "symbol": "F",
+      "emoji": "🐟",
+      "name": "Fish"
+    },
+    "alphabet-7": {
+      "symbol": "G",
+      "emoji": "🍇",
+      "name": "Grapes"
+    },
+    "alphabet-8": {
+      "symbol": "H",
+      "emoji": "🏠",
+      "name": "House"
+    },
+    "alphabet-9": {
+      "symbol": "I",
+      "emoji": "🧊",
+      "name": "Ice"
+    },
+    "alphabet-10": {
+      "symbol": "J",
+      "emoji": "🧃",
+      "name": "Juice"
+    },
+    "number-1": {
+      "symbol": "1",
+      "name": "One"
+    },
+    "number-2": {
+      "symbol": "2",
+      "name": "Two"
+    },
+    "number-3": {
+      "symbol": "3",
+      "name": "Three"
+    },
+    "number-4": {
+      "symbol": "4",
+      "name": "Four"
+    },
+    "number-5": {
+      "symbol": "5",
+      "name": "Five"
+    },
+    "number-6": {
+      "symbol": "6",
+      "name": "Six"
+    },
+    "number-7": {
+      "symbol": "7",
+      "name": "Seven"
+    },
+    "number-8": {
+      "symbol": "8",
+      "name": "Eight"
+    },
+    "number-9": {
+      "symbol": "9",
+      "name": "Nine"
+    },
+    "number-10": {
+      "symbol": "10",
+      "name": "Ten"
+    },
+    "color-red": {
+      "name": "Red"
+    },
+    "color-blue": {
+      "name": "Blue"
+    },
+    "color-green": {
+      "name": "Green"
+    },
+    "color-yellow": {
+      "name": "Yellow"
+    },
+    "color-orange": {
+      "name": "Orange"
+    },
+    "color-purple": {
+      "name": "Purple"
+    },
+    "color-brown": {
+      "name": "Brown"
+    },
+    "color-black": {
+      "name": "Black"
+    },
+    "color-white": {
+      "name": "White"
+    },
+    "fruit-apple": {
+      "name": "Apple"
+    },
+    "fruit-banana": {
+      "name": "Banana"
+    },
+    "fruit-grapes": {
+      "name": "Grapes"
+    },
+    "fruit-mango": {
+      "name": "Mango"
+    },
+    "fruit-orange": {
+      "name": "Orange"
+    },
+    "fruit-watermelon": {
+      "name": "Watermelon"
+    },
+    "fruit-coconut": {
+      "name": "Coconut"
+    },
+    "animal-dog": {
+      "name": "Dog"
+    },
+    "animal-cat": {
+      "name": "Cat"
+    },
+    "animal-cow": {
+      "name": "Cow"
+    },
+    "animal-horse": {
+      "name": "Horse"
+    },
+    "animal-elephant": {
+      "name": "Elephant"
+    },
+    "animal-lion": {
+      "name": "Lion"
+    },
+    "animal-tiger": {
+      "name": "Tiger"
+    },
+    "animal-fish": {
+      "name": "Fish"
+    },
+    "animal-monkey": {
+      "name": "Monkey"
+    },
+    "animal-frog": {
+      "name": "Frog"
+    },
+    "animal-rabbit": {
+      "name": "Rabbit"
+    },
+    "animal-bird": {
+      "name": "Bird"
+    },
+    "veg-carrot": {
+      "name": "Carrot"
+    },
+    "veg-brinjal": {
+      "name": "Brinjal"
+    },
+    "veg-cucumber": {
+      "name": "Cucumber"
+    },
+    "veg-tomato": {
+      "name": "Tomato"
+    },
+    "veg-onion": {
+      "name": "Onion"
+    },
+    "veg-potato": {
+      "name": "Potato"
+    },
+    "veg-corn": {
+      "name": "Corn"
+    },
+    "veg-chilli": {
+      "name": "Chilli"
+    },
+    "vehicle-car": {
+      "name": "Car"
+    },
+    "vehicle-bus": {
+      "name": "Bus"
+    },
+    "vehicle-train": {
+      "name": "Train"
+    },
+    "vehicle-airplane": {
+      "name": "Airplane"
+    },
+    "vehicle-bicycle": {
+      "name": "Bicycle"
+    },
+    "vehicle-boat": {
+      "name": "Boat"
+    },
+    "vehicle-auto": {
+      "name": "Auto-rickshaw"
+    },
+    "vehicle-tractor": {
+      "name": "Tractor"
+    },
+    "bird-parrot": {
+      "name": "Parrot"
+    },
+    "bird-owl": {
+      "name": "Owl"
+    },
+    "bird-duck": {
+      "name": "Duck"
+    },
+    "bird-eagle": {
+      "name": "Eagle"
+    },
+    "bird-swan": {
+      "name": "Swan"
+    },
+    "bird-hen": {
+      "name": "Hen"
+    },
+    "bird-peacock": {
+      "name": "Peacock"
+    },
+    "bird-dove": {
+      "name": "Dove"
+    }
   }
 }
