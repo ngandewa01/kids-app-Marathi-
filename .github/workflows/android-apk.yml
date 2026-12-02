@@ -3,7 +3,24 @@ name: Android APK
 on:
   push:
     branches: [ccr-d65178b3-2vrto8]
+    # Only build when something that goes into the app changes.
+    paths:
+      - 'src/**'
+      - 'assets/**'
+      - '__tests__/**'
+      - 'app.json'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.npmrc'
+      - 'tsconfig.json'
+      - '.github/workflows/android-apk.yml'
+  # A "Run workflow" button on the Actions tab, for building on demand.
   workflow_dispatch:
+
+# A newer push to the same branch cancels an older build still running.
+concurrency:
+  group: android-apk-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -22,6 +39,11 @@ jobs:
           distribution: temurin
           java-version: 17
 
+      # Keeps Gradle's downloads and build outputs between runs.
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
+
       - name: Install JavaScript dependencies
         run: npm ci
 
@@ -38,9 +60,10 @@ jobs:
 
       # Release build: the app's JavaScript is packed into the APK, so it runs on a phone
       # without a development server. Signed with the debug key, for testing only.
+      # Built for 64-bit ARM only (nearly every current Android phone): faster and smaller.
       - name: Build the release APK
         working-directory: android
-        run: ./gradlew assembleRelease --no-daemon
+        run: ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a --build-cache
 
       - uses: actions/upload-artifact@v4
         with:
