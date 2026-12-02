@@ -3,6 +3,7 @@ package com.kidsapp.app.ui
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.Canvas
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import android.content.Context
 import android.graphics.BitmapFactory
@@ -102,7 +103,11 @@ fun BouncingPicture(text: String, fontSize: TextUnit, modifier: Modifier = Modif
  * neither (a letter with no picture yet) show nothing; the caller shows the letter itself.
  */
 @Composable
-fun ItemPicture(item: Item, emojiSize: TextUnit, imageSize: Dp, modifier: Modifier = Modifier) {
+fun ItemPicture(item: Item, emojiSize: TextUnit, imageSize: Dp, modifier: Modifier = Modifier, tap: Int = 0) {
+    if (item.animated) {
+        AnimatedCharacter(item = item, imageSize = imageSize, tap = tap, modifier = modifier)
+        return
+    }
     val context = LocalContext.current
     val path = item.image
     val bitmap = remember(path) { path?.let { loadAssetImage(context, it) } }
@@ -111,6 +116,46 @@ fun ItemPicture(item: Item, emojiSize: TextUnit, imageSize: Dp, modifier: Modifi
         bitmap != null -> Image(bitmap = bitmap, contentDescription = null, modifier = modifier.size(imageSize))
         emoji.isNotEmpty() -> BouncingPicture(text = emoji, fontSize = emojiSize, modifier = modifier)
         else -> Unit
+    }
+}
+
+/**
+ * A picture with frames: it blinks now and then, and waves when [tap] changes.
+ * The frames are separate images, so the character really moves.
+ */
+@Composable
+private fun AnimatedCharacter(item: Item, imageSize: Dp, tap: Int, modifier: Modifier) {
+    val context = LocalContext.current
+    val frames = remember(item.id) {
+        buildMap<String, ImageBitmap?> {
+            put("idle", loadAssetImage(context, item.image.orEmpty()))
+            item.frames.forEach { (name, path) -> put(name, loadAssetImage(context, path)) }
+        }
+    }
+    var current by remember(item.id) { mutableStateOf("idle") }
+
+    LaunchedEffect(item.id) {
+        while (true) {
+            delay(Random.nextLong(2400, 4200))
+            if (frames["blink"] != null) {
+                current = "blink"
+                delay(150)
+                current = "idle"
+            }
+        }
+    }
+    LaunchedEffect(tap) {
+        if (tap > 0) {
+            listOf("wave1", "wave2", "wave3", "wave4", "wave1", "idle").forEach { name ->
+                current = name
+                delay(140)
+            }
+        }
+    }
+
+    val bitmap = frames[current] ?: frames["idle"]
+    if (bitmap != null) {
+        Image(bitmap = bitmap, contentDescription = null, modifier = modifier.size(imageSize))
     }
 }
 

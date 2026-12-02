@@ -34,7 +34,12 @@ data class Item(
     val symbol: String? = null,
     /** Asset path of a picture (for example images/swar-1.png), when one exists for this item. */
     val image: String? = null,
+    /** Extra pictures for animation, by name: "blink", "wave1" … "wave4". */
+    val frames: Map<String, String> = emptyMap(),
 ) {
+    /** True when the picture has frames to animate between (a blink, a wave). */
+    val animated: Boolean get() = image != null && frames.isNotEmpty()
+
     /** True when the item has a picture to show: an image file or an emoji. */
     val hasPicture: Boolean get() = image != null || !emoji.isNullOrEmpty()
 

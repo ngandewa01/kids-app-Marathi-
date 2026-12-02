@@ -110,6 +110,7 @@ private fun LearnCard(item: Item, listenLabel: String, onSpeak: () -> Unit) {
                         item = item,
                         emojiSize = 58.sp,
                         imageSize = 120.dp,
+                        tap = taps,
                         modifier = Modifier.popIn(item.id).squash(taps).breathe().wiggle(taps),
                     )
                 } else if (symbol != null) {

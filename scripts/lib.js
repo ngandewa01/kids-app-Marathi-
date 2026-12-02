@@ -176,21 +176,37 @@ function buildAppConfig(app, content, locale) {
   };
 }
 
-// Pictures: images/<locale>/<item-id>.png, if present. Returns { itemId: 'images/<item-id>.png' }.
+// Pictures: images/<locale>/<item-id>.png, if present. Extra frames for animation are
+// images/<locale>/<item-id>-<name>.png (for example swar-1-blink.png, swar-1-wave2.png).
+// Returns { itemId: { image: 'images/<item-id>.png', frames: { name: 'images/...png' } } }.
 function findImages(root, localeTag, itemIds) {
   const found = {};
   const dir = path.join(root, 'images', localeTag);
+  if (!fs.existsSync(dir)) return found;
+  const files = fs.readdirSync(dir);
   for (const id of itemIds) {
-    if (fs.existsSync(path.join(dir, `${id}.png`))) found[id] = `images/${id}.png`;
+    if (!files.includes(`${id}.png`)) continue;
+    const frames = {};
+    const prefix = `${id}-`;
+    for (const f of files) {
+      if (f.startsWith(prefix) && f.endsWith('.png')) {
+        const name = f.slice(prefix.length, -'.png'.length);
+        if (/^[a-z0-9]+$/.test(name)) frames[name] = `images/${f}`;
+      }
+    }
+    found[id] = { image: `images/${id}.png`, frames };
   }
   return found;
 }
 
-// Adds an 'image' path to each item that has a picture file. Returns the config.
+// Adds 'image' (and 'frames', when there are any) to each item that has pictures. Returns the config.
 function applyImages(config, found) {
   for (const cat of config.categories) {
     for (const item of cat.items) {
-      if (found[item.id]) item.image = found[item.id];
+      const pic = found[item.id];
+      if (!pic) continue;
+      item.image = pic.image;
+      if (Object.keys(pic.frames).length) item.frames = pic.frames;
     }
   }
   return config;

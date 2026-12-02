@@ -37,7 +37,14 @@
           "id": "swar-1",
           "name": "अननस",
           "symbol": "अ",
-          "image": "images/swar-1.png"
+          "image": "images/swar-1.png",
+          "frames": {
+            "blink": "images/swar-1-blink.png",
+            "wave1": "images/swar-1-wave1.png",
+            "wave2": "images/swar-1-wave2.png",
+            "wave3": "images/swar-1-wave3.png",
+            "wave4": "images/swar-1-wave4.png"
+          }
         },
         {
           "id": "swar-2",
