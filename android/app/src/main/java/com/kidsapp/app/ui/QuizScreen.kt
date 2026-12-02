@@ -82,7 +82,7 @@ fun QuizScreen(
         when (session.answer(option)) {
             AnswerResult.CORRECT -> {
                 val target = session.current?.target
-                feedback.cheer(soundOn)
+                feedback.jingle(soundOn)
                 if (target != null) feedback.sayItem(target, voiceOn)
                 celebrate++
                 revision++
@@ -91,6 +91,7 @@ fun QuizScreen(
                     session.next()
                     if (session.isFinished) {
                         finished = true
+                        feedback.fanfare(soundOn)
                         onFinished(session.stars())
                     }
                     revision++

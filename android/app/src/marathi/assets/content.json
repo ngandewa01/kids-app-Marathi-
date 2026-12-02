@@ -36,7 +36,8 @@
         {
           "id": "swar-1",
           "name": "अननस",
-          "symbol": "अ"
+          "symbol": "अ",
+          "image": "images/swar-1.png"
         },
         {
           "id": "swar-2",

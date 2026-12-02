@@ -62,6 +62,33 @@
     }
   }
 
+  // Short sound effects made with the Web Audio API. Browsers allow sound only after a tap,
+  // which is always the case here.
+  var audioCtx = null;
+  function tone(freq, start, dur, type) {
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      var osc = audioCtx.createOscillator();
+      var gain = audioCtx.createGain();
+      var t = audioCtx.currentTime + (start || 0);
+      osc.type = type || 'sine';
+      osc.frequency.value = freq;
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.25, t + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      osc.start(t);
+      osc.stop(t + dur + 0.02);
+    } catch (e) {
+      // Sound is optional.
+    }
+  }
+  function sfxPop() { tone(660, 0, 0.12, 'triangle'); tone(990, 0.05, 0.1, 'sine'); }
+  function sfxCheer() { [523, 659, 784, 1047].forEach(function (f, i) { tone(f, i * 0.12, 0.18, 'triangle'); }); }
+  function sfxOops() { tone(330, 0, 0.25, 'sine'); tone(262, 0.18, 0.3, 'sine'); }
+  function sfxFanfare() { [523, 523, 523, 659, 784].forEach(function (f, i) { tone(f, i * 0.16, 0.22, 'square'); }); }
+
   function shuffle(list) {
     var a = list.slice();
     for (var i = a.length - 1; i > 0; i--) {
@@ -122,7 +149,7 @@
       h('div', { className: 'grid items' }, cat.items.map(function (item) {
         return h('button', {
           className: 'card', type: 'button',
-          onClick: function () { speakItem(item); }
+          onClick: function () { sfxPop(); speakItem(item); }
         }, [
           item.symbol && hasPicture(item) ? h('div', { className: 'symbol' }, [item.symbol]) : null,
           pictureNode(item, ''),
@@ -174,11 +201,13 @@
     if (state.answered || state.eliminated.indexOf(option.id) !== -1) return;
     var item = state.queue[state.index];
     if (option.id === item.id) {
+      sfxCheer();
       state.answered = true;
       if (state.wrongTries === 0) state.score += 1;
       state.feedback = ui.correct;
       speak(item.name);
     } else {
+      sfxOops();
       state.wrongTries += 1;
       state.eliminated.push(option.id);
       state.feedback = ui.tryAgain;
@@ -233,6 +262,7 @@
 
   function resultView() {
     var total = state.queue.length;
+    sfxFanfare();
     return h('section', { className: 'result' }, [
       h('div', { className: 'trophy', 'aria-hidden': 'true' }, ['🏆']),
       h('h2', null, [ui.finished]),

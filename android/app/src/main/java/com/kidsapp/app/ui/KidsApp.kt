@@ -86,6 +86,7 @@ fun KidsApp(vm: AppViewModel = viewModel()) {
                         LearnScreen(
                             content = content,
                             category = category,
+                            soundOn = soundOn,
                             voiceOn = voiceOn,
                             feedback = vm.feedback,
                             onBack = back,

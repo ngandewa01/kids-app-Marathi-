@@ -2,6 +2,8 @@ package com.kidsapp.app.ui
 
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.Canvas
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.launch
 import android.content.Context
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
@@ -277,17 +279,68 @@ fun Modifier.spinOn(trigger: Int): Modifier {
     return this.graphicsLayer { rotationZ = angle.value }
 }
 
-/** Pops the element in from small and slightly overshoots, each time [key] changes. */
+/** Pops the element in from small, turning slightly, and overshoots, each time [key] changes. */
 @Composable
 fun Modifier.popIn(key: Any?): Modifier {
     val scale = remember { Animatable(0.4f) }
+    val turn = remember { Animatable(-20f) }
     LaunchedEffect(key) {
         scale.snapTo(0.4f)
-        scale.animateTo(1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessLow))
+        turn.snapTo(-20f)
+        val spring = spring<Float>(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessLow)
+        scale.animateTo(1f, spring)
+    }
+    LaunchedEffect(key) {
+        turn.animateTo(0f, spring<Float>(dampingRatio = Spring.DampingRatioLowBouncy, stiffness = Spring.StiffnessLow))
     }
     return this.graphicsLayer {
         scaleX = scale.value
         scaleY = scale.value
+        rotationZ = turn.value
+    }
+}
+
+/** A slow, gentle breathing scale, so pictures never look frozen. */
+@Composable
+fun Modifier.breathe(): Modifier {
+    val transition = rememberInfiniteTransition(label = "breathe")
+    val pulse by transition.animateFloat(
+        initialValue = 1f,
+        targetValue = 1.05f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 1600, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse,
+        ),
+        label = "pulse",
+    )
+    return this.graphicsLayer {
+        scaleX = pulse
+        scaleY = pulse
+    }
+}
+
+/** Squashes wide and short, then springs back, each time [trigger] changes. Tap feedback. */
+@Composable
+fun Modifier.squash(trigger: Int): Modifier {
+    val sx = remember { Animatable(1f) }
+    val sy = remember { Animatable(1f) }
+    LaunchedEffect(trigger) {
+        if (trigger > 0) {
+            coroutineScope {
+                launch {
+                    sx.snapTo(1.22f)
+                    sx.animateTo(1f, spring(dampingRatio = Spring.DampingRatioLowBouncy, stiffness = Spring.StiffnessMedium))
+                }
+                launch {
+                    sy.snapTo(0.8f)
+                    sy.animateTo(1f, spring(dampingRatio = Spring.DampingRatioLowBouncy, stiffness = Spring.StiffnessMedium))
+                }
+            }
+        }
+    }
+    return this.graphicsLayer {
+        scaleX = sx.value
+        scaleY = sy.value
     }
 }
 

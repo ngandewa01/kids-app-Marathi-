@@ -136,7 +136,7 @@ fun TraceScreen(
                 }
                 Button(
                     onClick = {
-                        feedback.cheer(soundOn)
+                        feedback.jingle(soundOn)
                         feedback.sayItem(item, voiceOn)
                         celebrate++
                         index = if (index < items.lastIndex) index + 1 else 0

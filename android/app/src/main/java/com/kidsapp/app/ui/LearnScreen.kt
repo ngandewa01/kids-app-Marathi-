@@ -45,6 +45,7 @@ import com.kidsapp.core.Item
 fun LearnScreen(
     content: AppContent,
     category: Category,
+    soundOn: Boolean,
     voiceOn: Boolean,
     feedback: Feedback,
     onBack: () -> Unit,
@@ -63,7 +64,10 @@ fun LearnScreen(
                 LearnCard(
                     item = item,
                     listenLabel = content.text("listen"),
-                    onSpeak = { feedback.sayItem(item, voiceOn) },
+                    onSpeak = {
+                        feedback.pop(soundOn)
+                        feedback.sayItem(item, voiceOn)
+                    },
                 )
             }
         }
@@ -106,7 +110,7 @@ private fun LearnCard(item: Item, listenLabel: String, onSpeak: () -> Unit) {
                         item = item,
                         emojiSize = 58.sp,
                         imageSize = 120.dp,
-                        modifier = Modifier.popIn(item.id).wiggle(taps),
+                        modifier = Modifier.popIn(item.id).squash(taps).breathe().wiggle(taps),
                     )
                 } else if (symbol != null) {
                     // No picture: the letter or digit itself is the big thing on the card.

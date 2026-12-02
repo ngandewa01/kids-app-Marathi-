@@ -3,6 +3,8 @@ package com.kidsapp.app.audio
 import android.content.Context
 import android.media.AudioManager
 import android.media.ToneGenerator
+import android.os.Handler
+import android.os.Looper
 import android.speech.tts.TextToSpeech
 import com.kidsapp.core.Item
 import java.util.Locale
@@ -65,11 +67,38 @@ class Feedback(context: Context, languageTag: String) {
     /** A gentle low tone for a wrong answer. It never sounds like a buzzer. */
     fun oops(enabled: Boolean) = play(enabled, ToneGenerator.TONE_PROP_NACK)
 
+    /** A rising run of tones for a correct answer. */
+    fun jingle(enabled: Boolean) = playSequence(
+        enabled,
+        listOf(ToneGenerator.TONE_DTMF_1, ToneGenerator.TONE_DTMF_5, ToneGenerator.TONE_DTMF_9, ToneGenerator.TONE_DTMF_D),
+        gapMs = 130L,
+    )
+
+    /** A longer celebration when a quiz is finished. */
+    fun fanfare(enabled: Boolean) = playSequence(
+        enabled,
+        listOf(
+            ToneGenerator.TONE_DTMF_5, ToneGenerator.TONE_DTMF_5, ToneGenerator.TONE_DTMF_5,
+            ToneGenerator.TONE_DTMF_9, ToneGenerator.TONE_DTMF_D,
+        ),
+        gapMs = 170L,
+    )
+
     private fun play(enabled: Boolean, tone: Int) {
         if (enabled) this.tone?.startTone(tone, 120)
     }
 
+    private fun playSequence(enabled: Boolean, tones: List<Int>, gapMs: Long) {
+        if (!enabled) return
+        tones.forEachIndexed { i, t ->
+            handler.postDelayed({ this.tone?.startTone(t, 110) }, i * gapMs)
+        }
+    }
+
+    private val handler = Handler(Looper.getMainLooper())
+
     fun release() {
+        handler.removeCallbacksAndMessages(null)
         tone?.release()
         tts.stop()
         tts.shutdown()
