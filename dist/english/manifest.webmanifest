@@ -1,0 +1,19 @@
+{
+  "name": "Kids Learn English",
+  "short_name": "Kids Learn English",
+  "lang": "en-IN",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#e3f2fd",
+  "theme_color": "#1e88e5",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

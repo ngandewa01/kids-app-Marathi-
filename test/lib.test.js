@@ -149,18 +149,3 @@ test('Marathi config uses Marathi text and the shared item ids', () => {
   assert.deepEqual(ids(cfg, 'animals'), ids(engCfg, 'animals'));
 });
 
-test('renderTemplate escapes values and rejects unknown placeholders', () => {
-  assert.equal(
-    lib.renderTemplate('<title>{{TITLE}}</title>', { TITLE: 'A & <B>' }),
-    '<title>A &amp; &lt;B&gt;</title>',
-  );
-  assert.throws(() => lib.renderTemplate('{{MISSING}}', {}), /MISSING/);
-});
-
-test('manifest uses the localized name and language', () => {
-  const p = miniProject();
-  const m = lib.buildManifest(p.apps[0], p.locales['xx-XX'].ui);
-  assert.equal(m.name, 'text-appName');
-  assert.equal(m.lang, 'xx-XX');
-  assert.equal(m.theme_color, '#123456');
-});

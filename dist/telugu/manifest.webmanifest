@@ -1,0 +1,19 @@
+{
+  "name": "బాలమిత్ర తెలుగు",
+  "short_name": "బాలమిత్ర తెలుగు",
+  "lang": "te-IN",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3e5f5",
+  "theme_color": "#8e24aa",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

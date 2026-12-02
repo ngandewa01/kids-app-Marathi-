@@ -4,7 +4,7 @@
 // Writes the per-language inputs the Android app needs, one folder per product flavor:
 //   android/app/src/<app-id>/assets/content.json   (UI text, categories, items)
 //   android/app/src/<app-id>/res/values/strings.xml (launcher name)
-// Run: node scripts/build-android.js   (or: npm run android:assets)
+// Run: npm run android:assets
 
 const fs = require('fs');
 const path = require('path');

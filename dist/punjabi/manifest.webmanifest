@@ -1,0 +1,19 @@
+{
+  "name": "ਬਾਲ ਮਿੱਤਰ ਪੰਜਾਬੀ",
+  "short_name": "ਬਾਲ ਮਿੱਤਰ ਪੰਜਾਬੀ",
+  "lang": "pa-IN",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#e8eaf6",
+  "theme_color": "#3949ab",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

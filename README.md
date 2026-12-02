@@ -41,15 +41,13 @@ apps.json                 the apps: language, states, theme colors
 content/items.json        shared content: topics and item ids (no text)
 locales/<lang>.json       all text for one language: UI, topic titles, item names
 scripts/lib.js            validation and build helpers (shared by both builds)
-scripts/build.js          web build -> dist/<app>/  (PWA, for a browser preview)
 scripts/build-android.js  Android inputs -> android/app/src/<app>/{assets,res}
 android/core/             pure Kotlin: quiz engine, stars, progress, badges (tested on JVM)
 android/app/              Android app: Jetpack Compose UI, 11 product flavors
-src/                      web version of the same app (plain HTML/JS)
 ```
 
 The Android app reads `content.json` and `strings.xml` from each flavor, so the
-language data comes from the same `locales/` and `content/` files as the web build.
+language data comes from the same `locales/` and `content/` files.
 
 ## Build steps
 
@@ -64,21 +62,20 @@ language data comes from the same `locales/` and `content/` files as the web bui
    ```sh
    npm run android:assets
    ```
-2. Test the core logic (runs without the Android SDK):
+2. Run the tests (the core logic runs without the Android SDK):
+   ```sh
+   npm run check
+   ```
+   Core logic tests:
    ```sh
    cd android/core && ./gradlew test
    ```
 3. Build an app in Android Studio: open `android/app`, choose a build variant such as
    `marathiDebug`, and run. From the command line:
    ```sh
-   cd android/app && ./gradlew :app:assembleMarathiDebug
+   cd android/app && ./gradlew assembleMarathiDebug
    ```
    Each language has its own variant: `hindiRelease`, `teluguRelease`, and so on.
-
-Web version (for a browser preview):
-```sh
-npm run check     # build the web apps and run the tests
-```
 
 ## Pictures
 
@@ -92,7 +89,7 @@ images/mr-IN/vyanjan-1.png  क — कमळ
 - File name: the item id from `content/items.json` (for example `swar-9`), in PNG.
 - Size: square, about 512 × 512 px, transparent background.
 - If a file is missing, the app shows the letter and word without a picture. Nothing breaks.
-- Both the Android and web builds pick up these files: run `npm run check` and `npm run android:assets`.
+- Run `npm run android:assets` to copy them into the Android app.
 
 ## Adding a language
 

@@ -5,7 +5,7 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 
-// Every locale must translate these UI strings. src/app.js reads them by key.
+// Every locale must translate these UI strings. The Android app reads them by key.
 const REQUIRED_UI = [
   'appName', 'welcome', 'learn', 'quiz', 'home', 'back', 'chooseCategory',
   'listen', 'next', 'score', 'whichIsIt', 'correct', 'tryAgain', 'finished', 'playAgain',
@@ -209,41 +209,6 @@ function escapeHtml(value) {
     .replace(/'/g, '&#39;');
 }
 
-function renderTemplate(template, vars) {
-  return template.replace(/\{\{(\w+)\}\}/g, (match, key) => {
-    if (!Object.prototype.hasOwnProperty.call(vars, key)) {
-      throw new Error(`template placeholder {{${key}}} has no value`);
-    }
-    return escapeHtml(vars[key]);
-  });
-}
-
-function buildManifest(app, ui) {
-  return {
-    name: ui.appName,
-    short_name: ui.appName,
-    lang: app.locale,
-    dir: 'ltr',
-    start_url: './',
-    scope: './',
-    display: 'standalone',
-    orientation: 'portrait',
-    background_color: app.backgroundColor,
-    theme_color: app.themeColor,
-    icons: [{ src: 'icon.svg', sizes: 'any', type: 'image/svg+xml' }],
-  };
-}
-
-function buildIconSvg(app) {
-  return [
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">',
-    `<rect width="512" height="512" rx="96" fill="${app.themeColor}"/>`,
-    '<text x="256" y="350" font-size="300" text-anchor="middle">🧸</text>',
-    '</svg>',
-    '',
-  ].join('\n');
-}
-
 module.exports = {
   ROOT,
   categoriesFor,
@@ -257,8 +222,5 @@ module.exports = {
   validateLocale,
   validateApps,
   buildAppConfig,
-  renderTemplate,
   escapeHtml,
-  buildManifest,
-  buildIconSvg,
 };

@@ -1,0 +1,19 @@
+{
+  "name": "ಬಾಲಮಿತ್ರ ಕನ್ನಡ",
+  "short_name": "ಬಾಲಮಿತ್ರ ಕನ್ನಡ",
+  "lang": "kn-IN",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fffde7",
+  "theme_color": "#fbc02d",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

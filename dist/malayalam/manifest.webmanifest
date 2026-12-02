@@ -1,0 +1,19 @@
+{
+  "name": "ബാലമിത്രം മലയാളം",
+  "short_name": "ബാലമിത്രം മലയാളം",
+  "lang": "ml-IN",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#e0f2f1",
+  "theme_color": "#00897b",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
