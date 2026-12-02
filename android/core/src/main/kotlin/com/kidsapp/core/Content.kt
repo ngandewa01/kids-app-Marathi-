@@ -32,16 +32,13 @@ data class Item(
     val name: String,
     val emoji: String? = null,
     val symbol: String? = null,
-    /** Asset path of a picture (for example images/swar-1.png), when one exists for this item. */
+    /** Asset path of a picture (for example images/swar-9.png), when one exists for this item. */
     val image: String? = null,
-    /** Extra pictures for animation, by name: "blink", "wave1" … "wave4". */
-    val frames: Map<String, String> = emptyMap(),
+    /** A character the app draws itself (for example "pineapple"). */
+    val character: String? = null,
 ) {
-    /** True when the picture has frames to animate between (a blink, a wave). */
-    val animated: Boolean get() = image != null && frames.isNotEmpty()
-
     /** True when the item has a picture to show: an image file or an emoji. */
-    val hasPicture: Boolean get() = image != null || !emoji.isNullOrEmpty()
+    val hasPicture: Boolean get() = image != null || character != null || !emoji.isNullOrEmpty()
 
     /** Letters and digits can be traced with a finger. Pictures cannot. */
     val isTraceable: Boolean get() = !symbol.isNullOrEmpty()
