@@ -1,7 +1,7 @@
 # M4 phase A3 plan: lesson integration and the pilot recordings
 
-Revision 1. **Status: PLAN ONLY, AWAITING THE OWNER'S REVIEW AND EXPLICIT APPROVAL. A3 is NOT authorised.**
-**Documentation only: no application code, scripts, tests, audio files, manifest edit, dependency or curriculum change was made for this plan.**
+Revision 2. **Status: DESIGN DIRECTION APPROVED by the owner (Q1 to Q6, Q8, Q10; Q7 in principle, subject to the count reconciliation in section 3.1, now done); Q9 OPEN. A3 IMPLEMENTATION, THE MANIFEST EDIT AND ANY RECORDING ARE NOT AUTHORISED.** Revision 2 adds the count reconciliation (3.1), the strict progress invariant INV-1 (2.10), the pilot evaluation of the word-plus-reaction sequence (6.4) and the final approval checklist (11).
+**Documentation only: no application code, scripts, tests, audio files, manifest edit, dependency or curriculum change was made for this plan; the manifest still has 136 planned assets.**
 The companion document `audio-pilot-script-sheet.md` (wording only, nothing approved) is submitted separately.
 Parent plan: `MILESTONE_4_PLAN.md` (sections 4, 5, 6, 7, 10, 11.5, 12, 13, 15). Built on: A0, A1 (asset tooling) and A2 (manager, child settings), all accepted or passed by the owner (A2 with deferred checks, `MILESTONE_4_A2_REPORT.md` section 7).
 
@@ -65,6 +65,7 @@ The generic question header "बरोबर उत्तर निवडा" (`
 - **Variant choice is deterministic** (no randomness, so it is testable): for each kind the next variant is the one after the last used in this session, cycling in a fixed order, and never the same as the previous one. Only approved variants take part; with one approved variant that one repeats.
 - Gajju never teaches a word and never gives an instruction the child needs: his lines contain no item words (a script rule and a test over the manifest transcripts).
 - A reaction never blocks: the **Next** button, the saved progress and the step change do not wait for it, and moving on stops it (2.6).
+- **The tapped-word-then-reaction sequence is a hypothesis to be tested, not a settled design:** it must be evaluated for repetition, listening fatigue and timing during the pilot (section 6.4), with named fallbacks. The policy is data (`REACTION_POLICY` in `lessonClips.ts`), so changing it is a one-line, tested edit.
 
 ### 2.5 Automatic narration (D3: off by default; a parent setting per child)
 
@@ -91,6 +92,19 @@ The lesson belongs to the child who **started** it (existing rule for progress);
 
 Approved clips enter the app only through the A1 flow (`audio:promote`, `audio:build`, the registry). The catalogue is loaded for the lesson's language the first time a lesson opens, not at start-up (R7). With clips present, A1 rule 18 starts to require every registered clip to be in the exported bundle and nothing else; the CI bundle checks already enforce it. The Sound entry in the parent area appears by itself when the first clip is approved (A2 Q2).
 
+### 2.10 Strict invariant INV-1: audio never affects learning state
+
+**Statement.** For any lesson, any sequence of the child's actions and any audio condition (sound on, off, failing, missing, interrupted, hanging, throwing), these are **identical**: (a) the **correctness** of every answer (which option is right; the first-try result of each question; the wrong taps and eliminated options); (b) **completion** (whether and when the lesson completes); (c) **stars** and **best stars**; (d) the **resume position** that is saved (step key and question index); (e) the **attempt count**; (f) the order of steps, questions and options and the enabled state of every control; (g) the **content and timing of every save** (at step boundaries, as today). **A difference in any of these is a defect that blocks acceptance; it is not a trade-off and cannot be waived for a feature.**
+
+**By construction (so the test is a proof of a design, not a hope):**
+1. `useLessonAudio` is a **one-way observer**: it reads what the screen shows and what the child did **after** the lesson code has handled it. It exposes only speaker-button props (visible, playing, press) and has **no setter, callback or return value that reaches the lesson engine, the runner, the repositories or the store**.
+2. A3 changes **no file** in `src/domain`, `src/data` (runner, repositories, migrations, store actions), `src/content` or `content-src`. The lint layer rules already forbid those layers from importing audio, and a test scans them for any audio or sound import.
+3. In the answer handler the existing logic runs, and is saved, **first**; the audio request is made **afterwards**, inside a `try/catch`, **never awaited**, and anything it throws or returns is discarded.
+4. **No audio state gates any control.** Whether a clip is playing, loading, failed or missing never changes whether Next, Start, Play again, Back or an answer is enabled, and never delays or reorders a step change or a save.
+5. Adding or removing a speaker button changes nothing that a lesson control depends on (the button is outside the controls' focus and enablement logic).
+
+**Proved by:** the parity test (6.1) extended with **fault injection** (audio code that throws synchronously, throws asynchronously, never resolves, returns garbage, or is unmounted mid-sequence; a manager whose `isPlayable` or `subscribe` throws) and a **mutation check per item (a) to (g)**: deliberately making audio alter a correctness result, a completion, a star count, a best-star value, a resume position, an attempt count or a save must make the test fail.
+
 ## 3. The pilot set (28 clips, no letters)
 
 Detailed wording, notes and delivery guidance are in `audio-pilot-script-sheet.md` (wording only; nothing approved). Counts:
@@ -105,9 +119,24 @@ Detailed wording, notes and delivery guidance are in `audio-pilot-script-sheet.m
 | **Total** | | **28** | |
 | On hold, not in the pilot | narrator | 1 | `prompt.pick-answer` (the on-screen question header; not used by the mapping) |
 
+### 3.1 Count reconciliation: 28 pilot clips versus 12 existing plus 17 proposed
+
+The two numbers count different things. Checked against `audio-src/mr-IN/manifest.json` (136 assets: 111 words, 25 titles, nothing else):
+
+| | Count | Detail |
+|---|---|---|
+| Pilot assets that **already exist** as `planned` | **12** | 10 item words (`numbers.1` to `.5`, `colors.red`, `.blue`, `.green`, `.yellow`, `.orange`) and 2 titles (`numbers-01`, `colors-01`); all verified present, `planned`, `requiredIn: ["release"]` only |
+| Pilot assets that are **new** | **16** | 6 narrator prompts (`welcome`, `explore`, `pick-name`, `pick-picture-suffix`, `review`, `try-again`) and 10 Gajju lines |
+| **Pilot total** | **28** | 12 + 16 |
+| New planned assets that are **not** in the pilot | **1** | `prompt.pick-answer`, held (decision Q1) |
+| **New planned assets in total** (the "17") | **17** | 16 pilot + 1 held |
+| Manifest size after the metadata edit (not made yet) | **153** | 136 + 17 |
+
+So "12 existing plus 17 proposed" is **29 assets that the pilot touches**, of which **28 are recorded in the pilot and 1 (`pick-answer`) is only registered as planned** so the complete prompt list is in one place. The earlier wording "17 new planned assets" in this plan and "28 clips" were both correct but unreconciled; they are now stated together. The manifest edit (A3.2, **not made, not yet authorised**) would: add the 17 `planned` assets (all `pending`, no file, no hash, no approval, no transcript invented), and change `requiredIn` to `["pilot", "release"]` on the 28 pilot assets only (`pick-answer` stays `["release"]`). `audio:check --profile pilot` would then require exactly those 28.
+
 Why 28 and not the 12 prompts and 6 Gajju lines of the parent plan: the parent plan's counts were estimates ("about 30"). Derived from the approved step mapping, the narrator needs 6 fixed prompts (a seventh would be invented wording), and Gajju's 10 lines are the full list the pilot review sheet already names, which also lets the pilot test every Gajju situation (all three star outcomes, four cheers to test variety, three gentle retries). Total about 28, as intended.
 
-**Manifest change (metadata only, A3 step 2):** 17 new `planned` assets (6 prompts and 10 Gajju lines for the pilot, plus `pick-answer`, held, with `requiredIn: ["release"]`); the 28 pilot assets get `requiredIn: ["pilot", "release"]`. `audio:check --profile pilot` then fails until all 28 are approved and valid, which is the pilot gate. Nothing is approved, no file is added, no transcript is invented (title transcripts stay `null` until the educator writes the spoken forms).
+**Manifest change (metadata only, A3 step 2; see 3.1):** 17 new `planned` assets (16 for the pilot, plus `pick-answer`, held, with `requiredIn: ["release"]`); the 28 pilot assets get `requiredIn: ["pilot", "release"]`. `audio:check --profile pilot` then fails until all 28 are approved and valid, which is the pilot gate. Nothing is approved, no file is added, no transcript is invented (title transcripts stay `null` until the educator writes the spoken forms).
 
 **Expected size:** about 40 to 60 seconds of speech in total; at about 8 KB per second (64 kbps) roughly 0.3 to 0.5 MB, far under the 4 MB cap; each clip far under 150 KB. Real figures come from the pilot (D10: caps, not promises).
 
@@ -147,7 +176,7 @@ A lesson-parity test plays complete scenarios through the real lesson screens, d
 
 - **Scenarios:** (S1) a perfect run to three stars; (S2) a run with wrong taps that triggers the review step and gives fewer stars; (S3) leaving mid-lesson and resuming at the saved step; (S4) replaying a completed lesson (a new attempt); (S5) a save failure and retry in the middle of the lesson.
 - **Audio modes:** OFF (master switch off); ON (all 28 pilot clips approved, fake engine that starts and finishes normally); FAILING (every play throws, or reports an error, or never starts); MISSING (empty registry); INTERRUPTED (the system pauses clips mid-play); STORM (every tap is rapid and every button is mashed).
-- **Compared, per scenario, across modes:** the sequence of steps and questions shown; the order of options; the enabled or disabled state of every Next, Start and answer button at each point; the stars shown; the number and content of saves; the normalised `lesson_progress` rows (status, current step, best stars, attempts, content hash, completion), ignoring only timestamps; and the resume point. **They must be equal in every mode.** A mutation check (make audio delay a save or disable a button) must fail the test.
+- **Compared, per scenario, across modes:** the sequence of steps and questions shown; the order of options; the enabled or disabled state of every Next, Start and answer button at each point; the stars shown; the number and content of saves; the normalised `lesson_progress` rows (status, current step, best stars, attempts, content hash, completion), ignoring only timestamps; and the resume point. **They must be equal in every mode.** The comparison also covers INV-1 (2.10) item by item: the correctness record of every question (first-try result, wrong taps, eliminated options), completion, stars and best stars, the resume step and question index, and the attempt count, with **fault injection** (audio that throws synchronously or asynchronously, never resolves, or is unmounted mid-sequence) in addition to the six modes. A **mutation check per item** (make audio change a correctness result, a completion, a star value, a best-star value, a resume position, an attempt count, a save, or disable or delay a button) must fail the test.
 
 Further automated tests: **zero play calls** when any lesson screen opens, when Home opens, when the child switches, and on a re-render, with automatic narration off; with it on, exactly one lead-in per step opening and none for reactions; **mapping table** over all step types, both directions, the review step and completion, including that no picture-to-name question says the name; speaker buttons only for approved and playable clips (and none for English); sequences offered only when every part is playable; answer taps say the tapped option's word then the right reaction in each gate combination (master, narration, characters); deterministic variant rotation with no immediate repeat and only approved variants; every stop reason in 2.6; settings follow the child who started the lesson; a missing or failing clip leaves the lesson, saves and button states unchanged; accessibility (labels in both languages, 56 dp, 200% text, screen reader suppresses automatic reading); Gajju transcripts contain no item word (a manifest check); the start-up path still loads no audio; lint and layer rules; the normal bundles contain no developer tone or fixture; the pilot profile fails until all 28 are approved and passes when they are (fixtures only, never real clips).
 
@@ -158,6 +187,18 @@ Tap-to-sound latency for real clips on the owner's phone (request to "playing", 
 ### 6.3 On a real phone with real voices (owner)
 
 Play a whole `numbers-01` and `colors-01` with sound on: every step's speaker button and the right clip; answer taps and Gajju reactions for right and wrong answers, all star outcomes; automatic narration on and off; a screen reader on (TalkBack: no automatic reading, buttons labelled); settings per child; interruptions (call, alarm, other app) during real clips with **no resume**; background and lock; rapid taps; the audio **sounds natural in the sequence** (word then "कुठे आहे?"), is clear on the phone speaker and earbuds, and music in another app returns promptly. A native speaker listens on the phone. Headphones and Bluetooth only with hardware; iOS stays an open gap with no claim.
+
+### 6.4 Pilot evaluation of the word-plus-reaction sequence (repetition, listening fatigue, timing)
+
+**Why.** An answer tap plays the tapped word and then a reaction (about 3 seconds in total), and a lesson has roughly 8 to 12 answer taps. It may feel repetitive, tiring or slow, or four cheers and three retries may not be enough variety. This is judged on real voices before the full set is commissioned.
+
+**Measured (from the developer panel log with the real clips; evidence level stated):** per sequence, request to first sound, the word's duration, the gap, the reaction's duration and the total; per lesson, the number of answer taps, the number of spoken reactions, the total seconds of speech, the longest unbroken speech, how often each reaction line was heard and **whether any line was heard twice in a row (must be never)**, how often the child's next tap cut a sequence short, and the proportion of sequences that ran to the end.
+
+**Judged (recorded in the A3 report by role; each says what they heard):** **repetition** (does a reaction feel stale by the fifth question, across `numbers-01` and `colors-01` played back to back, and on a replay); **listening fatigue** (is speech so constant that a parent would switch it off; does it talk over the child's thinking); **timing** (does the reaction come too soon or too late; does it overlap the child's next action; is the 250 ms gap right). **A/B/C runs** using only the existing parent switches, no code: (A) narration and characters on (word then reaction); (B) characters on, narration off (reaction only); (C) narration on, characters off (word, then the narrator's try-again on a wrong tap). The owner, the educator and the native speaker say which feels best. If the owner chooses to watch a child use it, **no data is collected, saved or shared by the app**.
+
+**Proposed thresholds (the owner confirms or changes them):** the median sequence total at most 3.5 seconds and none above 5 seconds; no reaction line ever heard twice in a row; the speech in one lesson reported (no threshold) so the owner can judge it.
+
+**Decision and fallbacks (small, tested policy edits, not a redesign):** F1 shorten (re-record shorter lines in A4); F2 reaction only on a first-try right answer, or on every second right answer; F3 word on tap and a reaction only for right answers; F4 more variants (A4); F5 whole recorded question sentences instead of word plus suffix (with Q6's comparison). The owner decides after the evaluation and the choice and its reasons go in the A3 report. Nothing in the evaluation may change INV-1.
 
 ## 7. Budgets
 
@@ -184,27 +225,55 @@ JavaScript added to the production bundle at most 60 KB (A2 added about 18 KB); 
 1. **Zero play calls** when any screen opens (and on profile switch) unless the parent turned automatic narration on for that child; with it on, exactly one lead-in per step opening.
 2. Speaker buttons appear only for approved, playable clips, are at least 56 dp, labelled in both languages, and never appear in English or while the master switch is off.
 3. The mapping in 2.2 is implemented exactly; no question reveals its answer by sound; answers and taps play the right word; reactions follow the child's own tap and the settings; variants rotate deterministically.
-4. **Progress, stars, resume and replay are identical with audio on, off, failing, missing, interrupted and stormed** (the parity test, with its mutation check).
+4. **INV-1 holds strictly (2.10): correctness, completion, stars, best stars, resume position and attempt counts, with the order and enabled state of every control and every save, are identical with audio on, off, failing, missing, interrupted, stormed and fault-injected** (the parity test and its mutation checks).
 5. A missing or corrupt clip never blocks completion; failures are silent for the child.
 6. Stop and no-resume rules in 2.6 hold in tests and on the phone (interruption during real clips).
 7. The 28 pilot clips each have recorded technical, native-speaker, educator and owner approvals, a rights record and a measured duration; `audio:check --profile pilot` passes; no letter clip exists; masters are outside the repository.
-8. Measurements against the budgets are recorded with evidence levels and the caps confirmed or changed; the bitrate decided by the listening test.
-9. All automated checks green (typecheck, lint, format, all suites, content and audio checks, Android and iOS exports with bundle guards); the start-up path still has no audio; no change to curriculum, flow, progress rules or the content database.
-10. The A3 report lists implemented, tested, device-tested, not-verified and open gaps. **A3 does not start A4.**
+8. The word-plus-reaction evaluation (6.4) is done and recorded with measured and judged results, the thresholds confirmed or changed, and the owner's decision on the reaction policy.
+9. Measurements against the budgets are recorded with evidence levels and the caps confirmed or changed; the bitrate decided by the listening test.
+10. All automated checks green (typecheck, lint, format, all suites, content and audio checks, Android and iOS exports with bundle guards); the start-up path still has no audio; no change to curriculum, flow, progress rules or the content database.
+11. The A3 report lists implemented, tested, device-tested, not-verified and open gaps. **A3 does not start A4.**
 
-## 10. Decisions for the owner
+## 10. Owner decisions (status)
 
-| # | Question | Recommendation |
+| # | Decision | Status |
 |---|---|---|
-| Q1 | Pilot of **28 clips** (6 prompts, 10 words, 2 titles, 10 Gajju lines), `pick-answer` held back | **Yes** |
-| Q2 | An answer tap says the tapped option's word, then the reaction (as the parent plan approved), judged for talkativeness in the pilot | **Yes**, with the pilot as the test |
-| Q3 | With character voices off, a wrong tap falls back to the narrator's `try-again` line; a right answer then plays only the word | **Yes** |
-| Q4 | Per-clip approval on standalone files **before** in-app listening; a failing clip is replaced by a new revision | **Yes** (the A1 immutability rule leaves no other safe route) |
-| Q5 | No preloading in A3 unless the measured cold latency exceeds 400 ms | **Yes** |
-| Q6 | Record two comparison sentences ("लाल कुठे आहे?", "तीन कुठे आहे?"), **not for the app**, to judge the word-plus-suffix prosody | **Yes** |
-| Q7 | The manifest edit in A3.2 (metadata only) and the `pilot` profile marks | **Yes** |
-| Q8 | The Marathi Sound-screen wording must be reviewed before any build with approved clips goes beyond the owner | **Yes** |
-| Q9 | Who are the educator and the native-speaker reviewer (roles only in the repository), and when can casting and contracts start | **Owner to state** |
-| Q10 | A3.8 (code) may start before recordings exist, because it is invisible without approved clips | **Yes**, after authorisation |
+| Q1 | Pilot of **28 clips** (6 prompts, 10 words, 2 titles, 10 Gajju lines), `pick-answer` held | **Approved** |
+| Q2 | An answer tap says the tapped option's word, then the reaction, judged for talkativeness in the pilot | **Approved**; the evaluation is now specified (6.4) |
+| Q3 | With character voices off, a wrong tap falls back to the narrator's `try-again` line; a right answer then plays only the word | **Approved** |
+| Q4 | Per-clip approval on standalone files **before** in-app listening; a failing clip is replaced by a new revision | **Approved** |
+| Q5 | No preloading in A3 unless the measured cold latency exceeds 400 ms | **Approved** |
+| Q6 | Two comparison sentences, **not for the app**, to judge the word-plus-suffix prosody | **Approved** |
+| Q7 | The metadata-only manifest edit (A3.2) and the `pilot` profile marks | **Approved in principle**, subject to the count reconciliation (3.1, done); **final confirmation and the separate authorisation to make the edit are still needed** |
+| Q8 | The Marathi Sound-screen wording must be reviewed before any build with approved clips goes beyond the owner | **Approved** |
+| Q9 | Who are the educator and the native-speaker reviewer (roles only in the repository), and when casting and contracts can start | **OPEN: the owner has not yet answered** |
+| Q10 | The lesson code (A3.8) may start before recordings exist, because it is invisible without approved clips | **Approved** (still needs the authorisation to implement) |
+| Owner additions | (1) reconcile the asset count; (2) evaluate the sequence for repetition, fatigue and timing; (3) progress parity as a strict invariant | Done in this revision: 3.1, 6.4, 2.10 |
 
-**Stopping here. A3 is not authorised. Waiting for the owner's review and explicit approval of this plan.**
+## 11. Final A3 approval checklist
+
+**Decided (owner):**
+- [x] A3 design direction; Q1 to Q6, Q8, Q10; Q7 in principle; owner additions (1) to (3).
+
+**Still needed before A3 can be authorised (owner):**
+- [ ] **Q7 final confirmation** after reading the reconciliation in 3.1 (12 existing + 16 new = 28 pilot; 17 new planned assets including the held `pick-answer`; manifest 136 to 153).
+- [ ] **Q9**: name the educator and the native-speaker reviewer **by role** (and who the owner's recording contact is), and say when casting and contracts can start.
+- [ ] Confirm the **proposed thresholds** in 6.4 (median sequence at most 3.5 s, none above 5 s, no repeated line back to back), or change them.
+- [ ] Confirm the **INV-1 statement** (2.10) as the acceptance rule, including that it cannot be waived for a feature.
+- [ ] Explicit **authorisation of A3 implementation** (the code: `lessonClips`, `useLessonAudio`, speaker buttons, reactions, automatic narration, tests). The approval of the design does not authorise it.
+
+**Separate authorisations, each its own explicit message:**
+- [ ] **A3.2 manifest edit** (metadata only, 17 planned assets, `requiredIn` on 28).
+- [ ] **Recording**: only after (a) the educator, native speaker and owner have approved the wording of the script sheet, (b) the artists' contracts and rights checklist are complete, (c) the owner says so.
+
+**Owner and reviewer work that A3 depends on (not engineering):**
+- [ ] Educator completes the wording review of `audio-pilot-script-sheet.md` (the 28 rows, the title spoken forms, the register question, the optional comparison sentences) and the owner approves.
+- [ ] Artists cast; contracts, consent, no-training clause and credit text agreed; contract references available for the manifest (references only; no personal data in the repository).
+- [ ] Studio delivery process agreed (masters and backup outside the repository; `audio-handover.md`).
+- [ ] The Marathi wording of the Sound screen reviewed before any build with approved clips goes beyond the owner (Q8).
+
+**Carried over and not hidden:** the A2 checks the owner deferred (per-child independence on the phone, start-up timing with the audio build, T16b, headphones and Bluetooth, screen lock, a second device) are repeated in A3.9 where they apply; iOS stays an open gap with no claim.
+
+**Not authorised by anything in this revision:** A3 implementation, the manifest edit, any recording, letter clips, curriculum changes, M5 work.
+
+**Stopping here. Waiting for the owner's confirmation of the open items and explicit authorisation.**

@@ -21,7 +21,7 @@ It supports `MILESTONE_4_A3_PLAN.md` (section 3). It extends the sheet an educat
 | Reactions | Gajju | 10 | 4 |
 | **Total** | | **28** | |
 
-On hold, not recorded in the pilot: `mr-IN.narrator.prompt.pick-answer` (the on-screen question header). Optional comparison sentences that are **not for the app**: section 5.
+**Count:** 12 of these ids already exist as `planned` entries in the manifest (10 item words, 2 titles) and 16 are new (6 prompts, 10 Gajju lines): 12 + 16 = 28. A 17th new planned asset, `mr-IN.narrator.prompt.pick-answer`, is registered but **on hold and not recorded in the pilot** (the on-screen question header). Details: `MILESTONE_4_A3_PLAN.md` section 3.1. Optional comparison sentences that are **not for the app**: section 5.
 
 ## 2. Voices and the rules that apply to every row
 
