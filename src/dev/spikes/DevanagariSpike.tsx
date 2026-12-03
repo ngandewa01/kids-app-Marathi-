@@ -6,7 +6,7 @@ import { Section } from './Section';
 import { colors, space } from '../../ui/theme';
 
 const SAMPLES: { label: string; text: string }[] = [
-  { label: 'स्वर', text: 'अ आ इ ई उ ऊ ऋ ए ऐ ओ औ अं अः अॅ ऑ' },
+  { label: 'स्वर', text: 'अ आ इ ई उ ऊ ऋ ए ऐ ओ औ अं अः ॲ ऑ' },
   { label: 'बाराखडी', text: 'क का कि की कु कू के कै को कौ कं कः' },
   { label: 'जोडाक्षरे', text: 'क्ष ज्ञ श्र त्र द्य द्व ह्म ङ्ग त्त क्क श्च ट्ट ऱ्ह ळ' },
   { label: 'शब्द', text: 'मराठी किड्स लर्निंग · ज्ञानेश्वर · क्षत्रिय · पक्षी · प्रश्न · विद्यार्थी · ब्रह्मा · ऑक्टोबर' },
