@@ -34,6 +34,13 @@ Parent area, lesson status card (added in C4): `settings.lessonsTitle` धडे
 `lessonsDetail` तपशील: {code}, and the six explanations in `settings.lessonsError.*` (not enough space, damaged file,
 file could not be opened, newer app needed, file not valid, unknown). These are written for a parent and need a native-speaker check.
 
+Parent area, Sound screen (added in M4 A2, **new wording, not reviewed**; the screen is hidden until an approved clip exists): `parent.sound` आवाज;
+`sound.title` आवाज; `chooseChild` कोणत्या मुलासाठी?; `noChildren` आधी मुलाचं प्रोफाइल जोडा.; `enabled` आवाज / `enabledHelp` बंद केल्यास अॅपमध्ये कोणताही आवाज येणार नाही.;
+`narration` निवेदन / `narrationHelp` शब्द आणि सूचना वाचून दाखवतं.; `characters` पात्रांचे आवाज / `charactersHelp` गज्जू शाबासकी आणि प्रोत्साहन देतो.;
+`effects` ध्वनी / `effectsHelp` लहान आवाज. (the row is hidden in M4); `autoNarrate` प्रत्येक पायरी वाचून दाखवा / `autoNarrateHelp` पायरी उघडताच आपोआप वाचतं. स्क्रीन रीडर चालू असताना वाचत नाही.;
+`autoNarrateNeeds` यासाठी आवाज आणि निवेदन चालू असावं.; `volumeNote` आवाज कमी-जास्त करण्यासाठी फोनची आवाजाची बटणं वापरा.; `saveFailed` सेटिंग जतन झालं नाही. पुन्हा प्रयत्न करा.;
+`on`/`off` चालू / बंद; `hearAgain` पुन्हा ऐका. Questions: is "निवेदन" the right word for narration; is "ध्वनी" right for sound effects; is the screen-reader term "स्क्रीन रीडर" understood by parents?
+
 Also check the register: the lesson text addresses the child as "तू" (informal). Is that the right choice?
 
 ## Educational content (`content-src/mr-IN/`, `pack.json` review flags)
