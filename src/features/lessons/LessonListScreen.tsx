@@ -1,7 +1,9 @@
+import { useEffect } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useContent } from '../../data/content/useContent';
 import { useData } from '../../data/store';
+import { endTimingAfterPaint, startTiming } from '../../dev/timing';
 import { useStrings } from '../../i18n';
 import { Button } from '../../ui/components/Button';
 import { Card } from '../../ui/components/Card';
@@ -28,6 +30,11 @@ export function LessonListScreen() {
   const profiles = useData((s) => s.profiles);
   const activeChildId = useData((s) => s.activeChildId);
   const progress = useData((s) => s.progress);
+
+  const listShown = status === 'ready' && curriculum !== null;
+  useEffect(() => {
+    if (listShown) endTimingAfterPaint('learnToList'); // developer timing only
+  }, [listShown]);
 
   const back = () => (router.canGoBack() ? router.back() : router.replace('/'));
   const backButton = <Button label={t('common.back')} variant="quiet" onPress={back} />;
@@ -110,7 +117,10 @@ export function LessonListScreen() {
                 testID={`lesson-${lesson.id}`}
                 accessibilityRole="button"
                 accessibilityLabel={lesson.title}
-                onPress={() => router.push(`/lessons/${lesson.id}`)}
+                onPress={() => {
+                  startTiming('lessonOpen');
+                  router.push(`/lessons/${lesson.id}`);
+                }}
                 style={styles.lesson}
               >
                 <View style={styles.preview}>

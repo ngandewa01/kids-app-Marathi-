@@ -1,8 +1,9 @@
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useContent } from '../../data/content/useContent';
 import { useData } from '../../data/store';
+import { endTimingAfterPaint } from '../../dev/timing';
 import { useStrings } from '../../i18n';
 import { Button } from '../../ui/components/Button';
 import { Screen } from '../../ui/components/Screen';
@@ -34,6 +35,11 @@ export function LessonPlayerScreen({ lessonId, actions }: Props) {
   const continueLesson = useData((s) => s.continueLesson);
   const contentStatus = useContent((s) => s.status);
   const p = useLessonPlayer(lessonId, actions ?? { startLesson, continueLesson });
+
+  const stepShown = (p.phase === 'playing' && Boolean(p.run)) || p.phase === 'summary';
+  useEffect(() => {
+    if (stepShown) endTimingAfterPaint('lessonOpen'); // developer timing only
+  }, [stepShown]);
 
   const back = () => (router.canGoBack() ? router.back() : router.replace('/'));
   const backButton = <Button label={t('common.back')} variant="quiet" onPress={back} />;

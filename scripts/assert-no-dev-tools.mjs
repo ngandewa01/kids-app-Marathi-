@@ -24,6 +24,7 @@ for (const file of files.filter((f) => /\.(hbc|js)$/.test(f))) {
     'PROGRESS_C2_DEVICE_CHECK',
     'c2-check.db',
     'content.spike.db',
+    'LESSON_TIMING_PANEL',
   ]) {
     if (text.includes(marker)) problems.push(`${file} contains developer-only text "${marker}"`);
   }

@@ -9,6 +9,7 @@ import { DevanagariSpike } from './DevanagariSpike';
 import { LottieSpike } from './LottieSpike';
 import { PerfSpike } from './PerfSpike';
 import { RiveSpike } from './RiveSpike';
+import { TimingCheck } from './TimingCheck';
 import { colors, space } from '../../ui/theme';
 
 /** Milestone 0: compatibility checks for libraries and fonts, run on a real phone. Developer only. */
@@ -18,6 +19,7 @@ export function SpikesScreen() {
       <ScrollView contentContainerStyle={styles.content}>
         <Text style={styles.heading}>Milestone 0 · compatibility checks</Text>
         <DeviceInfo />
+        <TimingCheck />
         <ProgressC2Check />
         <ContentC1Check />
         <ContentDbSpike />

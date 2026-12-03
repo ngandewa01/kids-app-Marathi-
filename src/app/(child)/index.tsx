@@ -1,7 +1,10 @@
 import { StyleSheet, View } from 'react-native';
+import { useEffect } from 'react';
 import { useRouter } from 'expo-router';
 import { useData } from '../../data/store';
 import { SPIKES_ENABLED } from '../../dev/spikes/enabled';
+import { markShellShown } from '../../dev/spikes/startup';
+import { startTiming } from '../../dev/timing';
 import { avatarColor } from '../../domain/profile';
 import { useStrings } from '../../i18n';
 import { Avatar } from '../../ui/components/Avatar';
@@ -22,6 +25,10 @@ export default function ChildShell() {
   const profiles = useData((state) => state.profiles);
   const activeChildId = useData((state) => state.activeChildId);
   const active = profiles.find((profile) => profile.id === activeChildId);
+
+  useEffect(() => {
+    markShellShown(); // developer timing only; does nothing in a normal build
+  }, []);
 
   return (
     <Screen scroll>
@@ -55,7 +62,13 @@ export default function ChildShell() {
         />
       )}
 
-      <Button label={t('shell.learn')} onPress={() => router.push('/lessons')} />
+      <Button
+        label={t('shell.learn')}
+        onPress={() => {
+          startTiming('learnToList');
+          router.push('/lessons');
+        }}
+      />
 
       <Button label={t('shell.openParent')} variant="secondary" onPress={() => router.push('/parent')} />
       {SPIKES_ENABLED ? (
