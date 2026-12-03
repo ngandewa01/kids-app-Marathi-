@@ -78,7 +78,7 @@ without approval.** Progress rules and tables: `docs/data.md`. Migration 2 now r
 
 **C3 (lesson screens and player)** is implemented and waiting for the owner's device check: see
 `docs/MILESTONE_3_C3_REPORT.md` (it proposes C4). **C4 (technical hardening and M3 close-out) is implemented**: see `docs/MILESTONE_3_C4_REPORT.md` and
-`docs/MILESTONE_3_CLOSEOUT.md`; it awaits the owner's device steps and acceptance. It added the artwork registry
+`docs/MILESTONE_3_CLOSEOUT.md`; the owner's first speed run is within budget; the other device steps (largest text, TalkBack, stars and colours, resume) and acceptance are still pending, so **C4 is not closed**. It added the artwork registry
 (`src/ui/artwork/registry.ts`, empty), an accessibility pass, a parent-visible reason when lessons cannot open, a
 developer-only speed panel, and removed the legacy content code. **Do not start M4 without the owner's approval.** Content is now wired into
 app start-up (lazily, after the first screen); do not import the content code (`useContent`, schemas, the content

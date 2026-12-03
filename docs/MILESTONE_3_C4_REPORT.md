@@ -121,6 +121,20 @@ No defect was found in these paths; the changes are the parent-visible reason an
 - Whether the C3 two-word button-label fix holds on the phone (still awaiting your confirmation).
 - Everything about Marathi wording, romanised ids, lesson titles, colour hex values and the new parent-status strings: **unreviewed** (`docs/review-needed.md`).
 
+## 4b. Device results so far (owner, OnePlus CPH2573, Android 16, 360x792 dp)
+
+One run of the Speed panel, from a screenshot (one cold start, one Learn tap, one lesson tap; the plan asked for three of each):
+
+| Measure | Result | Budget |
+|---|---|---|
+| App code loaded to first screen (the earlier developer figure) | 40 ms | n/a |
+| Code loaded to the child's home screen | **74 ms** | under 1000 ms: within |
+| Learn tap to the lessons (includes the first-time loading of the content code) | **65 ms** | under 500 ms: within |
+| Lesson tap to its first step | **43 ms** | under 500 ms: within |
+
+All three are far inside their budgets on this phone, so **no speed fix was needed or made**. Still open: two more cold starts, the
+low-end phone question (none available), and every other device check below. The orange Refresh button in the screenshot shows the darker orange.
+
 ## 5. Your device steps
 
 1. Install the new developer APK. Open the app, then **Developer tools**, then the new **Speed** panel.

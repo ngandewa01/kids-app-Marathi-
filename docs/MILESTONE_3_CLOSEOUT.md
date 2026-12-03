@@ -26,7 +26,7 @@ Content today (Marathi): 9 topics, 111 items, 25 lessons, 43 requested illustrat
 | Progress saving | yes | repository, runner, store, screens | yes (Android) | |
 | Lesson screens | yes | 27 screen tests | yes, several builds | the two-word button fix, awaiting your confirmation |
 | Accessibility | labels, roles, contrast (enforced), 200% text growth | yes | no | TalkBack, largest text, the star outline glyphs |
-| Speed | instrument built | yes | **no** | all three budgets |
+| Speed | instrument built | yes | one run on one phone: home 74 ms, Learn 65 ms, lesson 43 ms (all within budget) | two more runs; low-end phone |
 | Edge cases | yes | yes | airplane mode and force-close earlier | low storage on a real phone |
 | iOS | JavaScript bundle only | | no | **everything native** |
 | Low-end Android | | | no | **never tested; no such phone available** |
@@ -57,7 +57,7 @@ All of it is in `docs/review-needed.md`. In short:
 
 ## 5. Open gaps and risks
 
-- **No speed numbers yet** and **no low-end phone**: the budgets (home screen under 1 s; lessons under 500 ms; lesson open under 500 ms) are untested on a device.
+- **Speed:** one run on the owner's phone is far inside all three budgets (home 74 ms, Learn 65 ms, lesson 43 ms). Still **no low-end phone** to test on.
 - **iOS** has never been built or run natively.
 - **Contrast and text size:** buttons, stars and the explored outline were fixed in C4 and the text-size cap raised to 200%; both are tested automatically but **not yet seen on a phone** (stars drawn as two layered glyphs; text growth).
 - **The C3 two-word button label** fix is unproven on a phone.
