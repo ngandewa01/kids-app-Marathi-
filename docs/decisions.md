@@ -78,3 +78,16 @@ no low-end phone test, iOS not run natively, Rive limited to a rendering check. 
 Accepted by the product owner on 2026-12-03 after testing on a phone ("everything is good"). Known
 gaps remain as listed in the Milestone 2 report: no low-end phone, iOS not run natively, interface
 wording not yet reviewed by a native speaker, no compliance review.
+
+## Milestone 3 decisions (approved by the product owner)
+
+| # | Decision | Notes |
+|---|---|---|
+| A15 | Eight-step, template-driven lesson flow: welcome, introduction, look and listen, explore, guided practice, independent practice, review, completion | Short lessons skip unnecessary steps; flow lives in content, not in screens |
+| A16 | No emoji as learning-item visuals; `ItemVisual` uses a designed placeholder tile | Lessons that genuinely need illustrations are marked unavailable until art is approved. Read-and-pick is **not** a substitute for picture recognition. Letter and number lessons use symbol tiles |
+| A17 | Separate read-only content database, one per language pack (`content.mr-IN.db`) | Holds curriculum, lessons, flows, activities, asset and audio references. `user.db` keeps profiles, settings and progress; the two are never mixed. Downloads and updates stay in M12 |
+| A18 | Generated content database is committed, with a CI drift check; `tsx` dev dependency approved | |
+| A19 | Lesson grouping (about 5 items) is placeholder data, configurable | Not a finalized curriculum |
+| A20 | M3 is visually complete and silent: no "audio pending" or development-status text shown to children | Narration and pronunciation arrive in M4 |
+| A21 | Only activities playable without audio are built in M3; the registry stays extensible | No unused activity types |
+| A22 | C0 verification spike first; each later checkpoint needs approval | C0 results: `docs/MILESTONE_3_C0_REPORT.md` |

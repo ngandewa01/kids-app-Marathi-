@@ -14,7 +14,14 @@ const problems = [];
 
 for (const file of files.filter((f) => /\.(hbc|js)$/.test(f))) {
   const text = readFileSync(file).toString('latin1');
-  for (const marker of ['spike_missing_file', 'Package: rive-react-native', 'SOBO-Idle', 'spike-narrator']) {
+  for (const marker of [
+    'spike_missing_file',
+    'Package: rive-react-native',
+    'SOBO-Idle',
+    'spike-narrator',
+    'CONTENT_DB_SPIKE',
+    'content.spike.db',
+  ]) {
     if (text.includes(marker)) problems.push(`${file} contains developer-only text "${marker}"`);
   }
 }

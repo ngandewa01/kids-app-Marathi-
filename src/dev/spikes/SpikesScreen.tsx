@@ -1,6 +1,7 @@
 import { ScrollView, StyleSheet, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { AudioSpike } from './AudioSpike';
+import { ContentDbSpike } from './ContentDbSpike';
 import { DeviceInfo } from './DeviceInfo';
 import { DevanagariSpike } from './DevanagariSpike';
 import { LottieSpike } from './LottieSpike';
@@ -15,6 +16,7 @@ export function SpikesScreen() {
       <ScrollView contentContainerStyle={styles.content}>
         <Text style={styles.heading}>Milestone 0 · compatibility checks</Text>
         <DeviceInfo />
+        <ContentDbSpike />
         <AudioSpike />
         <LottieSpike />
         <RiveSpike />
