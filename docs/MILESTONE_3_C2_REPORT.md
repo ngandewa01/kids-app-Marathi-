@@ -61,7 +61,7 @@ tracing, and nothing changed in `src/data/content/`.** Content is still not conn
 - **"3 · Check the real user.db upgrade": passed.** Migrations applied `1, 2`, tables `lesson_progress` and
   `lesson_step_results` exist, real `user.db` unchanged by the check. The real database reports **2 children**;
   earlier checks (C1) showed 1. This check never writes to the real database (the writes above went to the
-  scratch file), so the most likely explanation is a profile added since, but that is not confirmed.
+  scratch file), the owner confirmed they added a profile since the earlier checks, so this is expected.
 - Not shown in the screenshots: the output of button 1 (its effect is visible in button 2's results), the phone
   model and the Android version.
 - **An unexplained number to look at:** the device screen's older timer "App code loaded to first screen"
@@ -72,7 +72,6 @@ tracing, and nothing changed in `src/data/content/`.** Content is still not conn
 
 **Not verified**
 - The 33,338 ms start-up reading above (cause unknown; to be re-measured).
-- Whether the real database's 2 children are expected (to be confirmed by the owner).
 - iOS has not been run natively; no low-end phone; no screen uses progress yet (C3).
 - Whether a restart because of changed content should count as an attempt: see section 3.
 
