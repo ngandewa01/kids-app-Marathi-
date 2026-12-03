@@ -84,6 +84,19 @@ describe('Stars', () => {
   it('draws stars with a plain text glyph, not an emoji', async () => {
     await render(<Stars count={2} />);
     expect(flat(screen.toJSON())).not.toMatch(EMOJI);
-    expect(screen.getAllByText('★')).toHaveLength(3);
+    // two earned stars: gold fill and outline each; one unearned: outline only
+    expect(screen.getAllByText('★')).toHaveLength(2);
+    expect(screen.getAllByText('☆')).toHaveLength(3);
+  });
+
+  it('keeps the stars the same size whatever the phone’s text-size setting is, and outlines them', async () => {
+    await render(<Stars count={1} size={56} />);
+    for (const star of [...screen.getAllByText('★'), ...screen.getAllByText('☆')]) {
+      expect(star.props.allowFontScaling).toBe(false);
+    }
+    const colour = (glyph: string) =>
+      Object.assign({}, ...[screen.getAllByText(glyph)[0].props.style].flat(Infinity).filter(Boolean)).color;
+    expect(colour('★')).toBe('#FFB300');
+    expect(colour('☆')).toBe('#8A5A00');
   });
 });

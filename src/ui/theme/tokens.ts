@@ -5,9 +5,11 @@
  */
 
 export const colors = {
-  brand: '#FF7043',
+  // Buttons carry white text, so brand and accent are dark enough for 4.5:1 (checked in __tests__/ui/contrast.test.ts).
+  brand: '#D23F10',
+  // Historic name: used for large display letters, where 3:1 is enough. No longer darker than `brand`.
   brandDark: '#E64A19',
-  accent: '#26A69A',
+  accent: '#007F72',
   background: '#FFF8E1',
   surface: '#FFFFFF',
   ink: '#3E2723',
@@ -15,6 +17,8 @@ export const colors = {
   success: '#2E7D32',
   danger: '#C62828',
   star: '#FFB300',
+  /** The outline drawn around a star, so it can be seen on the cream screen (3:1 against it and against the gold). */
+  starOutline: '#8A5A00',
   onBrand: '#FFFFFF',
 } as const;
 
@@ -31,10 +35,17 @@ export const typography = {
   caption: { fontSize: 14, lineHeight: 22 },
 } as const;
 
+/**
+ * The largest the phone's text-size setting may make our text (200% is the largest Android allows).
+ * Containers must be able to grow with it; only fixed-size graphics (letter tiles, stars, avatars)
+ * opt out with allowFontScaling={false}.
+ */
+export const MAX_FONT_SCALE = 2;
+
 export const motion = { fast: 150, normal: 300, slow: 500 } as const;
 
 /** Smallest comfortable tap area for a child: larger than the 48 dp adults need. */
 export const touch = { minTarget: 56 } as const;
 
-export const tokens = { colors, space, radius, typography, motion, touch } as const;
+export const tokens = { colors, space, radius, typography, motion, touch, MAX_FONT_SCALE } as const;
 export type TypographyVariant = keyof typeof typography;

@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useContent } from '../../data/content/useContent';
 import { useData } from '../../data/store';
@@ -15,6 +15,9 @@ import { ErrorState } from '../../ui/states/ErrorState';
 import { LoadingState } from '../../ui/states/LoadingState';
 import { AppText } from '../../ui/typography/AppText';
 import { radius, space, touch } from '../../ui/theme';
+
+/** From this text-size setting up, a lesson card stacks vertically. */
+export const STACK_AT_FONT_SCALE = 1.5;
 
 /**
  * The lessons a child can open, by topic. Only AVAILABLE lessons are listed: a lesson whose
@@ -35,6 +38,10 @@ export function LessonListScreen() {
   useEffect(() => {
     if (listShown) endTimingAfterPaint('learnToList'); // developer timing only
   }, [listShown]);
+
+  // At large text sizes a lesson card stacks its pictures above its title, so the title keeps its width.
+  const { fontScale } = useWindowDimensions();
+  const stacked = fontScale >= STACK_AT_FONT_SCALE;
 
   const back = () => (router.canGoBack() ? router.back() : router.replace('/'));
   const backButton = <Button label={t('common.back')} variant="quiet" onPress={back} />;
@@ -123,14 +130,14 @@ export function LessonListScreen() {
                   startTiming('lessonOpen');
                   router.push(`/lessons/${lesson.id}`);
                 }}
-                style={styles.lesson}
+                style={[styles.lesson, stacked && styles.lessonStacked]}
               >
                 <View style={styles.preview}>
                   {lesson.itemIds.slice(0, 3).map((id) => (
                     <ItemVisual key={id} visual={items.get(id)!.visual} size={44} />
                   ))}
                 </View>
-                <View style={styles.titleBox}>
+                <View style={[styles.titleBox, stacked && styles.titleBoxStacked]}>
                   <AppText variant="heading" bold>
                     {lesson.title}
                   </AppText>
@@ -157,6 +164,8 @@ const styles = StyleSheet.create({
     borderRadius: radius.card,
     backgroundColor: '#FFFFFF',
   },
+  lessonStacked: { flexDirection: 'column', alignItems: 'flex-start' },
   preview: { flexDirection: 'row', gap: space.xs },
   titleBox: { flex: 1, gap: space.xs },
+  titleBoxStacked: { flex: 0, alignSelf: 'stretch' },
 });

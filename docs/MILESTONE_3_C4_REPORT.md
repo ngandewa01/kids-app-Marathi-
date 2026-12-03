@@ -11,7 +11,7 @@ artwork, no change to the lesson flow, grouping, question types or content.** Ev
 | D. Legacy code removal (its own commit) | Done | `11cc443` |
 | B. Artwork registry and build check | Done | `eb76d15` |
 | A. Speed measurement for the agreed budgets | Instrument built; **numbers need your phone** | `eac1bee` |
-| C. Accessibility pass | Done in code and tests; **TalkBack and large text need your phone** | `0930a40` |
+| C. Accessibility pass | Done in code and tests; **TalkBack and large text need your phone** | `0930a40`, then the final contrast and text-size changes (see below) |
 | E. Edge cases | Done | `b4a2042` |
 | F. iOS | **Not possible here** (no Mac or Apple account): recorded as an open gap | none |
 | G. Close-out documents | This report and `MILESTONE_3_CLOSEOUT.md` | docs commit |
@@ -50,7 +50,7 @@ Dependency check before deleting (imports found with a search and the TypeScript
 - It records nothing in a normal build. The panel is guarded out of normal bundles (`LESSON_TIMING_PANEL`, checked present in a
   developer bundle and absent in a normal one).
 - **No speed number was measured, because it needs your phone.** So no performance fix was made (the plan says to fix only what exceeds a budget).
-- Production bundle: C3 4,562,197 bytes; after legacy removal 4,561,818; final **4,570,218** (+8,021 bytes, +0.18% over C3: the registry, the parent status card and the accessibility labels).
+- Production bundle: C3 4,562,197 bytes; after legacy removal 4,561,818; final **4,571,235** (+9,038 bytes, +0.20% over C3: the registry, the parent status card and the accessibility labels).
 - Limits: the in-app "code loaded" time does not include the phone starting the app; only your one phone has been used.
 
 ### C. Accessibility
@@ -64,20 +64,26 @@ Fixed (labels, roles, order only, with tests):
 - A letter on its fixed-size tile no longer grows with the phone's text-size setting (it could overflow the tile).
 - **White and pale colour swatches get a firmer outline** (the white swatch was 1.06:1 against the screen). This is the one small visual change.
 
-Measured and recorded, **not changed** (they alter how the app looks; for your decision or M5). `__tests__/ui/contrast.test.ts` records them:
+**Contrast fixes, made after the owner's final decision** (same orange and teal hues, only darker; `__tests__/ui/contrast.test.ts` now enforces them):
 
-| Pair | Measured | Needed | Small fix to consider |
-|---|---|---|---|
-| White label on the orange primary button | 2.74 : 1 | 3 : 1 (large text) | Use the app's existing darker orange `#E64A19` (3.92 : 1), or dark text on orange (5.04 : 1) |
-| White label on the teal secondary button | 3.0 : 1 (just under) | 3 : 1 | A slightly darker teal, e.g. `#00897B` (4.32 : 1) |
-| Gold stars on the screen | 1.69 : 1 | 3 : 1 (graphic) | A darker outline on the star |
-| The outline on an explored item | 2.82 : 1 | 3 : 1 | A darker accent |
+| Item | Before | Now |
+|---|---|---|
+| White label on the primary (orange) button | `#FF7043`, 2.74 : 1 | `#D23F10`, **4.71 : 1** |
+| White label on the secondary (teal) button | `#26A69A`, 3.0 : 1 | `#007F72`, **4.91 : 1** |
+| The outline of an explored item, and the progress bar | teal 2.82 : 1 | the new teal, **4.62 : 1** against the screen |
+| Gold stars | gold only, 1.69 : 1 | gold with a dark-amber outline `#8A5A00`: 5.58 : 1 against the screen, 3.30 : 1 against the gold. An unearned star is the outline alone |
+
+Stars are two text glyphs layered (★ filled, ☆ outline). **This relies on the phone's font drawing both glyphs at the same size and position; please check the stars on your phone** (completion screen and lesson list).
 
 Audits:
 
 - **Tap targets:** every button, answer and lesson card is at least 56 dp tall (the minimum is 48), asserted in tests.
 - **Reduced motion:** the only motion is the button press spring, which uses Reanimated's default and follows the system "reduce motion" setting (verified in its source). Nothing else moves.
-- **Text size:** text is capped at 140% of the system setting (`maxFontSizeMultiplier = 1.4`, from M1). A user with the system at 200% gets 140%. This is a deliberate earlier choice to protect layouts; **say if you want the cap raised.** The player's footer button never scrolls away.
+- **Text size (changed to 200%):** every text now follows the phone's setting up to 200% (the most Android offers; `MAX_FONT_SCALE`), was 140%.
+  Containers grow with it: buttons and cards have minimum, never fixed, heights; a lesson card stacks its pictures above its title from 150%; the lesson footer
+  (the button that moves on, and any "could not be saved" message) may scroll if it ever grows past half the screen, so the lesson body is never squeezed out;
+  text inputs follow the same cap. Fixed-size graphics keep a controlled size: letters on their tiles, stars and avatar letters. A test fails if any text
+  is drawn without AppText. Tested at 200% on a 640 dp phone: lesson list, welcome, flashcard, explore, question and completion screens.
 - **Not verified:** TalkBack on a phone (reading order, announcements), and the largest text size on a phone.
 
 ### E. Edge cases
@@ -102,7 +108,7 @@ No defect was found in these paths; the changes are the parent-visible reason an
 
 ## 3. Verification
 
-- Typecheck, lint and format clean. **35 test suites, 414 tests passing** (C3: 31 and 372).
+- Typecheck, lint and format clean. **36 test suites, 421 tests passing** (C3: 31 and 372).
 - Production bundle builds; the developer-tools guard passes (both controls checked).
 - `content:check` passes (the committed database matches its source).
 - Developer APK: built by GitHub Actions from the final commit (see the hand-over message for the run).
@@ -119,14 +125,14 @@ No defect was found in these paths; the changes are the parent-visible reason an
 
 1. Install the new developer APK. Open the app, then **Developer tools**, then the new **Speed** panel.
 2. Close the app completely. Open it, tap **Learn**, then a lesson; then open Developer tools and **Refresh**. Do this three times (closing the app each time) and send the three sets of numbers (home screen, Learn tap, lesson tap).
-3. Largest text: set the phone's font size to the largest, and look at the lesson list, a question and the completion screen. Is anything cut off or hidden?
+3. Largest text: set the phone's font size to the largest. Look at the lesson list, a lesson's welcome, a flashcard, a question and the completion screen, and the parent Settings and profile screens. Is anything cut off, overlapping or hard to tap? Can you always reach the button that moves on?
+3b. Look at the new colours and stars: the buttons (orange and teal) are darker; the stars have a dark outline and empty stars are outlines. Do they look right and clear?
 4. TalkBack: turn it on and go through one lesson. Does each flashcard and question read sensibly?
 5. Airplane mode, then force-close and reopen mid-lesson: it should resume.
 6. Settings (parent area): look at the new **Lessons** card ("The lessons are ready.").
 7. Confirm the buttons "सुरू करा" and "पुन्हा खेळा" show their full text.
 
-## 6. Decisions for you
+## 6. Decisions
 
-1. The four small colour fixes in the table above: make them now (tiny, changes the look of the buttons and stars slightly), or leave to M5?
-2. Raise the text-size cap above 140%?
-3. Accept Milestone 3 (see `docs/MILESTONE_3_CLOSEOUT.md`) once the device steps pass.
+Decided by the owner after review: the four contrast fixes (done above), and raising the text-size cap to 200% (done above).
+Remaining: accept Milestone 3 (see `docs/MILESTONE_3_CLOSEOUT.md`) once the device steps pass. **C4 is not closed until you complete them.**

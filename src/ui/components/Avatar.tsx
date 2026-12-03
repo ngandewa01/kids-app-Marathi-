@@ -24,7 +24,12 @@ export function Avatar({ color, name, size = 64, selected = false }: Props) {
         selected && styles.selected,
       ]}
     >
-      <AppText bold color={colors.onBrand} style={{ fontSize: size * 0.45, lineHeight: size * 0.7 }}>
+      <AppText
+        bold
+        allowFontScaling={false}
+        color={colors.onBrand}
+        style={{ fontSize: size * 0.45, lineHeight: size * 0.7 }}
+      >
         {letter}
       </AppText>
     </View>

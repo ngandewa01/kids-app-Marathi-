@@ -17,11 +17,12 @@ jest.setTimeout(30_000);
 const mockRouter = { push: jest.fn(), back: jest.fn(), replace: jest.fn(), canGoBack: jest.fn(() => true) };
 let mockDb: import('../../src/data/db').Database;
 let mockWindowHeight = 1334;
+let mockFontScale = 1;
 
 // The phone's window height, which the player uses to size the question tile.
 jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({
   __esModule: true,
-  default: () => ({ width: 360, height: mockWindowHeight, scale: 2, fontScale: 1 }),
+  default: () => ({ width: 360, height: mockWindowHeight, scale: 2, fontScale: mockFontScale }),
 }));
 
 // The real registry is empty (no artwork is approved). A test adds fake entries to this object and removes them again.
@@ -68,6 +69,7 @@ function seedContent(overrides: Partial<ReturnType<typeof useContent.getState>> 
 
 beforeEach(async () => {
   jest.clearAllMocks();
+  mockFontScale = 1;
   useLanguage.setState({ language: 'en-IN' });
   await useData.getState().init();
   for (const profile of useData.getState().profiles) await useData.getState().removeProfile(profile.id);
@@ -567,6 +569,80 @@ describe('the language or the content changing while a lesson is open', () => {
     });
     expect(screen.getByText('One moment…')).toBeTruthy();
   });
+});
+
+describe('at the largest text size (200%) on a small phone', () => {
+  beforeEach(() => {
+    mockFontScale = 2;
+    mockWindowHeight = 640;
+  });
+  afterEach(() => {
+    mockWindowHeight = 1334;
+  });
+  const flat = (style: unknown) => Object.assign({}, ...[style].flat(Infinity).filter(Boolean));
+
+  it('lists every lesson, with each card stacked so its title keeps the full width', async () => {
+    await useData.getState().addProfile(anu);
+    const ListScreen = List();
+    await render(<ListScreen />);
+    const cards = screen.getAllByTestId(/^lesson-/);
+    expect(cards).toHaveLength(14);
+    for (const card of cards) {
+      expect(flat(card.props.style)).toMatchObject({ flexDirection: 'column' });
+      expect(flat(card.props.style).height).toBeUndefined(); // free to grow downwards
+      expect(flat(card.props.style).minHeight).toBeGreaterThanOrEqual(48);
+    }
+    expect(screen.getByRole('button', { name: 'Back' })).toBeTruthy();
+    mockFontScale = 1;
+    await screen.rerender(<ListScreen />);
+    expect(flat(screen.getAllByTestId(/^lesson-/)[0].props.style)).toMatchObject({ flexDirection: 'row' });
+  });
+
+  it('keeps the one button that moves on in the fixed footer, and the content in the body, on every step', async () => {
+    await useData.getState().addProfile(anu);
+    const PlayerScreen = Player();
+    await render(<PlayerScreen lessonId="swar-01" />);
+    const seen = new Set<string>();
+    for (let guard = 0; guard < 60; guard += 1) {
+      const footer = screen.getByTestId('player-footer');
+      const body = screen.getByTestId('player-body');
+      // the action is in the footer, and the footer may scroll if it ever grows beyond half the screen
+      const waitingForAnAnswer =
+        screen.queryByTestId(/^question-/) && !screen.queryByText('Right! Well done!');
+      if (!waitingForAnAnswer) expect(within(footer).getAllByRole('button').length).toBeGreaterThan(0);
+      expect(flat(footer.props.style).maxHeight).toBe(320);
+      expect(within(body).queryByRole('button', { name: /^(Start|Next|Play again)$/ })).toBeNull();
+      if (screen.queryByText('Well done!')) {
+        seen.add('completion');
+        expect(within(body).getByTestId('completion-stars')).toBeTruthy();
+        expect(within(footer).getByRole('button', { name: 'Play again' })).toBeTruthy();
+        break;
+      }
+      if (screen.queryByRole('button', { name: 'Start' })) seen.add('welcome');
+      await playOneStep();
+      if (screen.queryByTestId(/^card-/)) seen.add('flashcard');
+      if (screen.queryByTestId(/^question-/)) seen.add('question');
+      if (screen.queryAllByTestId(/^explore-/).length > 0) seen.add('explore');
+    }
+    expect([...seen].sort()).toEqual(['completion', 'explore', 'flashcard', 'question', 'welcome']);
+  });
+
+  /** One child action on whatever step is showing. */
+  async function playOneStep() {
+    if (screen.queryByRole('button', { name: 'Start' })) {
+      await press('Start');
+    } else if (screen.queryByTestId(/^card-/)) {
+      await press('Next');
+    } else if (screen.queryAllByTestId(/^explore-/).length > 0) {
+      for (const cell of screen.getAllByTestId(/^explore-/)) await fireEvent.press(cell);
+      await press('Next');
+    } else if (screen.queryByTestId(/^question-/)) {
+      const target = screen.getByTestId(/^question-/).props.testID.replace('question-', '');
+      await fireEvent.press(screen.getByTestId(`option-${target}`));
+      await press('Next');
+    }
+    await settle();
+  }
 });
 
 describe('Marathi', () => {

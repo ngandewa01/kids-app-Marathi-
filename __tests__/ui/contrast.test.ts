@@ -36,20 +36,24 @@ describe('contrast of the colours the lesson screens use', () => {
     expect(ratio(outline, colors.background)).toBeGreaterThanOrEqual(3);
   });
 
-  /**
-   * KNOWN SHORTFALLS in the placeholder palette. Fixing them changes how the app looks, so they are
-   * recorded for the visual-design milestone (M5), not changed in C4. If a colour changes, this test
-   * says so: re-measure and update or remove the entry.
-   */
+  // Buttons carry white text; every button colour must give it 4.5:1 (normal-size text).
   it.each([
-    ['white label on a primary (orange) button', colors.onBrand, colors.brand, 2.74, 3],
-    ['white label on a secondary (teal) button', colors.onBrand, colors.accent, 3.0, 3],
-    ['gold stars on the screen (graphic)', colors.star, colors.background, 1.69, 3],
-    ['the "seen" outline on an explored item (graphic)', colors.accent, colors.background, 2.82, 3],
-  ])('known shortfall: %s', (_name, foreground, background, measured, needed) => {
-    const actual = ratio(foreground, background);
-    expect(actual).toBeCloseTo(measured, 1);
-    expect(actual).toBeLessThan(needed);
+    ['the primary (orange) button', colors.brand],
+    ['the secondary (teal) button', colors.accent],
+  ])('white text on %s is 4.5 : 1 or better', (_name, background) => {
+    expect(ratio(colors.onBrand, background)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('keeps dark text readable on the quiet button, and the teal progress and "explored" marks visible (3 : 1)', () => {
+    expect(ratio(colors.ink, colors.surface)).toBeGreaterThanOrEqual(4.5);
+    expect(ratio(colors.accent, colors.background)).toBeGreaterThanOrEqual(3); // the outline of an explored item, the progress bar
+    expect(ratio(colors.accent, colors.surface)).toBeGreaterThanOrEqual(3);
+  });
+
+  it('draws a star with an outline that stands out from both the screen and the gold (3 : 1)', () => {
+    expect(ratio(colors.starOutline, colors.background)).toBeGreaterThanOrEqual(3);
+    expect(ratio(colors.starOutline, colors.surface)).toBeGreaterThanOrEqual(3);
+    expect(ratio(colors.starOutline, colors.star)).toBeGreaterThanOrEqual(3);
   });
 });
 

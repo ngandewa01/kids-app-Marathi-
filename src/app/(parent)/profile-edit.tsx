@@ -19,7 +19,7 @@ import { Button } from '../../ui/components/Button';
 import { Card } from '../../ui/components/Card';
 import { Screen } from '../../ui/components/Screen';
 import { EmptyState } from '../../ui/states/EmptyState';
-import { colors, radius, space, touch } from '../../ui/theme';
+import { MAX_FONT_SCALE, colors, radius, space, touch } from '../../ui/theme';
 import { fontFamilies } from '../../ui/typography/fonts';
 import { AppText } from '../../ui/typography/AppText';
 
@@ -115,6 +115,7 @@ export default function ProfileEdit() {
           placeholderTextColor={colors.muted}
           maxLength={NICKNAME_MAX_LENGTH * 2}
           autoCorrect={false}
+          maxFontSizeMultiplier={MAX_FONT_SCALE}
           style={styles.input}
         />
         <AppText variant="caption" color={colors.muted}>

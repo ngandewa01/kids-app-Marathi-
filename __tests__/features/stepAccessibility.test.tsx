@@ -7,7 +7,9 @@ import { WelcomeStep } from '../../src/features/lessons/WelcomeStep';
 import { CompletionStep } from '../../src/features/lessons/CompletionStep';
 import { useLanguage } from '../../src/i18n';
 import { ItemVisual } from '../../src/ui/components/ItemVisual';
+import { Avatar } from '../../src/ui/components/Avatar';
 import { Button } from '../../src/ui/components/Button';
+import { Stars } from '../../src/ui/components/Stars';
 import { touch } from '../../src/ui/theme';
 import { flatStyle } from '../../test-support/style';
 import { marathi } from '../../test-support/lessons';
@@ -105,5 +107,21 @@ describe('headings, buttons and tiles', () => {
       flatStyle(screen.getByTestId(id, { includeHiddenElements: true }).props.style).borderColor;
     expect(border('white')).toBe('rgba(62, 39, 35, 0.6)');
     expect(border('red')).toBe('rgba(62, 39, 35, 0.2)');
+  });
+});
+
+describe('text size', () => {
+  it('lets text grow to 200% of the phone’s setting, the most Android offers', async () => {
+    const { MAX_FONT_SCALE } = jest.requireActual('../../src/ui/theme');
+    expect(MAX_FONT_SCALE).toBe(2);
+    await render(<Button label="Next" onPress={jest.fn()} />);
+    expect(screen.getByText('Next').props.maxFontSizeMultiplier).toBe(2);
+  });
+
+  it('keeps graphics at a fixed size: letter tiles, stars and avatars', async () => {
+    await render(<Stars count={1} />);
+    expect(screen.getAllByText('★')[0].props.allowFontScaling).toBe(false);
+    await screen.rerender(<Avatar color="#007F72" name="Anu" />);
+    expect(screen.getByText('A', { includeHiddenElements: true }).props.allowFontScaling).toBe(false);
   });
 });
