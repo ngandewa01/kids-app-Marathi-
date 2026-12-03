@@ -49,13 +49,30 @@ tracing, and nothing changed in `src/data/content/`.** Content is still not conn
 - Normal Android and iOS bundles build and contain no developer tools or fixtures (`check:bundle`) and not the
   content database. With developer tools on, the guard finds the new markers, so it works. `content:check` passes.
 
-**Device-tested**
-- **Nothing new yet: pending your run** (steps in section 4). Earlier device results (C0, C1) are unchanged.
+**Device-tested** (Android, one phone, owner's screenshots)
+- **"2 · Verify after restart" (after a force-close): every line passed.** Asha survived the restart (in
+  progress at `independent_practice`, attempts 1, best 0); Ravi survived (completed, attempts 1, best 3, with a
+  completion date); Asha's saved step result was 4 of 5 with `swar.a` missed; Ravi had his own two step
+  results; Asha resumed (attempts still 1, score 4/5) and finished with 3 stars; Ravi's replay made attempts 2
+  with best 3, the completion date kept and the old step results cleared; a worse replay (1 star) left best at 3;
+  changed content restarted from step 1 with attempts unchanged (3) and best 3; a simulated failed save was
+  refused and changed nothing; deleting Ravi left only Asha's progress and no step results for Ravi; and the
+  real `user.db` was unchanged by the check.
+- **"3 · Check the real user.db upgrade": passed.** Migrations applied `1, 2`, tables `lesson_progress` and
+  `lesson_step_results` exist, real `user.db` unchanged by the check. The real database reports **2 children**;
+  earlier checks (C1) showed 1. This check never writes to the real database (the writes above went to the
+  scratch file), so the most likely explanation is a profile added since, but that is not confirmed.
+- Not shown in the screenshots: the output of button 1 (its effect is visible in button 2's results), the phone
+  model and the Android version.
+- **An unexplained number to look at:** the device screen's older timer "App code loaded to first screen"
+  read **33,338 ms** in the third screenshot (61 ms in Milestone 0). It measures from the app code loading to
+  the first screen being drawn, before any data or content work, and C2 adds nothing to that path, so a C2
+  cause is unlikely. It may be an artifact (for example the app process started in the background and brought
+  forward later). It is not confirmed either way: see the open items.
 
 **Not verified**
-- Migration 2 and the progress code on the phone's SQLite (the device check covers it).
-- The real `user.db` upgrade from 1 to 2 on your phone: it happens when the app starts; the device check's
-  third button reports it.
+- The 33,338 ms start-up reading above (cause unknown; to be re-measured).
+- Whether the real database's 2 children are expected (to be confirmed by the owner).
 - iOS has not been run natively; no low-end phone; no screen uses progress yet (C3).
 - Whether a restart because of changed content should count as an attempt: see section 3.
 
