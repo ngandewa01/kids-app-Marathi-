@@ -1,0 +1,4089 @@
+{
+  "schemaVersion": 1,
+  "locale": "mr-IN",
+  "format": { "container": "m4a", "codec": "aac-lc", "channels": 1, "sampleRate": 48000 },
+  "budget": { "maxClipBytes": 150000, "maxTotalBytes": 4000000 },
+  "decisions": { "letters": { "status": "deferred" } },
+  "assets": [
+    {
+      "id": "mr-IN.narrator.title.animals-01",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "title",
+      "source": { "type": "lesson", "lessonId": "animals-01", "title": "प्राणी १" },
+      "transcript": null,
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.title.animals-02",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "title",
+      "source": { "type": "lesson", "lessonId": "animals-02", "title": "प्राणी २" },
+      "transcript": null,
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.title.animals-03",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "title",
+      "source": { "type": "lesson", "lessonId": "animals-03", "title": "प्राणी ३" },
+      "transcript": null,
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.title.birds-01",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "title",
+      "source": { "type": "lesson", "lessonId": "birds-01", "title": "पक्षी १" },
+      "transcript": null,
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.title.birds-02",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "title",
+      "source": { "type": "lesson", "lessonId": "birds-02", "title": "पक्षी २" },
+      "transcript": null,
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.title.colors-01",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "title",
+      "source": { "type": "lesson", "lessonId": "colors-01", "title": "रंग १" },
+      "transcript": null,
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.title.colors-02",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "title",
+      "source": { "type": "lesson", "lessonId": "colors-02", "title": "रंग २" },
+      "transcript": null,
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.title.fruits-01",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "title",
+      "source": { "type": "lesson", "lessonId": "fruits-01", "title": "फळे १" },
+      "transcript": null,
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.title.fruits-02",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "title",
+      "source": { "type": "lesson", "lessonId": "fruits-02", "title": "फळे २" },
+      "transcript": null,
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.title.numbers-01",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "title",
+      "source": { "type": "lesson", "lessonId": "numbers-01", "title": "अंक १" },
+      "transcript": null,
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.title.numbers-02",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "title",
+      "source": { "type": "lesson", "lessonId": "numbers-02", "title": "अंक २" },
+      "transcript": null,
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.title.swar-01",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "title",
+      "source": { "type": "lesson", "lessonId": "swar-01", "title": "स्वर १" },
+      "transcript": null,
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.title.swar-02",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "title",
+      "source": { "type": "lesson", "lessonId": "swar-02", "title": "स्वर २" },
+      "transcript": null,
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.title.swar-03",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "title",
+      "source": { "type": "lesson", "lessonId": "swar-03", "title": "स्वर ३" },
+      "transcript": null,
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.title.vegetables-01",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "title",
+      "source": { "type": "lesson", "lessonId": "vegetables-01", "title": "भाज्या १" },
+      "transcript": null,
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.title.vegetables-02",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "title",
+      "source": { "type": "lesson", "lessonId": "vegetables-02", "title": "भाज्या २" },
+      "transcript": null,
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.title.vehicles-01",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "title",
+      "source": { "type": "lesson", "lessonId": "vehicles-01", "title": "वाहने १" },
+      "transcript": null,
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.title.vehicles-02",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "title",
+      "source": { "type": "lesson", "lessonId": "vehicles-02", "title": "वाहने २" },
+      "transcript": null,
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.title.vyanjan-01",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "title",
+      "source": { "type": "lesson", "lessonId": "vyanjan-01", "title": "व्यंजने १" },
+      "transcript": null,
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.title.vyanjan-02",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "title",
+      "source": { "type": "lesson", "lessonId": "vyanjan-02", "title": "व्यंजने २" },
+      "transcript": null,
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.title.vyanjan-03",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "title",
+      "source": { "type": "lesson", "lessonId": "vyanjan-03", "title": "व्यंजने ३" },
+      "transcript": null,
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.title.vyanjan-04",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "title",
+      "source": { "type": "lesson", "lessonId": "vyanjan-04", "title": "व्यंजने ४" },
+      "transcript": null,
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.title.vyanjan-05",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "title",
+      "source": { "type": "lesson", "lessonId": "vyanjan-05", "title": "व्यंजने ५" },
+      "transcript": null,
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.title.vyanjan-06",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "title",
+      "source": { "type": "lesson", "lessonId": "vyanjan-06", "title": "व्यंजने ६" },
+      "transcript": null,
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.title.vyanjan-07",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "title",
+      "source": { "type": "lesson", "lessonId": "vyanjan-07", "title": "व्यंजने ७" },
+      "transcript": null,
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.animals.bird",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "animals.bird", "text": "पक्षी" },
+      "transcript": "पक्षी",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.animals.cat",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "animals.cat", "text": "मांजर" },
+      "transcript": "मांजर",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.animals.cow",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "animals.cow", "text": "गाय" },
+      "transcript": "गाय",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.animals.dog",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "animals.dog", "text": "कुत्रा" },
+      "transcript": "कुत्रा",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.animals.elephant",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "animals.elephant", "text": "हत्ती" },
+      "transcript": "हत्ती",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.animals.fish",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "animals.fish", "text": "मासा" },
+      "transcript": "मासा",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.animals.frog",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "animals.frog", "text": "बेडूक" },
+      "transcript": "बेडूक",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.animals.horse",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "animals.horse", "text": "घोडा" },
+      "transcript": "घोडा",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.animals.lion",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "animals.lion", "text": "सिंह" },
+      "transcript": "सिंह",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.animals.monkey",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "animals.monkey", "text": "माकड" },
+      "transcript": "माकड",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.animals.rabbit",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "animals.rabbit", "text": "ससा" },
+      "transcript": "ससा",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.animals.tiger",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "animals.tiger", "text": "वाघ" },
+      "transcript": "वाघ",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.birds.dove",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "birds.dove", "text": "कबुतर" },
+      "transcript": "कबुतर",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.birds.duck",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "birds.duck", "text": "बदक" },
+      "transcript": "बदक",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.birds.eagle",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "birds.eagle", "text": "गरुड" },
+      "transcript": "गरुड",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.birds.hen",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "birds.hen", "text": "कोंबडी" },
+      "transcript": "कोंबडी",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.birds.owl",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "birds.owl", "text": "घुबड" },
+      "transcript": "घुबड",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.birds.parrot",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "birds.parrot", "text": "पोपट" },
+      "transcript": "पोपट",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.birds.peacock",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "birds.peacock", "text": "मोर" },
+      "transcript": "मोर",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.birds.swan",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "birds.swan", "text": "हंस" },
+      "transcript": "हंस",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.colors.black",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "colors.black", "text": "काळा" },
+      "transcript": "काळा",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.colors.blue",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "colors.blue", "text": "निळा" },
+      "transcript": "निळा",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.colors.brown",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "colors.brown", "text": "तपकिरी" },
+      "transcript": "तपकिरी",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.colors.green",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "colors.green", "text": "हिरवा" },
+      "transcript": "हिरवा",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.colors.orange",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "colors.orange", "text": "नारिंगी" },
+      "transcript": "नारिंगी",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.colors.purple",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "colors.purple", "text": "जांभळा" },
+      "transcript": "जांभळा",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.colors.red",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "colors.red", "text": "लाल" },
+      "transcript": "लाल",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.colors.white",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "colors.white", "text": "पांढरा" },
+      "transcript": "पांढरा",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.colors.yellow",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "colors.yellow", "text": "पिवळा" },
+      "transcript": "पिवळा",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.fruits.apple",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "fruits.apple", "text": "सफरचंद" },
+      "transcript": "सफरचंद",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.fruits.banana",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "fruits.banana", "text": "केळे" },
+      "transcript": "केळे",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.fruits.coconut",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "fruits.coconut", "text": "नारळ" },
+      "transcript": "नारळ",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.fruits.grapes",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "fruits.grapes", "text": "द्राक्ष" },
+      "transcript": "द्राक्ष",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.fruits.mango",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "fruits.mango", "text": "आंबा" },
+      "transcript": "आंबा",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.fruits.orange",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "fruits.orange", "text": "संत्रे" },
+      "transcript": "संत्रे",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.fruits.watermelon",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "fruits.watermelon", "text": "कलिंगड" },
+      "transcript": "कलिंगड",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.numbers.1",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "numbers.1", "text": "एक" },
+      "transcript": "एक",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.numbers.10",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "numbers.10", "text": "दहा" },
+      "transcript": "दहा",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.numbers.2",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "numbers.2", "text": "दोन" },
+      "transcript": "दोन",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.numbers.3",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "numbers.3", "text": "तीन" },
+      "transcript": "तीन",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.numbers.4",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "numbers.4", "text": "चार" },
+      "transcript": "चार",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.numbers.5",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "numbers.5", "text": "पाच" },
+      "transcript": "पाच",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.numbers.6",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "numbers.6", "text": "सहा" },
+      "transcript": "सहा",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.numbers.7",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "numbers.7", "text": "सात" },
+      "transcript": "सात",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.numbers.8",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "numbers.8", "text": "आठ" },
+      "transcript": "आठ",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.numbers.9",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "numbers.9", "text": "नऊ" },
+      "transcript": "नऊ",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.swar.a",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "swar.a", "text": "अननस" },
+      "transcript": "अननस",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.swar.aa",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "swar.aa", "text": "आवळा" },
+      "transcript": "आवळा",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.swar.ae",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "swar.ae", "text": "बॅट" },
+      "transcript": "बॅट",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.swar.ah",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "swar.ah", "text": "प्रात:काल" },
+      "transcript": "प्रात:काल",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.swar.ai",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "swar.ai", "text": "ऐरावत" },
+      "transcript": "ऐरावत",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.swar.am",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "swar.am", "text": "अंगठी" },
+      "transcript": "अंगठी",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.swar.au",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "swar.au", "text": "औषध" },
+      "transcript": "औषध",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.swar.aw",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "swar.aw", "text": "रॉकेट" },
+      "transcript": "रॉकेट",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.swar.e",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "swar.e", "text": "एडका" },
+      "transcript": "एडका",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.swar.i",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "swar.i", "text": "इमारत" },
+      "transcript": "इमारत",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.swar.ii",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "swar.ii", "text": "ईडलिंबू" },
+      "transcript": "ईडलिंबू",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.swar.o",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "swar.o", "text": "ओढा" },
+      "transcript": "ओढा",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.swar.ru",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "swar.ru", "text": "ऋषी" },
+      "transcript": "ऋषी",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.swar.u",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "swar.u", "text": "उशी" },
+      "transcript": "उशी",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.swar.uu",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "swar.uu", "text": "ऊस" },
+      "transcript": "ऊस",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vegetables.brinjal",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vegetables.brinjal", "text": "वांगी" },
+      "transcript": "वांगी",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vegetables.carrot",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vegetables.carrot", "text": "गाजर" },
+      "transcript": "गाजर",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vegetables.chilli",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vegetables.chilli", "text": "मिरची" },
+      "transcript": "मिरची",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vegetables.corn",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vegetables.corn", "text": "मका" },
+      "transcript": "मका",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vegetables.cucumber",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vegetables.cucumber", "text": "काकडी" },
+      "transcript": "काकडी",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vegetables.onion",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vegetables.onion", "text": "कांदा" },
+      "transcript": "कांदा",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vegetables.potato",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vegetables.potato", "text": "बटाटा" },
+      "transcript": "बटाटा",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vegetables.tomato",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vegetables.tomato", "text": "टोमॅटो" },
+      "transcript": "टोमॅटो",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vehicles.airplane",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vehicles.airplane", "text": "विमान" },
+      "transcript": "विमान",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vehicles.auto",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vehicles.auto", "text": "रिक्षा" },
+      "transcript": "रिक्षा",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vehicles.bicycle",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vehicles.bicycle", "text": "सायकल" },
+      "transcript": "सायकल",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vehicles.boat",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vehicles.boat", "text": "बोट" },
+      "transcript": "बोट",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vehicles.bus",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vehicles.bus", "text": "बस" },
+      "transcript": "बस",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vehicles.car",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vehicles.car", "text": "गाडी" },
+      "transcript": "गाडी",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vehicles.tractor",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vehicles.tractor", "text": "ट्रॅक्टर" },
+      "transcript": "ट्रॅक्टर",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vehicles.train",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vehicles.train", "text": "रेल्वे" },
+      "transcript": "रेल्वे",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vyanjan.ba",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vyanjan.ba", "text": "बगळा" },
+      "transcript": "बगळा",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vyanjan.bha",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vyanjan.bha", "text": "भटजी" },
+      "transcript": "भटजी",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vyanjan.cha",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vyanjan.cha", "text": "चटई" },
+      "transcript": "चटई",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vyanjan.chha",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vyanjan.chha", "text": "छत्री" },
+      "transcript": "छत्री",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vyanjan.da",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vyanjan.da", "text": "दप्तर" },
+      "transcript": "दप्तर",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vyanjan.dda",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vyanjan.dda", "text": "डफ" },
+      "transcript": "डफ",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vyanjan.ddha",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vyanjan.ddha", "text": "ढग" },
+      "transcript": "ढग",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vyanjan.dha",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vyanjan.dha", "text": "धरण" },
+      "transcript": "धरण",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vyanjan.dnya",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vyanjan.dnya", "text": "ज्ञानेश्वर" },
+      "transcript": "ज्ञानेश्वर",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vyanjan.ga",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vyanjan.ga", "text": "गवत" },
+      "transcript": "गवत",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vyanjan.gha",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vyanjan.gha", "text": "घर" },
+      "transcript": "घर",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vyanjan.ha",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vyanjan.ha", "text": "हत्ती" },
+      "transcript": "हत्ती",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vyanjan.ja",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vyanjan.ja", "text": "जहाज" },
+      "transcript": "जहाज",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vyanjan.jha",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vyanjan.jha", "text": "झगा" },
+      "transcript": "झगा",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vyanjan.ka",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vyanjan.ka", "text": "कमळ" },
+      "transcript": "कमळ",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vyanjan.kha",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vyanjan.kha", "text": "खडू" },
+      "transcript": "खडू",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vyanjan.ksha",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vyanjan.ksha", "text": "क्षत्रिय" },
+      "transcript": "क्षत्रिय",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vyanjan.la",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vyanjan.la", "text": "लगोरी" },
+      "transcript": "लगोरी",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vyanjan.lla",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vyanjan.lla", "text": "गूळ" },
+      "transcript": "गूळ",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vyanjan.ma",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vyanjan.ma", "text": "मका" },
+      "transcript": "मका",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vyanjan.na",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vyanjan.na", "text": "नथ" },
+      "transcript": "नथ",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vyanjan.nna",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vyanjan.nna", "text": "बाण" },
+      "transcript": "बाण",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vyanjan.pa",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vyanjan.pa", "text": "पणती" },
+      "transcript": "पणती",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vyanjan.pha",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vyanjan.pha", "text": "फणस" },
+      "transcript": "फणस",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vyanjan.ra",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vyanjan.ra", "text": "रत्न" },
+      "transcript": "रत्न",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vyanjan.sa",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vyanjan.sa", "text": "सरडा" },
+      "transcript": "सरडा",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vyanjan.sha",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vyanjan.sha", "text": "शहाळे" },
+      "transcript": "शहाळे",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vyanjan.ssha",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vyanjan.ssha", "text": "षटकोन" },
+      "transcript": "षटकोन",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vyanjan.ta",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vyanjan.ta", "text": "तबला" },
+      "transcript": "तबला",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vyanjan.tha",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vyanjan.tha", "text": "थवा" },
+      "transcript": "थवा",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vyanjan.tta",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vyanjan.tta", "text": "टरबूज" },
+      "transcript": "टरबूज",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vyanjan.ttha",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vyanjan.ttha", "text": "ठसा" },
+      "transcript": "ठसा",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vyanjan.va",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vyanjan.va", "text": "वड" },
+      "transcript": "वड",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.word.vyanjan.ya",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "word",
+      "source": { "type": "item", "itemId": "vyanjan.ya", "text": "यज्ञ" },
+      "transcript": "यज्ञ",
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    }
+  ]
+}

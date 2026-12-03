@@ -57,7 +57,13 @@
     "export:ios": "expo export --platform ios",
     "check": "npm run typecheck && npm run lint && npm run format:check && npm test",
     "content:build": "tsx scripts/build-content-db.ts",
-    "content:check": "tsx scripts/check-content-db.ts"
+    "content:check": "tsx scripts/check-content-db.ts",
+    "audio:seed": "tsx scripts/audio-seed.ts",
+    "audio:promote": "tsx scripts/audio-promote.ts",
+    "audio:build": "tsx scripts/audio-build.ts",
+    "audio:check": "tsx scripts/audio-check.ts",
+    "audio:report": "tsx scripts/audio-report.ts",
+    "check:audio-bundle": "tsx scripts/assert-audio-bundle.ts"
   },
   "private": true,
   "jest": {

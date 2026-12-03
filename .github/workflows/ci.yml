@@ -16,6 +16,9 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Full history: the audio check compares approved audio with the commit before this change.
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
@@ -45,6 +48,13 @@ jobs:
       - name: Content databases match their source
         run: npm run content:check
 
+      # Audio assets (M4 A1): manifest, files, hashes, formats, approvals, registry. Approved revisions are
+      # immutable: the check compares against the manifest as it was before this push or pull request.
+      - name: Audio assets are valid and approved audio is unchanged
+        run: npm run audio:check -- --base "$AUDIO_BASE_REF"
+        env:
+          AUDIO_BASE_REF: ${{ github.event.pull_request.base.sha || github.event.before }}
+
       - name: Bundle for Android
         run: npm run export:android
 
@@ -52,8 +62,15 @@ jobs:
       - name: Check the normal bundle has no developer tools
         run: node scripts/assert-no-dev-tools.mjs
 
+      # The exported bundle holds no audio except what the registry lists, and no developer tone or test fixture.
+      - name: Check the Android bundle's audio
+        run: npm run check:audio-bundle
+
       - name: Bundle for iOS
         run: npm run export:ios
+
+      - name: Check the iOS bundle's audio
+        run: npm run check:audio-bundle
 
       # Confirms the iOS project can be generated. It does not build or run it: that needs EAS or a Mac.
       - name: Generate the iOS project

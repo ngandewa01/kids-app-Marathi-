@@ -46,3 +46,6 @@ yarn-error.*
 
 # Local agent settings
 .claude/
+
+# Audio: working and candidate recordings stay outside the repository (docs/audio-handover.md)
+audio-work/

@@ -65,33 +65,4 @@ Gajju's helper; Chintu, human boy; Gauri, human girl. Profiles use selectable il
   in M4), D8 (no volume slider), D9 (masters outside the repo; `docs/audio-handover.md`), D11 (phases A0 to A4), D12 (pilot, about 30 clips, no letters). Deferred: D2
   (letters wait for a qualified Marathi educator; `docs/audio-pronunciation-review.md`) and D7 (to M6). The A0 plan (`docs/MILESTONE_4_A0_PLAN.md`) is **approved**, and authorised now that M3 is accepted (S1 to S3 allowed; S4 and S5 need separate approval; 3 of 3 no-resume tests are mandatory).
   **Mandatory:** audio must never resume automatically; if `expo-audio` does, the manager must prevent it or A0 reports the limitation and an alternative.
-  The recording brief is `docs/audio-recording-brief.md`. **A0 is implemented and was run on the owner's phone** (developer-only panel, guard prototype S1, tests), **the owner ACCEPTED A0 on 2026-12-03 with T7 3/3 valid, T8 3/3 valid and T9 2 valid plus one invalid run (S1; the owner's words are in `docs/decisions.md` A65), and authorised A1 implementation only** (not to be inferred from any status; evidence levels in `docs/MILESTONE_4_A0_REPORT.md`). **The A1 plan (`docs/MILESTONE_4_A1_PLAN.md`) is APPROVED as a design (ten decisions) but A1 is "planned, awaiting implementation approval"**: it needs (1) the owner's explicit A0 confirmation, then (2) the owner's explicit A1 authorisation. No A1 code exists. A0 was: developer-only, no lesson, curriculum, production-audio or M5 work. **A1 and later phases need separate approval**; after A0 the owner receives the full report and a go or no-go.
-
-## Milestone 3 status (updated at the end of checkpoint C1)
-
-M3 is split into checkpoints, each needing the product owner's approval. **C0** (content database
-install spike) is approved and complete. **C1** (content and lesson domain) is approved and closed: see
-`docs/MILESTONE_3_C1_REPORT.md`, which also proposes C2 (progress persistence).
-**Do not start C2 without its own approval.** C3 is screens, C4 hardening.
-
-New in C1: `content-src/` (authored JSON), `assets/content/content.mr-IN.db` (generated and committed;
-`npm run content:build` / `content:check`), `src/data/content/` (installer and read-only access),
-`src/content/curriculum*.ts`, the lesson engine in `src/domain/`, and `docs/content-authoring.md`,
-`docs/content-db.md`, `docs/lessons.md`. (Since C3 the content is wired into app start-up, lazily; see below.)
-
-Rules to keep: content and user data never share a table, connection or import; no emoji in learning
-content; object lessons stay unavailable until artwork is approved (no read-only fallback); no
-"audio pending" text for children; the C0 spike uses its own file `content.spike.db`.
-
-**C2 (lesson progress persistence)** is closed: see `docs/MILESTONE_3_C2_REPORT.md` (it proposes C3, the lesson screens). **Do not start C3
-without approval.** Progress rules and tables: `docs/data.md`. Migration 2 now runs on the real
-`user.db` when the app starts.
-
-**C3 (lesson screens and player)** is implemented and waiting for the owner's device check: see
-`docs/MILESTONE_3_C3_REPORT.md` (it proposes C4). **C4 (technical hardening and M3 close-out) is implemented**: see `docs/MILESTONE_3_C4_REPORT.md` and
-`docs/MILESTONE_3_CLOSEOUT.md`; the owner's first speed run is within budget; the other device steps (largest text, TalkBack, stars and colours, resume) and acceptance are still pending, so **C4 is not closed**. It added the artwork registry
-(`src/ui/artwork/registry.ts`, empty), an accessibility pass, a parent-visible reason when lessons cannot open, a
-developer-only speed panel, and removed the legacy content code. **Do not start M4 without the owner's approval.** Content is now wired into
-app start-up (lazily, after the first screen); do not import the content code (`useContent`, schemas, the content
-store) from any file the app evaluates at start-up, because a test guards it. **Only owner-approved artwork may be
-added to the registry** (`docs/content-authoring.md`); none is approved yet. All Marathi wording and content: `docs/review-needed.md`.
+  The recording brief is `docs/audio-recording-brief.md`. **A0 is implemented and was run on the owner's phone** (developer-only panel, guard prototype S1, tests), **the owner ACCEPTED A0 on 2026-12-03 with T7 3/3 valid, T8 3/3 valid and T9 2 valid plus one invalid run (S1; the owner's words are in `docs/decisions.md` A65), and authorised A1 implementation only** (not to be inferred from any status; evidence levels in `docs/MILESTONE_4_A0_REPORT.md`). **A1 (audio asset tooling and manifest) is IMPLEMENTED, PENDING OWNER ACCEPTANCE** (`docs/MILESTONE_4_A1_REPORT.md`; usage in `docs/audio-authoring.md`; design in `docs/MILESTONE_4_A1_PLAN.md`, revision 3): typed manifest, asset ids and revisions, `audio-src/`, metadata-only seeding of 136 planned assets (no recording, no approval, no letters), 21-rule `audio:check`, `audio:promote` (never grants approval), deterministic registry, CI checks and a bundle guard. **No production or placeholder recording exists; nothing is approved; no device testing applies to A1.** **A2 has NOT started** and needs the owner's explicit approval after reviewing A1. 

@@ -56,6 +56,6 @@ Personal details of artists (addresses, bank or contract terms) **never** go in 
 
 A correction or a new line is a **new take under the same contract**: it goes through steps 3 to 8 again, the old clip is replaced by a new manifest version (the old master stays in the private backup), and the clip id keeps its meaning. Adding another language later is a new set with its own artists, contracts and backup.
 
-## 7. What the repository will check (A1, proposed; not implemented)
+## 7. What the repository checks (A1, implemented; pending owner acceptance)
 
-No master-type files; every clip has a contract reference, credit, voice, review status and master checksum; every clip is `approved` before it is bundled; the size budget; stale transcripts. See `MILESTONE_4_PLAN.md` section 3.3.
+`npm run audio:check` and the bundle guard enforce, in CI: no master-type files; every clip has a contract reference, credit, voice, review status and master checksum; every clip is `approved` before it is bundled; the size budget; stale transcripts. See `MILESTONE_4_PLAN.md` section 3.3.

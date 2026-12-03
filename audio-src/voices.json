@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "voices": [
+    {
+      "id": "narrator",
+      "role": "narrator",
+      "locale": "mr-IN",
+      "artistCredit": null,
+      "contractRef": null,
+      "consentDate": null,
+      "rights": null,
+      "noVoiceTraining": false
+    },
+    {
+      "id": "gajju",
+      "role": "character",
+      "locale": "mr-IN",
+      "artistCredit": null,
+      "contractRef": null,
+      "consentDate": null,
+      "rights": null,
+      "noVoiceTraining": false
+    }
+  ]
+}

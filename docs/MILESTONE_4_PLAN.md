@@ -478,7 +478,7 @@ device-tested and not verified, separately, as in Milestone 3.
 | Phase | Scope | Recordings needed |
 |---|---|---|
 | A0 | Audio device and playback spike | No |
-| A1 | Audio asset tooling and manifest | No (synthetic test fixtures only) |
+| A1 | Audio asset tooling and manifest (**implemented, pending owner acceptance**; `MILESTONE_4_A1_REPORT.md`) | No (synthetic test fixtures only) |
 | A2 | Audio manager and parent settings | No |
 | A3 | Lesson integration and pilot recordings | Pilot (about 30 clips) |
 | A4 | Production recording set and close-out | Full approved set |
