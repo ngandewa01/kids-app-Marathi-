@@ -224,4 +224,14 @@ Further M4 decisions (owner, after the revision-2 review):
 | A46 | D2 stays **deferred** until a qualified Marathi language educator is identified and approves the pronunciation convention; letter clips are not finalised or recorded before that | `docs/audio-pronunciation-review.md` |
 | A47 | The A0 plan (test cases, expected reports, acceptance criteria) is written and awaits approval; A0 does not start until Milestone 3 is accepted and the plan approved; A1 and later phases need separate approval | `docs/MILESTONE_4_A0_PLAN.md` |
 
-No M4 decision is open except D2 (the educator) and approval of the A0 plan.
+Owner approval of the A0 plan and clarifications:
+
+| # | Decision | Notes |
+|---|---|---|
+| A48 | The A0 plan is **approved**: test scope, T1 to T19, the developer-only synthetic tone, report format, acceptance criteria. **A0 coding starts only after the owner explicitly confirms Milestone 3 acceptance** (M3 remains "implemented, acceptance pending") | `docs/MILESTONE_4_A0_PLAN.md` section 11 |
+| A49 | D6: the effects setting key stays in the architecture; the effects row is **hidden until production sound effects exist** | |
+| A50 | S1 to S3 may be investigated and implemented within A0; **S4 only with separate approval**; **S5: stop, report the limitation and alternatives; no patch or library replacement without approval** | |
+| A51 | No-auto-resume is mandatory: **3 of 3** successful tests each for calls, alarms and other-app interruptions | |
+| A52 | The synthetic tones and all A0 utilities are excluded from normal production builds. A1 is not started automatically: after A0 a full report and a go or no-go recommendation, then a separate approval | |
+
+No M4 decision is open except D2 (the educator). A0 is approved but gated on M3 acceptance.

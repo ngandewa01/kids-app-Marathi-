@@ -576,5 +576,4 @@ The table in section 0.1 is authoritative. After the owner's latest review:
 | D11 | Approved |
 | D12 | Approved in principle; list confirmed at A3 |
 
-**Still open:** D2 (the educator) and the A0 plan approval. **Gates:** Milestone 3 acceptance is pending, so nothing in M4 starts. After M3 is accepted, the owner approves the A0 plan
-(`docs/MILESTONE_4_A0_PLAN.md`) and only then does A0 start. A1 and later phases need separate approval.
+**Still open:** D2 (the educator). The A0 plan is **approved**; its start is gated on the owner confirming M3 acceptance. **Gates:** Milestone 3 acceptance is pending, so nothing in M4 starts. The A0 plan (`docs/MILESTONE_4_A0_PLAN.md`) is approved; A0 starts only when the owner explicitly confirms M3 acceptance. A1 and later phases need separate approval.

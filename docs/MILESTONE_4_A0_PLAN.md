@@ -1,7 +1,8 @@
 # M4 phase A0 plan: audio device and playback spike
 
-Status: **plan awaiting the owner's approval. No A0 work has started and no application code has been written.** Milestone 3 is "implemented, acceptance
-pending"; **A0 does not start until M3 is accepted and this plan is approved.** A1 and later phases need separate approval.
+Status: **plan APPROVED by the owner (test scope, T1 to T19, the developer-only synthetic tone, report format and acceptance criteria). A0 is NOT yet authorised to start:**
+Milestone 3 is "implemented, acceptance pending". **A0 coding begins only after the owner explicitly confirms M3 acceptance.** No A0 work has started and no application
+code has been written. A1 and later phases need separate approval.
 Parent plan: `docs/MILESTONE_4_PLAN.md` (section 15, A0; section 8, audio mode).
 
 ## 1. Purpose
@@ -138,4 +139,15 @@ A0 is accepted when **all** hold:
 | The spike's prototype guard is mistaken for the manager | It lives under `src/dev/`, is named a prototype, and A2 rebuilds it with tests and the production design |
 | Latency measured only to "playing" in JavaScript | The limit is stated; the budgets stay provisional |
 
-**Waiting for the owner's approval of this plan before any implementation.**
+## 11. Owner clarifications on approval
+
+1. **D6:** the sound-effects setting key stays in the architecture and the effects row stays hidden until production sound effects exist (approved).
+2. **S1, S2, S3:** may be investigated and implemented inside the approved A0 spike.
+3. **S4 (`mixWithOthers`):** **not to be implemented** without the owner's separate approval.
+4. **S5:** if the library cannot satisfy the mandatory no-auto-resume behaviour, **stop and report** the limitation and alternatives. **No patch and no library replacement** without the owner's approval.
+5. **No-auto-resume is mandatory: 3 of 3 successful tests** each for calls, alarms and other-app interruptions.
+6. **The synthetic tones and every A0 test utility are excluded from normal production builds** (guard checked both ways, as in section 6, T16).
+7. **Gates:** A0 implementation is authorised only after the owner explicitly confirms M3 acceptance. A1 does not start automatically: after A0, the complete test report and a go or no-go recommendation are delivered and the owner approves A1 separately.
+8. **During A0 there are no production recordings, no lesson integration, no curriculum changes and no M5 work.**
+
+**Waiting for the owner to confirm M3 acceptance. Nothing is implemented until then.**
