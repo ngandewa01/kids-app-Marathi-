@@ -1,6 +1,6 @@
 # M4 phase A3 plan: lesson integration and the pilot recordings
 
-Revision 3. **Status: DESIGN APPROVED by the owner (Q1 to Q10, 2026-12-03; section 10). A3 IMPLEMENTATION IS BLOCKED until the owner explicitly confirms A2 acceptance; the manifest edit (A3.2) and any recording are separately NOT authorised.** Documentation only until then. Revision 2 adds the count reconciliation (3.1), the strict progress invariant INV-1 (2.10), the pilot evaluation of the word-plus-reaction sequence (6.4) and the final approval checklist (11).
+Revision 3. **Status: DESIGN APPROVED (Q1 to Q10); A3 CODE IMPLEMENTED 2026-12-03 under the owner's authorisation (A87), NOT ACCEPTED, not device-tested (`MILESTONE_4_A3_REPORT.md`). The A3.2 manifest edit, any recording, contracts, curriculum and M5 remain NOT authorised.** Revision 2 adds the count reconciliation (3.1), the strict progress invariant INV-1 (2.10), the pilot evaluation of the word-plus-reaction sequence (6.4) and the final approval checklist (11).
 **Documentation only: no application code, scripts, tests, audio files, manifest edit, dependency or curriculum change was made for this plan; the manifest still has 136 planned assets.**
 The companion document `audio-pilot-script-sheet.md` (wording only, nothing approved) is submitted separately.
 Parent plan: `MILESTONE_4_PLAN.md` (sections 4, 5, 6, 7, 10, 11.5, 12, 13, 15). Built on: A0, A1 (asset tooling) and A2 (manager, child settings), all accepted or passed by the owner (A2 with deferred checks, `MILESTONE_4_A2_REPORT.md` section 7).
@@ -275,4 +275,4 @@ JavaScript added to the production bundle at most 60 KB (A2 added about 18 KB); 
 
 **Not authorised by anything in this revision:** A3 implementation, the manifest edit, contracts, any recording, letter clips, curriculum changes, M5 work.
 
-**Stopping here. A3 stays documentation-only. Waiting for the A2 device report and the owner's explicit confirmation of A2 acceptance.**
+**Implementation notes (added after the code, 2026-12-03):** (1) answer reactions are driven by observing the lesson's state after it changes, not by wrapping the answer handler (stricter than the plan's wording; INV-1); (2) in the pilot a wrong tap on an option that is not one of the ten pilot words plays only the reaction, because options come from the whole category (a partial-set consequence; resolved by A4); (3) the normal JS bundle grew by about 53 KB in A3 because `expo-audio`'s JavaScript now reaches it; the cumulative growth since A1 (+71.7 KB) is over the 60 KB figure proposed in the parent plan, for the owner to accept or raise; (4) the lesson's audio settings follow the child active when the lesson screen opened.
