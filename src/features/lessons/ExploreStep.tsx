@@ -4,21 +4,25 @@ import { useStrings } from '../../i18n';
 import { ItemVisual } from '../../ui/components/ItemVisual';
 import { AppText } from '../../ui/typography/AppText';
 import { colors, radius, space } from '../../ui/theme';
+import { StepSpeaker } from './StepSpeaker';
+import type { SpeakerProps } from './useLessonAudio';
 
 type Props = {
   items: readonly LearningItem[];
   tapped: readonly string[];
   onTap: (itemId: string) => void;
+  speaker?: SpeakerProps;
 };
 
 /** Step 4: the child touches each item to look at it again. Done when every one has been touched. */
-export function ExploreStep({ items, tapped, onTap }: Props) {
+export function ExploreStep({ items, tapped, onTap, speaker }: Props) {
   const { t } = useStrings();
   return (
     <View style={styles.box}>
       <AppText variant="heading" color={colors.muted} style={styles.centered}>
         {t('lessons.exploreHint')}
       </AppText>
+      <StepSpeaker speaker={speaker} />
       <View style={styles.grid}>
         {items.map((item, index) => {
           const seen = tapped.includes(item.id);

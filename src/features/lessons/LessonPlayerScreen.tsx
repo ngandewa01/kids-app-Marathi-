@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useContent } from '../../data/content/useContent';
@@ -18,6 +18,9 @@ import { PracticeStep } from './PracticeStep';
 import { PresentStep } from './PresentStep';
 import { WelcomeStep } from './WelcomeStep';
 import { PlayerLayout } from './PlayerLayout';
+import { audioViewOf } from './lessonAudioView';
+import { speakRequests } from './lessonClips';
+import { useLessonAudio } from './useLessonAudio';
 import { useLessonPlayer, type PlayerActions } from './useLessonPlayer';
 
 type Props = { lessonId: string; actions?: PlayerActions };
@@ -35,6 +38,14 @@ export function LessonPlayerScreen({ lessonId, actions }: Props) {
   const continueLesson = useData((s) => s.continueLesson);
   const contentStatus = useContent((s) => s.status);
   const p = useLessonPlayer(lessonId, actions ?? { startLesson, continueLesson });
+
+  // Sound (A3). One-way: the audio code only OBSERVES what the lesson shows (INV-1). With no approved clip it loads nothing.
+  const language = useData((s) => s.language);
+  const [startedBy] = useState(() => useData.getState().activeChildId);
+  const stepTypes = useMemo(() => new Map((p.engine?.steps ?? []).map((s) => [s.key, s.type])), [p.engine]);
+  const audioView = audioViewOf({ phase: p.phase, run: p.run, stepTypes, lessonId, bestStars: p.bestStars });
+  const audio = useLessonAudio({ locale: language, childId: startedBy ?? p.activeChildId, view: audioView });
+  const speaker = audioView.step ? audio.speaker(speakRequests(language, audioView.step)) : undefined;
 
   const stepShown = (p.phase === 'playing' && Boolean(p.run)) || p.phase === 'summary';
   useEffect(() => {
@@ -101,7 +112,7 @@ export function LessonPlayerScreen({ lessonId, actions }: Props) {
   if (p.phase === 'summary') {
     return (
       <PlayerLayout footer={playAgainAndBack}>
-        <CompletionStep stars={p.bestStars} best />
+        <CompletionStep stars={p.bestStars} best speaker={speaker} />
       </PlayerLayout>
     );
   }
@@ -120,10 +131,17 @@ export function LessonPlayerScreen({ lessonId, actions }: Props) {
   let body = null;
   let action: ReactNode = null;
   if (run.status === 'completed' || step?.type === 'completion') {
-    body = <CompletionStep stars={run.stars ?? 0} />;
+    body = <CompletionStep stars={run.stars ?? 0} speaker={speaker} />;
     action = playAgainAndBack;
   } else if (step?.type === 'welcome') {
-    body = <WelcomeStep title={p.lesson.title} goalText={p.lesson.goalText} items={lessonItems} />;
+    body = (
+      <WelcomeStep
+        title={p.lesson.title}
+        goalText={p.lesson.goalText}
+        items={lessonItems}
+        speaker={speaker}
+      />
+    );
     action = <Button label={t('lessons.start')} onPress={p.next} disabled={busy} />;
   } else if (step?.type === 'present' && activity?.kind === 'flashcard') {
     const index = Math.min(activity.index, activity.itemIds.length - 1);
@@ -133,11 +151,23 @@ export function LessonPlayerScreen({ lessonId, actions }: Props) {
         show={activity.show}
         position={index + 1}
         total={activity.itemIds.length}
+        speaker={speaker}
+        onTapCard={speaker?.visible ? () => audio.tapItem(activity.itemIds[index]) : undefined}
       />
     );
     action = <Button label={t('lessons.next')} onPress={p.nextCard} disabled={busy} />;
   } else if (step?.type === 'explore' && activity?.kind === 'explore') {
-    body = <ExploreStep items={lessonItems} tapped={activity.tapped} onTap={p.tap} />;
+    body = (
+      <ExploreStep
+        items={lessonItems}
+        tapped={activity.tapped}
+        onTap={(itemId) => {
+          p.tap(itemId); // the lesson handles the tap first
+          audio.tapItem(itemId); // then the word is said (if it can be); never the other way round
+        }}
+        speaker={speaker}
+      />
+    );
     action = (
       <Button label={t('lessons.next')} onPress={p.next} disabled={!engine.canContinue(run) || busy} />
     );
@@ -155,6 +185,7 @@ export function LessonPlayerScreen({ lessonId, actions }: Props) {
           onAnswer={p.answer}
           disabled={busy}
           promptSize={promptSize}
+          speaker={speaker}
         />
       );
       if (activity.solved) action = <Button label={t('lessons.next')} onPress={p.nextCard} disabled={busy} />;

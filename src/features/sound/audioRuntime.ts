@@ -20,11 +20,30 @@ export function getAudioManager(locale: string): AudioManager {
   return manager;
 }
 
+/**
+ * The manager for a lesson, or null when there is nothing to play. With no approved clip (today's situation) this loads
+ * NOTHING: no sound library, no engine, no player (so a lesson costs no audio code at all). Developer builds and tests
+ * may have installed a manager of their own; that one is used.
+ */
+export function getLessonAudioManager(locale: string): AudioManager | null {
+  if (manager) return manager;
+  /* eslint-disable @typescript-eslint/no-require-imports */
+  const { loadProductionCatalogue } =
+    require('../../audio/productionCatalogue') as typeof import('../../audio/productionCatalogue');
+  /* eslint-enable @typescript-eslint/no-require-imports */
+  if (loadProductionCatalogue(locale).size() === 0) return null;
+  return getAudioManager(locale);
+}
+
 /** Whether a manager has been created yet (the start-up tests assert it has not). */
 export const audioManagerExists = () => manager !== null;
 
 /** Replaces or clears the manager (tests only). */
 export function setAudioManagerForTests(next: AudioManager | null) {
-  manager?.dispose();
+  try {
+    manager?.dispose();
+  } catch {
+    // a failing manager must not stop it being replaced
+  }
   manager = next;
 }

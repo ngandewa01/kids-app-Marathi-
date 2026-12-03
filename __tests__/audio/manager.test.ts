@@ -436,3 +436,76 @@ describe('dispose', () => {
     expect(fake.calls.at(-1)).toBe('clear');
   });
 });
+
+describe('timing events for the pilot evaluation (plan 6.4)', () => {
+  function timed() {
+    const fake = createFakeEngine();
+    let clock = 0;
+    const events: { assetIds: string[]; totalMs: number; completed: boolean }[] = [];
+    const manager = createAudioManager({
+      engine: fake.engine,
+      catalogue,
+      sequenceGapMs: 100,
+      startTimeoutMs: 1000,
+      now: () => clock,
+      onTiming: (e) => events.push(e),
+    });
+    return { fake, manager, events, advance: (ms: number) => (clock += ms) };
+  }
+
+  it('reports a single clip from request to its end', () => {
+    const { fake, manager, events, advance } = timed();
+    manager.play(NAR, { kind: 'narration' });
+    advance(120);
+    fake.start();
+    advance(900);
+    fake.finish();
+    expect(events).toEqual([{ assetIds: [NAR], totalMs: 1020, completed: true }]);
+  });
+
+  it('reports a whole sequence once, including the gap between its parts', () => {
+    const { fake, manager, events, advance } = timed();
+    manager.playSequence([
+      { assetId: NAR, kind: 'narration' },
+      { assetId: GAJJU, kind: 'character' },
+    ]);
+    fake.start();
+    advance(800);
+    fake.finish();
+    advance(100);
+    jest.advanceTimersByTime(100);
+    fake.start();
+    advance(1500);
+    fake.finish();
+    expect(events).toEqual([{ assetIds: [NAR, GAJJU], totalMs: 2400, completed: true }]);
+  });
+
+  it('reports an interrupted, stopped or replaced request as not completed, and never throws into playback', () => {
+    const { fake, manager, events, advance } = timed();
+    manager.play(NAR, { kind: 'narration' });
+    fake.start();
+    advance(300);
+    manager.play(NAR2, { kind: 'narration' }); // replaced
+    fake.start();
+    advance(200);
+    manager.interrupt('call');
+    manager.play(GAJJU, { kind: 'character' });
+    manager.stop('left');
+    expect(events.map((e) => [e.assetIds, e.completed])).toEqual([
+      [[NAR], false],
+      [[NAR2], false],
+      [[GAJJU], false],
+    ]);
+    const throwing = createAudioManager({
+      engine: createFakeEngine().engine,
+      catalogue,
+      onTiming: () => {
+        throw new Error('listener');
+      },
+    });
+    expect(() => {
+      throwing.play(NAR, { kind: 'narration' });
+      throwing.stop('x');
+    }).not.toThrow();
+  });
+});

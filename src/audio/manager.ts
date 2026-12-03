@@ -58,6 +58,13 @@ export type ManagerOptions = {
   /** A clip is hidden after this many failures in a session. */
   maxFailures?: number;
   onLog?: (kind: string, message: string) => void;
+  /**
+   * Called when a request or a sequence ends: how long it took from the request to the end of its last clip, and
+   * whether it ran to the end (false when it was interrupted, stopped, replaced or failed). For the pilot evaluation
+   * (plan 6.4); it observes only and cannot change playback.
+   */
+  onTiming?: (event: { assetIds: string[]; totalMs: number; completed: boolean }) => void;
+  now?: () => number;
 };
 
 type Current = {
@@ -81,6 +88,19 @@ export function createAudioManager(options: ManagerOptions) {
   const startTimeoutMs = options.startTimeoutMs ?? 4000;
   const maxFailures = options.maxFailures ?? 2;
   const log = options.onLog ?? (() => undefined);
+  const now = options.now ?? Date.now;
+  /** The request or sequence being timed. */
+  let timed: { ids: string[]; startedAt: number } | null = null;
+  const endTiming = (completed: boolean) => {
+    const run = timed;
+    timed = null;
+    if (!run) return;
+    try {
+      options.onTiming?.({ assetIds: run.ids, totalMs: now() - run.startedAt, completed });
+    } catch {
+      // a listener must never break playback
+    }
+  };
 
   let settings: SoundSettings = { ...(options.settings ?? DEFAULT_SOUND_SETTINGS) };
   let context: SoundContext = { screenReader: false, ...options.context };
@@ -124,6 +144,7 @@ export function createAudioManager(options: ManagerOptions) {
 
   /** Drops the current clip and the queue, and tells the engine to pause and clear the source. */
   function drop() {
+    endTiming(false);
     clearTimers();
     current = null;
     sequence = null;
@@ -155,6 +176,11 @@ export function createAudioManager(options: ManagerOptions) {
     const source = catalogue.get(assetId);
     if (!source) return false;
     clearTimers();
+    if (!seq || seq.index === 0) {
+      endTiming(false); // a new request replaces whatever was being timed
+      timed = { ids: [], startedAt: now() };
+    }
+    timed?.ids.push(assetId);
     const token = ++nextToken;
     const clip: Current = { token, assetId, kind, started: false, timer: null };
     current = clip;
@@ -227,6 +253,7 @@ export function createAudioManager(options: ManagerOptions) {
       seq.timer = setTimeout(() => playNext(seq), gapMs);
     } else {
       sequence = null;
+      endTiming(true);
     }
     log('finished', clip.assetId);
   }

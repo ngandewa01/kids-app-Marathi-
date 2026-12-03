@@ -11,22 +11,31 @@ import { useData } from '../../data/store';
  *  - switching the child stops the clip and plays nothing.
  * It never starts a sound.
  */
+/** Audio must never be able to break a screen (INV-1): anything the manager throws is discarded. */
+function safely(work: () => void) {
+  try {
+    work();
+  } catch {
+    // ignored on purpose
+  }
+}
+
 export function useAudioLifecycle(manager: AudioManager | null) {
   const activeChildId = useData((s) => s.activeChildId);
 
   useEffect(() => {
     if (!manager) return;
     const subscription = AppState.addEventListener('change', (state) => {
-      if (state !== 'active') manager.interrupt(`the app went to ${state}`);
+      if (state !== 'active') safely(() => manager.interrupt(`the app went to ${state}`));
     });
     return () => {
       subscription.remove();
-      manager.stop('the screen was left');
+      safely(() => manager.stop('the screen was left'));
     };
   }, [manager]);
 
   useEffect(() => {
     // Runs on every change of the active child (and once at mount, when nothing plays and the stop is a no-op).
-    manager?.stop('the active child changed');
+    if (manager) safely(() => manager.stop('the active child changed'));
   }, [manager, activeChildId]);
 }

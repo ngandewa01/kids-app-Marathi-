@@ -5,6 +5,8 @@ import { useStrings } from '../../i18n';
 import { ItemVisual } from '../../ui/components/ItemVisual';
 import { AppText } from '../../ui/typography/AppText';
 import { colors, radius, space, touch } from '../../ui/theme';
+import { StepSpeaker } from './StepSpeaker';
+import type { SpeakerProps } from './useLessonAudio';
 
 type Props = {
   question: Question;
@@ -17,6 +19,7 @@ type Props = {
   disabled?: boolean;
   /** Size of the question tile: smaller on a short screen so the answers fit. */
   promptSize?: number;
+  speaker?: SpeakerProps;
 };
 
 /**
@@ -33,6 +36,7 @@ export function PracticeStep({
   onAnswer,
   disabled,
   promptSize = 190,
+  speaker,
 }: Props) {
   const { t } = useStrings();
   const target = items.get(question.targetId) as LearningItem;
@@ -49,6 +53,7 @@ export function PracticeStep({
       <AppText color={colors.muted} style={styles.centered}>
         {`${t('lessons.pickAnswer')} · ${position} / ${total}`}
       </AppText>
+      <StepSpeaker speaker={speaker} />
 
       {askVisual ? (
         // What is asked about, without giving the answer away: a letter is read out, a colour or picture is only named as such.
