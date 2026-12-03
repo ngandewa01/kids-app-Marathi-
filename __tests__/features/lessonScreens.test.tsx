@@ -159,6 +159,9 @@ describe('the lesson list', () => {
     await render(<ListScreen />);
     expect(screen.getByText('स्वर १')).toBeTruthy();
     expect(screen.getByLabelText('3 of 3 stars')).toBeTruthy();
+    // a screen reader reads the lesson and its stars together; topics are headings
+    expect(screen.getByTestId('lesson-swar-01').props.accessibilityLabel).toBe('स्वर १, 3 of 3 stars');
+    expect(screen.getAllByRole('header').length).toBeGreaterThan(0);
   });
 
   it('asks who is playing when no child is chosen, and for a parent when there are no profiles', async () => {

@@ -117,5 +117,7 @@ export const enIN: Strings = {
   },
   a11y: {
     stars: '{count} of 3 stars',
+    colour: 'A colour',
+    picture: 'A picture',
   },
 };

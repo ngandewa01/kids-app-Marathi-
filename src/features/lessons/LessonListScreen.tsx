@@ -106,7 +106,7 @@ export function LessonListScreen() {
       ) : null}
       {groups.map(({ category, lessons }) => (
         <View key={category.id} style={styles.group}>
-          <AppText variant="heading" bold>
+          <AppText variant="heading" bold accessibilityRole="header">
             {category.title}
           </AppText>
           {lessons.map((lesson) => {
@@ -116,7 +116,9 @@ export function LessonListScreen() {
                 key={lesson.id}
                 testID={`lesson-${lesson.id}`}
                 accessibilityRole="button"
-                accessibilityLabel={lesson.title}
+                accessibilityLabel={
+                  stars > 0 ? `${lesson.title}, ${t('a11y.stars', { count: stars })}` : lesson.title
+                }
                 onPress={() => {
                   startTiming('lessonOpen');
                   router.push(`/lessons/${lesson.id}`);

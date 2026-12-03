@@ -118,6 +118,8 @@ export const mrIN = {
   },
   a11y: {
     stars: '३ पैकी {count} तारे',
+    colour: 'एक रंग',
+    picture: 'एक चित्र',
   },
 };
 

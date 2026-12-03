@@ -37,6 +37,12 @@ export function PracticeStep({
   const { t } = useStrings();
   const target = items.get(question.targetId) as LearningItem;
   const askVisual = question.ask === 'visual';
+  const promptLabel =
+    target.visual.kind === 'symbol'
+      ? target.visual.text
+      : target.visual.kind === 'swatch'
+        ? t('a11y.colour')
+        : t('a11y.picture');
 
   return (
     <View style={styles.box} testID={`question-${question.targetId}`}>
@@ -45,7 +51,10 @@ export function PracticeStep({
       </AppText>
 
       {askVisual ? (
-        <ItemVisual visual={target.visual} size={promptSize} testID="prompt-visual" />
+        // What is asked about, without giving the answer away: a letter is read out, a colour or picture is only named as such.
+        <View accessible accessibilityRole="image" accessibilityLabel={promptLabel}>
+          <ItemVisual visual={target.visual} size={promptSize} testID="prompt-visual" />
+        </View>
       ) : (
         <AppText variant="display" bold style={styles.centered}>
           {target.name}
@@ -68,7 +77,7 @@ export function PracticeStep({
               testID={`option-${id}`}
               accessibilityRole="button"
               accessibilityLabel={label}
-              accessibilityState={{ disabled: gone || solved || disabled }}
+              accessibilityState={{ disabled: gone || solved || disabled, selected: right }}
               disabled={gone || solved || disabled}
               onPress={() => onAnswer(id)}
               style={[styles.option, askVisual && styles.wide, gone && styles.gone, right && styles.right]}
@@ -86,11 +95,22 @@ export function PracticeStep({
       </View>
 
       {solved ? (
-        <AppText variant="heading" bold color={colors.success} style={styles.centered}>
+        <AppText
+          variant="heading"
+          bold
+          color={colors.success}
+          style={styles.centered}
+          accessibilityLiveRegion="polite"
+        >
           {t('lessons.correct')}
         </AppText>
       ) : eliminated.length > 0 ? (
-        <AppText variant="heading" color={colors.muted} style={styles.centered}>
+        <AppText
+          variant="heading"
+          color={colors.muted}
+          style={styles.centered}
+          accessibilityLiveRegion="polite"
+        >
           {t('lessons.tryAgain')}
         </AppText>
       ) : null}

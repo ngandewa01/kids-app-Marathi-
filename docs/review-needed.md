@@ -28,6 +28,7 @@ The whole file is a working draft. The strings added for the lesson screens (Mil
 | `lessons.earned` / `yourBest` | मिळालेले तारे / तुझे सर्वोत्तम तारे | Stars earned / Your best stars |
 | `lessons.option` | पर्याय {n} | Choice {n} (screen-reader label) |
 | `lessons.stepOf` | पायरी {current} पैकी {total} | Step x of y (screen-reader label) |
+| `a11y.colour` / `a11y.picture` | एक रंग / एक चित्र | A colour / A picture (screen-reader label for a question's colour or picture, which must not give the answer away; added in C4) |
 
 Also check the register: the lesson text addresses the child as "तू" (informal). Is that the right choice?
 

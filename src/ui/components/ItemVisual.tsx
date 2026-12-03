@@ -45,6 +45,18 @@ export function letterCount(text: string): number {
   return Math.max(count, 1);
 }
 
+/** Relative luminance (0 black to 1 white) of a #RRGGBB colour, as WCAG defines it. */
+export function luminance(hex: string): number {
+  const channel = (start: number) => {
+    const v = parseInt(hex.slice(start, start + 2), 16) / 255;
+    return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  };
+  return 0.2126 * channel(1) + 0.7152 * channel(3) + 0.0722 * channel(5);
+}
+
+/** A light swatch (white, pale yellow) nearly disappears on the cream screen, so it gets a firm outline. */
+export const isLightSwatch = (hex: string) => luminance(hex) >= 0.5;
+
 /** Tile colours: a placeholder palette, like the rest of the design values. */
 const tile = { symbolBackground: '#FFE0B2', placeholderBackground: '#E0F2F1', placeholderLine: '#80CBC4' };
 
@@ -61,6 +73,7 @@ export function ItemVisual({ visual, size = 120, illustration: override, testID 
 
   if (visual.kind === 'symbol') {
     const letters = letterCount(visual.text);
+    // The tile is a fixed size, so its letter must not grow with the phone's text-size setting.
     const fontSize = size * (letters <= 1 ? 0.55 : letters === 2 ? 0.42 : 0.32);
     return (
       <View
@@ -69,7 +82,12 @@ export function ItemVisual({ visual, size = 120, illustration: override, testID 
         importantForAccessibility="no-hide-descendants"
         style={[styles.tile, box, { backgroundColor: tile.symbolBackground }]}
       >
-        <AppText bold color={colors.brandDark} style={{ fontSize, lineHeight: fontSize * 1.4 }}>
+        <AppText
+          bold
+          allowFontScaling={false}
+          color={colors.brandDark}
+          style={{ fontSize, lineHeight: fontSize * 1.4 }}
+        >
           {visual.text}
         </AppText>
       </View>
@@ -82,7 +100,13 @@ export function ItemVisual({ visual, size = 120, illustration: override, testID 
         testID={testID}
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"
-        style={[styles.tile, styles.swatchBorder, box, { backgroundColor: visual.hex }]}
+        style={[
+          styles.tile,
+          styles.swatchBorder,
+          isLightSwatch(visual.hex) && styles.lightSwatchBorder,
+          box,
+          { backgroundColor: visual.hex },
+        ]}
       />
     );
   }
@@ -124,6 +148,7 @@ export function ItemVisual({ visual, size = 120, illustration: override, testID 
 const styles = StyleSheet.create({
   tile: { alignItems: 'center', justifyContent: 'center' },
   swatchBorder: { borderWidth: 3, borderColor: 'rgba(62, 39, 35, 0.2)' },
+  lightSwatchBorder: { borderColor: 'rgba(62, 39, 35, 0.6)' },
   placeholder: { borderWidth: 3, borderStyle: 'dashed', borderColor: tile.placeholderLine, gap: 6 },
   sun: { backgroundColor: tile.placeholderLine },
   hill: { backgroundColor: tile.placeholderLine },

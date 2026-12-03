@@ -16,7 +16,7 @@ export function WelcomeStep({ title, goalText, items }: Props) {
   const { t } = useStrings();
   return (
     <View style={styles.box}>
-      <AppText variant="display" bold style={styles.centered}>
+      <AppText variant="display" bold accessibilityRole="header" style={styles.centered}>
         {title}
       </AppText>
       <AppText variant="heading" color={colors.muted} style={styles.centered}>
