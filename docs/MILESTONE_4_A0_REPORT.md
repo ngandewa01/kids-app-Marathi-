@@ -159,6 +159,11 @@ What the log confirms for the valid runs (E):
 The owner must **explicitly confirm** the no-auto-resume requirement before A1 implementation. The required evidence is **T7 (call), T8 (alarm) and T9 (other app) each 3 of 3, all with the same selected strategy.**
 **This confirmation is not inferred from this report or any status.** What this report holds: one T7 run with S1 read from a report text (pass); the rest is the owner's earlier statement without report text. Until the owner confirms the gate against that evidence, A0 is **not accepted**.
 
+### Owner's acceptance of A0 (2026-12-03)
+
+The owner accepted A0 explicitly, in these words: **"I accept A0 with T9 at 2 valid passes plus one invalid run, and I authorise A1 implementation."**
+The gate was therefore accepted by the owner on the evidence above (T7 3/3 valid, T8 3/3 valid, T9 2 valid plus one invalid, S1, no unrequested sound), **not** because T9 reached 3/3. A1 only is authorised.
+
 ### Go or no-go for A1
 
 **Recommendation: GO for A1 (asset tooling and manifest), conditional on the owner's explicit confirmation of the gate above.** Reasons: the mandatory requirement is met with the simplest strategy (S1), no new dependency or patch is needed (so S4 and S5 were not triggered), and A1 is independent of playback (it needs no recordings).
