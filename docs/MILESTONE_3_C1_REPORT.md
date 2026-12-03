@@ -40,14 +40,20 @@ rewards or tracing.** Content is not connected to app start-up.
   `content.mr-IN.db` and the guard fires.
 
 **Device-tested**
-- **Nothing new yet.** The C0 installer scenarios were device-tested in C0 (all passed on one Android
-  phone, including restart). The C1 section of the developer screen ("Content database, production
-  layer") is built so you can run the real access layer and engine on your phone; **its results are
-  pending your run** (steps below).
+- C0 installer scenarios: passed on one Android phone, including restart (C0).
+- **C1 production layer, first run (Android, owner's screenshot): every line passed.** First install
+  reported `installed` (content `844f41506a5a`); 9 categories, 111 items, 25 lessons; 14 of 25 lessons
+  available; review flags unreviewed / unreviewed / proposed; the nine colours with their hex values;
+  **load time 89 ms for the first start (install + read + check) and 33 ms for the second**; "second
+  start" reported `current`; English reported `unavailable`; the 5-item lesson ran all seven steps
+  with 3 stars, ran review after a wrong tap on every question (1 star), and the 3-item lesson skipped
+  explore and mixed practice; a write to the production content database was refused; `user.db`
+  unchanged (1 child, 0 settings). Phone model and Android version were not recorded.
+- **Still to do:** press "Run C1 checks" a second time (the first line should then say `current`
+  instead of `installed`), then force-close, reopen and run it again.
 
 **Not verified**
-- The new access layer, `loadCurriculum` (Zod, strict schemas) and the engine on the phone's
-  JavaScript engine, and their load time: pending the device run. Runtime code deliberately avoids
+- Restart behaviour of the production layer (the second press and the force-close run above). Runtime code deliberately avoids
   newer regular expressions (Unicode property escapes), which stay in build-time scripts, because that
   risk cannot be ruled out without a device.
 - iOS has not been run natively. No low-end phone.

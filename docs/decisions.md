@@ -104,3 +104,12 @@ wording not yet reviewed by a native speaker, no compliance review.
 | Stars | First-try answers in practice steps only; review not scored | Reuses the existing thresholds |
 | Explore step | Done when every item was tapped once | Gives the step a completion rule without audio |
 | Drift check | Compares a sorted dump of every table, not file bytes | SQLite's file header changes between Node versions |
+
+## Milestone 3, C1 review (owner)
+
+- The `explore` activity is accepted. Audio references are not needed in C1; they come with the audio milestone (M4).
+- Colour swatches stay `proposed` (unreviewed). The palette is not final.
+- C1 is **not** closed until the second-press and force-close device runs pass. C2 is **not** authorized yet.
+- For C2 the owner recommends accepting: replay completed lessons; keep best stars plus the resume point;
+  keep progress for removed lessons. Extra requirement: replaying a completed lesson creates a new attempt
+  and never deletes the previous best result.
