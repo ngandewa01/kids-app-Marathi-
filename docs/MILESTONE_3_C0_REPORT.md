@@ -91,7 +91,9 @@ breakages were not caught, so tests were added; all five are now caught.
   developer tools on, the three `.db` fixtures are bundled as assets and the guard fails as it should,
   so the guard itself is proven to work. iOS bundle builds with the fixtures too.
 
-**Not verified: needs the phone.** No Android device or emulator exists in the sandbox, and native
+**Device run (Android, one phone, 2026-12-03, from the owner's screenshot):** all seven scenario buttons printed ✓, and every one reported `user.db unchanged: true` (1 child profile, 0 settings). Confirmed: fresh install, replacing an older database, repairing a truncated copy (10240 of 20480 bytes), an interrupted first install (no file, temp cleaned), an interrupted update (older copy kept, then replaced), refusal of a newer layout (installed copy unchanged), and read-only use (3 categories read, write refused). **Not yet shown:** the force-close and reopen check (the APP START line must say `current`), the first-launch APP START line, the phone model and Android version, and a low-end phone.
+
+**Originally listed as unverified (now covered by the run above, except the restart line):** No Android device or emulator exists in the sandbox, and native
 Android builds only work in CI. So these are **unverified until you run the developer APK**:
 - `Asset.downloadAsync()` returns a readable local file for a bundled `.db` in a release build.
 - `File.copy`, `move`, `delete`, `digest` and `bytes` behave as read from source, inside the SQLite folder.
