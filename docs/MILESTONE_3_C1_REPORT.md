@@ -49,7 +49,11 @@ rewards or tracing.** Content is not connected to app start-up.
   with 3 stars, ran review after a wrong tap on every question (1 star), and the 3-item lesson skipped
   explore and mixed practice; a write to the production content database was refused; `user.db`
   unchanged (1 child, 0 settings). Phone model and Android version were not recorded.
-- **Still to do:** press "Run C1 checks" a second time (the first line should then say `current`
+- **Later run (owner's second screenshot, about 22 minutes after the first): every line passed again,
+  and the first line reported install `current`** (same content `844f41506a5a`, so the installed file
+  was kept and not recopied). Load time 65 ms first, 58 ms second. The screenshot does not show whether
+  the app had been force-closed before this run; that is still to be confirmed.
+- **Still to do (confirm):** press "Run C1 checks" a second time (the first line should then say `current`
   instead of `installed`), then force-close, reopen and run it again.
 
 **Not verified**
