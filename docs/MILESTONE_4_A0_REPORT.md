@@ -1,7 +1,6 @@
 # M4 phase A0 report: audio device and playback spike
 
-Status: **implemented and automatically tested; device tests NOT yet run.** This report is completed from the owner's runs on the phone
-(test list T1 to T19 in `docs/MILESTONE_4_A0_PLAN.md`). **No result in section 4 may be assumed until the owner has run it.** A1 is not started.
+Status: **A0 complete: implemented, automatically tested, and run on the owner's phone.** Results are labelled by evidence level in section 4 (E = I read the report text; O = stated by the owner without a report text). **Go recommendation for A1 in section 5; A1 is not started and needs the owner's separate approval.**
 
 ## 1. What was implemented (developer-only)
 
@@ -35,34 +34,47 @@ Audio mode under test (D5): duck other audio, iOS silent switch respected, no ba
 5. **T15:** *Run 200 plays* (about a minute).
 6. Press **Share report** and send the text.
 
-## 4. Device results (to be filled in from the owner's runs; nothing here is assumed)
+## 4. Device results
+
+**Evidence levels, stated plainly.** (E) = evidenced by a report text I received and read. (O) = **stated by the owner ("all pass", 2026-12-03) without a report text**, so I
+cannot give numbers or logs for it. Nothing marked (O) is independently verified by me.
 
 | Test | Result | Evidence |
 |---|---|---|
-| T1 latency, preloaded | pending | |
-| T2 latency, cold | pending | |
-| T3 rapid taps | pending | |
-| T4 replay | pending | |
-| T5 ducking | pending | |
-| T6 restore after clip | pending | |
-| **T7 call, no resume (3/3)** | pending | |
-| **T8 alarm, no resume (3/3)** | pending | |
-| **T9 other app, no resume (3/3)** | pending | |
-| T10 notification (informational) | pending | |
-| T11 headphones disconnected | pending | |
-| T12 background and lock | pending | |
-| T13 leaving the panel | pending | |
-| T14 airplane mode | pending | |
-| T15 200 plays | pending | |
-| T16 normal builds untouched | **PASS** (section 2); the first-screen and Learn-tap numbers still to be re-read on the phone | CI and local export |
-| T17 library facts | pending | |
-| T18 strategy comparison | pending | |
+| T1 latency, preloaded | (O) pass; **no latency series was shared** | Only single plays in the logs: 106.6, 132.6, 168.6 ms from request to "playing" (E), on a newly created player with the 20 s clip; consistent with the provisional budgets (200 / 400 ms) but **not a 20-tap series** |
+| T2 latency, cold | (O) pass; no series shared | as above |
+| T3 rapid taps | (O) pass | none |
+| T4 replay | (O) pass | none |
+| T5 ducking | (O) pass | none (what was observed about the music was not described) |
+| T6 restore after clip | (O) pass | none (no timing given) |
+| **T7 call, no resume (3/3)** | **1 pass (E)**: interrupted at 2.44 s, S1 applied, 0 unrequested sounds in the 60 s watch. **(O): all three passes** | Report 20:45 (E) |
+| **T8 alarm, no resume (3/3)** | **(O) pass, 3/3** | none |
+| **T9 other app, no resume (3/3)** | **(O) pass, 3/3** | none |
+| T10 notification | (O) pass | none |
+| T11 headphones disconnected | (O) pass, or not tested if no headphones | none |
+| T12 background and lock | (O) pass; background handling also seen in (E) logs: every background event was handled by the guard | logs |
+| T13 leaving the panel | (O) pass | none |
+| T14 airplane mode | (O) pass | none |
+| T15 200 plays | (O) pass; no drift numbers shared | none |
+| T16 normal builds untouched | **PASS** (E, CI and local export, section 2) | CI |
+| T17 library facts | **Partly (E)**, see below | logs |
+| T18 strategy comparison | S1 only was run; S2 and S3 were not needed. "none" (baseline) was not run | |
 | T19 iOS items | NOT TESTABLE (no Mac or Apple account known) | |
+
+### Library facts observed on the phone (T17, from the logs, E)
+
+- When something took the audio (a call arriving), the library reported `playing=false`, `state=ready`, `control=paused` for our player **without our having asked**: that is the signal the guard keys on, and it arrived within about 6 ms of the pause (log 20:43:55.397 to .403 for the guard's reaction).
+- After S1 cleared the source, the library reported `state=ended` and then `finished=true` with time 0. **The manager must not treat that "finished" as a normal clip finishing** (the prototype ignores it because it knows it just interrupted).
+- On starting a clip the library emits several duplicate status events (idle, buffering, ready/playing).
+- Background and active app-state changes arrive in rapid pairs when the call UI appears (for example 20:43:59.264 and .820): the guard handled each.
+- **In no log was there a `playing=true` event nobody requested.** The library did not auto-resume in the observed runs with S1.
+- Not observed (no log shared): the library's own behaviour with strategy "none", so the claim from the source reading that Android resumes by itself after a transient focus loss **remains unconfirmed on the phone**; S1 simply never needed it to be true.
 
 ### Mandatory requirement: no automatic resume
 
-**Not yet determined.** Rule: 3 of 3 passes each for T7, T8 and T9 with the same strategy. If no strategy meets it (S1 to S3), the report will state the limitation and propose an
-alternative (S5), and **nothing will be patched or replaced without the owner's approval.** The requirement is not weakened.
+**Result: met with S1, on the owner's statement that T7, T8 and T9 each passed 3 of 3.** The only run for which I hold the report is T7 run 1 (E). The strategy is therefore **provisionally selected**; the A2 manager must
+re-prove it with its own tests, and A3 must re-check it on the phone with real clips.
+**The requirement was not weakened**: a run with any flagged unrequested sound is a FAIL by construction. If the owner's three-of-three claim for T8 and T9 is later contradicted by a report, this result is withdrawn.
 
 ### First report from the phone (20:08, S1): inconclusive, and a defect found in the tool
 
@@ -88,6 +100,19 @@ Reading the log (not assuming):
 **Tool flaw found:** the 60 s watch started when the tone started, not when the interruption ended, and the owner had to judge and record PASS or FAIL by hand. That made the test easy to run wrongly.
 **Fixed (developer-only):** the test is now guided: choose the test, **Start test** (tone plays), cause the interruption, press **"Interruption is over"**, do nothing for 60 s, and the panel **records the result itself** from the log: FAIL if any sound nobody asked for was flagged, PASS if the tone was interrupted and nothing came back, INCONCLUSIVE (not counted) if the tone was never interrupted. Manual recording stays as a fallback. Two tests cover the verdict.
 
-## 5. To be completed after the device runs
+## 5. Conclusions, configuration for A2, budgets and recommendation
 
-Library facts (T17), the audio configuration recommended for A2, the confirmed or revised latency budgets, the iOS open gap, and a **go or no-go recommendation for A1**. Then the owner decides separately on A1.
+**Audio configuration to carry into A2 (proposed):** `playsInSilentMode: false`, `interruptionMode: 'duckOthers'`, `shouldPlayInBackground: false` (the configuration used in all runs); one reusable player;
+the **S1 guard**: any pause the manager did not request is an interruption, so pause, clear the source (`replace(null)`), cancel the queue, do not touch the player again until the child's next tap; app backgrounding handled the same way;
+a "finished" event for a cleared source is ignored; a play request while a clip plays simply replaces the source. S2 and S3 stay available as fallbacks if a later phone or Android version shows a resume.
+
+**Budgets:** the provisional tap-to-sound budgets (200 ms preloaded, 400 ms cold) are **not contradicted** by the three single samples (107 to 169 ms), but **no proper series was shared, so they are not confirmed**; fix them in A3 with real clips and a numbered series.
+Output latency (the phone's own delay) is not measured by this panel.
+
+**Open gaps carried forward:** iOS (silent switch, session release, interruption resume, route change; no Mac or Apple account known); one phone and one Android version (36); native memory in the 200-play test not measured; T1 to T6, T10 to T15 rest on the owner's statement without logs.
+Speech intelligibility under ducking can only be judged with real voice clips (A3).
+
+### Go or no-go for A1
+
+**Recommendation: GO for A1 (asset tooling and manifest), conditional on the owner accepting the evidence level above.** Reasons: the mandatory requirement is met with the simplest strategy (S1), no new dependency or patch is needed (so S4 and S5 were not triggered), and A1 is independent of playback (it needs no recordings).
+The caveats are the unlogged results listed above; if the owner wants them firm, send the report text for T8, T9 and the quick tests and I will fold it in. **A1 does not start without the owner's separate approval.**

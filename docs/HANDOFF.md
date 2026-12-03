@@ -65,7 +65,7 @@ Gajju's helper; Chintu, human boy; Gauri, human girl. Profiles use selectable il
   in M4), D8 (no volume slider), D9 (masters outside the repo; `docs/audio-handover.md`), D11 (phases A0 to A4), D12 (pilot, about 30 clips, no letters). Deferred: D2
   (letters wait for a qualified Marathi educator; `docs/audio-pronunciation-review.md`) and D7 (to M6). The A0 plan (`docs/MILESTONE_4_A0_PLAN.md`) is **approved**, and authorised now that M3 is accepted (S1 to S3 allowed; S4 and S5 need separate approval; 3 of 3 no-resume tests are mandatory).
   **Mandatory:** audio must never resume automatically; if `expo-audio` does, the manager must prevent it or A0 reports the limitation and an alternative.
-  The recording brief is `docs/audio-recording-brief.md`. **A0 is now authorised** (M3 accepted) and is **implemented** (developer-only panel, guard prototype, tests) under `docs/MILESTONE_4_A0_PLAN.md`; **device tests pending**, see `docs/MILESTONE_4_A0_REPORT.md`: developer-only, no lesson, curriculum, production-audio or M5 work. **A1 and later phases need separate approval**; after A0 the owner receives the full report and a go or no-go.
+  The recording brief is `docs/audio-recording-brief.md`. **A0 is now authorised** (M3 accepted) and is **complete** (developer-only panel, guard prototype, tests; device runs done: strategy **S1** meets the no-auto-resume requirement per the owner, with the evidence levels in `docs/MILESTONE_4_A0_REPORT.md`). **A1 awaits the owner's separate approval** (recommendation: go). A0 was: developer-only, no lesson, curriculum, production-audio or M5 work. **A1 and later phases need separate approval**; after A0 the owner receives the full report and a go or no-go.
 
 ## Milestone 3 status (updated at the end of checkpoint C1)
 

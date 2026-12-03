@@ -239,3 +239,4 @@ No M4 decision is open except D2 (the educator).
 | # | Decision | Notes |
 |---|---|---|
 | A53 | **Milestone 3 is accepted** by the owner (2026-12-03). C4 is closed. A0 implementation is authorised under the approved plan; **A1 does not start without separate approval** | `docs/MILESTONE_3_CLOSEOUT.md` section 7 |
+| A54 | **A0 is complete.** Strategy S1 met the mandatory no-auto-resume requirement (owner: T7, T8, T9 passed 3 of 3; report text held only for T7 run 1). Recorded with evidence levels in `docs/MILESTONE_4_A0_REPORT.md`. S4 and S5 were not triggered. Recommendation: go for A1; **A1 awaits the owner's separate approval** | iOS untested; evidence for the other tests is the owner's statement |
