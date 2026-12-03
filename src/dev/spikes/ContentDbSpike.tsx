@@ -2,8 +2,10 @@ import { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { openDatabaseAsync } from 'expo-sqlite';
 import { colors, space } from '../../ui/theme';
-import { ensureContentDb, type InstallResult } from './contentDb/installer';
-import { bundledFile, expoContentFiles, fileIn } from './contentDb/expoFiles';
+import { bundledFile, expoContentFiles, fileIn } from '../../data/content/expoFiles';
+import { ensureContentDb, type InstallResult } from '../../data/content/installer';
+import { SPIKE_CONTENT_FILE } from './contentDb/names';
+import { userSnapshot } from './contentDb/userSnapshot';
 import { Section, spikeStyles } from './Section';
 
 /** Marker for check:bundle: this developer screen and its fixtures must not be in a normal build. */
@@ -13,23 +15,10 @@ const V1 = require('../../../assets/spikes/spike-content-v1.db') as number;
 const V2 = require('../../../assets/spikes/spike-content-v2.db') as number;
 const FUTURE = require('../../../assets/spikes/spike-content-future.db') as number;
 
-const NAME = 'content.spike.db';
+/** The spike's own file. Never the production content file (see names.ts). */
+const NAME = SPIKE_CONTENT_FILE;
 
 type Line = { ok: boolean | null; text: string };
-
-/** Children and settings in the real user.db, read only, so we can prove it is not touched. */
-async function userSnapshot(): Promise<string> {
-  try {
-    const db = await openDatabaseAsync('user.db');
-    const profiles = await db.getAllAsync<Record<string, unknown>>(
-      'SELECT id, nickname, age_months FROM child_profiles ORDER BY id',
-    );
-    const settings = await db.getFirstAsync<{ n: number }>('SELECT COUNT(*) AS n FROM child_settings');
-    return `children=${profiles.length} settings=${settings?.n ?? 0} ${JSON.stringify(profiles)}`;
-  } catch (error) {
-    return `unreadable (${error instanceof Error ? error.message : String(error)})`;
-  }
-}
 
 async function installedVersion(): Promise<string> {
   const file = fileIn(NAME);
@@ -52,11 +41,26 @@ async function installedVersion(): Promise<string> {
 const describe = (result: InstallResult) =>
   `${result.status} (content ${result.meta.contentVersion}${result.problem ? `, problem: ${result.problem}` : ''})`;
 
+/** The real file adapter, plus an optional hook that damages the copy (simulates an interrupted copy). */
+function spikeFiles(bundle: number, afterCopy?: AfterCopy) {
+  const base = expoContentFiles(bundle);
+  if (!afterCopy) return base;
+  return {
+    ...base,
+    copyBundledTo: async (name: string) => {
+      await base.copyBundledTo(name);
+      await afterCopy(fileIn(name));
+    },
+  };
+}
+
 /** Runs the normal start-up install and reports what happened. */
-async function start(bundle: number, afterCopy?: Parameters<typeof expoContentFiles>[1]) {
+type AfterCopy = (copied: ReturnType<typeof fileIn>) => Promise<void> | void;
+
+async function start(bundle: number, afterCopy?: AfterCopy) {
   try {
     return {
-      result: await ensureContentDb(expoContentFiles(bundle, afterCopy), NAME),
+      result: await ensureContentDb(spikeFiles(bundle, afterCopy), NAME),
       code: null as string | null,
     };
   } catch (error) {
@@ -105,7 +109,7 @@ const SCENARIOS: Scenario[] = [
       say(null, `before: ${await installedVersion()}`);
       const { result, code } = await start(V2);
       say(
-        result?.status === 'replaced' && result.meta.contentVersion === 2,
+        result?.status === 'replaced' && result.meta.contentVersion === '2',
         `start: ${result ? describe(result) : code}`,
       );
       say(null, `after: ${await installedVersion()}`);
@@ -147,7 +151,7 @@ const SCENARIOS: Scenario[] = [
       await place(V1);
       const first = await start(V2, interruptHalfway);
       say(
-        first.result?.status === 'kept-previous' && first.result.meta.contentVersion === 1,
+        first.result?.status === 'kept-previous' && first.result.meta.contentVersion === '1',
         `interrupted start: ${first.result ? describe(first.result) : first.code}`,
       );
       const again = await start(V2);

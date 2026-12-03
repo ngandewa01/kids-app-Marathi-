@@ -1,5 +1,5 @@
 /**
- * Milestone 3, checkpoint C0 prototype: installing the bundled, read-only content database.
+ * Installing the bundled, read-only content database (proven in Milestone 3, checkpoint C0).
  *
  * Why not Expo's own import (`importDatabaseFromAssetAsync`)? In expo-sqlite 58 it is marked
  * hidden ("exposed only for testing purposes"), it skips the copy when a file already exists
@@ -20,7 +20,11 @@
 /** The content layouts (content_meta.schema_version) this app can read. */
 export const SUPPORTED_CONTENT_SCHEMA = { min: 1, max: 1 } as const;
 
-export type ContentMeta = { schemaVersion: number; contentVersion: number; language: string };
+/**
+ * What a content database says about itself. `contentVersion` is a hash of the source content
+ * (a string), so it changes whenever the content does and nobody has to remember to bump it.
+ */
+export type ContentMeta = { schemaVersion: number; contentVersion: string; language: string };
 
 /** Everything the installer needs from the phone. Files are named inside the database folder. */
 export type ContentFiles = {

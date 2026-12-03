@@ -2,8 +2,12 @@
 
 All saved data lives in one SQLite file on the phone, `user.db`, opened with `expo-sqlite`. All SQL
 is hand-written (no ORM). Nothing is sent anywhere: there is no cloud sync, sign-in, analytics, ads
-or purchases. `content.db` (read-only lesson content) is deliberately **not** created yet; it comes
-with the curriculum and lesson-engine milestone.
+or purchases.
+
+Learning content is **not** in `user.db`. It is in a separate read-only database per language pack,
+`content.<language>.db`, generated from `content-src/` and bundled in the app (see `content-db.md`
+and `content-authoring.md`). The two databases never share a table, a connection or an import.
+Progress will refer to content by stable text ids only.
 
 ## What is stored, and what is not
 

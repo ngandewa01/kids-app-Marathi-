@@ -22,19 +22,29 @@ data   (user.db, Milestone 2)            audio  (from Milestone 4)
 | Data | `src/data` | domain, content, i18n | ui, features, screens |
 | Developer tools | `src/dev` | anything | (never imported by product code) |
 
+Inside `src/data`, the content-database code (`src/data/content/`) and the user-data code
+(`repositories/`, `migrations/`, `migrate.ts`, `store.ts`, `openUserDatabase.ts`) may not import each
+other. That keeps content (read-only, replaced as a whole) apart from profiles and progress.
+
 These rules are enforced by `eslint.config.js` and tested in `__tests__/architecture`. A wrong-way
 import fails `npm run lint`.
 
-## Folders (after Milestone 2)
+## Folders (after Milestone 3, checkpoint C1)
 
 ```
 src/app/            routes only: (child)/, (parent)/ (behind the grown-up check), +not-found, spikes (developer only)
 src/ui/             theme/tokens, typography/, components/, states/, ErrorBoundary
-src/domain/         quiz, progress, speech and profile rules (pure TypeScript, tested)
+src/domain/         quiz, progress, speech, profile rules; lesson engine: lessonFlow, lessonRun,
+                    lessonAvailability, activities/ (pure TypeScript, tested)
 src/data/           user.db: database wrapper, migration runner, migrations, repositories, store
-src/content/        schema (Zod), Devanagari check, language pack registry, Marathi content file
+src/data/content/   content database: installer, read-only access, curriculum repository, content store
+src/content/        legacy content schema (kept until C4), curriculum schema and checks, Devanagari check,
+                    language pack registry
 src/i18n/           typed language files (packs/), translate(), useStrings()
-src/dev/spikes/     Milestone 0 compatibility checks; kept out of normal builds (see below)
+src/dev/spikes/     Milestone 0 and C0 compatibility checks; kept out of normal builds (see below)
+content-src/        authored curriculum JSON: shared/ (flows) and one folder per language
+assets/content/     GENERATED content databases (committed; checked against content-src in CI)
+scripts/            content-db/ (builder, dump, quality checks), build and check commands
 ```
 
 ## Localization

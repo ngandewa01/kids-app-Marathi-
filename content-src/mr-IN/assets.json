@@ -1,0 +1,219 @@
+{
+  "assets": [
+    {
+      "id": "img.fruits.apple",
+      "kind": "illustration",
+      "status": "missing"
+    },
+    {
+      "id": "img.fruits.banana",
+      "kind": "illustration",
+      "status": "missing"
+    },
+    {
+      "id": "img.fruits.grapes",
+      "kind": "illustration",
+      "status": "missing"
+    },
+    {
+      "id": "img.fruits.mango",
+      "kind": "illustration",
+      "status": "missing"
+    },
+    {
+      "id": "img.fruits.orange",
+      "kind": "illustration",
+      "status": "missing"
+    },
+    {
+      "id": "img.fruits.watermelon",
+      "kind": "illustration",
+      "status": "missing"
+    },
+    {
+      "id": "img.fruits.coconut",
+      "kind": "illustration",
+      "status": "missing"
+    },
+    {
+      "id": "img.vegetables.carrot",
+      "kind": "illustration",
+      "status": "missing"
+    },
+    {
+      "id": "img.vegetables.brinjal",
+      "kind": "illustration",
+      "status": "missing"
+    },
+    {
+      "id": "img.vegetables.cucumber",
+      "kind": "illustration",
+      "status": "missing"
+    },
+    {
+      "id": "img.vegetables.tomato",
+      "kind": "illustration",
+      "status": "missing"
+    },
+    {
+      "id": "img.vegetables.onion",
+      "kind": "illustration",
+      "status": "missing"
+    },
+    {
+      "id": "img.vegetables.potato",
+      "kind": "illustration",
+      "status": "missing"
+    },
+    {
+      "id": "img.vegetables.corn",
+      "kind": "illustration",
+      "status": "missing"
+    },
+    {
+      "id": "img.vegetables.chilli",
+      "kind": "illustration",
+      "status": "missing"
+    },
+    {
+      "id": "img.vehicles.car",
+      "kind": "illustration",
+      "status": "missing"
+    },
+    {
+      "id": "img.vehicles.bus",
+      "kind": "illustration",
+      "status": "missing"
+    },
+    {
+      "id": "img.vehicles.train",
+      "kind": "illustration",
+      "status": "missing"
+    },
+    {
+      "id": "img.vehicles.airplane",
+      "kind": "illustration",
+      "status": "missing"
+    },
+    {
+      "id": "img.vehicles.bicycle",
+      "kind": "illustration",
+      "status": "missing"
+    },
+    {
+      "id": "img.vehicles.boat",
+      "kind": "illustration",
+      "status": "missing"
+    },
+    {
+      "id": "img.vehicles.auto",
+      "kind": "illustration",
+      "status": "missing"
+    },
+    {
+      "id": "img.vehicles.tractor",
+      "kind": "illustration",
+      "status": "missing"
+    },
+    {
+      "id": "img.birds.parrot",
+      "kind": "illustration",
+      "status": "missing"
+    },
+    {
+      "id": "img.birds.owl",
+      "kind": "illustration",
+      "status": "missing"
+    },
+    {
+      "id": "img.birds.duck",
+      "kind": "illustration",
+      "status": "missing"
+    },
+    {
+      "id": "img.birds.eagle",
+      "kind": "illustration",
+      "status": "missing"
+    },
+    {
+      "id": "img.birds.swan",
+      "kind": "illustration",
+      "status": "missing"
+    },
+    {
+      "id": "img.birds.hen",
+      "kind": "illustration",
+      "status": "missing"
+    },
+    {
+      "id": "img.birds.peacock",
+      "kind": "illustration",
+      "status": "missing"
+    },
+    {
+      "id": "img.birds.dove",
+      "kind": "illustration",
+      "status": "missing"
+    },
+    {
+      "id": "img.animals.dog",
+      "kind": "illustration",
+      "status": "missing"
+    },
+    {
+      "id": "img.animals.cat",
+      "kind": "illustration",
+      "status": "missing"
+    },
+    {
+      "id": "img.animals.cow",
+      "kind": "illustration",
+      "status": "missing"
+    },
+    {
+      "id": "img.animals.horse",
+      "kind": "illustration",
+      "status": "missing"
+    },
+    {
+      "id": "img.animals.elephant",
+      "kind": "illustration",
+      "status": "missing"
+    },
+    {
+      "id": "img.animals.lion",
+      "kind": "illustration",
+      "status": "missing"
+    },
+    {
+      "id": "img.animals.tiger",
+      "kind": "illustration",
+      "status": "missing"
+    },
+    {
+      "id": "img.animals.fish",
+      "kind": "illustration",
+      "status": "missing"
+    },
+    {
+      "id": "img.animals.monkey",
+      "kind": "illustration",
+      "status": "missing"
+    },
+    {
+      "id": "img.animals.frog",
+      "kind": "illustration",
+      "status": "missing"
+    },
+    {
+      "id": "img.animals.rabbit",
+      "kind": "illustration",
+      "status": "missing"
+    },
+    {
+      "id": "img.animals.bird",
+      "kind": "illustration",
+      "status": "missing"
+    }
+  ]
+}

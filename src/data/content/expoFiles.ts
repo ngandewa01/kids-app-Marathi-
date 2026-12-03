@@ -4,12 +4,12 @@ import { defaultDatabaseDirectory, openDatabaseAsync } from 'expo-sqlite';
 import type { ContentFiles, ContentMeta } from './installer';
 
 /**
- * Milestone 3, checkpoint C0 prototype: the installer's view of a real phone, using
+ * The installer's view of a real phone, using
  *   expo-asset        (the bundled .db, resolved from require())
  *   expo-file-system  (File, Directory: copy, move, delete, digest)
  *   expo-sqlite       (opening a database to read content_meta; defaultDatabaseDirectory)
- * The content database lives next to user.db, in expo-sqlite's default database folder.
- * Written against the SDK 58 type definitions; the device run is what confirms it behaves.
+ * The content database lives in expo-sqlite's default database folder, next to the app's other database.
+ * Written against the SDK 58 type definitions and confirmed on an Android phone in Milestone 3, checkpoint C0.
  */
 
 const dirUri = () => {
@@ -26,14 +26,8 @@ export async function bundledFile(assetId: number): Promise<File> {
   return new File(asset.localUri);
 }
 
-export type CopyHook = (copied: File) => Promise<void> | void;
-
-/**
- * @param assetId   what require('...db') returned
- * @param afterCopy test hook: runs after the bundle was copied, and may damage the file or throw
- *                  (used to simulate an interrupted copy)
- */
-export function expoContentFiles(assetId: number, afterCopy?: CopyHook): ContentFiles {
+/** @param assetId what require('...db') returned */
+export function expoContentFiles(assetId: number): ContentFiles {
   new Directory(dirUri()).create({ intermediates: true, idempotent: true });
 
   return {
@@ -42,7 +36,6 @@ export function expoContentFiles(assetId: number, afterCopy?: CopyHook): Content
     copyBundledTo: async (name) => {
       const destination = fileIn(name);
       await (await bundledFile(assetId)).copy(destination, { overwrite: true });
-      await afterCopy?.(destination);
     },
 
     digest: async (name) => {
@@ -70,7 +63,7 @@ export function expoContentFiles(assetId: number, afterCopy?: CopyHook): Content
         const get = (key: string) => rows.find((row) => row.key === key)?.value;
         return {
           schemaVersion: Number(get('schema_version')),
-          contentVersion: Number(get('content_version')),
+          contentVersion: get('content_version') ?? '',
           language: get('language') ?? '',
         };
       } finally {

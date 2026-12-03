@@ -1,25 +1,12 @@
-import { createHash } from 'node:crypto';
-import {
-  copyFileSync,
-  existsSync,
-  mkdtempSync,
-  readFileSync,
-  renameSync,
-  rmSync,
-  writeFileSync,
-} from 'node:fs';
+import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import {
-  ContentInstallError,
-  ensureContentDb,
-  type ContentFiles,
-  type ContentMeta,
-} from '../../src/dev/spikes/contentDb/installer';
+import { ContentInstallError, ensureContentDb } from '../../src/data/content/installer';
+import { nodeContentFiles, sha256Of, type FileHooks } from '../../test-support/nodeContentFiles';
 
 /**
- * Milestone 3, checkpoint C0. Runs the installer against real SQLite files on disk, so the checks
+ * Milestone 3, checkpoint C0 (moved to the data layer in C1). Runs the installer against real SQLite files on disk, so the checks
  * are real (digest, opens, reads content_meta). It does NOT prove Expo's native file calls on a
  * phone: that is what the developer screen is for.
  */
@@ -30,7 +17,7 @@ const V2 = `${FIXTURES}/spike-content-v2.db`;
 const FUTURE = `${FIXTURES}/spike-content-future.db`;
 const NAME = 'content.mr-IN.db';
 
-const sha = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex');
+const sha = sha256Of;
 
 let dir: string;
 beforeEach(() => {
@@ -38,43 +25,8 @@ beforeEach(() => {
 });
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
-type Hooks = { copy?: (from: string, to: string) => void; move?: (from: string, to: string) => void };
-
-/** The installer's view of a folder, backed by Node's file system and SQLite. */
-function files(bundle: string, hooks: Hooks = {}): ContentFiles & { copies: number } {
-  const path = (name: string) => join(dir, name);
-  const state = { copies: 0 };
-  return {
-    get copies() {
-      return state.copies;
-    },
-    bundledDigest: async () => sha(readFileSync(bundle)),
-    copyBundledTo: async (name) => {
-      state.copies += 1;
-      (hooks.copy ?? copyFileSync)(bundle, path(name));
-    },
-    digest: async (name) => (existsSync(path(name)) ? sha(readFileSync(path(name))) : null),
-    move: async (from, to) => (hooks.move ?? renameSync)(path(from), path(to)),
-    remove: async (name) => rmSync(path(name), { force: true }),
-    readMeta: async (name): Promise<ContentMeta> => {
-      const db = new DatabaseSync(path(name), { readOnly: true });
-      try {
-        const rows = db.prepare('SELECT key, value FROM content_meta').all() as {
-          key: string;
-          value: string;
-        }[];
-        const get = (key: string) => rows.find((row) => row.key === key)?.value;
-        return {
-          schemaVersion: Number(get('schema_version')),
-          contentVersion: Number(get('content_version')),
-          language: get('language') ?? '',
-        };
-      } finally {
-        db.close();
-      }
-    },
-  };
-}
+/** The installer's view of this test's folder. */
+const files = (bundle: string, hooks: FileHooks = {}) => nodeContentFiles(dir, bundle, hooks);
 
 const installedBytes = () => readFileSync(join(dir, NAME));
 const half = (path: string) => readFileSync(path).subarray(0, Math.floor(readFileSync(path).length / 2));
@@ -83,7 +35,7 @@ describe('first installation', () => {
   it('installs the bundled database and leaves no temporary file', async () => {
     const result = await ensureContentDb(files(V2), NAME);
     expect(result.status).toBe('installed');
-    expect(result.meta).toEqual({ schemaVersion: 1, contentVersion: 2, language: 'mr-IN' });
+    expect(result.meta).toEqual({ schemaVersion: 1, contentVersion: '2', language: 'mr-IN' });
     expect(installedBytes().equals(readFileSync(V2))).toBe(true);
     expect(existsSync(join(dir, `${NAME}.tmp`))).toBe(false);
   });
@@ -104,7 +56,7 @@ describe('replacing an older content database', () => {
     copyFileSync(V1, join(dir, NAME));
     const result = await ensureContentDb(files(V2), NAME);
     expect(result.status).toBe('replaced');
-    expect(result.meta.contentVersion).toBe(2);
+    expect(result.meta.contentVersion).toBe('2');
     expect(installedBytes().equals(readFileSync(V2))).toBe(true);
   });
 
@@ -171,7 +123,7 @@ describe('interrupted or failed copy', () => {
     });
     const result = await ensureContentDb(interrupted, NAME);
     expect(result).toMatchObject({ status: 'kept-previous', problem: 'copy-failed' });
-    expect(result.meta.contentVersion).toBe(1);
+    expect(result.meta.contentVersion).toBe('1');
     expect(installedBytes().equals(readFileSync(V1))).toBe(true);
     expect((await ensureContentDb(files(V2), NAME)).status).toBe('replaced');
   });

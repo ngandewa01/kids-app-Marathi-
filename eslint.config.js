@@ -7,7 +7,7 @@ const expoConfig = require('eslint-config-expo/flat');
  *   content -> may not use UI, features or screens
  *   i18n    -> may not use UI, features, data or screens
  *   ui      -> may not use features, data or screens
- *   data    -> may not use ui, features or screens
+ *   data    -> may not use ui, features or screens; src/data/content and the user-data code may not use each other
  */
 const restrict = (patterns) => ({
   'no-restricted-imports': ['error', { patterns }],
@@ -42,6 +42,31 @@ module.exports = defineConfig([
   {
     files: ['src/data/**/*.{ts,tsx}'],
     rules: restrict([...screens, ...features, ...ui]),
+  },
+  // Content (read-only, replaced as a whole) and user data (profiles, progress) never mix: the
+  // content side may not import anything from the user side, and the user side not from content.
+  {
+    files: ['src/data/content/**/*.{ts,tsx}'],
+    rules: restrict([
+      ...screens,
+      ...features,
+      ...ui,
+      '../repositories',
+      '../repositories/**',
+      '../migrations',
+      '../migrations/**',
+      '../migrate',
+      '../store',
+      '../openUserDatabase',
+    ]),
+  },
+  {
+    files: ['src/data/repositories/**/*.{ts,tsx}', 'src/data/migrations/**/*.{ts,tsx}'],
+    rules: restrict([...screens, ...features, ...ui, '../content', '../content/**']),
+  },
+  {
+    files: ['src/data/*.{ts,tsx}'],
+    rules: restrict([...screens, ...features, ...ui, './content', './content/**']),
   },
   {
     files: ['__tests__/**/*.{ts,tsx}', 'jest.setup.ts'],

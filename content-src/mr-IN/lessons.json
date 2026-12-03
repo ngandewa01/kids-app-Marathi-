@@ -1,0 +1,179 @@
+{
+  "lessons": [
+    {
+      "id": "swar-01",
+      "categoryId": "swar",
+      "title": "स्वर १",
+      "itemIds": ["swar.a", "swar.aa", "swar.i", "swar.ii", "swar.u"],
+      "flowId": "standard"
+    },
+    {
+      "id": "swar-02",
+      "categoryId": "swar",
+      "title": "स्वर २",
+      "itemIds": ["swar.uu", "swar.ru", "swar.e", "swar.ai", "swar.o"],
+      "flowId": "standard"
+    },
+    {
+      "id": "swar-03",
+      "categoryId": "swar",
+      "title": "स्वर ३",
+      "itemIds": ["swar.au", "swar.am", "swar.ah", "swar.ae", "swar.aw"],
+      "flowId": "standard"
+    },
+    {
+      "id": "vyanjan-01",
+      "categoryId": "vyanjan",
+      "title": "व्यंजने १",
+      "itemIds": ["vyanjan.ka", "vyanjan.kha", "vyanjan.ga", "vyanjan.gha", "vyanjan.cha"],
+      "flowId": "standard"
+    },
+    {
+      "id": "vyanjan-02",
+      "categoryId": "vyanjan",
+      "title": "व्यंजने २",
+      "itemIds": ["vyanjan.chha", "vyanjan.ja", "vyanjan.jha", "vyanjan.tta", "vyanjan.ttha"],
+      "flowId": "standard"
+    },
+    {
+      "id": "vyanjan-03",
+      "categoryId": "vyanjan",
+      "title": "व्यंजने ३",
+      "itemIds": ["vyanjan.dda", "vyanjan.ddha", "vyanjan.nna", "vyanjan.ta", "vyanjan.tha"],
+      "flowId": "standard"
+    },
+    {
+      "id": "vyanjan-04",
+      "categoryId": "vyanjan",
+      "title": "व्यंजने ४",
+      "itemIds": ["vyanjan.da", "vyanjan.dha", "vyanjan.na", "vyanjan.pa", "vyanjan.pha"],
+      "flowId": "standard"
+    },
+    {
+      "id": "vyanjan-05",
+      "categoryId": "vyanjan",
+      "title": "व्यंजने ५",
+      "itemIds": ["vyanjan.ba", "vyanjan.bha", "vyanjan.ma", "vyanjan.ya", "vyanjan.ra"],
+      "flowId": "standard"
+    },
+    {
+      "id": "vyanjan-06",
+      "categoryId": "vyanjan",
+      "title": "व्यंजने ६",
+      "itemIds": ["vyanjan.la", "vyanjan.va", "vyanjan.sha", "vyanjan.ssha", "vyanjan.sa"],
+      "flowId": "standard"
+    },
+    {
+      "id": "vyanjan-07",
+      "categoryId": "vyanjan",
+      "title": "व्यंजने ७",
+      "itemIds": ["vyanjan.ha", "vyanjan.lla", "vyanjan.ksha", "vyanjan.dnya"],
+      "flowId": "standard"
+    },
+    {
+      "id": "numbers-01",
+      "categoryId": "numbers",
+      "title": "अंक १",
+      "itemIds": ["numbers.1", "numbers.2", "numbers.3", "numbers.4", "numbers.5"],
+      "flowId": "standard"
+    },
+    {
+      "id": "numbers-02",
+      "categoryId": "numbers",
+      "title": "अंक २",
+      "itemIds": ["numbers.6", "numbers.7", "numbers.8", "numbers.9", "numbers.10"],
+      "flowId": "standard"
+    },
+    {
+      "id": "colors-01",
+      "categoryId": "colors",
+      "title": "रंग १",
+      "itemIds": ["colors.red", "colors.blue", "colors.green", "colors.yellow", "colors.orange"],
+      "flowId": "standard"
+    },
+    {
+      "id": "colors-02",
+      "categoryId": "colors",
+      "title": "रंग २",
+      "itemIds": ["colors.purple", "colors.brown", "colors.black", "colors.white"],
+      "flowId": "standard"
+    },
+    {
+      "id": "fruits-01",
+      "categoryId": "fruits",
+      "title": "फळे १",
+      "itemIds": ["fruits.apple", "fruits.banana", "fruits.grapes", "fruits.mango"],
+      "flowId": "standard"
+    },
+    {
+      "id": "fruits-02",
+      "categoryId": "fruits",
+      "title": "फळे २",
+      "itemIds": ["fruits.orange", "fruits.watermelon", "fruits.coconut"],
+      "flowId": "standard"
+    },
+    {
+      "id": "vegetables-01",
+      "categoryId": "vegetables",
+      "title": "भाज्या १",
+      "itemIds": ["vegetables.carrot", "vegetables.brinjal", "vegetables.cucumber", "vegetables.tomato"],
+      "flowId": "standard"
+    },
+    {
+      "id": "vegetables-02",
+      "categoryId": "vegetables",
+      "title": "भाज्या २",
+      "itemIds": ["vegetables.onion", "vegetables.potato", "vegetables.corn", "vegetables.chilli"],
+      "flowId": "standard"
+    },
+    {
+      "id": "vehicles-01",
+      "categoryId": "vehicles",
+      "title": "वाहने १",
+      "itemIds": ["vehicles.car", "vehicles.bus", "vehicles.train", "vehicles.airplane"],
+      "flowId": "standard"
+    },
+    {
+      "id": "vehicles-02",
+      "categoryId": "vehicles",
+      "title": "वाहने २",
+      "itemIds": ["vehicles.bicycle", "vehicles.boat", "vehicles.auto", "vehicles.tractor"],
+      "flowId": "standard"
+    },
+    {
+      "id": "birds-01",
+      "categoryId": "birds",
+      "title": "पक्षी १",
+      "itemIds": ["birds.parrot", "birds.owl", "birds.duck", "birds.eagle"],
+      "flowId": "standard"
+    },
+    {
+      "id": "birds-02",
+      "categoryId": "birds",
+      "title": "पक्षी २",
+      "itemIds": ["birds.swan", "birds.hen", "birds.peacock", "birds.dove"],
+      "flowId": "standard"
+    },
+    {
+      "id": "animals-01",
+      "categoryId": "animals",
+      "title": "प्राणी १",
+      "itemIds": ["animals.dog", "animals.cat", "animals.cow", "animals.horse"],
+      "flowId": "standard"
+    },
+    {
+      "id": "animals-02",
+      "categoryId": "animals",
+      "title": "प्राणी २",
+      "itemIds": ["animals.elephant", "animals.lion", "animals.tiger", "animals.fish"],
+      "flowId": "standard"
+    },
+    {
+      "id": "animals-03",
+      "categoryId": "animals",
+      "title": "प्राणी ३",
+      "itemIds": ["animals.monkey", "animals.frog", "animals.rabbit", "animals.bird"],
+      "flowId": "standard"
+    }
+  ]
+}

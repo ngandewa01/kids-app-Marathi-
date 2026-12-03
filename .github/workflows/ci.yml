@@ -40,6 +40,11 @@ jobs:
       - name: Content validation
         run: npm run validate:content
 
+      # The committed content databases (assets/content/*.db) are generated from content-src/.
+      # Fails if one is out of date: run `npm run content:build` and commit the result.
+      - name: Content databases match their source
+        run: npm run content:check
+
       - name: Bundle for Android
         run: npm run export:android
 

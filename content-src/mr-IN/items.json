@@ -1,0 +1,1003 @@
+{
+  "items": [
+    {
+      "id": "swar.a",
+      "categoryId": "swar",
+      "name": "अननस",
+      "visual": {
+        "kind": "symbol",
+        "text": "अ"
+      }
+    },
+    {
+      "id": "swar.aa",
+      "categoryId": "swar",
+      "name": "आवळा",
+      "visual": {
+        "kind": "symbol",
+        "text": "आ"
+      }
+    },
+    {
+      "id": "swar.i",
+      "categoryId": "swar",
+      "name": "इमारत",
+      "visual": {
+        "kind": "symbol",
+        "text": "इ"
+      }
+    },
+    {
+      "id": "swar.ii",
+      "categoryId": "swar",
+      "name": "ईडलिंबू",
+      "visual": {
+        "kind": "symbol",
+        "text": "ई"
+      }
+    },
+    {
+      "id": "swar.u",
+      "categoryId": "swar",
+      "name": "उशी",
+      "visual": {
+        "kind": "symbol",
+        "text": "उ"
+      }
+    },
+    {
+      "id": "swar.uu",
+      "categoryId": "swar",
+      "name": "ऊस",
+      "visual": {
+        "kind": "symbol",
+        "text": "ऊ"
+      }
+    },
+    {
+      "id": "swar.ru",
+      "categoryId": "swar",
+      "name": "ऋषी",
+      "visual": {
+        "kind": "symbol",
+        "text": "ऋ"
+      }
+    },
+    {
+      "id": "swar.e",
+      "categoryId": "swar",
+      "name": "एडका",
+      "visual": {
+        "kind": "symbol",
+        "text": "ए"
+      }
+    },
+    {
+      "id": "swar.ai",
+      "categoryId": "swar",
+      "name": "ऐरावत",
+      "visual": {
+        "kind": "symbol",
+        "text": "ऐ"
+      }
+    },
+    {
+      "id": "swar.o",
+      "categoryId": "swar",
+      "name": "ओढा",
+      "visual": {
+        "kind": "symbol",
+        "text": "ओ"
+      }
+    },
+    {
+      "id": "swar.au",
+      "categoryId": "swar",
+      "name": "औषध",
+      "visual": {
+        "kind": "symbol",
+        "text": "औ"
+      }
+    },
+    {
+      "id": "swar.am",
+      "categoryId": "swar",
+      "name": "अंगठी",
+      "visual": {
+        "kind": "symbol",
+        "text": "अं"
+      }
+    },
+    {
+      "id": "swar.ah",
+      "categoryId": "swar",
+      "name": "प्रात:काल",
+      "visual": {
+        "kind": "symbol",
+        "text": "अः"
+      }
+    },
+    {
+      "id": "swar.ae",
+      "categoryId": "swar",
+      "name": "बॅट",
+      "visual": {
+        "kind": "symbol",
+        "text": "ॲ"
+      }
+    },
+    {
+      "id": "swar.aw",
+      "categoryId": "swar",
+      "name": "रॉकेट",
+      "visual": {
+        "kind": "symbol",
+        "text": "ऑ"
+      }
+    },
+    {
+      "id": "vyanjan.ka",
+      "categoryId": "vyanjan",
+      "name": "कमळ",
+      "visual": {
+        "kind": "symbol",
+        "text": "क"
+      }
+    },
+    {
+      "id": "vyanjan.kha",
+      "categoryId": "vyanjan",
+      "name": "खडू",
+      "visual": {
+        "kind": "symbol",
+        "text": "ख"
+      }
+    },
+    {
+      "id": "vyanjan.ga",
+      "categoryId": "vyanjan",
+      "name": "गवत",
+      "visual": {
+        "kind": "symbol",
+        "text": "ग"
+      }
+    },
+    {
+      "id": "vyanjan.gha",
+      "categoryId": "vyanjan",
+      "name": "घर",
+      "visual": {
+        "kind": "symbol",
+        "text": "घ"
+      }
+    },
+    {
+      "id": "vyanjan.cha",
+      "categoryId": "vyanjan",
+      "name": "चटई",
+      "visual": {
+        "kind": "symbol",
+        "text": "च"
+      }
+    },
+    {
+      "id": "vyanjan.chha",
+      "categoryId": "vyanjan",
+      "name": "छत्री",
+      "visual": {
+        "kind": "symbol",
+        "text": "छ"
+      }
+    },
+    {
+      "id": "vyanjan.ja",
+      "categoryId": "vyanjan",
+      "name": "जहाज",
+      "visual": {
+        "kind": "symbol",
+        "text": "ज"
+      }
+    },
+    {
+      "id": "vyanjan.jha",
+      "categoryId": "vyanjan",
+      "name": "झगा",
+      "visual": {
+        "kind": "symbol",
+        "text": "झ"
+      }
+    },
+    {
+      "id": "vyanjan.tta",
+      "categoryId": "vyanjan",
+      "name": "टरबूज",
+      "visual": {
+        "kind": "symbol",
+        "text": "ट"
+      }
+    },
+    {
+      "id": "vyanjan.ttha",
+      "categoryId": "vyanjan",
+      "name": "ठसा",
+      "visual": {
+        "kind": "symbol",
+        "text": "ठ"
+      }
+    },
+    {
+      "id": "vyanjan.dda",
+      "categoryId": "vyanjan",
+      "name": "डफ",
+      "visual": {
+        "kind": "symbol",
+        "text": "ड"
+      }
+    },
+    {
+      "id": "vyanjan.ddha",
+      "categoryId": "vyanjan",
+      "name": "ढग",
+      "visual": {
+        "kind": "symbol",
+        "text": "ढ"
+      }
+    },
+    {
+      "id": "vyanjan.nna",
+      "categoryId": "vyanjan",
+      "name": "बाण",
+      "visual": {
+        "kind": "symbol",
+        "text": "ण"
+      }
+    },
+    {
+      "id": "vyanjan.ta",
+      "categoryId": "vyanjan",
+      "name": "तबला",
+      "visual": {
+        "kind": "symbol",
+        "text": "त"
+      }
+    },
+    {
+      "id": "vyanjan.tha",
+      "categoryId": "vyanjan",
+      "name": "थवा",
+      "visual": {
+        "kind": "symbol",
+        "text": "थ"
+      }
+    },
+    {
+      "id": "vyanjan.da",
+      "categoryId": "vyanjan",
+      "name": "दप्तर",
+      "visual": {
+        "kind": "symbol",
+        "text": "द"
+      }
+    },
+    {
+      "id": "vyanjan.dha",
+      "categoryId": "vyanjan",
+      "name": "धरण",
+      "visual": {
+        "kind": "symbol",
+        "text": "ध"
+      }
+    },
+    {
+      "id": "vyanjan.na",
+      "categoryId": "vyanjan",
+      "name": "नथ",
+      "visual": {
+        "kind": "symbol",
+        "text": "न"
+      }
+    },
+    {
+      "id": "vyanjan.pa",
+      "categoryId": "vyanjan",
+      "name": "पणती",
+      "visual": {
+        "kind": "symbol",
+        "text": "प"
+      }
+    },
+    {
+      "id": "vyanjan.pha",
+      "categoryId": "vyanjan",
+      "name": "फणस",
+      "visual": {
+        "kind": "symbol",
+        "text": "फ"
+      }
+    },
+    {
+      "id": "vyanjan.ba",
+      "categoryId": "vyanjan",
+      "name": "बगळा",
+      "visual": {
+        "kind": "symbol",
+        "text": "ब"
+      }
+    },
+    {
+      "id": "vyanjan.bha",
+      "categoryId": "vyanjan",
+      "name": "भटजी",
+      "visual": {
+        "kind": "symbol",
+        "text": "भ"
+      }
+    },
+    {
+      "id": "vyanjan.ma",
+      "categoryId": "vyanjan",
+      "name": "मका",
+      "visual": {
+        "kind": "symbol",
+        "text": "म"
+      }
+    },
+    {
+      "id": "vyanjan.ya",
+      "categoryId": "vyanjan",
+      "name": "यज्ञ",
+      "visual": {
+        "kind": "symbol",
+        "text": "य"
+      }
+    },
+    {
+      "id": "vyanjan.ra",
+      "categoryId": "vyanjan",
+      "name": "रत्न",
+      "visual": {
+        "kind": "symbol",
+        "text": "र"
+      }
+    },
+    {
+      "id": "vyanjan.la",
+      "categoryId": "vyanjan",
+      "name": "लगोरी",
+      "visual": {
+        "kind": "symbol",
+        "text": "ल"
+      }
+    },
+    {
+      "id": "vyanjan.va",
+      "categoryId": "vyanjan",
+      "name": "वड",
+      "visual": {
+        "kind": "symbol",
+        "text": "व"
+      }
+    },
+    {
+      "id": "vyanjan.sha",
+      "categoryId": "vyanjan",
+      "name": "शहाळे",
+      "visual": {
+        "kind": "symbol",
+        "text": "श"
+      }
+    },
+    {
+      "id": "vyanjan.ssha",
+      "categoryId": "vyanjan",
+      "name": "षटकोन",
+      "visual": {
+        "kind": "symbol",
+        "text": "ष"
+      }
+    },
+    {
+      "id": "vyanjan.sa",
+      "categoryId": "vyanjan",
+      "name": "सरडा",
+      "visual": {
+        "kind": "symbol",
+        "text": "स"
+      }
+    },
+    {
+      "id": "vyanjan.ha",
+      "categoryId": "vyanjan",
+      "name": "हत्ती",
+      "visual": {
+        "kind": "symbol",
+        "text": "ह"
+      }
+    },
+    {
+      "id": "vyanjan.lla",
+      "categoryId": "vyanjan",
+      "name": "गूळ",
+      "visual": {
+        "kind": "symbol",
+        "text": "ळ"
+      }
+    },
+    {
+      "id": "vyanjan.ksha",
+      "categoryId": "vyanjan",
+      "name": "क्षत्रिय",
+      "visual": {
+        "kind": "symbol",
+        "text": "क्ष"
+      }
+    },
+    {
+      "id": "vyanjan.dnya",
+      "categoryId": "vyanjan",
+      "name": "ज्ञानेश्वर",
+      "visual": {
+        "kind": "symbol",
+        "text": "ज्ञ"
+      }
+    },
+    {
+      "id": "numbers.1",
+      "categoryId": "numbers",
+      "name": "एक",
+      "visual": {
+        "kind": "symbol",
+        "text": "१"
+      }
+    },
+    {
+      "id": "numbers.2",
+      "categoryId": "numbers",
+      "name": "दोन",
+      "visual": {
+        "kind": "symbol",
+        "text": "२"
+      }
+    },
+    {
+      "id": "numbers.3",
+      "categoryId": "numbers",
+      "name": "तीन",
+      "visual": {
+        "kind": "symbol",
+        "text": "३"
+      }
+    },
+    {
+      "id": "numbers.4",
+      "categoryId": "numbers",
+      "name": "चार",
+      "visual": {
+        "kind": "symbol",
+        "text": "४"
+      }
+    },
+    {
+      "id": "numbers.5",
+      "categoryId": "numbers",
+      "name": "पाच",
+      "visual": {
+        "kind": "symbol",
+        "text": "५"
+      }
+    },
+    {
+      "id": "numbers.6",
+      "categoryId": "numbers",
+      "name": "सहा",
+      "visual": {
+        "kind": "symbol",
+        "text": "६"
+      }
+    },
+    {
+      "id": "numbers.7",
+      "categoryId": "numbers",
+      "name": "सात",
+      "visual": {
+        "kind": "symbol",
+        "text": "७"
+      }
+    },
+    {
+      "id": "numbers.8",
+      "categoryId": "numbers",
+      "name": "आठ",
+      "visual": {
+        "kind": "symbol",
+        "text": "८"
+      }
+    },
+    {
+      "id": "numbers.9",
+      "categoryId": "numbers",
+      "name": "नऊ",
+      "visual": {
+        "kind": "symbol",
+        "text": "९"
+      }
+    },
+    {
+      "id": "numbers.10",
+      "categoryId": "numbers",
+      "name": "दहा",
+      "visual": {
+        "kind": "symbol",
+        "text": "१०"
+      }
+    },
+    {
+      "id": "colors.red",
+      "categoryId": "colors",
+      "name": "लाल",
+      "visual": {
+        "kind": "swatch",
+        "hex": "#D32F2F"
+      }
+    },
+    {
+      "id": "colors.blue",
+      "categoryId": "colors",
+      "name": "निळा",
+      "visual": {
+        "kind": "swatch",
+        "hex": "#1976D2"
+      }
+    },
+    {
+      "id": "colors.green",
+      "categoryId": "colors",
+      "name": "हिरवा",
+      "visual": {
+        "kind": "swatch",
+        "hex": "#388E3C"
+      }
+    },
+    {
+      "id": "colors.yellow",
+      "categoryId": "colors",
+      "name": "पिवळा",
+      "visual": {
+        "kind": "swatch",
+        "hex": "#FBC02D"
+      }
+    },
+    {
+      "id": "colors.orange",
+      "categoryId": "colors",
+      "name": "नारिंगी",
+      "visual": {
+        "kind": "swatch",
+        "hex": "#F57C00"
+      }
+    },
+    {
+      "id": "colors.purple",
+      "categoryId": "colors",
+      "name": "जांभळा",
+      "visual": {
+        "kind": "swatch",
+        "hex": "#7B1FA2"
+      }
+    },
+    {
+      "id": "colors.brown",
+      "categoryId": "colors",
+      "name": "तपकिरी",
+      "visual": {
+        "kind": "swatch",
+        "hex": "#6D4C41"
+      }
+    },
+    {
+      "id": "colors.black",
+      "categoryId": "colors",
+      "name": "काळा",
+      "visual": {
+        "kind": "swatch",
+        "hex": "#000000"
+      }
+    },
+    {
+      "id": "colors.white",
+      "categoryId": "colors",
+      "name": "पांढरा",
+      "visual": {
+        "kind": "swatch",
+        "hex": "#FFFFFF"
+      }
+    },
+    {
+      "id": "fruits.apple",
+      "categoryId": "fruits",
+      "name": "सफरचंद",
+      "visual": {
+        "kind": "illustration",
+        "assetId": "img.fruits.apple"
+      }
+    },
+    {
+      "id": "fruits.banana",
+      "categoryId": "fruits",
+      "name": "केळे",
+      "visual": {
+        "kind": "illustration",
+        "assetId": "img.fruits.banana"
+      }
+    },
+    {
+      "id": "fruits.grapes",
+      "categoryId": "fruits",
+      "name": "द्राक्ष",
+      "visual": {
+        "kind": "illustration",
+        "assetId": "img.fruits.grapes"
+      }
+    },
+    {
+      "id": "fruits.mango",
+      "categoryId": "fruits",
+      "name": "आंबा",
+      "visual": {
+        "kind": "illustration",
+        "assetId": "img.fruits.mango"
+      }
+    },
+    {
+      "id": "fruits.orange",
+      "categoryId": "fruits",
+      "name": "संत्रे",
+      "visual": {
+        "kind": "illustration",
+        "assetId": "img.fruits.orange"
+      }
+    },
+    {
+      "id": "fruits.watermelon",
+      "categoryId": "fruits",
+      "name": "कलिंगड",
+      "visual": {
+        "kind": "illustration",
+        "assetId": "img.fruits.watermelon"
+      }
+    },
+    {
+      "id": "fruits.coconut",
+      "categoryId": "fruits",
+      "name": "नारळ",
+      "visual": {
+        "kind": "illustration",
+        "assetId": "img.fruits.coconut"
+      }
+    },
+    {
+      "id": "vegetables.carrot",
+      "categoryId": "vegetables",
+      "name": "गाजर",
+      "visual": {
+        "kind": "illustration",
+        "assetId": "img.vegetables.carrot"
+      }
+    },
+    {
+      "id": "vegetables.brinjal",
+      "categoryId": "vegetables",
+      "name": "वांगी",
+      "visual": {
+        "kind": "illustration",
+        "assetId": "img.vegetables.brinjal"
+      }
+    },
+    {
+      "id": "vegetables.cucumber",
+      "categoryId": "vegetables",
+      "name": "काकडी",
+      "visual": {
+        "kind": "illustration",
+        "assetId": "img.vegetables.cucumber"
+      }
+    },
+    {
+      "id": "vegetables.tomato",
+      "categoryId": "vegetables",
+      "name": "टोमॅटो",
+      "visual": {
+        "kind": "illustration",
+        "assetId": "img.vegetables.tomato"
+      }
+    },
+    {
+      "id": "vegetables.onion",
+      "categoryId": "vegetables",
+      "name": "कांदा",
+      "visual": {
+        "kind": "illustration",
+        "assetId": "img.vegetables.onion"
+      }
+    },
+    {
+      "id": "vegetables.potato",
+      "categoryId": "vegetables",
+      "name": "बटाटा",
+      "visual": {
+        "kind": "illustration",
+        "assetId": "img.vegetables.potato"
+      }
+    },
+    {
+      "id": "vegetables.corn",
+      "categoryId": "vegetables",
+      "name": "मका",
+      "visual": {
+        "kind": "illustration",
+        "assetId": "img.vegetables.corn"
+      }
+    },
+    {
+      "id": "vegetables.chilli",
+      "categoryId": "vegetables",
+      "name": "मिरची",
+      "visual": {
+        "kind": "illustration",
+        "assetId": "img.vegetables.chilli"
+      }
+    },
+    {
+      "id": "vehicles.car",
+      "categoryId": "vehicles",
+      "name": "गाडी",
+      "visual": {
+        "kind": "illustration",
+        "assetId": "img.vehicles.car"
+      }
+    },
+    {
+      "id": "vehicles.bus",
+      "categoryId": "vehicles",
+      "name": "बस",
+      "visual": {
+        "kind": "illustration",
+        "assetId": "img.vehicles.bus"
+      }
+    },
+    {
+      "id": "vehicles.train",
+      "categoryId": "vehicles",
+      "name": "रेल्वे",
+      "visual": {
+        "kind": "illustration",
+        "assetId": "img.vehicles.train"
+      }
+    },
+    {
+      "id": "vehicles.airplane",
+      "categoryId": "vehicles",
+      "name": "विमान",
+      "visual": {
+        "kind": "illustration",
+        "assetId": "img.vehicles.airplane"
+      }
+    },
+    {
+      "id": "vehicles.bicycle",
+      "categoryId": "vehicles",
+      "name": "सायकल",
+      "visual": {
+        "kind": "illustration",
+        "assetId": "img.vehicles.bicycle"
+      }
+    },
+    {
+      "id": "vehicles.boat",
+      "categoryId": "vehicles",
+      "name": "बोट",
+      "visual": {
+        "kind": "illustration",
+        "assetId": "img.vehicles.boat"
+      }
+    },
+    {
+      "id": "vehicles.auto",
+      "categoryId": "vehicles",
+      "name": "रिक्षा",
+      "visual": {
+        "kind": "illustration",
+        "assetId": "img.vehicles.auto"
+      }
+    },
+    {
+      "id": "vehicles.tractor",
+      "categoryId": "vehicles",
+      "name": "ट्रॅक्टर",
+      "visual": {
+        "kind": "illustration",
+        "assetId": "img.vehicles.tractor"
+      }
+    },
+    {
+      "id": "birds.parrot",
+      "categoryId": "birds",
+      "name": "पोपट",
+      "visual": {
+        "kind": "illustration",
+        "assetId": "img.birds.parrot"
+      }
+    },
+    {
+      "id": "birds.owl",
+      "categoryId": "birds",
+      "name": "घुबड",
+      "visual": {
+        "kind": "illustration",
+        "assetId": "img.birds.owl"
+      }
+    },
+    {
+      "id": "birds.duck",
+      "categoryId": "birds",
+      "name": "बदक",
+      "visual": {
+        "kind": "illustration",
+        "assetId": "img.birds.duck"
+      }
+    },
+    {
+      "id": "birds.eagle",
+      "categoryId": "birds",
+      "name": "गरुड",
+      "visual": {
+        "kind": "illustration",
+        "assetId": "img.birds.eagle"
+      }
+    },
+    {
+      "id": "birds.swan",
+      "categoryId": "birds",
+      "name": "हंस",
+      "visual": {
+        "kind": "illustration",
+        "assetId": "img.birds.swan"
+      }
+    },
+    {
+      "id": "birds.hen",
+      "categoryId": "birds",
+      "name": "कोंबडी",
+      "visual": {
+        "kind": "illustration",
+        "assetId": "img.birds.hen"
+      }
+    },
+    {
+      "id": "birds.peacock",
+      "categoryId": "birds",
+      "name": "मोर",
+      "visual": {
+        "kind": "illustration",
+        "assetId": "img.birds.peacock"
+      }
+    },
+    {
+      "id": "birds.dove",
+      "categoryId": "birds",
+      "name": "कबुतर",
+      "visual": {
+        "kind": "illustration",
+        "assetId": "img.birds.dove"
+      }
+    },
+    {
+      "id": "animals.dog",
+      "categoryId": "animals",
+      "name": "कुत्रा",
+      "visual": {
+        "kind": "illustration",
+        "assetId": "img.animals.dog"
+      }
+    },
+    {
+      "id": "animals.cat",
+      "categoryId": "animals",
+      "name": "मांजर",
+      "visual": {
+        "kind": "illustration",
+        "assetId": "img.animals.cat"
+      }
+    },
+    {
+      "id": "animals.cow",
+      "categoryId": "animals",
+      "name": "गाय",
+      "visual": {
+        "kind": "illustration",
+        "assetId": "img.animals.cow"
+      }
+    },
+    {
+      "id": "animals.horse",
+      "categoryId": "animals",
+      "name": "घोडा",
+      "visual": {
+        "kind": "illustration",
+        "assetId": "img.animals.horse"
+      }
+    },
+    {
+      "id": "animals.elephant",
+      "categoryId": "animals",
+      "name": "हत्ती",
+      "visual": {
+        "kind": "illustration",
+        "assetId": "img.animals.elephant"
+      }
+    },
+    {
+      "id": "animals.lion",
+      "categoryId": "animals",
+      "name": "सिंह",
+      "visual": {
+        "kind": "illustration",
+        "assetId": "img.animals.lion"
+      }
+    },
+    {
+      "id": "animals.tiger",
+      "categoryId": "animals",
+      "name": "वाघ",
+      "visual": {
+        "kind": "illustration",
+        "assetId": "img.animals.tiger"
+      }
+    },
+    {
+      "id": "animals.fish",
+      "categoryId": "animals",
+      "name": "मासा",
+      "visual": {
+        "kind": "illustration",
+        "assetId": "img.animals.fish"
+      }
+    },
+    {
+      "id": "animals.monkey",
+      "categoryId": "animals",
+      "name": "माकड",
+      "visual": {
+        "kind": "illustration",
+        "assetId": "img.animals.monkey"
+      }
+    },
+    {
+      "id": "animals.frog",
+      "categoryId": "animals",
+      "name": "बेडूक",
+      "visual": {
+        "kind": "illustration",
+        "assetId": "img.animals.frog"
+      }
+    },
+    {
+      "id": "animals.rabbit",
+      "categoryId": "animals",
+      "name": "ससा",
+      "visual": {
+        "kind": "illustration",
+        "assetId": "img.animals.rabbit"
+      }
+    },
+    {
+      "id": "animals.bird",
+      "categoryId": "animals",
+      "name": "पक्षी",
+      "visual": {
+        "kind": "illustration",
+        "assetId": "img.animals.bird"
+      }
+    }
+  ]
+}

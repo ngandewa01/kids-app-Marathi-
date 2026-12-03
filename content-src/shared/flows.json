@@ -1,0 +1,70 @@
+{
+  "flows": [
+    {
+      "id": "standard",
+      "title": "Standard lesson (eight steps)",
+      "steps": [
+        {
+          "key": "welcome",
+          "type": "welcome"
+        },
+        {
+          "key": "introduction",
+          "type": "present",
+          "activity": "flashcard",
+          "params": {
+            "show": "visual"
+          }
+        },
+        {
+          "key": "look_listen",
+          "type": "present",
+          "activity": "flashcard",
+          "params": {
+            "show": "visual_name"
+          }
+        },
+        {
+          "key": "explore",
+          "type": "explore",
+          "activity": "explore",
+          "minItems": 4
+        },
+        {
+          "key": "guided_practice",
+          "type": "practice",
+          "activity": "multiple_choice",
+          "params": {
+            "direction": "visual_to_name",
+            "choices": 3
+          },
+          "minItems": 3
+        },
+        {
+          "key": "independent_practice",
+          "type": "practice",
+          "activity": "multiple_choice",
+          "params": {
+            "direction": "mixed",
+            "choices": 3
+          },
+          "minItems": 5
+        },
+        {
+          "key": "review",
+          "type": "review",
+          "activity": "multiple_choice",
+          "params": {
+            "direction": "mixed",
+            "choices": 3
+          },
+          "runIf": "has_mistakes"
+        },
+        {
+          "key": "completion",
+          "type": "completion"
+        }
+      ]
+    }
+  ]
+}

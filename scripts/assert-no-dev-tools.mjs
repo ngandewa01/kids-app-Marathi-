@@ -20,6 +20,10 @@ for (const file of files.filter((f) => /\.(hbc|js)$/.test(f))) {
     'SOBO-Idle',
     'spike-narrator',
     'CONTENT_DB_SPIKE',
+    'CONTENT_C1_DEVICE_CHECK',
+    // Milestone 3 C1 only: nothing in a normal build opens the content database yet. Remove this
+    // marker when start-up wiring lands (C3), because a normal build will then contain it.
+    'content.mr-IN.db',
     'content.spike.db',
   ]) {
     if (text.includes(marker)) problems.push(`${file} contains developer-only text "${marker}"`);

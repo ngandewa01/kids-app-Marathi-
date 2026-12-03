@@ -91,3 +91,16 @@ wording not yet reviewed by a native speaker, no compliance review.
 | A20 | M3 is visually complete and silent: no "audio pending" or development-status text shown to children | Narration and pronunciation arrive in M4 |
 | A21 | Only activities playable without audio are built in M3; the registry stays extensible | No unused activity types |
 | A22 | C0 verification spike first; each later checkpoint needs approval | C0 results: `docs/MILESTONE_3_C0_REPORT.md` |
+
+## Milestone 3, C1: choices made by the engineer (change on request)
+
+| Choice | Value | Why |
+|---|---|---|
+| Item and category ids | Semantic slugs (`swar.a`, `fruits.mango`); lesson ids opaque (`swar-01`) | Stable, readable, not position-based. Romanisations are unreviewed |
+| Lesson grouping | About five items per lesson, in the old order: 25 lessons | Placeholder curriculum data, configurable |
+| Lesson titles | Category title plus a Devanagari numeral | Avoids inventing Marathi copy. Unreviewed |
+| Colour swatches | Nine proposed hex values (see the C1 report) | Option A approved; values await review |
+| Content version | SHA-256 of the source; per-lesson SHA-256 | Nothing to bump by hand |
+| Stars | First-try answers in practice steps only; review not scored | Reuses the existing thresholds |
+| Explore step | Done when every item was tapped once | Gives the step a completion rule without audio |
+| Drift check | Compares a sorted dump of every table, not file bytes | SQLite's file header changes between Node versions |

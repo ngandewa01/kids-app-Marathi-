@@ -1,0 +1,40 @@
+{
+  "categories": [
+    {
+      "id": "swar",
+      "title": "स्वर"
+    },
+    {
+      "id": "vyanjan",
+      "title": "व्यंजने"
+    },
+    {
+      "id": "numbers",
+      "title": "अंक"
+    },
+    {
+      "id": "colors",
+      "title": "रंग"
+    },
+    {
+      "id": "fruits",
+      "title": "फळे"
+    },
+    {
+      "id": "vegetables",
+      "title": "भाज्या"
+    },
+    {
+      "id": "vehicles",
+      "title": "वाहने"
+    },
+    {
+      "id": "birds",
+      "title": "पक्षी"
+    },
+    {
+      "id": "animals",
+      "title": "प्राणी"
+    }
+  ]
+}

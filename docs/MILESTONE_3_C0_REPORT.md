@@ -42,11 +42,11 @@ Smallest thing that answers the question. All of it is developer-only and exclud
 
 | File | Role |
 |---|---|
-| `src/dev/spikes/contentDb/installer.ts` | The protocol. Pure TypeScript, no Expo imports. |
-| `src/dev/spikes/contentDb/expoFiles.ts` | The same protocol on a phone: expo-asset, expo-file-system, expo-sqlite. |
+| `src/dev/spikes/contentDb/installer.ts` (moved to `src/data/content/installer.ts` in C1) | The protocol. Pure TypeScript, no Expo imports. |
+| `src/dev/spikes/contentDb/expoFiles.ts` (moved to `src/data/content/expoFiles.ts` in C1) | The same protocol on a phone: expo-asset, expo-file-system, expo-sqlite. |
 | `src/dev/spikes/ContentDbSpike.tsx` | Developer screen section: 7 scenario buttons printing ✓ / ✗, plus an automatic "APP START" line. |
 | `assets/spikes/spike-content-{v1,v2,future}.db` | 20 KB fixtures: older, current, and a layout from the future. Made by `scripts/make-content-spike-fixtures.mjs`. |
-| `__tests__/dev/contentDbInstaller.test.ts` | 18 scenario tests on real files. |
+| `__tests__/dev/contentDbInstaller.test.ts` (moved to `__tests__/data/contentInstaller.test.ts` in C1) | 18 scenario tests on real files. |
 | `metro.config.js`, `package.json` | `db` asset type; `expo-file-system ~58.0.16` as a direct dependency. |
 | `scripts/assert-no-dev-tools.mjs` | Now also fails a normal bundle that contains this prototype. |
 
