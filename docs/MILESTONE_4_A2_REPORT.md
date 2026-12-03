@@ -1,6 +1,6 @@
 # M4 phase A2 report: audio manager and child audio settings
 
-Status: **A2 IMPLEMENTED IN CODE, NOT ACCEPTED. The device checks are NOT done.** Acceptance needs every criterion in `MILESTONE_4_A2_PLAN.md` section 9, including **T7, T8, T9 each 3 of 3 on the production manager (same strategy) and T16**, run by the owner on a phone with the developer APK. Nothing below claims a device result.
+Status: **A2 IMPLEMENTED IN CODE, NOT ACCEPTED. Device checks PARTLY done (section 5.1): the mandatory no-resume requirement T7, T8, T9 is MET on the owner's phone; T16, the focus observation and the per-child device check are still missing.** Acceptance needs every criterion in `MILESTONE_4_A2_PLAN.md` section 9, including **T7, T8, T9 each 3 of 3 on the production manager (same strategy) and T16**, run by the owner on a phone with the developer APK. Nothing below claims a device result.
 Authorised by the owner on 2026-12-03 (decisions A79). Plan: `MILESTONE_4_A2_PLAN.md` revision 2. A3, recordings, letters, lesson integration, curriculum and M5 are untouched.
 
 ## 1. What was built
@@ -66,6 +66,34 @@ No new dependency; no library patch; **no `mixWithOthers`** (the audio mode is `
 
 
 To be run by the owner with the developer APK (A2 panel in Developer tools): T7, T8, T9 3 of 3 each on the production manager with the same strategy (S1); T16 three passes; T17 focus restoration within about one second (observation); T18 headphone and Bluetooth only if hardware exists; per-child settings and silent child switching through the panel's Sound screen; start-up and first Learn tap times unchanged. **Results will be recorded here with their evidence level when the owner shares the panel's report. Until then A2 is not accepted.**
+
+### 5.1 Device results received (owner's report from the A2 panel, Android 36; evidence level E: I read the full report text and checked every run against its log)
+
+**Mandatory requirement (plan Q5): T7, T8, T9 each 3 of 3 with the same strategy S1 on the production manager: MET, and every run is valid.**
+
+| Run | Started | Interrupted at | "Interruption over" | Result | Valid? |
+|---|---|---|---|---|---|
+| T8 #1 (alarm) | 00:15:54 | 00:16:00 (6 s into the tone) | 00:16:06 | PASS 00:17:08 | valid |
+| T8 #2 | 00:17:54 | 00:18:00 | 00:18:07 | PASS 00:19:09 | valid |
+| T8 #3 | 00:20:54 | 00:21:00 | 00:21:05 | PASS 00:22:08 | valid |
+| T7 #1 (call) | 00:22:49 | 00:22:54 | 00:22:57 | PASS 00:24:01 | valid |
+| T7 #2 | 00:24:22 | 00:24:26 | 00:24:29 | PASS 00:25:31 | valid |
+| T7 #3 | 00:25:45 | 00:25:49 | 00:25:53 | PASS 00:26:56 | valid |
+| T9 #1 (other app) | 00:27:32 | 00:27:34 | 00:27:47 | PASS 00:28:49 | valid |
+| T9 #2 | 00:29:23 | 00:29:30 | 00:29:34 | PASS 00:30:37 | valid |
+| T9 #3 | 00:30:39 | 00:30:43 | 00:30:46 | PASS 00:31:49 | valid |
+
+Each run shows a playing tone interrupted by the system ("the player stopped without being asked to"), the owner pressing "Interruption is over", then 60 s with no unrequested sound. Cross-checks: the manager counters (`interruptions: 9`, `unrequested: 0`, `failures: 0`) equal the nine recorded runs; `stops: 3` equals the three "test cancelled" lines; `finished: 6` is one tone that played to the end (00:17:52, not recorded, correct) plus the five T17 clips; three earlier starts were cancelled and one finished uninterrupted, and none of those was recorded as a pass (correct). In this report no invalid run was recorded as a pass (unlike A0, where one T9 run was invalid).
+- **`ignoredEvents: 12`:** twelve library events for cleared or replaced sources were dropped by the manager (the A0 finding that the library reports "finished" for a cleared source, now seen on the device with the production code, and ignored as designed).
+- The manager settings shown in the report have `autoNarrate: true` (the owner turned it on for the active child through the Sound screen); all test requests were taps, so this did not affect them.
+- Alarm interruptions begin on the minute (hh:mm:00), consistent with alarms.
+
+**Still missing for acceptance (A2 stays NOT accepted):**
+1. **T16 rapid replacement: 0 of 3.** The test was not run. It is mandatory.
+2. **T17 focus restoration:** the five clips were played with music in another app (00:34:58 to 00:35:09, all finished), but **no YES/NO observation was recorded**, so the result is unknown.
+3. **Per-child device check:** the log shows a single "child settings applied" (00:11:50) and no child switch, so silent switching and per-child independence were **not exercised on the device** (they are covered by automated tests only).
+4. **Headphones and Bluetooth (T18):** no observation; remains an unverified gap unless hardware is tried.
+5. Not tested and not claimed: screen lock as distinct from background (the log shows "app went to background" entries; whether a lock-screen press occurred is not identifiable), iOS, a second phone or Android version.
 
 ## 6. Unresolved technical risks (state)
 
