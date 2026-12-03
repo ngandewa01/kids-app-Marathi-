@@ -56,6 +56,14 @@ Gajju's helper; Chintu, human boy; Gauri, human girl. Profiles use selectable il
 (delivered in M5). The visual direction is `docs/VISUAL_DIRECTION.md`; the mockup is a concept reference only
 (`docs/visual-reference/`). Model sheets, artwork and the visual redesign are **M5**, not C4.
 
+## Where things stand (verified at the start of the M4 planning session)
+
+- **Milestone 3 is NOT accepted yet.** Everything is implemented and the automated checks pass (last commit `690b8a8`; Checks green on it
+  and on `d52b6d5`; developer APK built from `d52b6d5`). Device results received: speed within budget (one run) and the completion
+  screen looks right. The other device checks are **pending** and listed in `docs/MILESTONE_3_CLOSEOUT.md` section 7.
+- **Milestone 4 (audio and narration) is only planned**: `docs/MILESTONE_4_PLAN.md`, awaiting the owner's approval and decisions
+  D1 to D12. **No M4 implementation has started** (no audio code, assets or dependencies were added).
+
 ## Milestone 3 status (updated at the end of checkpoint C1)
 
 M3 is split into checkpoints, each needing the product owner's approval. **C0** (content database

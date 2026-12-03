@@ -55,8 +55,8 @@ owner-confirmed roadmap (M0 to M9). There is no M10.** An earlier 14-row table w
 | 0 | Compatibility spikes: Rive, Lottie, audio, Devanagari rendering, budget-phone baseline | S–M | 3–5 days |
 | 1 | Foundation: restructure, design tokens, i18n, navigation shell, error states, migrations, CI | M | 1–2 weeks |
 | 2 | Profiles, saved settings, parent gate and shell, `user.db` and migrations | M | 1–2 weeks |
-| 3 | Content and lesson engine (checkpoints C0 to C4; C4 is technical hardening and close-out) | L | 2–3 weeks |
-| 4 | **Audio and narration** | M | 1–2 weeks |
+| 3 | Content and lesson engine (checkpoints C0 to C4; C4 is technical hardening and close-out). **Implemented; acceptance pending the owner's device checks** | L | 2–3 weeks |
+| 4 | **Audio and narration** (plan awaiting approval: `docs/MILESTONE_4_PLAN.md`; recorded Marathi voices are the critical path) | M | 1–2 weeks of code, plus voice production |
 | 5 | **Characters, artwork and visual experience**: Gajju, Mithu, Chintu and Gauri; model sheets and artwork; illustrated avatars; Home with child cards; bottom navigation; the visual redesign of categories, lessons, questions, completion and the child progress screen; approved object illustrations | L | 3–5 weeks, plus art production |
 | 6 | **Games, tracing and rewards** | XL | weeks to months |
 | 7 | **Parent dashboard and monetization** (monetization deferred until approved); **parent-facing download management** | M | 2–3 weeks |

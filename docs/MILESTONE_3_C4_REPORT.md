@@ -132,8 +132,16 @@ One run of the Speed panel, from a screenshot (one cold start, one Learn tap, on
 | Learn tap to the lessons (includes the first-time loading of the content code) | **65 ms** | under 500 ms: within |
 | Lesson tap to its first step | **43 ms** | under 500 ms: within |
 
-All three are far inside their budgets on this phone, so **no speed fix was needed or made**. Still open: two more cold starts, the
-low-end phone question (none available), and every other device check below. The orange Refresh button in the screenshot shows the darker orange.
+All three are far inside their budgets on this phone, so **no speed fix was needed or made**.
+
+One more screenshot, of the **completion screen in Marathi** at the normal text size (owner, same phone, 7:02 pm), shows:
+the three earned stars drawn gold with a dark outline, evenly spaced; the darker orange "पुन्हा खेळा" button and the quiet
+"धड्यांकडे परत" button, both with their full labels; the teal progress bar; the Marathi message and heading. The screenshot does not
+show a build number; the darker orange and the outlined stars match the `d52b6d5` build.
+
+**Not yet reported by the owner (so not verified):** an unearned (outline-only) star; the largest text size on any screen; TalkBack;
+the airplane-mode and force-close resume test; the Lessons card in parent Settings; the welcome screen's "सुरू करा" button; the
+second and third cold-start runs.
 
 ## 5. Your device steps
 

@@ -74,5 +74,15 @@ M9 Beta and public launch. Marathi curriculum breadth grows alongside M4 to M6; 
 
 ## 7. Acceptance
 
-Milestone 3 can be accepted when the device steps in `MILESTONE_3_C4_REPORT.md` section 5 pass. **C4 is not closed until they do.**
-After acceptance a new session starts from `docs/HANDOFF.md`.
+**Status: NOT accepted. Milestone 3 is implemented and automatically verified, but the owner's device checks are incomplete.**
+
+Verified (repository and CI, checked at the time of writing): last commit `690b8a8`; the Checks workflow passed on `690b8a8` and
+on `d52b6d5`; the developer APK built successfully from `d52b6d5` (workflow run `47113331245`).
+
+Device results received so far (OnePlus CPH2573, Android 16, from owner screenshots; see the C4 report section 4b):
+speed within budget on one run; the completion screen shows the outlined stars, the darker buttons with full labels and the teal progress bar.
+
+Still pending from the owner: an unearned star; largest text size; TalkBack; airplane mode, force-close and resume; the parent
+Lessons card; the welcome "सुरू करा" label; two more cold starts. See `MILESTONE_3_C4_REPORT.md` section 5.
+
+Milestone 3 can be accepted when those pass. **C4 is not closed until they do.** After acceptance a new session starts from `docs/HANDOFF.md`.
