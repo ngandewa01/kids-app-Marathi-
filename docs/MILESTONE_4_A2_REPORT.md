@@ -1,6 +1,6 @@
 # M4 phase A2 report: audio manager and child audio settings
 
-Status: **A2 PASSED BY THE OWNER ON 2026-12-03 WITH DEFERRED CHECKS (section 7).** The mandatory T7, T8, T9 requirement (3 of 3 each on the production manager) is MET and T16 passed 3 of 3; the checks listed in section 7 were deferred by the owner and are **NOT verified**. Acceptance needs every criterion in `MILESTONE_4_A2_PLAN.md` section 9, including **T7, T8, T9 each 3 of 3 on the production manager (same strategy) and T16**, run by the owner on a phone with the developer APK. Nothing below claims a device result.
+Status: **A2 ACCEPTED BY THE OWNER on 2026-12-03 (section 8; earlier "passed with deferred checks", section 7).** The mandatory T7, T8, T9 requirement (3 of 3 each on the production manager) is MET and T16 passed 3 of 3; the checks listed in section 7 were deferred by the owner and are **NOT verified**. Acceptance needs every criterion in `MILESTONE_4_A2_PLAN.md` section 9, including **T7, T8, T9 each 3 of 3 on the production manager (same strategy) and T16**, run by the owner on a phone with the developer APK. Nothing below claims a device result.
 Authorised by the owner on 2026-12-03 (decisions A79). Plan: `MILESTONE_4_A2_PLAN.md` revision 2. A3, recordings, letters, lesson integration, curriculum and M5 are untouched.
 
 ## 1. What was built
@@ -118,3 +118,18 @@ On 2026-12-03, after reading the status of the outstanding checks, the owner wro
 5. The Marathi settings wording is an unreviewed draft; the Sound screen is hidden until an approved clip exists, so its on-device appearance for a parent was only seen inside the developer panel.
 
 **Not authorised by this pass:** A3, recordings, letter clips, lesson integration, curriculum, M5. The A0 prototype is still in the repository; deleting it is the separate cleanup commit approved in Q4, **not yet done** (awaiting the owner's go).
+
+## 8. Owner's formal acceptance of A2
+
+On 2026-12-03 the owner wrote: **"A2 is formally ACCEPTED. I explicitly AUTHORISE A3 implementation."** A2 is closed. Evidence recorded accurately (owner-run on an Android 36 phone with the developer APK, reports read by me, every run checked against its log):
+
+| Check | Result |
+|---|---|
+| T7 call interruption | **3 of 3 passed** (valid runs) |
+| T8 alarm interruption | **3 of 3 passed** |
+| T9 other-app audio | **3 of 3 passed** |
+| T16 rapid source replacement | **3 of 3 passed** (as defined: 20 requests, 1 finish, 0 unrequested; no clip was replaced mid-play) |
+| T17 audio focus restoration | **observed YES**, by ear, with the default setting (an observation, not a measurement) |
+| Per-child settings independence | **verified by the owner:** Child 1 Narration OFF while Child 2 Narration ON; the values persisted after restarting the app; switching was silent |
+
+**Documented gaps that remain (NOT passed, NOT claimed):** **T16b** (replacement of a clip while it is actually playing, then its stale finish) is **untested** on the device (automated tests only); **headphone and Bluetooth disconnection** is **untested**; **iOS** is **unverified** (no iOS device; no claim); **start-up and first Learn tap timing with the audio build is deferred**. Also still true: one phone and one Android version; screen lock as distinct from background not separately observed; the Marathi settings wording is an unreviewed draft.

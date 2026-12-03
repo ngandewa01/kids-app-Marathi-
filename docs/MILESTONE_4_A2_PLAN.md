@@ -1,6 +1,6 @@
 # M4 phase A2 plan: audio manager and child audio settings
 
-Revision 2. **Status: IMPLEMENTED; PASSED BY THE OWNER on 2026-12-03 with deferred checks (decisions A83; `MILESTONE_4_A2_REPORT.md` section 7).** Implementation was authorised the same day (A79). Design approved (all seven decisions, section 11). Revision 1 asked the seven questions; revision 2 records the owner's answers and makes the owner's additional requirements explicit (section 0.1). Approving the design does **not** authorise A2, A3, any recording or any other work.
+Revision 2. **Status: IMPLEMENTED; ACCEPTED BY THE OWNER on 2026-12-03 (decisions A87; `MILESTONE_4_A2_REPORT.md` section 8).** Implementation was authorised the same day (A79). Design approved (all seven decisions, section 11). Revision 1 asked the seven questions; revision 2 records the owner's answers and makes the owner's additional requirements explicit (section 0.1). Approving the design does **not** authorise A2, A3, any recording or any other work.
 **Documentation only: no application code, scripts, tests, audio files, dependency or curriculum change exists for A2.**
 Parent plan: `MILESTONE_4_PLAN.md` (sections 2, 5, 7, 8, 9, 12, 15). Built on: A0 (`MILESTONE_4_A0_REPORT.md`, accepted), A1 (`MILESTONE_4_A1_REPORT.md`, accepted 2026-12-03).
 
