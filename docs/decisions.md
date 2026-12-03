@@ -179,4 +179,7 @@ stars and an encouraging message only; Marathi wording and educational content a
 The व्यंजने lessons follow the printed alphabet chart: **one chart row is one lesson** (क ख ग घ / च छ ज झ / ट ठ ड ढ ण /
 त थ द ध न / प फ ब भ म / य र ल व श / ष स ह ळ क्ष ज्ञ). Lesson ids are unchanged, so progress stays attached to them: best
 stars from the old grouping stay on the same lesson id, and an interrupted attempt restarts (the content hash changed).
-ङ and ञ are left out (neither begins everyday words and the chart gives them no example word; owner confirmed both). The word for ऐ stays **ऐरावत** (owner's choice; the chart has ऐरण). Still open (`docs/review-needed.md`): whether the vowels should follow chart rows too (6, 6 and 3).
+ङ and ञ are left out (neither begins everyday words and the chart gives them no example word; owner confirmed both). The word for ऐ stays **ऐरावत** (owner's choice; the chart has ऐरण). 
+
+The स्वर lessons also follow the chart rows (owner): अ आ इ ई उ ऊ / ऋ ए ऐ ओ औ अं / अः ॲ ऑ (6, 6 and 3 letters). The third lesson has
+three letters, so (like any 3-item lesson) it skips the explore grid and the mixed practice.

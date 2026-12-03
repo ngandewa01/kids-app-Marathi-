@@ -4,21 +4,21 @@
       "id": "swar-01",
       "categoryId": "swar",
       "title": "स्वर १",
-      "itemIds": ["swar.a", "swar.aa", "swar.i", "swar.ii", "swar.u"],
+      "itemIds": ["swar.a", "swar.aa", "swar.i", "swar.ii", "swar.u", "swar.uu"],
       "flowId": "standard"
     },
     {
       "id": "swar-02",
       "categoryId": "swar",
       "title": "स्वर २",
-      "itemIds": ["swar.uu", "swar.ru", "swar.e", "swar.ai", "swar.o"],
+      "itemIds": ["swar.ru", "swar.e", "swar.ai", "swar.o", "swar.au", "swar.am"],
       "flowId": "standard"
     },
     {
       "id": "swar-03",
       "categoryId": "swar",
       "title": "स्वर ३",
-      "itemIds": ["swar.au", "swar.am", "swar.ah", "swar.ae", "swar.aw"],
+      "itemIds": ["swar.ah", "swar.ae", "swar.aw"],
       "flowId": "standard"
     },
     {

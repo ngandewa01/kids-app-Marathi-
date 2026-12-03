@@ -36,9 +36,9 @@ Also check the register: the lesson text addresses the child as "तू" (inform
 - **Romanised ids** (`swar.aa`, `vyanjan.tta`, `vyanjan.dnya` ...). `romanisedIds: unreviewed`.
 - **Lesson titles** (`स्वर १` ...). `lessonTitles: unreviewed`.
 - **Example words** for each letter (अ for अननस, क for कमळ ...), carried over from the earlier app version. Are they the right words for a young child, and is each one a good example of the sound?
-- **Lesson grouping.** The consonants (व्यंजने) follow the rows of the printed alphabet chart the owner supplied, one row per
-  lesson (owner's instruction). The other topics (vowels, numbers, colours, objects) are still about five items per
-  lesson, in order: placeholder curriculum, not a finalised order.
+- **Lesson grouping.** The vowels (स्वर, 6 / 6 / 3 letters) and the consonants (व्यंजने) follow the rows of the printed alphabet
+  chart the owner supplied, one row per lesson (owner's instruction). The other topics (numbers, colours, objects) are still
+  about five items per lesson, in order: placeholder curriculum, not a finalised order.
 - **ङ and ञ are left out of the lessons (owner's decision).** They do not begin everyday Marathi words (the nasal sound is
   usually written with the anusvara ं, as in गंगा, रंग, अंग), and the chart shows them with no example word. The lessons
   match a letter with a word that begins with it, which these two cannot do. Revisit with an educator if they should be

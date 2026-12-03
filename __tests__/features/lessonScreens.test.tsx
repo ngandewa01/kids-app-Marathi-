@@ -230,13 +230,13 @@ describe('playing a lesson', () => {
   it('saves after every completed step', async () => {
     const child = await useData.getState().addProfile(anu);
     const PlayerScreen = Player();
-    await render(<PlayerScreen lessonId="swar-01" />);
+    await render(<PlayerScreen lessonId="numbers-01" />);
     await press('Start');
     await settle();
-    expect((await getLessonProgress(mockDb, child.id, 'swar-01'))?.currentStepKey).toBe('introduction');
+    expect((await getLessonProgress(mockDb, child.id, 'numbers-01'))?.currentStepKey).toBe('introduction');
     for (let i = 0; i < 5; i += 1) await press('Next');
     await settle();
-    expect((await getLessonProgress(mockDb, child.id, 'swar-01'))?.currentStepKey).toBe('look_listen');
+    expect((await getLessonProgress(mockDb, child.id, 'numbers-01'))?.currentStepKey).toBe('look_listen');
   });
 
   it('a wrong tap only fades that answer: the child keeps trying and the lesson still finishes', async () => {
@@ -340,7 +340,7 @@ describe('the layout of a lesson screen', () => {
   it('keeps the button that moves the lesson on in a fixed footer, never in the scrolling part', async () => {
     await useData.getState().addProfile(anu);
     const PlayerScreen = Player();
-    await render(<PlayerScreen lessonId="swar-01" />);
+    await render(<PlayerScreen lessonId="numbers-01" />);
 
     expect(await screen.findByRole('button', { name: 'Start' })).toBeTruthy();
     expect(inFooter('Start')).toBeTruthy();
@@ -430,17 +430,17 @@ describe('resuming and replaying', () => {
   it('resumes an interrupted lesson at the saved step, counting one attempt', async () => {
     const child = await useData.getState().addProfile(anu);
     const PlayerScreen = Player();
-    await render(<PlayerScreen lessonId="swar-01" />);
+    await render(<PlayerScreen lessonId="numbers-01" />);
     await press('Start');
     await settle();
     for (let i = 0; i < 5; i += 1) await press('Next'); // introduction done
     await settle();
     await screen.unmount(); // the child leaves (or the app is closed) part way
 
-    await render(<PlayerScreen lessonId="swar-01" />);
+    await render(<PlayerScreen lessonId="numbers-01" />);
     expect(await screen.findByTestId(/^card-/)).toBeTruthy(); // look_listen cards, not the welcome
     expect(screen.queryByRole('button', { name: 'Start' })).toBeNull();
-    expect(await getLessonProgress(mockDb, child.id, 'swar-01')).toMatchObject({
+    expect(await getLessonProgress(mockDb, child.id, 'numbers-01')).toMatchObject({
       attempts: 1,
       currentStepKey: 'look_listen',
     });

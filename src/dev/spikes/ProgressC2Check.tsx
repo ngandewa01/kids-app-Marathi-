@@ -21,7 +21,8 @@ export const PROGRESS_C2_DEVICE_CHECK = 'PROGRESS_C2_DEVICE_CHECK';
 
 /** A scratch database: the real migrations and the real progress code, but never the child's real user.db. */
 const SCRATCH = 'c2-check.db';
-const LESSON = 'swar-01';
+/** A lesson that has exactly five items (the expected scores below depend on that). */
+const LESSON = 'numbers-01';
 
 type Say = (ok: boolean | null, text: string) => void;
 type Line = { ok: boolean | null; text: string };
@@ -83,7 +84,7 @@ async function write(say: Say) {
         db,
         a,
         eng,
-        playTaps(eng, run, (id) => (id === 'swar.a' ? 1 : 0)),
+        playTaps(eng, run, (id) => (id === 'numbers.1' ? 1 : 0)),
       );
     }
     // Ravi: finishes with no mistakes.

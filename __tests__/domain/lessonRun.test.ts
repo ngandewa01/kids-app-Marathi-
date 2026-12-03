@@ -21,7 +21,7 @@ const ALL = [
 
 describe('a lesson played without mistakes', () => {
   it('runs the eight-step flow in order, skipping review, for a 5-item lesson', () => {
-    const { run, keys } = playLesson(engineFor('swar-01'));
+    const { run, keys } = playLesson(engineFor('numbers-01'));
     expect(keys).toEqual(ALL);
     expect(run.status).toBe('completed');
     expect(run.stars).toBe(3);
@@ -71,8 +71,8 @@ describe('a lesson played with mistakes', () => {
   });
 
   it('gives stars from first-try answers in the practice steps only (the review is not scored)', () => {
-    const engine = engineFor('swar-01');
-    const ids = marathi().lessons.find((l) => l.id === 'swar-01')!.itemIds;
+    const engine = engineFor('numbers-01');
+    const ids = marathi().lessons.find((l) => l.id === 'numbers-01')!.itemIds;
     // a mistake on one item in each practice step: 8 of 10 first try is 80%, so two stars
     const twice = playLesson(engine, (id) => (id === ids[0] ? 1 : 0));
     expect(twice.run.scored).toEqual({ correctFirstTry: 8, total: 10 });
@@ -122,10 +122,10 @@ describe('moving on', () => {
 });
 
 describe('resuming by step key', () => {
-  const ids = marathi().lessons.find((l) => l.id === 'swar-01')!.itemIds;
+  const ids = marathi().lessons.find((l) => l.id === 'numbers-01')!.itemIds;
 
   it('starts at the saved step with what had been learned before it', () => {
-    const engine = engineFor('swar-01');
+    const engine = engineFor('numbers-01');
     const point: ResumePoint = {
       stepKey: 'independent_practice',
       missedItemIds: [ids[0]],
@@ -142,7 +142,7 @@ describe('resuming by step key', () => {
   });
 
   it('starts from the beginning when the saved step no longer exists', () => {
-    const run = engineFor('swar-01').resume({
+    const run = engineFor('numbers-01').resume({
       stepKey: 'a_step_that_was_removed',
       missedItemIds: [],
       scored: { correctFirstTry: 0, total: 0 },
@@ -151,7 +151,7 @@ describe('resuming by step key', () => {
   });
 
   it('moves past a saved step that is skipped for this lesson (review with no mistakes)', () => {
-    const run = engineFor('swar-01').resume({
+    const run = engineFor('numbers-01').resume({
       stepKey: 'review',
       missedItemIds: [],
       scored: { correctFirstTry: 10, total: 10 },
@@ -161,7 +161,7 @@ describe('resuming by step key', () => {
   });
 
   it('drops missed items that are not in the lesson', () => {
-    const run = engineFor('swar-01').resume({
+    const run = engineFor('numbers-01').resume({
       stepKey: 'guided_practice',
       missedItemIds: [ids[0], 'item.that.was.removed'],
       scored: { correctFirstTry: 0, total: 0 },
@@ -170,7 +170,7 @@ describe('resuming by step key', () => {
   });
 
   it('describes where to resume as the start of the current step, and does not change within it', () => {
-    const engine = engineFor('swar-01');
+    const engine = engineFor('numbers-01');
     let run = engine.start();
     run = advanceTo(engine, run, 'guided_practice');
     const before = engine.resumePoint(run);
@@ -187,7 +187,7 @@ describe('resuming by step key', () => {
   });
 
   it('keeps a run and a resume point plain data that survives being saved as text', () => {
-    const engine = engineFor('swar-01');
+    const engine = engineFor('numbers-01');
     const run = finishStep(engine, engine.start());
     expect(JSON.parse(JSON.stringify(run))).toEqual(run);
     const point = engine.resumePoint(run);

@@ -115,7 +115,7 @@ describe('the engine reports the result of a finished practice step', () => {
   });
 
   it('gives first-try correct answers, the total and the missed items once the step is finished', () => {
-    const engine = engineFor('swar-01');
+    const engine = engineFor('numbers-01');
     let run = advanceTo(engine, engine.start(), 'guided_practice');
     const first = run.activity?.kind === 'multiple_choice' ? run.activity.questions[0].targetId : '';
     run = playActivity(engine, run, (id) => (id === first ? 1 : 0));

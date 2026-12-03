@@ -117,12 +117,12 @@ async function loadAndCheck(say: (ok: boolean | null, text: string) => void) {
     five.keys.join('>') ===
       'welcome>introduction>look_listen>explore>guided_practice>independent_practice>completion' &&
       five.run.stars === 3,
-    `5-item lesson, no mistakes: ${five.keys.join(' > ')} · stars ${five.run.stars}`,
+    `6-item lesson, no mistakes: ${five.keys.join(' > ')} · stars ${five.run.stars}`,
   );
   const withMistakes = play(engineFor('swar-01'), 1);
   say(
     withMistakes.keys.includes('review') && withMistakes.run.status === 'completed',
-    `5-item lesson, a wrong tap each: review ${withMistakes.keys.includes('review') ? 'ran' : 'did not run'} · stars ${withMistakes.run.stars}`,
+    `6-item lesson, a wrong tap each: review ${withMistakes.keys.includes('review') ? 'ran' : 'did not run'} · stars ${withMistakes.run.stars}`,
   );
   const three = play(engineFor('fruits-02'), 0);
   say(
