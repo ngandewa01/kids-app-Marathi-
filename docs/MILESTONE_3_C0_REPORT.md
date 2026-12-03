@@ -123,7 +123,7 @@ line must say `current`. (4) Before starting, create at least one child profile 
 
 1. **Device behaviour unverified** (section 4). If the file calls misbehave, fallbacks exist:
    `expo-file-system`'s legacy API, or loading the bundle into memory with
-   `deserializeDatabaseAsync` (no install step at all; costs RAM and is awkward for M12 downloads).
+   `deserializeDatabaseAsync` (no install step at all; costs RAM and is awkward for M7–M8 downloads).
 2. **`docs.expo.dev` unread.** API names come from installed sources; confirm against the web docs.
 3. **Content failure must not block the app.** An install error or unsupported layout must leave
    profiles, settings and the parent area working, with lessons shown as unavailable. This is a
@@ -132,7 +132,7 @@ line must say `current`. (4) Before starting, create at least one child profile 
    the planned `content_version` drift rule, so this is safe, but it is a behaviour you may want to
    see in the report.
 5. **Replacing a database while it is open** is not handled. It is not needed in M3 (install runs
-   before opening). M12 downloads will need to close the connection first.
+   before opening). M8 downloads will need to close the connection first.
 6. The fixtures are 20 KB each, so timing says nothing about a real content file. Real size and
    start-up time are measured in C1.
 7. `expo install` could not run (its compatibility service is blocked), so `expo-file-system` was

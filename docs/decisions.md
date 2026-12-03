@@ -85,7 +85,7 @@ wording not yet reviewed by a native speaker, no compliance review.
 |---|---|---|
 | A15 | Eight-step, template-driven lesson flow: welcome, introduction, look and listen, explore, guided practice, independent practice, review, completion | Short lessons skip unnecessary steps; flow lives in content, not in screens |
 | A16 | No emoji as learning-item visuals; `ItemVisual` uses a designed placeholder tile | Lessons that genuinely need illustrations are marked unavailable until art is approved. Read-and-pick is **not** a substitute for picture recognition. Letter and number lessons use symbol tiles |
-| A17 | Separate read-only content database, one per language pack (`content.mr-IN.db`) | Holds curriculum, lessons, flows, activities, asset and audio references. `user.db` keeps profiles, settings and progress; the two are never mixed. Downloads and updates stay in M12 |
+| A17 | Separate read-only content database, one per language pack (`content.mr-IN.db`) | Holds curriculum, lessons, flows, activities, asset and audio references. `user.db` keeps profiles, settings and progress; the two are never mixed. Parent-facing download management is M7; delivery, installation and recovery validation are M8 |
 | A18 | Generated content database is committed, with a CI drift check; `tsx` dev dependency approved | |
 | A19 | Lesson grouping (about 5 items) is placeholder data, configurable | Not a finalized curriculum |
 | A20 | M3 is visually complete and silent: no "audio pending" or development-status text shown to children | Narration and pronunciation arrive in M4 |
@@ -183,3 +183,16 @@ stars from the old grouping stay on the same lesson id, and an interrupted attem
 
 The स्वर lessons also follow the chart rows (owner): अ आ इ ई उ ऊ / ऋ ए ऐ ओ औ अं / अः ॲ ऑ (6, 6 and 3 letters). The third lesson has
 three letters, so (like any 3-item lesson) it skips the explore grid and the mixed practice.
+
+## Roadmap, characters and avatars (owner, after the visual-direction review)
+
+| # | Decision | Notes |
+|---|---|---|
+| A23 | Roadmap is **M0 to M9**: M4 Audio and narration; M5 Characters, artwork and visual experience; M6 Games, tracing and rewards; M7 Parent dashboard and monetization; M8 QA, performance and privacy; M9 Beta and public launch. **No M10** | `docs/IMPLEMENTATION_PLAN.md` |
+| A24 | Additional language packs are **post-launch expansion**; the architecture keeps adding a language free of a separate app | Does not delay the core app |
+| A25 | Marathi curriculum breadth grows progressively alongside M4 to M6 | Not its own milestone |
+| A26 | Downloadable content: parent-facing download management in M7; offline delivery, installation, recovery and reliability validation in M8 | Builds on the C0 installer |
+| A27 | Characters: **Gajju** (friendly blue baby elephant, main learning companion and face of the app), **Mithu** (small blue bird, Gajju's playful companion and helper), **Chintu** (human boy), **Gauri** (human girl). Appearance, poses and expressions are decided in M5 model sheets | `docs/VISUAL_DIRECTION.md` |
+| A28 | Child profiles use **selectable illustrated avatars**, never photo uploads. The collection matches the final character-art style and includes Gajju, Mithu and other suitable illustrated options | Delivered in M5. The current colour-and-letter avatar remains until then |
+| A29 | The latest 3D mockup is a **conceptual reference only**, kept in `docs/visual-reference/`; the first mockup is superseded | Not final artwork; not a pixel-perfect specification |
+| A30 | C4 is technical hardening and Milestone 3 close-out only. No visual redesign; budgets: first screen under 1 s, lesson list under 500 ms, lesson open under 500 ms; legacy removal in its own commit | `docs/MILESTONE_3_C4_PLAN.md` |

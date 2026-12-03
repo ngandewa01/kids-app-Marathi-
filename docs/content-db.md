@@ -66,4 +66,4 @@ large. A test (`startupPath.test.tsx`) fails if that regresses. English has no c
 Content databases are never migrated in place; they are regenerated. To change the layout, change
 `scripts/content-db/write.ts`, raise `CONTENT_SCHEMA_VERSION`, and raise `SUPPORTED_CONTENT_SCHEMA`
 in the installer in the same app version. An older app then refuses the newer file rather than
-guessing. Downloadable packs and update mechanisms are Milestone 12.
+guessing. Download management (parent-facing) is M7; offline delivery, installation, recovery and reliability validation are M8.

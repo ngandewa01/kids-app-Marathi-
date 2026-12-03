@@ -40,7 +40,7 @@ Everything below that describes a pose or behaviour is a requirement for that pr
 
 There is no M10. **Checkpoint C4 (hardening and Milestone 3 close-out) is separate from this table and does not
 include any of the visual redesign.** (Note: the older table in `docs/IMPLEMENTATION_PLAN.md` numbers milestones
-differently, 14 rows. It has not been edited; see "Open items" at the end.)
+differently, 14 rows; it has since been replaced by this mapping.)
 
 ---
 
@@ -232,12 +232,11 @@ model sheets. The behaviours below are what the screens need the characters to b
 | **Chintu** | Human boy | Appears in learning scenes and games ("Chintu goes shopping" etc.) |
 | **Gauri** | Human girl | Same, for a girl character |
 
-**Decision needed (D3, about the profile pictures only):** the owner's brief fixes Chintu and Gauri as
-characters. It does not say how a *child profile picture* works. The mockup's profile cards show illustrated
-children named आरव and अनया, which are *our* test children's names, not Chintu and Gauri. Options: (a) only two
-avatars, Chintu and Gauri; (b) Chintu's and Gauri's art style used for a set of about eight illustrated child
-avatars, one chosen per profile (recommended, because a family has up to 6 children and decision A9 allows an
-avatar choice); (c) Chintu and Gauri as story characters only, keeping separate avatars.
+**Profile pictures (D3, decided by the owner):** children choose a **selectable illustrated avatar**; personal photo
+uploads are not used. The avatar collection is drawn in the same style as the final character art and includes
+Gajju, Mithu and other suitable illustrated options (for example Chintu, Gauri and further characters or animals as
+the art process decides). The mockup's profile cards (आरव, अनया) are our test children's names, not Chintu and Gauri.
+Delivered in M5; until then the existing colour-and-letter avatar stays.
 
 ### 3.2 Role of Gajju and Mithu on each screen
 
@@ -404,7 +403,7 @@ effort.
 | Mithu | ~9 | 5 | Fly loop needs several frames or a rig |
 | Chintu | ~8 | 4 | Plus avatar head set |
 | Gauri | ~8 | 4 | Plus avatar head set |
-| Avatars | ~8 illustrated children | 1 | Head and shoulders, for profile cards |
+| Avatars | A selectable set (about 8 to 12; includes Gajju and Mithu heads) | 1 | Head and shoulders, for profile cards |
 
 Each pose delivered with a transparent background at two or three sizes. A **model sheet** (turnaround, expressions,
 colour chart, proportions) per character must be approved first (open decision 4).
@@ -512,10 +511,10 @@ reward and progress screens, game screens, audio layer, the artwork registry (C4
    designed here.
 7. **M8 QA, performance and privacy**, then **M9 Beta and public launch.**
 
-**Not assigned to any milestone in the owner's mapping:** additional language packs, breadth of the Marathi
-curriculum, other learning categories, and delivery of downloadable content. They are listed in the older
-`IMPLEMENTATION_PLAN.md` table, which numbers milestones differently. Where they belong needs an owner decision
-(open item O1); no M10 is introduced.
+**Placed by the owner, not separate milestones:** additional language packs are post-launch expansion; Marathi
+curriculum breadth grows alongside M4 to M6; parent-facing download management is M7; offline delivery,
+installation, recovery and reliability validation are M8. They must not delay the core app
+(resolved: see section 11); no M10 is introduced.
 
 Language packs, whenever scheduled, reuse every character, scene and layout; only text, voices and optionally
 illustrations with embedded script change.
@@ -546,7 +545,7 @@ is recommended.
 |---|---|---|
 | D1 | How the 3D look is produced | Pre-rendered 3D art with transform animation, Rive for 2 to 4 hero moments, Lottie for effects; no real-time 3D |
 | D2 | Display font for titles | Test Baloo 2 (or similar) on a device; fall back to Noto Sans Devanagari |
-| D3 | Profile pictures (Chintu and Gauri's identities are already agreed) | A set of about 8 illustrated child avatars in their style, plus Chintu and Gauri as scene characters |
+| D3 | Profile pictures | **Decided:** selectable illustrated avatars, no photos, in the final character-art style, including Gajju, Mithu and others |
 | D4 | Pictures for the 49 letter example words | Yes, as a later content item; not needed to unlock anything now |
 | D5 | Who creates the art, and when | An illustrator or 3D artist briefed from this document; start with the model sheets and a style test |
 | D6 | App name and the Home title | The mockup's "गज्जूचे शिकण्याचे जग" is a placeholder; the name is still unconfirmed |
@@ -563,9 +562,19 @@ exact asset budgets; whether iOS can be tested (no Mac or Apple account known).
 
 ---
 
-## 11. Open items
+## 11. Resolved owner decisions and remaining items
 
-- **O1.** The owner's milestone mapping (M4 to M9) has no slot for additional language packs, breadth of the Marathi
-  curriculum, other learning categories, or downloadable-content delivery. Where do they belong?
-- **O2.** `docs/IMPLEMENTATION_PLAN.md` and `docs/HANDOFF.md` still use the older 14-row milestone table. Should they be
-  rewritten to match the mapping at the top of this document? (Not done: it was not requested.)
+Resolved after review (also in `docs/decisions.md`, A23 to A30):
+
+- **Roadmap:** M0 to M9 as at the top of this document and in `IMPLEMENTATION_PLAN.md` and `HANDOFF.md`. Additional
+  language packs are post-launch expansion; Marathi curriculum breadth grows alongside M4 to M6; parent-facing download
+  management is M7 and offline delivery, installation, recovery and reliability validation are M8. None of these may
+  delay the core app.
+- **Child profiles (D3):** selectable illustrated avatars, never photo uploads. The collection matches the final
+  character-art style and includes Gajju, Mithu and other suitable illustrated options. Delivered in M5.
+- **Mockup:** the latest 3D mockup is kept as `docs/visual-reference/latest-3d-mockup-concept.png`, labelled as a
+  concept reference, not final artwork and not a pixel-perfect specification. The first mockup is superseded.
+- **Scope:** this document is the official visual direction. Model sheets, artwork production and visual
+  implementation belong to M5 and are **not** started in C4.
+
+Remaining: the other decisions in section 9 (D1, D2, D4 to D6, D8) and the content of the model sheets.

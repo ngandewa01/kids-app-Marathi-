@@ -47,25 +47,32 @@ e2e/ (Maestro)   docs/   scripts/ (validate-content, audio-report)
 
 ## Milestones
 
-Estimates are rough, for one engineer, and exclude waiting on art, audio and reviews.
+Estimates are rough, for one engineer, and exclude waiting on art, audio and reviews. **This table is the
+owner-confirmed roadmap (M0 to M9). There is no M10.** An earlier 14-row table was replaced by it.
 
 | # | Milestone | Complexity | Rough time |
 |---|---|---|---|
 | 0 | Compatibility spikes: Rive, Lottie, audio, Devanagari rendering, budget-phone baseline | S–M | 3–5 days |
 | 1 | Foundation: restructure, design tokens, i18n, navigation shell, error states, migrations, CI | M | 1–2 weeks |
-| 2 | Profiles, saved settings, parent gate and shell, `user.db` and migrations (`content.db` deferred to 3) | M | 1–2 weeks |
-| 3 | Content and lesson engine | L | 2–3 weeks |
-| 4 | Audio system | M | 1–2 weeks |
-| 5 | Characters and animation layer | M–L | 1–3 weeks |
-| 6 | Home screen and bottom navigation | M | 1–2 weeks |
-| 7 | Game engine, first 3 games, then the other 7 | L, then XL | 3–4 weeks, then 5–8 |
-| 8 | Rewards | M | 1–2 weeks |
-| 9 | Parent dashboard complete | M | 1–2 weeks |
-| 10 | Marathi curriculum breadth | XL (content-bound) | depends on content |
-| 11 | Other categories and creativity | XL (content-bound) | weeks to months |
-| 12 | Offline content packs and downloads | M | 1–2 weeks |
-| 13 | Hardening: accessibility, performance, Maestro, compliance preparation | M | 2 weeks |
-| 14 | Monetization (deferred until approved), then release | — | — |
+| 2 | Profiles, saved settings, parent gate and shell, `user.db` and migrations | M | 1–2 weeks |
+| 3 | Content and lesson engine (checkpoints C0 to C4; C4 is technical hardening and close-out) | L | 2–3 weeks |
+| 4 | **Audio and narration** | M | 1–2 weeks |
+| 5 | **Characters, artwork and visual experience**: Gajju, Mithu, Chintu and Gauri; model sheets and artwork; illustrated avatars; Home with child cards; bottom navigation; the visual redesign of categories, lessons, questions, completion and the child progress screen; approved object illustrations | L | 3–5 weeks, plus art production |
+| 6 | **Games, tracing and rewards** | XL | weeks to months |
+| 7 | **Parent dashboard and monetization** (monetization deferred until approved); **parent-facing download management** | M | 2–3 weeks |
+| 8 | **QA, performance and privacy**: accessibility, performance, Maestro, compliance preparation; **offline delivery, content installation, recovery and reliability validation** | M | 2–3 weeks |
+| 9 | **Beta and public launch** | — | — |
+
+Cross-cutting items that are **not** separate milestones:
+
+- **Marathi curriculum breadth** grows progressively, alongside M4 to M6 (more lessons, topics and content reviews as
+  audio, art and games arrive). It must not hold up those milestones: a milestone ships with the content that exists.
+- **Downloadable content:** parent-facing download management is part of M7; offline delivery, content installation,
+  recovery and reliability validation are part of M8. The installer proven in Milestone 3 (C0) is the base.
+- **Additional language packs** are **post-launch expansion**. The architecture stays ready (one application, one
+  content database per language, language-neutral art and characters) so a new language never needs a separate app.
+
+Core-app work is never delayed to wait for these items.
 
 ## Risks
 
@@ -76,7 +83,7 @@ Estimates are rough, for one engineer, and exclude waiting on art, audio and rev
   device tests.
 - **Audio production** is on the critical path (voice artist, quality, review). Phone
   text-to-speech varies and may lack Marathi voices.
-- **Character art pipeline** and **app size**: needs downloadable content packs.
+- **Character art pipeline** and **app size**: may need downloadable content packs (M7 and M8).
 - **New SDK**: Expo 58, React 19.3 and TypeScript 6 are new; some libraries may lag.
 - **iOS** builds need EAS or a Mac. CI builds Android on GitHub Actions.
 - **Legal and policy, for qualified review (no compliance is claimed)**: India's Digital Personal
