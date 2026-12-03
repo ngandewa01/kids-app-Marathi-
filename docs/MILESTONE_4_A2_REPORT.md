@@ -54,6 +54,17 @@ No new dependency; no library patch; **no `mixWithOthers`** (the audio mode is `
 
 ## 5. Device verification: NOT YET DONE
 
+**Developer APK:** GitHub Actions run `47172174690` (Android APK workflow, `build_kind=test`, `include_dev_tools=true`), artifact **`kids-learning-test-apk`** (20.1 MB), built from commit `c573dcb` (same A2 code as `60aeb0c`; the later commit only adds documentation). A first attempt (run `47171111347`) failed in Gradle on an Android NDK download error (infrastructure; the push build of the same code succeeded) and was re-run. It is a debug-signed test build with the developer tools; it is not a release candidate.
+
+**How to run (owner):** install the APK, open Developer tools, find the **Audio A2** section (above the A0 section). Create at least two child profiles first (for the per-child check). Then:
+1. **T7 call, T8 alarm, T9 other-app audio:** choose the test chip, press Start test (a 20 s tone plays), cause the interruption within 10 s, press "Interruption is over", do nothing for 60 s. Three valid passes each; an inconclusive run is not counted. The strategy shown is S1 (production manager).
+2. **T16:** press "Run T16" three times (20 rapid requests each); each should show PASS.
+3. **T17 focus:** play music in another app, press "Play 5 clips", and note whether the music returns to normal volume within about a second (YES/NO buttons). If NO, switch "Release session after clip" ON and repeat; this is the comparison for risk U5.
+4. **T18 hardware** (only if you have it): unplug headphones or disconnect Bluetooth during a tone; press the matching button. Otherwise it stays an unverified gap.
+5. **Per-child and silent child switching:** change the child with the chips (nothing may play; "Requests" should not change), open "Open the Sound screen" (modal), switch settings for each child, and try the Narration, Character and Automatic narration buttons to see them gated.
+6. Press **Share report** and send me the text.
+
+
 To be run by the owner with the developer APK (A2 panel in Developer tools): T7, T8, T9 3 of 3 each on the production manager with the same strategy (S1); T16 three passes; T17 focus restoration within about one second (observation); T18 headphone and Bluetooth only if hardware exists; per-child settings and silent child switching through the panel's Sound screen; start-up and first Learn tap times unchanged. **Results will be recorded here with their evidence level when the owner shares the panel's report. Until then A2 is not accepted.**
 
 ## 6. Unresolved technical risks (state)
