@@ -287,7 +287,8 @@ export function createAudioManager(options: ManagerOptions) {
 
   /** The manager's own stop: a screen change, the child changing, a setting going off. Nothing resumes. */
   function stop(reason: string) {
-    if (current || sequence) stats.stops += 1;
+    if (!current && !sequence) return; // nothing to stop: do not even touch the engine (screens call this freely)
+    stats.stops += 1;
     log('stop', reason);
     drop();
     notify();

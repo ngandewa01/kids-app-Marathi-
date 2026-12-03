@@ -24,3 +24,18 @@ export function loadProductionCatalogue(locale: string): Catalogue {
 export function hasApprovedClips(): boolean {
   return Object.keys(REGISTRIES).some((locale) => loadProductionCatalogue(locale).size() > 0);
 }
+
+/**
+ * True when at least one production sound effect exists. None does in M4 (decision D6), so the "Sound effects" row of the
+ * parent screen stays hidden; the setting itself is stored from the start so nothing needs migrating later.
+ */
+export function hasProductionEffects(): boolean {
+  return Object.keys(REGISTRIES).some((locale) => {
+    try {
+      const clips = REGISTRIES[locale]?.().AUDIO_CLIPS ?? {};
+      return Object.values(clips).some((clip) => (clip as { category?: string }).category === 'effect');
+    } catch {
+      return false;
+    }
+  });
+}

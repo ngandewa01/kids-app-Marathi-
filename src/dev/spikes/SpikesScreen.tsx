@@ -1,6 +1,7 @@
 import { ScrollView, StyleSheet, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { AudioA0Check } from './AudioA0Check';
+import { AudioA2Check } from './AudioA2Check';
 import { AudioSpike } from './AudioSpike';
 import { ContentC1Check } from './ContentC1Check';
 import { ProgressC2Check } from './ProgressC2Check';
@@ -21,6 +22,7 @@ export function SpikesScreen() {
         <Text style={styles.heading}>Milestone 0 · compatibility checks</Text>
         <DeviceInfo />
         <TimingCheck />
+        <AudioA2Check />
         <AudioA0Check />
         <ProgressC2Check />
         <ContentC1Check />
