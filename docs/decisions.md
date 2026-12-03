@@ -131,9 +131,21 @@ are valid, otherwise restart from step 1 keeping best stars and the attempt coun
 
 | Choice (engineer, change on request) | Value | Why |
 |---|---|---|
-| Does a restart because the content changed count as an attempt? | **No** | It is the same attempt starting over, not a new one the child chose. The approved wording ("preserving historical attempt count") allows either; please confirm |
 | `status` meaning | The current attempt (`in_progress` / `completed`) | Replay sets `in_progress`; history is in `completed_at` and `best_stars` |
 | Completing an already completed lesson | No-op | A double tap must not move the date |
 | Which steps have saved results | Scored (practice) steps only | Review is not scored; welcome, flashcards and explore have nothing to score |
 | Saving needs the same content hash | Yes (`stale-content`) | A run cannot write into an attempt that belongs to different content |
 | Device check database | A scratch file, `c2-check.db`, with the real migrations and code | The check must not create fake children in the real profile list |
+
+## Milestone 3, C2 review (owner)
+
+C2 implementation, tests and results accepted. **Approved:** a restart because the lesson's content hash
+changed, or because the saved step key no longer exists, does **not** increment `attempts`. It is the same
+attempt restarting from step 1; best stars and the historical attempt count are preserved. (Already
+implemented and tested; documented in `data.md`.) C2 is not closed until the pending device checks are done.
+
+**C3 decisions (owner), for when C3 is approved. C3 is not authorized yet.**
+1. Unavailable object lessons are **hidden** until their illustrations are ready. No locked or incomplete lessons are shown.
+2. All available lessons are open. No sequential locking.
+3. Completion shows stars and a positive, encouraging message only. No extra rewards and no pressure.
+4. Marathi interface wording and educational content are marked as **requiring native-speaker review before public release**.

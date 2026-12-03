@@ -73,7 +73,6 @@ tracing, and nothing changed in `src/data/content/`.** Content is still not conn
 **Not verified**
 - The 33,338 ms start-up reading above (cause unknown; to be re-measured).
 - iOS has not been run natively; no low-end phone; no screen uses progress yet (C3).
-- Whether a restart because of changed content should count as an attempt: see section 3.
 
 ## 2. Migration details
 
@@ -98,9 +97,7 @@ covers both new tables. The migration runs once, in its own transaction, on the 
 Behaviour follows your four clarifications exactly (see `data.md`'s rules table). Engineer choices,
 all listed in `decisions.md`:
 
-- **One interpretation to confirm:** a restart because the content changed (or the saved step vanished)
-  **does not** add to `attempts`. Your wording ("preserving ... historical attempt count") allows either.
-  I chose "same attempt starting over". Counting it instead is a one-line change plus its tests.
+- **Confirmed by the owner:** a restart because the content changed (or the saved step vanished) does **not** add to `attempts`. It is the same attempt starting over; best stars and the historical count are preserved.
 - `status` describes the current attempt; a replay in progress is `in_progress`, with the history in
   `completed_at` and `best_stars`.
 - Completing an already completed lesson is a no-op (a double tap cannot move the date).
@@ -148,8 +145,7 @@ Silent, no audio, no emoji, no development-status labels, no games, rewards, tra
    tests for the new layer, and a device pass: play a lesson, force-close mid-lesson, reopen, resume.
 7. **Exclusions:** audio, characters, animation, games, rewards, tracing, Home redesign, parent dashboard.
 
-**Decisions for you in C3:** (a) unavailable object lessons: hide them from the list (my recommendation,
-since a "coming soon" label is a development-status label) or show them locked; (b) lesson order: all
-lessons open in order, with no locking (recommended); (c) what a child sees at completion: stars and a
-positive message only (attempts and best results stay for the parent dashboard, later); (d) the Marathi
-interface wording needs a native-speaker review before release.
+**C3 decisions (owner, recorded):** (a) unavailable object lessons are hidden, never shown locked or
+incomplete; (b) all available lessons are open, with no locking; (c) completion shows stars and a positive,
+encouraging message only; (d) Marathi interface wording and educational content are marked as requiring
+native-speaker review before public release. C3 still needs its own approval.

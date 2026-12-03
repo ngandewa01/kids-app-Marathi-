@@ -60,7 +60,6 @@ Rules to keep: content and user data never share a table, connection or import; 
 content; object lessons stay unavailable until artwork is approved (no read-only fallback); no
 "audio pending" text for children; the C0 spike uses its own file `content.spike.db`.
 
-**C2 (lesson progress persistence)** is implemented and waiting for review and the owner's device
-check: see `docs/MILESTONE_3_C2_REPORT.md` (it proposes C3, the lesson screens). **Do not start C3
+**C2 (lesson progress persistence)** is implemented and reviewed; the owner's remaining device check is pending: see `docs/MILESTONE_3_C2_REPORT.md` (it proposes C3, the lesson screens). **Do not start C3
 without approval.** Progress rules and tables: `docs/data.md`. Migration 2 now runs on the real
 `user.db` when the app starts.
