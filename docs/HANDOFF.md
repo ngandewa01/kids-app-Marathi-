@@ -66,9 +66,7 @@ install spike) is approved and complete. **C1** (content and lesson domain) is a
 New in C1: `content-src/` (authored JSON), `assets/content/content.mr-IN.db` (generated and committed;
 `npm run content:build` / `content:check`), `src/data/content/` (installer and read-only access),
 `src/content/curriculum*.ts`, the lesson engine in `src/domain/`, and `docs/content-authoring.md`,
-`docs/content-db.md`, `docs/lessons.md`. Content is **not** wired into app start-up, and
-`content.mr-IN.db` is a temporary developer-only marker in `scripts/assert-no-dev-tools.mjs` that
-must be removed in C3.
+`docs/content-db.md`, `docs/lessons.md`. (Since C3 the content is wired into app start-up, lazily; see below.)
 
 Rules to keep: content and user data never share a table, connection or import; no emoji in learning
 content; object lessons stay unavailable until artwork is approved (no read-only fallback); no
@@ -79,8 +77,10 @@ without approval.** Progress rules and tables: `docs/data.md`. Migration 2 now r
 `user.db` when the app starts.
 
 **C3 (lesson screens and player)** is implemented and waiting for the owner's device check: see
-`docs/MILESTONE_3_C3_REPORT.md` (it proposes C4). **C4 (technical hardening and M3 close-out) is approved and in progress**: plan in `docs/MILESTONE_3_C4_PLAN.md`,
-no visual redesign. Content is now wired into
+`docs/MILESTONE_3_C3_REPORT.md` (it proposes C4). **C4 (technical hardening and M3 close-out) is implemented**: see `docs/MILESTONE_3_C4_REPORT.md` and
+`docs/MILESTONE_3_CLOSEOUT.md`; it awaits the owner's device steps and acceptance. It added the artwork registry
+(`src/ui/artwork/registry.ts`, empty), an accessibility pass, a parent-visible reason when lessons cannot open, a
+developer-only speed panel, and removed the legacy content code. **Do not start M4 without the owner's approval.** Content is now wired into
 app start-up (lazily, after the first screen); do not import the content code (`useContent`, schemas, the content
-store) from any file the app evaluates at start-up, because a test guards it. **Do not mark any illustration
-"approved" until the artwork lookup exists (C4).** All Marathi wording and content: `docs/review-needed.md`.
+store) from any file the app evaluates at start-up, because a test guards it. **Only owner-approved artwork may be
+added to the registry** (`docs/content-authoring.md`); none is approved yet. All Marathi wording and content: `docs/review-needed.md`.

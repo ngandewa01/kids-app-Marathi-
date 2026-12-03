@@ -1,6 +1,6 @@
 # Checkpoint C4 plan: technical hardening and Milestone 3 close-out
 
-Status: **revised after owner review, awaiting approval. No code has been written.**
+Status: **approved by the owner and implemented.** Results: `docs/MILESTONE_3_C4_REPORT.md`.
 
 Scope retained from the reviewed plan, with these owner corrections applied:
 
@@ -121,4 +121,4 @@ build and the developer-tools guard, a new developer-tools APK for your device c
 2. Should the first (superseded) mockup image be kept anywhere in the repo? I recommend not. Should the latest mockup
    be committed under `docs/` as a labelled concept reference? I recommend yes, only with your say-so.
 
-**I will not write code until you approve this plan.**
+
