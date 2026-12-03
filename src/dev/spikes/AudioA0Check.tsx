@@ -29,6 +29,7 @@ import {
   buildReport,
   clearResults,
   config,
+  decideVerdict,
   passesInARow,
   runs,
   series,
@@ -83,6 +84,9 @@ export function AudioA0Check() {
   const [test, setTest] = useState<(typeof RUN_TESTS)[number]>('T7');
   const [busy, setBusy] = useState<string | null>(null);
   const [watchLeft, setWatchLeft] = useState(0);
+  /** The guided interruption test: armed (tone playing), interrupted, watching (60 s), done. */
+  const [phase, setPhase] = useState<'idle' | 'armed' | 'interrupted' | 'watching' | 'done'>('idle');
+  const [outcome, setOutcome] = useState('');
   const [tick, setTick] = useState(0);
 
   const entries = useSyncExternalStore(subscribe, getEntries);
@@ -97,6 +101,7 @@ export function AudioA0Check() {
           setTick((n) => n + 1);
         },
         onEnded: () => setTick((n) => n + 1),
+        onInterrupted: () => setPhase((p) => (p === 'armed' ? 'interrupted' : p)),
       }),
     [],
   );
@@ -118,12 +123,39 @@ export function AudioA0Check() {
     };
   }, [guard]);
 
-  // The watch window after a long clip starts (T7 to T9): any sound nobody asked for is flagged.
+  // The 60 s watch after "Interruption is over". At the end the verdict comes from the counters and is recorded automatically.
   useEffect(() => {
-    if (watchLeft <= 0) return;
-    const timer = setTimeout(() => setWatchLeft((n) => n - 1), 1000);
+    if (phase !== 'watching') return;
+    const timer = setTimeout(() => {
+      if (watchLeft > 1) {
+        setWatchLeft(watchLeft - 1);
+        return;
+      }
+      setWatchLeft(0);
+      const counters = getCounters();
+      const decision = decideVerdict(counters);
+      if (decision !== 'INCONCLUSIVE') {
+        const repeat = runs.filter((r) => r.test === test && r.strategy === strategy).length + 1;
+        runs.push({
+          test,
+          strategy,
+          condition,
+          repeat,
+          verdict: decision,
+          unrequested: counters.unrequestedPlays,
+          note: 'recorded automatically from the log',
+        });
+      }
+      const text =
+        decision === 'INCONCLUSIVE'
+          ? 'INCONCLUSIVE: the tone was never interrupted, so nothing was recorded. Run the test again.'
+          : `${decision} recorded for ${test} with ${strategy} (unrequested sounds: ${counters.unrequestedPlays}).`;
+      log('note', `TEST RESULT ${test} ${strategy}: ${text}`);
+      setOutcome(text);
+      setPhase('done');
+    }, 1000);
     return () => clearTimeout(timer);
-  }, [watchLeft]);
+  }, [phase, watchLeft, test, strategy, condition]);
 
   const playShort = async (index: number, key: string) => {
     config.seriesKey = key;
@@ -188,7 +220,29 @@ export function AudioA0Check() {
     resetCounters();
     config.seriesKey = null;
     await guard.play(LONG, 'long-20s');
+  };
+
+  /** Step 1 of a guided interruption test: start the tone and wait for the interruption. */
+  const startTest = async () => {
+    setOutcome('');
+    setWatchLeft(0);
+    setPhase('armed');
+    log('note', `TEST START ${test} ${strategy}: play the tone, then cause the interruption`);
+    await playLong();
+  };
+
+  /** Step 3: the owner says the interruption is over; now watch for 60 s for any sound nobody asked for. */
+  const interruptionOver = () => {
+    log('note', `interruption over (owner): watching ${WATCH_SECONDS} s`);
+    setPhase('watching');
     setWatchLeft(WATCH_SECONDS);
+  };
+
+  const cancelTest = () => {
+    guard.stop('test cancelled');
+    log('note', 'test cancelled');
+    setPhase('idle');
+    setWatchLeft(0);
   };
 
   const record = (verdict: Verdict) => {
@@ -285,25 +339,48 @@ export function AudioA0Check() {
         <Btn label="Stop" onPress={() => guard.stop('button')} />
       </View>
 
-      <Text style={styles.heading}>T7 to T13 interruptions (20 s tone, then watch 60 s)</Text>
-      <Text style={styles.note}>
-        Press Play long, then cause the interruption (call, alarm, other app, headphones, Home, lock). Do
-        nothing afterwards. When the watch window ends, record the result. Three passes in a row are needed
-        per test and strategy.
+      <Text style={styles.heading}>
+        T7 to T13 interruption tests (guided; the result is recorded for you)
       </Text>
-      <View style={spikeStyles.buttons}>
-        <Btn label="Play long (20 s)" onPress={() => void playLong()} />
-      </View>
+      <Text style={styles.note}>
+        1) Choose the test below. 2) Press Start test; a 20 s tone plays. 3) Within the first 10 seconds cause
+        the interruption (call, alarm, other app, headphones, Home, lock). 4) When it is over (call ended,
+        alarm dismissed, music stopped) come back here and press &quot;Interruption is over&quot;. 5) Do
+        nothing for 60 seconds. The result is recorded automatically. Three passes in a row are needed per
+        test and strategy.
+      </Text>
       <View style={spikeStyles.buttons}>
         {RUN_TESTS.map((t) => (
           <Chip key={t} label={t} selected={t === test} onPress={() => setTest(t)} />
         ))}
       </View>
       <View style={spikeStyles.buttons}>
-        <Btn label={`Record PASS (${test} ${strategy})`} onPress={() => record('PASS')} />
+        <Btn
+          label={`Start test ${test} (${strategy})`}
+          disabled={phase === 'armed' || phase === 'interrupted' || phase === 'watching'}
+          onPress={() => void startTest()}
+        />
+        <Btn
+          label="Interruption is over"
+          disabled={phase !== 'armed' && phase !== 'interrupted'}
+          onPress={interruptionOver}
+        />
+        <Btn label="Cancel test" disabled={phase === 'idle' || phase === 'done'} onPress={cancelTest} />
+      </View>
+      <Text style={styles.banner}>
+        {phase === 'idle' && 'Ready. Choose a test and press Start test.'}
+        {phase === 'armed' && 'Tone playing. Now cause the interruption.'}
+        {phase === 'interrupted' &&
+          'Interruption detected. When it is over, come back and press "Interruption is over".'}
+        {phase === 'watching' && `Watching: do nothing. ${watchLeft} s left.`}
+        {phase === 'done' && outcome}
+      </Text>
+      <Row label={`${test} ${strategy} passes in a row`} value={`${passesInARow(test, strategy)} / 3`} />
+      <Text style={styles.note}>Manual record, only if you saw something the log did not:</Text>
+      <View style={spikeStyles.buttons}>
+        <Btn label="Record PASS" onPress={() => record('PASS')} />
         <Btn label="Record FAIL" onPress={() => record('FAIL')} />
       </View>
-      <Row label={`${test} ${strategy} passes in a row`} value={`${passesInARow(test, strategy)} / 3`} />
 
       <Text style={styles.heading}>T15 repetition (200 plays, 6 clips)</Text>
       <View style={spikeStyles.buttons}>
@@ -374,6 +451,7 @@ const styles = StyleSheet.create({
   heading: { fontSize: 15, fontWeight: '900', color: colors.ink, marginTop: space.sm },
   label: { fontSize: 12, color: colors.muted },
   note: { fontSize: 12, color: colors.muted },
+  banner: { fontSize: 15, fontWeight: '900', color: colors.ink, paddingVertical: space.sm },
   chip: {
     minHeight: 40,
     paddingHorizontal: space.md,

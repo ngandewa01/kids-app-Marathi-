@@ -11,6 +11,7 @@ import {
   addSample,
   buildReport,
   clearResults,
+  decideVerdict,
   passesInARow,
   runs,
   strategiesMeetingTheRequirement,
@@ -329,5 +330,29 @@ describe('the log stays short enough to send', () => {
     expect(text).toContain('250 of 400');
     expect(text).toContain('n399');
     expect(text).not.toContain('NOTE n100');
+  });
+});
+
+describe('the guided interruption test decides its own verdict', () => {
+  it('FAIL when any sound nobody asked for was flagged, PASS when interrupted and quiet, INCONCLUSIVE when never interrupted', () => {
+    expect(decideVerdict({ interruptions: 1, unrequestedPlays: 1 })).toBe('FAIL');
+    expect(decideVerdict({ interruptions: 0, unrequestedPlays: 1 })).toBe('FAIL');
+    expect(decideVerdict({ interruptions: 1, unrequestedPlays: 0 })).toBe('PASS');
+    expect(decideVerdict({ interruptions: 0, unrequestedPlays: 0 })).toBe('INCONCLUSIVE');
+  });
+
+  it('end to end on the fake library: a call with no resume passes, a call with a resume fails', async () => {
+    const quiet = setup('S1');
+    await quiet.guard.play(LONG, 'long');
+    quiet.library.focusLossTransient();
+    quiet.library.focusGain();
+    expect(decideVerdict(getCounters())).toBe('PASS');
+
+    clearLog();
+    const resumed = setup('none');
+    await resumed.guard.play(LONG, 'long');
+    resumed.library.focusLossTransient();
+    resumed.library.focusGain();
+    expect(decideVerdict(getCounters())).toBe('FAIL');
   });
 });

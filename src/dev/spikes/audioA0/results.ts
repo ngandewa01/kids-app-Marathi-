@@ -36,6 +36,20 @@ export function clearResults(): void {
   series.clear();
 }
 
+export type Decision = 'PASS' | 'FAIL' | 'INCONCLUSIVE';
+
+/**
+ * The verdict of one interruption run, decided from the log counters, not from anyone's memory:
+ *  - sound nobody asked for at any time during the run: FAIL
+ *  - no interruption was detected (the tone was never interrupted): INCONCLUSIVE, not counted
+ *  - otherwise: PASS
+ */
+export function decideVerdict(counters: { interruptions: number; unrequestedPlays: number }): Decision {
+  if (counters.unrequestedPlays > 0) return 'FAIL';
+  if (counters.interruptions === 0) return 'INCONCLUSIVE';
+  return 'PASS';
+}
+
 export const NO_RESUME_TESTS = ['T7', 'T8', 'T9'] as const;
 
 /** Number of recorded passes for a test and strategy, in a row from the latest run backwards. */

@@ -31,7 +31,7 @@ Audio mode under test (D5): duck other audio, iOS silent switch respected, no ba
 1. Open **Developer tools**, then the **Audio A0** section. It starts with strategy **S1**; you can pick **none** (baseline: shows what the library does by itself), S1, S2 or S3.
 2. **T1/T2:** tap *Play short, preloaded* about 20 times, then *Play short, cold* about 20 times; the median, 95th percentile and worst are shown. Repeat once with the condition set to *airplane* (T14).
 3. **T3 to T6:** *Rapid x10*, *Replay (long)*, and *Duck test: 5 clips* while another app plays music (note whether the music is lowered and how fast it returns).
-4. **T7 to T13:** press *Play long (20 s)* (a 60 s watch window starts), then cause the interruption: an incoming call (T7), an alarm (T8), another app starting music (T9), a notification sound (T10), headphones disconnected (T11), Home or screen lock (T12), leaving the panel (T13). Do nothing afterwards. When the watch window ends press *Record PASS* or *Record FAIL* for that test (select T7, T8 and so on first). **A sound nobody asked for turns the counter red and must be recorded as FAIL.** Three passes in a row are needed for each of T7, T8 and T9 with one strategy.
+4. **T7 to T13:** choose the test, press **Start test** (a 20 s tone plays), then within about 10 seconds cause the interruption: an incoming call (T7), an alarm (T8), another app starting music (T9), a notification sound (T10), headphones disconnected (T11), Home or screen lock (T12), leaving the panel (T13). When it is over (call ended, alarm dismissed, music stopped) press **Interruption is over** and do nothing for 60 seconds; **the result is recorded for you** (PASS, FAIL, or INCONCLUSIVE if the tone was never interrupted). **A sound nobody asked for turns the counter red and makes the run a FAIL.** Three passes in a row are needed for each of T7, T8 and T9 with one strategy.
 5. **T15:** *Run 200 plays* (about a minute).
 6. Press **Share report** and send the text.
 
@@ -76,6 +76,17 @@ The report was also **cut off** (about 20 s into the clip) because the log wrote
 
 **Tool defect, fixed in the A0 panel (developer-only):** the log now records state changes, a short tick every 5 s while playing, and "playing after N ms" for every play; the report keeps the latest 250 entries.
 Three tests cover it. The device tests T1 to T19 must be run again with the new build; nothing from this first report counts toward the results table below.
+
+### Second report from the phone (20:26, S1): an interruption was detected and handled, but nothing was recorded
+
+Reading the log (not assuming):
+- A 20 s tone was requested at 20:24:01.500 and the player reported "playing" **132.6 ms** later.
+- At **20:24:02.722, 0.97 s into the clip**, the player stopped without being asked (state "ready", control "paused"). The guard **detected it** ("the player stopped without being asked to"), applied **S1** (pause, clear the source, keep the player), and the player then reported "ended" (an artifact of clearing the source, correctly not treated as a normal finish).
+- After that, **no "UNREQUESTED PLAYBACK" flag and no `playing=true` status** appears in the rest of the log (to 20:24:40), and the app moved between background and active several times (the owner dealing with the interruption).
+- **What the log cannot say:** what caused the pause (the panel does not record it; a call arriving about one second after Play fits), when the interruption ended, and whether the 60 s watch ran after it ended. **No result was recorded** (none in "Recorded runs"), so **this does not count as a T7 pass**.
+
+**Tool flaw found:** the 60 s watch started when the tone started, not when the interruption ended, and the owner had to judge and record PASS or FAIL by hand. That made the test easy to run wrongly.
+**Fixed (developer-only):** the test is now guided: choose the test, **Start test** (tone plays), cause the interruption, press **"Interruption is over"**, do nothing for 60 s, and the panel **records the result itself** from the log: FAIL if any sound nobody asked for was flagged, PASS if the tone was interrupted and nothing came back, INCONCLUSIVE (not counted) if the tone was never interrupted. Manual recording stays as a fallback. Two tests cover the verdict.
 
 ## 5. To be completed after the device runs
 
