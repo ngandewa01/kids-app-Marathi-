@@ -28,11 +28,11 @@ Asset id: `<locale>.<speaker>.<category>.<key>`, for example `mr-IN.narrator.wor
 | `npm run audio:build` | Regenerates the registry (deterministic: sorted, no timestamps, no machine paths). |
 | `npm run audio:check [-- --profile pilot\|release] [-- --base <git-ref>] [-- --work]` | Runs all 21 rules. `--base` also enforces immutability and append-only history against that ref; `--work` also reports files in `audio-work/` that match no revision. |
 | `npm run audio:report` | Coverage by category, profile and lesson; bytes against the provisional cap. |
-| `npm run audio:gate` | Build gate: validity always; the release profile when `EAS_BUILD_PROFILE=production` (cannot be lowered), or the profile in `AUDIO_PROFILE`. |
+| `npm run audio:gate` | Build gate: validity always; the release profile on any EAS profile other than development and preview (cannot be lowered), or the profile in `AUDIO_PROFILE`; on EAS only `development` and `preview` are developer builds. |
 | `npm run check:audio-bundle` | After `export:android` / `export:ios`: the bundle holds no audio except what the registry lists, and no developer tone or test fixture. |
 
 CI runs `audio:check --base <previous commit>` (it fails if that commit is missing from the clone, never skips) and `check:audio-bundle` after each export.
-The release gate (`audio:gate`, the `Audio release gate` workflow, the APK workflow's `audio_profile` input, and the `eas-build-post-install` hook for EAS production builds) fails while any asset marked `requiredIn: ["release"]` is not approved or any asset is invalid. Ordinary development, preview and CI builds are not affected. Today a production build fails on all 136 seeded assets, which is the correct answer.
+The release gate (`audio:gate`, the `Audio release gate` workflow, the APK workflow's `build_kind` (`release` always enforces the gate), and the `eas-build-post-install` hook, which treats every EAS profile except `development` and `preview` as a release build) fails while any asset marked `requiredIn: ["release"]` is not approved or any asset is invalid. Ordinary development, preview and CI builds are not affected. Today a production build fails on all 136 seeded assets, which is the correct answer.
 
 ## 3. The approval workflow
 

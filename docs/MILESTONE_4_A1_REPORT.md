@@ -1,6 +1,6 @@
 # M4 phase A1 report: audio asset tooling and manifest
 
-Status: **A1 implemented, pending owner acceptance** (final acceptance audit in section 8: one gap found and closed; one fail-open path fixed). Authorised by the owner on 2026-12-03 (decisions A65). A2 has **not** been started and
+Status: **A1 implemented, pending owner acceptance** (acceptance audit in section 8; production gate verification in section 9, which supersedes the "not verified" and `audio_profile` statements in section 8). A2 is not authorised. Authorised by the owner on 2026-12-03 (decisions A65). A2 has **not** been started and
 will not be without the owner's explicit approval. Design: `MILESTONE_4_A1_PLAN.md`. How to use it: `audio-authoring.md`.
 
 **Approved plan: `docs/MILESTONE_4_A1_PLAN.md` revision 3, commit `ee7157a`** (the owner's brief said "revision 2, commit ee7157a"; see section 8.2). Implementation commit: `1e3f7b9`; audit changes: the commit after it.
@@ -38,7 +38,7 @@ will not be without the owner's explicit approval. Design: `MILESTONE_4_A1_PLAN.
 | `npm run typecheck` | pass |
 | `npm run lint` | pass (0 errors, 0 warnings) |
 | `npm run format:check` | pass |
-| `npm test` (all) | **563 tests, 42 suites, all pass** (baseline before A1: 444 tests, 37 suites; **A1 adds 119 tests in 5 suites**: ids and m4a 20, check rules and immutability 55, promote, seed, registry, report, bundle guard and real-repo 34, build gate and git end-to-end 10) |
+| `npm test` (all) | **580 tests, 43 suites, all pass** (baseline before A1: 444 tests, 37 suites; **A1 adds 136 tests in 6 suites**: ids and m4a 20, check rules and immutability 55, promote, seed, registry, report, bundle guard and real-repo 34, build gate and git end-to-end 10, production-gate and workflow bypass tests 17) |
 | M3 and A0 regression | the existing suites (including `__tests__/dev/audioA0.test.ts`, content, app) pass unchanged |
 | `npm run validate:content`, `npm run content:check` | pass |
 | `npm run audio:check` | "Audio assets are valid for mr-IN" |
@@ -92,7 +92,7 @@ but **no workflow or build ran it**. So today:
 - `npm run audio:gate` (`scripts/audio-gate.ts`): always runs the full validity check; adds the `release` profile when `EAS_BUILD_PROFILE=production`, or the profile named by `AUDIO_PROFILE` (`pilot`, `release`, or `none`). A production build **cannot be switched down** (no override applies).
 - `package.json` `eas-build-post-install` runs `audio:gate`, so an EAS **production** build is refused while any required asset is unapproved or invalid; development and preview EAS builds only run the validity check, which passes with zero recordings.
 - `.github/workflows/audio-release-gate.yml` (manual, or on a `v*` or `release-*` tag): `audio:check --profile release|pilot`, both exports, and the bundle guard.
-- `android-apk.yml`: a manual `audio_profile` input (`none` default, `pilot`, `release`) running `audio:gate` before the build. Default builds are unchanged.
+- `android-apk.yml`: (as first audited, a manual `audio_profile` input; **replaced in section 9** by `build_kind`).
 - Verified locally: no profile, preview and `AUDIO_PROFILE=none` pass; `EAS_BUILD_PROFILE=production` fails with 136 problems and "this build is refused"; `AUDIO_PROFILE=pilot` passes (no asset is marked pilot yet). Unit tests cover the profile choice (including that production cannot be lowered) and the release profile failing on unapproved and on altered assets.
 - **Consequence for the owner:** an EAS **production** build will fail until every release-required asset (all 136, as seeded) is approved. That is the approved intent (narration is a release requirement); development, preview, CI and test APK builds are not affected. If you want a production build before all narration exists, the right change is to mark fewer assets `requiredIn: ["release"]` by a reviewed manifest edit, not to disable the gate.
 - **Not verified:** the EAS hook name and the `EAS_BUILD_PROFILE` variable are taken from knowledge of EAS and could **not** be checked against the Expo documentation (docs.expo.dev is not reachable from this session), and no EAS build was run. If the hook name were wrong the hook would simply not run, so it must be confirmed with the first EAS production build. The GitHub workflows were validated as YAML only; they have not been run on GitHub.
@@ -123,3 +123,61 @@ and it compares against the **merge base** (so a base branch that moved on is no
 
 `typecheck`, `lint`, `format:check`: pass. `npm test`: 563 tests, 42 suites, pass. `validate:content`, `content:check`, `audio:check --base HEAD`, `audio:gate`: pass. Android and iOS exports: `check:bundle` and `check:audio-bundle` pass; hbc 4,571,235 and 4,584,008 bytes. The Android size of an unchanged source varies by 1 to 2 bytes between builds.
 No recording, curriculum change or A2 work was added.
+
+## 9. Final production gate verification
+
+Nothing in this section starts A2, adds a recording or changes the curriculum.
+
+### 9.1 EAS production hook
+
+**Verified from documentation.** The docs site `docs.expo.dev` is blocked from this session (HTTP 403 from the proxy), so the rendered site was **not** read. The documentation **source** that the site is built from, in Expo's public repository (`github.com/expo/expo`, `main` branch, fetched over `raw.githubusercontent.com`), was read:
+- `docs/pages/build-reference/npm-hooks.mdx` ("Build lifecycle hooks"): six hooks, `eas-build-pre-install`, **`eas-build-post-install`**, `eas-build-on-success`, `eas-build-on-error`, `eas-build-on-complete`, `eas-build-on-cancel`. For Android, `eas-build-post-install` "runs once after `npm install` and `npx expo prebuild` (if needed)" have completed; for iOS also after `pod install`. The hooks are set as scripts in `package.json`. **Warning on the page: "The lifecycle hooks are not executed by the build process in custom builds."**
+- `docs/pages/eas/environment-variables/usage.mdx` ("Built-in environment variables"): `EAS_BUILD=true`, `EAS_BUILD_PLATFORM`, and **`EAS_BUILD_PROFILE`: "The name of the build profile from eas.json, for example, `production`"**.
+So the hook name `eas-build-post-install` and the variable names are **documented**. This is the `main` branch of the docs, not a snapshot pinned to SDK 58.
+
+**Not verified.**
+- That the hook **executes in a real EAS production build of this project**: no EAS build was run (it needs an Expo account and a build; none was made).
+- That a **non-zero exit of the hook fails the build**: the page shows a failing hook ("Permission denied") but does not state in so many words that it fails the build. This is the expected behaviour and is not confirmed. The first EAS production build must be watched to confirm it.
+- Behaviour on a custom EAS build is documented as "hooks do not run"; `eas.json` has none (a test asserts no profile has custom-build `config`).
+
+**Hardening done because profile names are arbitrary.** Previously only the exact name `production` was gated. Now, on EAS (`EAS_BUILD=true` or `EAS_BUILD_PROFILE` set), **only `development` and `preview` are developer builds; every other profile name, a missing name, and any case variant is a release build**, and `AUDIO_PROFILE` can never lower it. A new profile such as `staging` is therefore gated by default.
+
+**Reproducible test (automated, `__tests__/audio/buildGate.test.ts`).** It runs `npm run eas-build-post-install` as EAS would, with EAS-style variables:
+- `EAS_BUILD=true EAS_BUILD_PROFILE=production`: **exits non-zero**, prints `[rule 16 required asset]` lines and "this build is refused (profile release)".
+- the same with `AUDIO_PROFILE=none`: still fails; `EAS_BUILD_PROFILE=staging`: fails.
+- `development`, `preview` and a run with no EAS variables: **exit 0 with no output** (zero approved recordings is fine).
+Manual equivalent: `EAS_BUILD=true EAS_BUILD_PROFILE=production npm run eas-build-post-install; echo $?`.
+This proves the hook script behaves correctly when invoked; it does **not** prove EAS invokes it.
+
+### 9.2 Android release workflow
+
+Workflows that can produce an installable build: **only `android-apk.yml`** (`gradlew assembleRelease` / `assembleDebug`). No workflow builds an AAB, signs with a release key, or calls EAS. The Gradle `release` APK is **signed with the debug key** (no keystore exists in the repository or workflow), so it can be installed on a phone but not published to a store.
+- The `audio_profile` input (with its `none` option) was **removed**. There is now `build_kind`: `test` (default, and what every push builds) or `release`. The audio gate step has **no condition**, runs before the build, and takes `AUDIO_PROFILE` from `build_kind == 'release'`. There is no value that selects "none" for a release build.
+- A `release` build also refuses developer tools and development clients (a guard step with no condition).
+- Artifact names: `kids-learning-test-apk` (was `kids-learning-apk`) and `kids-learning-release-candidate-apk`.
+- **Owner decision needed:** this keeps the phone-testing pipeline (every push) working without approved recordings by calling it a **test** build. A "test" APK is not a production candidate. If you would rather have **no** build that skips the release gate at all, the push-triggered APK build would also fail until all 136 assets are approved; that is not done because it would stop device testing.
+- Automated tests (`buildGate.test.ts`) parse the workflows: every workflow that builds an APK or AAB or calls `eas build` must contain the gate step before the build, without `if:` or `continue-on-error`; no `audio_profile` or "none" in the gate; the release guard exists. Mutation checks (conditional gate, `AUDIO_PROFILE: none`, hook renamed, production lowered) each made tests fail and were restored.
+
+**Demonstrated on GitHub** (real runs on this repository, commit `5ef9e3f`):
+- Push (a `test` build): Checks **success**, Android APK **success**.
+- `Android APK` dispatched with `build_kind=release`: **failed at the "Audio gate" step**; the SDK install, prebuild, Gradle build and upload steps were all **skipped**. No release APK was produced.
+- `Audio release gate` dispatched with `profile=release`: **failed at "Required audio is approved and valid"**; both exports and bundle checks were skipped.
+
+### 9.3 GitHub release workflow
+
+- `audio-release-gate.yml` is triggered by `workflow_dispatch` and by pushes of tags `v*` and `release-*`. Its manual run was shown to fail and block its own later steps (above). **The tag trigger itself was not exercised**: pushing a tag publishes a ref, and none was created. Tests assert the trigger text.
+- **There is no release workflow that publishes anything** (no GitHub Release, no store submit, no AAB, no EAS call). A failing gate therefore makes that workflow run red; it does **not** by itself stop anyone creating a tag or running `eas build` by hand. What blocks an EAS production build is the hook (9.1, partly unverified), and what blocks a release APK is the gate step (9.2, demonstrated).
+- **Branch protection and release configuration: not configured.** Queried through the GitHub API: the branch `ccr-d65178b3-2vrto8` (which is also the repository's default branch) returns "Branch not protected", and the repository has **no rulesets**. The repository is public and has no tags. Manual setup the owner still has to do on GitHub, none of which has been done or verified:
+  1. protect the default branch and require the `Checks` workflow to pass before merging (and no force-push, which would also remove the history the immutability check depends on);
+  2. add a tag ruleset for `v*` and `release-*` so only the owner can create them;
+  3. if a publishing workflow is added later, make it depend on the gate job, or use a GitHub Environment with required reviewers;
+  4. in EAS, restrict who can start `production` builds, and confirm the hook runs on the first production build.
+
+### 9.4 Checks run
+
+`typecheck`, `lint`, `format:check`: pass. `npm test`: **580 tests, 43 suites** pass. `validate:content`, `content:check`, `audio:check --base HEAD`, `audio:gate` (no profile): pass. Android and iOS exports: `check:bundle` and `check:audio-bundle` pass.
+
+### 9.5 Verified and unverified, in one list
+
+Verified: the hook and variable names against Expo's documentation source; the hook script's behaviour under EAS-style variables (automated); the workflows' gate steps by tests and by real GitHub runs (release APK and release-gate fail at the gate; test builds succeed); no unprotected-branch claim made.
+Unverified: that EAS runs the hook in a real production build and fails the build on a non-zero exit; the rendered docs site and the SDK-58-pinned page; the tag trigger; any branch protection or tag rules (none exist); store or signing configuration (none exists).
