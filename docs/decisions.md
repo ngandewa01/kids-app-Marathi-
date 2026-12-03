@@ -47,3 +47,8 @@ and what is unverified.
 | Asset | Author | License | Use |
 |---|---|---|---|
 | `assets/spikes/sobo.riv` ("Sobo", Rive Community) | Patgrivet | CC BY | Milestone 0 developer test only. Not part of the product. Credit the author and link the license if it is ever shipped; note any changes. Source link not yet recorded. |
+
+## Milestone 0 acceptance
+
+Accepted by the product owner on 2026-12-03 after a second run on one Android phone. Known gaps:
+no low-end phone test, iOS not run natively, Rive limited to a rendering check. Rive stays optional.

@@ -1,7 +1,17 @@
 # Milestone 0: compatibility spikes
 
-**Status: NOT CLOSED.** The code is written and some checks were run on one phone. Closing needs the
-product owner's explicit acceptance, and several items below are still unverified.
+**Status: ACCEPTED by the product owner, with the caveats listed below.** Accepted on the strength of
+checks on one phone (OnePlus CPH2573, Android 16). It was not tested on a low-end phone or on iOS.
+
+## Second device run (fixed build, same phone)
+
+- Start-up timer corrected: app code loaded to first screen 61 ms.
+- Tap to sound: 89 ms and 101 ms.
+- Audio narrator 1.60 s; Lottie bounces; bundled font draws conjuncts correctly.
+- Performance 79 to 80 fps in all three scenarios, worst frame 36 to 43 ms, 2 to 4% slow frames
+  (JavaScript-side timing only; the phone was at 11% battery).
+- Rive: a **bundled** `.riv` file (Sobo by Patgrivet, CC BY) renders, reported by the product owner.
+- The dotted circle on "अॅ" was invalid sample text (अ + ॅ), not a font fault. Corrected to ॲ.
 
 ## What is implemented (in code)
 
@@ -31,13 +41,11 @@ Android release build succeeds. The APK's permission list (checked with `aapt2` 
 included the fixes): **no microphone**; draw-over-other-apps, storage read and write, and vibrate are
 **gone**; internet, network state, wake lock and audio-settings permissions remain.
 
-## Unverified
+## Still unverified (accepted as known gaps)
 
-- The fixed build has **not been installed or run on a device**: the `ॲ` fix, the two-weight font
-  and the corrected start-up timer are untested there.
-- "Tap to sound" time was not read from the screen.
-- Loading a **bundled** `.riv` file (only a link was tested), and the newer Rive package.
-- Anything on a **budget phone**, and any measurement of graphics-thread cost.
+- Anything on a **low-end phone**, and any measurement of graphics-thread cost. No such phone is
+  available; keep animation light and re-test before release if one can be borrowed.
+- Rive animation states and inputs beyond rendering (no interaction test).
 - **iOS**: only the JavaScript bundle and project generation are checked. There is no native build
   or device run.
 
@@ -53,11 +61,3 @@ code about 8 MB, JavaScript 3.5 MB. The font trim saved about 1.7 MB.
 - Lottie for light effects; `expo-audio` for sound; bundled Noto Sans Devanagari in two weights.
 - Rive stays optional. It rendered a file on one phone; the final choice waits for approved
   characters and a budget-phone test.
-
-## To close Milestone 0
-
-1. Install a build with the fixes and run the checks on a phone (a manual workflow run with
-   "include developer tools" ticked produces one).
-2. Report the tap-to-sound value; supply a `.riv` file you have the right to use; run on a budget
-   phone.
-3. Give explicit acceptance.

@@ -3,8 +3,8 @@
 A children's learning app for ages 2–8, Marathi first, built with Expo (React Native,
 TypeScript) for Android and iOS. One application supports several language packs.
 
-Status: **Milestone 1 (foundation) is implemented**; Milestone 0 (compatibility checks) is not
-closed. See `docs/IMPLEMENTATION_PLAN.md`, `docs/decisions.md`, `docs/architecture.md` and
+Status: **Milestone 1 (foundation) is implemented**; Milestone 0 (compatibility checks) is
+accepted, with known gaps. See `docs/IMPLEMENTATION_PLAN.md`, `docs/decisions.md`, `docs/architecture.md` and
 `docs/MILESTONE_0_REPORT.md`. There are no lessons or games yet.
 
 ## Commands
