@@ -1,5 +1,6 @@
 import { Image, StyleSheet, View, type ImageSourcePropType } from 'react-native';
 import type { Visual } from '../../content/curriculumSchema';
+import { artworkFor } from '../artwork';
 import { AppText } from '../typography/AppText';
 import { colors, radius } from '../theme';
 
@@ -7,8 +8,9 @@ type Props = {
   visual: Visual;
   size?: number;
   /**
-   * The approved artwork for an `illustration` visual, once it exists. Until then a designed
-   * placeholder tile is drawn. Passing artwork needs no change to any lesson logic.
+   * Artwork to draw for an `illustration` visual, overriding the registry (tests and previews).
+   * Normally omitted: the approved artwork is found in the registry (`src/ui/artwork`) by asset id.
+   * Until the asset is approved and registered a designed placeholder tile is drawn.
    */
   illustration?: ImageSourcePropType;
   testID?: string;
@@ -54,7 +56,7 @@ const tile = { symbolBackground: '#FFE0B2', placeholderBackground: '#E0F2F1', pl
  * No emoji. The tile is not announced by screen readers: whoever shows it labels it, because the
  * right label depends on whether the tile is a question or an answer.
  */
-export function ItemVisual({ visual, size = 120, illustration, testID }: Props) {
+export function ItemVisual({ visual, size = 120, illustration: override, testID }: Props) {
   const box = { width: size, height: size, borderRadius: Math.min(radius.card, size / 4) };
 
   if (visual.kind === 'symbol') {
@@ -85,6 +87,7 @@ export function ItemVisual({ visual, size = 120, illustration, testID }: Props) 
     );
   }
 
+  const illustration = override ?? artworkFor(visual.assetId);
   if (illustration) {
     return (
       <View
@@ -93,7 +96,12 @@ export function ItemVisual({ visual, size = 120, illustration, testID }: Props) 
         importantForAccessibility="no-hide-descendants"
         style={[styles.tile, box, { backgroundColor: colors.surface, overflow: 'hidden' }]}
       >
-        <Image source={illustration} resizeMode="contain" style={{ width: size * 0.9, height: size * 0.9 }} />
+        <Image
+          testID="item-visual-image"
+          source={illustration}
+          resizeMode="contain"
+          style={{ width: size * 0.9, height: size * 0.9 }}
+        />
       </View>
     );
   }

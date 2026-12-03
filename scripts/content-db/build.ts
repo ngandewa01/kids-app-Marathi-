@@ -4,6 +4,7 @@ import { CurriculumError } from '../../src/content/curriculumChecks';
 import type { Curriculum } from '../../src/content/curriculumSchema';
 import { contentAssetPath } from '../../src/data/content/packNames';
 import { lessonAvailabilities } from '../../src/domain/lessonAvailability';
+import { artworkRegistryProblems, orphanProblems, REGISTRY_PATH } from './artwork';
 import { contentQualityProblems } from './quality';
 import { readCurriculum, SOURCE_ROOT } from './source';
 import { writeContentDatabase } from './write';
@@ -16,13 +17,26 @@ export function sourceLanguages(root = SOURCE_ROOT): string[] {
 }
 
 /** Reads, checks and writes one language's content database. */
-export function buildPack(language: string, outPath = contentAssetPath(language), root = SOURCE_ROOT) {
+export function buildPack(
+  language: string,
+  outPath = contentAssetPath(language),
+  root = SOURCE_ROOT,
+  registryPath = REGISTRY_PATH,
+) {
   const curriculum = readCurriculum(language, root);
-  const problems = contentQualityProblems(curriculum);
+  const problems = [
+    ...contentQualityProblems(curriculum),
+    ...artworkRegistryProblems(curriculum, root, registryPath),
+  ];
   if (problems.length > 0) throw new CurriculumError(problems);
   mkdirSync(dirname(outPath), { recursive: true });
   const { contentVersion } = writeContentDatabase(curriculum, outPath);
   return { curriculum, contentVersion, outPath };
+}
+
+/** Registry entries that no language pack approves (checked across all packs, so not part of one build). */
+export function registryOrphans(languages = sourceLanguages(), root = SOURCE_ROOT): string[] {
+  return orphanProblems(languages.map((language) => readCurriculum(language, root)));
 }
 
 /** A readable summary for whoever ran the build: sizes, what is unavailable, what needs review. */

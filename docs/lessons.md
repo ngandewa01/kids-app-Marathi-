@@ -93,8 +93,10 @@ Child shell: **Learn** (शिका) opens `/lessons`. Routes are in `src/app/(
   changed afterwards.
 - **Visuals** (`src/ui/components/ItemVisual.tsx`): a symbol tile, a colour swatch, an illustration, or a
   designed placeholder tile (no text, no emoji). `ItemVisual` accepts the approved artwork as a prop, so
-  artwork can replace placeholders with no change to lesson logic. **Not built yet:** the lookup from an
-  approved asset id to its image file, which the screens must supply (planned for C4).
+  artwork can replace placeholders with no change to lesson logic. Approved artwork is found by asset id in the
+  **artwork registry** (`src/ui/artwork/registry.ts`, empty until artwork is approved; how to add to it:
+  `content-authoring.md`). An asset approved in the content but missing from the registry shows the placeholder, and the
+  content build refuses that state.
 
 ## Not in this milestone
 

@@ -53,8 +53,17 @@ For a letter, `name` is its example word (`कमळ` for `क`), shown as text.
 A lesson is available only if every item has a real visual. Letters, numerals and colours always do.
 An object lesson is **unavailable** until the artwork for all of its items is approved. There is
 deliberately no "read the word instead" fallback, because reading a name is not recognising a
-picture. To open such a lesson: put the images in `content-src/<language>/assets/`, set each asset
-to `"status": "approved"` with its `"file"`, run `npm run content:build`. No code changes.
+picture. To open such a lesson, do all three steps (the build fails if one is missing):
+
+1. put the images in `content-src/<language>/assets/`;
+2. set each asset to `"status": "approved"` with its `"file"` in `assets.json`;
+3. add one line per image to the **artwork registry**, `src/ui/artwork/registry.ts`, between its two marker comments:
+   `'img.fruits.apple': require('../../../content-src/mr-IN/assets/apple.webp'),` (the path of the same file).
+
+Then run `npm run content:build`. The registry is the only code touched. `content:build` and `content:check` (so CI)
+fail when an approved asset is not registered, when a registry line points at a different file than the content
+names or at a file that does not exist, or when a registry line names an asset no content pack approves.
+**Only owner-approved artwork may be added.**
 The build prints how many lessons are unavailable and how many illustrations are missing.
 
 ## Lessons and flows

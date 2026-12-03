@@ -1,6 +1,6 @@
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, relative } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { checkContentDatabases, firstDifferences } from '../../scripts/check-content-db';
 import { buildPack, sourceLanguages } from '../../scripts/content-db/build';
@@ -28,6 +28,14 @@ const editJson = (path: string, change: (data: any) => void) => {
   change(data);
   writeFileSync(path, JSON.stringify(data, null, 2));
 };
+
+/** A registry file in the real shape, with entries pointing (relative to this temporary file) at the given files. */
+const registryFor = (entries: [string, string][]) =>
+  [
+    '// BEGIN ARTWORK ENTRIES',
+    ...entries.map(([id, file]) => `  '${id}': require('${relative(scratch, file)}'),`),
+    '// END ARTWORK ENTRIES',
+  ].join('\n');
 
 const rows = (path: string, sql: string) => {
   const db = new DatabaseSync(path, { readOnly: true });
@@ -192,12 +200,35 @@ describe('approving artwork is a content change only', () => {
       }
     });
     const out = join(scratch, 'art.db');
-    const { curriculum } = buildPack('mr-IN', out, root);
+    const registry = join(scratch, 'registry.ts');
+    writeFileSync(
+      registry,
+      registryFor(assetIds.map((id) => [id, join(root, 'mr-IN', 'assets', `${id}.png`)])),
+    );
+    const { curriculum } = buildPack('mr-IN', out, root, registry);
     const availability = lessonAvailabilities(curriculum);
     expect(availability.get('fruits-01')).toEqual({ available: true });
     expect(availability.get('fruits-02')).toMatchObject({ available: false });
     expect(rows(out, "SELECT asset_key FROM assets WHERE id = 'img.fruits.apple'")[0].asset_key).toBe(
       'img.fruits.apple.png',
+    );
+  });
+});
+
+describe('approved artwork must be registered for the app', () => {
+  it('fails the build when an approved picture is not in the artwork registry', () => {
+    const root = copySource();
+    mkdirSync(join(root, 'mr-IN', 'assets'));
+    writeFileSync(join(root, 'mr-IN', 'assets', 'apple.png'), 'png');
+    editJson(join(root, 'mr-IN', 'assets.json'), (d) => {
+      Object.assign(
+        d.assets.find((a: any) => a.id === 'img.fruits.apple'),
+        { status: 'approved', file: 'apple.png' },
+      );
+    });
+    // the real (empty) registry is used: the file exists, so only the missing registration can fail the build
+    expect(() => buildPack('mr-IN', join(scratch, 'x.db'), root)).toThrow(
+      /img\.fruits\.apple is not in the artwork registry/,
     );
   });
 });

@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { CurriculumError } from '../src/content/curriculumChecks';
 import { contentAssetPath, contentFileName } from '../src/data/content/packNames';
-import { buildPack, sourceLanguages } from './content-db/build';
+import { buildPack, registryOrphans, sourceLanguages } from './content-db/build';
 import { databaseHealthProblems, dumpDatabase } from './content-db/dump';
 
 /** What differs between two dumps: the first few differing lines, so the cause is easy to see. */
@@ -58,6 +58,7 @@ export function checkContentDatabases(
         }
       }
     }
+    problems.push(...registryOrphans(languages));
   } finally {
     rmSync(scratch, { recursive: true, force: true });
   }

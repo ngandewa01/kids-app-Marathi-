@@ -24,6 +24,9 @@ jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({
   default: () => ({ width: 360, height: mockWindowHeight, scale: 2, fontScale: 1 }),
 }));
 
+// The real registry is empty (no artwork is approved). A test adds fake entries to this object and removes them again.
+jest.mock('../../src/ui/artwork/registry', () => ({ ARTWORK_REGISTRY: {} }));
+
 jest.mock('expo-router', () => ({ useRouter: () => mockRouter, useLocalSearchParams: () => ({}) }));
 jest.mock('../../src/data/content/openContentDatabase', () => ({
   openContentDatabase: jest.fn(),
@@ -522,5 +525,64 @@ describe('Marathi', () => {
     await render(<ListScreen />);
     expect(screen.getByText('चला शिकूया')).toBeTruthy();
     expect(JSON.stringify(screen.toJSON())).not.toMatch(EMOJI);
+  });
+});
+
+describe('approved artwork', () => {
+  const FRUITS = 'fruits-01';
+  const registry = (): Record<string, unknown> =>
+    jest.requireMock('../../src/ui/artwork/registry').ARTWORK_REGISTRY;
+  const fruitIds = curriculum.lessons.find((l) => l.id === FRUITS)?.itemIds ?? [];
+  const assetOf = (itemId: string) => {
+    const visual = curriculum.items.find((i) => i.id === itemId)?.visual;
+    return visual?.kind === 'illustration' ? visual.assetId : '';
+  };
+  // a copy of the real content in which only the four fruit pictures of lesson fruits-01 are approved
+  const approvedFruits: Curriculum = {
+    ...curriculum,
+    assets: curriculum.assets.map((a) =>
+      fruitIds.map(assetOf).includes(a.id) ? { ...a, status: 'approved', file: `${a.id}.png` } : a,
+    ),
+  };
+  const seedApproved = () =>
+    seedContent({ curriculum: approvedFruits, availability: lessonAvailabilities(approvedFruits) });
+  afterEach(() => {
+    for (const key of Object.keys(registry())) delete registry()[key];
+  });
+
+  it('opens the object lesson and draws the registered pictures, with no placeholder tile', async () => {
+    for (const id of fruitIds)
+      registry()[assetOf(id)] = { uri: `https://example.invalid/${assetOf(id)}.png` };
+    seedApproved();
+    await useData.getState().addProfile(anu);
+    const ListScreen = List();
+    await render(<ListScreen />);
+    expect(screen.getByTestId(`lesson-${FRUITS}`)).toBeTruthy();
+    expect(screen.queryByTestId('lesson-fruits-02')).toBeNull(); // its pictures are still missing
+    await screen.unmount();
+
+    const PlayerScreen = Player();
+    await render(<PlayerScreen lessonId={FRUITS} />);
+    await press('Start');
+    await settle();
+    expect(screen.queryByTestId('item-visual-placeholder', { includeHiddenElements: true })).toBeNull();
+    const sources = screen
+      .getAllByTestId('item-visual-image', { includeHiddenElements: true })
+      .map((image) => (image.props.source as { uri: string }).uri);
+    expect(sources.length).toBeGreaterThan(0);
+    expect(sources.every((uri) => uri.startsWith('https://example.invalid/img.fruits.'))).toBe(true);
+  });
+
+  it('shows the placeholder, not a broken picture, for an approved asset that is not registered', async () => {
+    seedApproved(); // approved in the content, nothing in the registry (the build refuses this; this is the safety net)
+    await useData.getState().addProfile(anu);
+    const PlayerScreen = Player();
+    await render(<PlayerScreen lessonId={FRUITS} />);
+    await press('Start');
+    await settle();
+    expect(
+      screen.getAllByTestId('item-visual-placeholder', { includeHiddenElements: true }).length,
+    ).toBeGreaterThan(0);
+    expect(screen.queryAllByTestId('item-visual-image', { includeHiddenElements: true })).toHaveLength(0);
   });
 });
