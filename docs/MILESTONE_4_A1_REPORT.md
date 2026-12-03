@@ -1,6 +1,6 @@
 # M4 phase A1 report: audio asset tooling and manifest
 
-Status: **A1 implemented, pending owner acceptance** (acceptance audit in section 8; production gate verification in section 9, which supersedes the "not verified" and `audio_profile` statements in section 8). A2 is not authorised. Authorised by the owner on 2026-12-03 (decisions A65). A2 has **not** been started and
+Status: **A1 ACCEPTED AND CLOSED by the owner on 2026-12-03** (see "Owner acceptance" at the end; acceptance audit in section 8; production gate verification in section 9, which supersedes the "not verified" and `audio_profile` statements in section 8). A2 is a separate step: its plan is `MILESTONE_4_A2_PLAN.md` and is awaiting approval; nothing of A2 is implemented. Authorised by the owner on 2026-12-03 (decisions A65). A2 has **not** been started and
 will not be without the owner's explicit approval. Design: `MILESTONE_4_A1_PLAN.md`. How to use it: `audio-authoring.md`.
 
 **Approved plan: `docs/MILESTONE_4_A1_PLAN.md` revision 3, commit `ee7157a`** (the owner's brief said "revision 2, commit ee7157a"; see section 8.2). Implementation commit: `1e3f7b9`; audit changes: the commit after it.
@@ -181,3 +181,16 @@ Workflows that can produce an installable build: **only `android-apk.yml`** (`gr
 
 Verified: the hook and variable names against Expo's documentation source; the hook script's behaviour under EAS-style variables (automated); the workflows' gate steps by tests and by real GitHub runs (release APK and release-gate fail at the gate; test builds succeed); no unprotected-branch claim made.
 Unverified: that EAS runs the hook in a real production build and fails the build on a non-zero exit; the rendered docs site and the SDK-58-pinned page; the tag trigger; any branch protection or tag rules (none exist); store or signing configuration (none exists).
+
+## 10. Owner acceptance
+
+On 2026-12-03 the owner accepted and closed **M4 A1, Audio Asset Tooling and Manifest**. Accepted commits: `1e3f7b9` (initial implementation), `313834b` (production gate and immutability audit fixes), `5ef9e3f` (release workflow enforcement), `119362b` (final documentation and handoff). Recorded accurately:
+
+1. A1 implementation is **accepted and complete**.
+2. The EAS lifecycle hook (`eas-build-post-install`) was verified against Expo's public documentation **source** and tested locally; **its execution and its failure behaviour in a real EAS production build remain UNVERIFIED** (confirm on the first production build).
+3. The GitHub release gate and the Android `build_kind=release` workflow were exercised on GitHub and **correctly blocked unapproved audio**.
+4. **Default-branch protection and tag restrictions remain owner setup tasks** (section 9.3); none is configured.
+5. **Test APKs remain available** for development and device testing (`build_kind=test`, debug-signed, the default for pushes).
+6. All **136 seeded assets remain `planned` and unapproved**.
+7. **No production recordings exist.**
+8. **No A2 implementation has started.** The A2 plan (documentation only) is `MILESTONE_4_A2_PLAN.md`, awaiting review and explicit approval.

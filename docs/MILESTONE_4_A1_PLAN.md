@@ -1,6 +1,6 @@
 # M4 phase A1 plan: audio asset tooling and manifest
 
-Revision 3. **Status: IMPLEMENTED, PENDING OWNER ACCEPTANCE (2026-12-03; see `MILESTONE_4_A1_REPORT.md`).** Original status: planned, awaiting implementation approval. The owner has **approved this plan and its design decisions (section 14)**; that does **not** authorise implementation.
+Revision 3. **Status: IMPLEMENTED AND ACCEPTED by the owner (2026-12-03; see `MILESTONE_4_A1_REPORT.md`).** Original status: planned, awaiting implementation approval. The owner has **approved this plan and its design decisions (section 14)**; that does **not** authorise implementation.
 **This plan was documentation only when written; A1 was then implemented under the owner's authorisation (`decisions.md` A65). Implementation notes: the `promote` command takes `<assetId> <revision> <candidate-file>`; one extra test-only fixture (`quiet-noise-aac-mono-48k.m4a`) exists because silence encodes below the 48 kbps floor.**
 Parent plan: `MILESTONE_4_PLAN.md`. Related: `MILESTONE_4_A0_REPORT.md`, `audio-handover.md`, `audio-recording-brief.md`, `audio-pronunciation-review.md`.
 
