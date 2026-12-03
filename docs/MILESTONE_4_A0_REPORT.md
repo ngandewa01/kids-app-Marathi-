@@ -119,7 +119,9 @@ Speech intelligibility under ducking can only be judged with real voice clips (A
 - Both screenshots show the latest outcome line "**PASS recorded for T9 with S1 (unrequested sounds: 0)**", so a T9 run with S1 also passed most recently.
 - **Not visible:** the T9 count of passes in a row (the T9 chip was not selected), and the report text itself (run records, logs). A screenshot of the panel with **T9** selected, or the shared report, would show it.
 
-So the panel's own counters now show **T7 3/3 and T8 3/3 with S1**, consistent with the owner's statement. T9 3/3 is still to be shown. The gate below needs all three.
+**Third screenshot (owner, 9:39 pm), with T9 selected and strategy S1: "T9 S1 passes in a row 3 / 3"** (and the line "PASS recorded for T9 with S1 (unrequested sounds: 0)").
+
+**So the panel's own counters, read from screenshots (E), now show T7 3/3, T8 3/3 and T9 3/3, all with strategy S1.** That is the evidence the gate asks for. What the screenshots do not show: the individual run records and logs of T7 runs 2 and 3, T8 and T9 (only the counters), so the per-run detail remains unseen by me. **The owner's explicit confirmation of the gate is still to be given;** it is not inferred from this.
 
 ### A0 acceptance gate (owner's rule)
 
