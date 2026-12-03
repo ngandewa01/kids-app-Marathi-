@@ -21,6 +21,8 @@ for (const file of files.filter((f) => /\.(hbc|js)$/.test(f))) {
     'spike-narrator',
     'CONTENT_DB_SPIKE',
     'CONTENT_C1_DEVICE_CHECK',
+    'PROGRESS_C2_DEVICE_CHECK',
+    'c2-check.db',
     // Milestone 3 C1 only: nothing in a normal build opens the content database yet. Remove this
     // marker when start-up wiring lands (C3), because a normal build will then contain it.
     'content.mr-IN.db',

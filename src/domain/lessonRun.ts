@@ -43,6 +43,14 @@ export type LessonRun = {
  */
 export type ResumePoint = { stepKey: string; missedItemIds: string[]; scored: Scored };
 
+/** What a finished scored (practice) step achieved. Saved so an interrupted lesson can be resumed. */
+export type StepResult = {
+  stepKey: string;
+  correctFirstTry: number;
+  total: number;
+  missedItemIds: string[];
+};
+
 export type LessonEvent = { type: 'continue' } | ActivityEvent;
 
 export type LessonEngineInput = {
@@ -64,6 +72,11 @@ export type LessonEngine = {
   dispatch(run: LessonRun, event: LessonEvent): LessonRun;
   canContinue(run: LessonRun): boolean;
   resumePoint(run: LessonRun): ResumePoint;
+  /**
+   * The result of the current step if it is a finished practice step, otherwise null. Take it just
+   * before sending `continue`, so it can be saved together with the move to the next step.
+   */
+  stepResult(run: LessonRun): StepResult | null;
 };
 
 const NOTHING_SCORED: Scored = { correctFirstTry: 0, total: 0 };
@@ -135,5 +148,23 @@ export function createLessonEngine(input: LessonEngineInput): LessonEngine {
     },
 
     resumePoint: (run) => ({ stepKey: run.stepKey, missedItemIds: run.missedItemIds, scored: run.scored }),
+
+    stepResult(run) {
+      const step = steps.find((candidate) => candidate.key === run.stepKey);
+      if (
+        step?.type !== 'practice' ||
+        run.activity?.kind !== 'multiple_choice' ||
+        !isActivityDone(run.activity)
+      ) {
+        return null;
+      }
+      const result = multipleChoiceResult(run.activity);
+      return {
+        stepKey: run.stepKey,
+        correctFirstTry: result.firstTryCorrect,
+        total: result.total,
+        missedItemIds: result.missedItemIds,
+      };
+    },
   };
 }

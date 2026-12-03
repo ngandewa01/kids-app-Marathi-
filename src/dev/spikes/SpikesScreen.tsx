@@ -2,6 +2,7 @@ import { ScrollView, StyleSheet, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { AudioSpike } from './AudioSpike';
 import { ContentC1Check } from './ContentC1Check';
+import { ProgressC2Check } from './ProgressC2Check';
 import { ContentDbSpike } from './ContentDbSpike';
 import { DeviceInfo } from './DeviceInfo';
 import { DevanagariSpike } from './DevanagariSpike';
@@ -17,6 +18,7 @@ export function SpikesScreen() {
       <ScrollView contentContainerStyle={styles.content}>
         <Text style={styles.heading}>Milestone 0 · compatibility checks</Text>
         <DeviceInfo />
+        <ProgressC2Check />
         <ContentC1Check />
         <ContentDbSpike />
         <AudioSpike />

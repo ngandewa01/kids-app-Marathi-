@@ -24,8 +24,8 @@ export function engineFor(lessonId: string, seed = 1, flow?: FlowTemplate): Less
 export type Mistakes = (targetId: string) => number;
 export const noMistakes: Mistakes = () => 0;
 
-/** Plays the current step the way a child would, then moves on. */
-export function finishStep(
+/** Plays the taps of the current step the way a child would, without moving on to the next step. */
+export function playActivity(
   engine: LessonEngine,
   start: LessonRun,
   mistakes: Mistakes = noMistakes,
@@ -49,7 +49,16 @@ export function finishStep(
       run = engine.dispatch(run, { type: 'next' });
     }
   }
-  return engine.dispatch(run, { type: 'continue' });
+  return run;
+}
+
+/** Plays the current step the way a child would, then moves on. */
+export function finishStep(
+  engine: LessonEngine,
+  start: LessonRun,
+  mistakes: Mistakes = noMistakes,
+): LessonRun {
+  return engine.dispatch(playActivity(engine, start, mistakes), { type: 'continue' });
 }
 
 /** Plays a whole lesson. Returns the step keys visited, in order, and the finished run. */

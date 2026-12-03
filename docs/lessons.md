@@ -54,7 +54,22 @@ not accepted as a substitute for recognising a picture. Approving artwork is a c
 Unavailable lessons stay in the content (so the artwork brief and the lesson are ready), and the
 screens will hide or mark them using `lessonAvailabilities(curriculum)`.
 
-## Not in this milestone
+## Saving progress (checkpoint C2)
 
-Saving progress (a `ResumePoint` has a shape but nothing stores it), screens, audio, characters,
-games, rewards, tracing.
+`src/data/lessonRunner.ts` joins the engine to `user.db` (rules and table layout: `data.md`):
+
+- `startLesson(db, session, engine)`: before the first step. Begins a new attempt, resumes an
+  interrupted one (`engine.resume(point)` with the point rebuilt from saved step results), or starts a replay.
+- `continueLesson(db, session, engine, run)`: when the child moves on. It takes the step's result
+  (`engine.stepResult(run)`), sends `continue`, and saves the next step together with that result, or
+  records the completion with its stars. **If saving fails it throws and returns nothing**, so the screen
+  must keep showing the step that is actually saved; trying again works.
+- A **session** is `{ childId, lessonId, contentHash }`. Progress is saved for the child who *started*
+  the lesson, even if the active child is switched meanwhile. The hash comes from the content database
+  (`lessonHashes`).
+
+The data store exposes the same two actions and the active child's `progress` by lesson id.
+
+## Not in this milestone yet
+
+Lesson screens and navigation (C3), audio, characters, games, rewards, tracing.

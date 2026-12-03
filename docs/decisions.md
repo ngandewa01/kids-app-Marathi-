@@ -119,3 +119,21 @@ wording not yet reviewed by a native speaker, no compliance review.
 Closed by the product owner on 2026-12-03 after two Android device runs (first install, then a run
 after force-close with the installed database reused). Known gaps: one Android phone (model not
 recorded), iOS not run natively, no low-end phone, wording and colours unreviewed. C2 needs its own approval.
+
+## Milestone 3, C2: approved and engineer choices
+
+Approved by the owner: replay of a completed lesson is allowed and starts a new attempt; keep the best
+stars plus the resume point; keep progress for lessons removed from content; replay never deletes or
+lowers the previous best; `attempts` goes up only when a genuinely new attempt starts; step results
+are kept for the latest attempt only and cleared when a replay starts; `completed_at` is the latest
+successful completion and is not cleared by a replay; resume only when the saved content hash and step key
+are valid, otherwise restart from step 1 keeping best stars and the attempt count.
+
+| Choice (engineer, change on request) | Value | Why |
+|---|---|---|
+| Does a restart because the content changed count as an attempt? | **No** | It is the same attempt starting over, not a new one the child chose. The approved wording ("preserving historical attempt count") allows either; please confirm |
+| `status` meaning | The current attempt (`in_progress` / `completed`) | Replay sets `in_progress`; history is in `completed_at` and `best_stars` |
+| Completing an already completed lesson | No-op | A double tap must not move the date |
+| Which steps have saved results | Scored (practice) steps only | Review is not scored; welcome, flashcards and explore have nothing to score |
+| Saving needs the same content hash | Yes (`stale-content`) | A run cannot write into an attempt that belongs to different content |
+| Device check database | A scratch file, `c2-check.db`, with the real migrations and code | The check must not create fake children in the real profile list |

@@ -36,7 +36,8 @@ src/app/            routes only: (child)/, (parent)/ (behind the grown-up check)
 src/ui/             theme/tokens, typography/, components/, states/, ErrorBoundary
 src/domain/         quiz, progress, speech, profile rules; lesson engine: lessonFlow, lessonRun,
                     lessonAvailability, activities/ (pure TypeScript, tested)
-src/data/           user.db: database wrapper, migration runner, migrations, repositories, store
+src/data/           user.db: database wrapper, migration runner, migrations (1 profiles, 2 lesson progress),
+                    repositories, lessonRunner (when progress is saved), store
 src/data/content/   content database: installer, read-only access, curriculum repository, content store
 src/content/        legacy content schema (kept until C4), curriculum schema and checks, Devanagari check,
                     language pack registry

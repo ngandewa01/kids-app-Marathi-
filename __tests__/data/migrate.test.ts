@@ -26,6 +26,8 @@ describe('migrate', () => {
       'child_profiles',
       'child_settings',
       'family',
+      'lesson_progress',
+      'lesson_step_results',
       'schema_migrations',
     ]);
     const family = await db.first<{ language: string; active_child_id: string | null }>(

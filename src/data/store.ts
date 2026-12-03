@@ -1,8 +1,11 @@
 import { create } from 'zustand';
 import type { LanguageTag } from '../content/packs';
+import type { LessonEngine, LessonRun } from '../domain/lessonRun';
 import { useLanguage } from '../i18n';
 import type { Database } from './db';
+import { continueLesson, startLesson, type LessonSession, type StartedLesson } from './lessonRunner';
 import { getFamily, setLanguage as saveLanguage } from './repositories/family';
+import { listLessonProgress, type LessonProgress } from './repositories/lessonProgress';
 import {
   createProfile,
   deleteProfile,
@@ -19,6 +22,8 @@ export type DataState = {
   error: string | null;
   profiles: ChildProfile[];
   activeChildId: string | null;
+  /** The active child's lesson progress, by lesson id. Other children's progress is not loaded. */
+  progress: Record<string, LessonProgress>;
   language: LanguageTag;
   /** Opens and updates the database, then loads everything. Safe to call again to retry. */
   init: () => Promise<void>;
@@ -27,6 +32,13 @@ export type DataState = {
   removeProfile: (id: string) => Promise<void>;
   chooseChild: (id: string | null) => Promise<void>;
   changeLanguage: (tag: string) => Promise<void>;
+  /**
+   * Starts, resumes or replays a lesson. Saved for `session.childId`, the child who is starting it,
+   * whoever is the active child by the time later steps are saved.
+   */
+  startLesson: (session: LessonSession, engine: LessonEngine) => Promise<StartedLesson>;
+  /** Moves a lesson on and saves it. Throws if it could not be saved, so the screen must not advance. */
+  continueLesson: (session: LessonSession, engine: LessonEngine, run: LessonRun) => Promise<LessonRun>;
 };
 
 /**
@@ -45,7 +57,13 @@ export function createDataStore(open: () => Promise<Database>) {
     const reload = async () => {
       const db = need();
       const [profiles, family] = await Promise.all([listProfiles(db), getFamily(db)]);
-      set({ profiles, activeChildId: family.activeChildId, language: family.language });
+      const rows = family.activeChildId ? await listLessonProgress(db, family.activeChildId) : [];
+      set({
+        profiles,
+        activeChildId: family.activeChildId,
+        progress: Object.fromEntries(rows.map((row) => [row.lessonId, row])),
+        language: family.language,
+      });
       useLanguage.getState().setLanguage(family.language);
     };
 
@@ -54,6 +72,7 @@ export function createDataStore(open: () => Promise<Database>) {
       error: null,
       profiles: [],
       activeChildId: null,
+      progress: {},
       language: useLanguage.getState().language,
 
       init: async () => {
@@ -94,6 +113,18 @@ export function createDataStore(open: () => Promise<Database>) {
       changeLanguage: async (tag) => {
         await saveLanguage(need(), tag);
         await reload();
+      },
+
+      startLesson: async (session, engine) => {
+        const started = await startLesson(need(), session, engine);
+        await reload();
+        return started;
+      },
+
+      continueLesson: async (session, engine, run) => {
+        const next = await continueLesson(need(), session, engine, run);
+        await reload();
+        return next;
       },
     };
   });
