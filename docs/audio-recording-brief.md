@@ -48,12 +48,12 @@ approves the pilot and a native-speaker review of it.
 | Edges | 80 to 120 ms of silence before, 150 to 250 ms after; no clicks |
 | Takes | Every clip is its own take (never cut out of running speech); a difficult word gets two takes; the artist labels the chosen take |
 | Pace | Slow and clear; every repeat of the same word read the same way |
-| Files | Named exactly by the clip id in the script sheet (for example `item-word.numbers.1.wav`) |
+| Files | Named exactly by the **asset id** in the script sheet (for example `mr-IN.narrator.word.numbers.1.wav`), plus the take number. A re-recording of an existing clip is a new **revision** of the same asset id |
 | Final app format | The studio or the engineer converts to `.m4a` (AAC-LC, mono, 48 kHz, about 64 kbps). Masters are kept by the studio or the owner, not in the repository |
 
 ## 6. Script format the artist receives
 
-One row per clip: clip id, the line in Devanagari, a pronunciation note (for example how to say a conjunct), the intent for Gajju lines
+One row per clip: **asset id** (grammar `<locale>.<speaker>.<category>.<key>`, see `MILESTONE_4_A1_PLAN.md`), the line in Devanagari, a pronunciation note (for example how to say a conjunct), the intent for Gajju lines
 (for example "delighted, short"), and a reference to the approved review decision. The artist records exactly the approved text and raises
 any doubt in writing instead of changing words.
 
@@ -79,7 +79,7 @@ A reviewer listens on a phone speaker and on earbuds as well as on studio monito
 
 ## 9. Delivery checklist
 
-- [ ] Masters named by clip id, one per clip.
+- [ ] Masters named by asset id and take, one per clip.
 - [ ] A list of the chosen takes and any retakes requested.
 - [ ] Contract reference and credit text.
 - [ ] Notes on anything the artist wants reviewed.

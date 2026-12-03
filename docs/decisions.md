@@ -239,4 +239,18 @@ No M4 decision is open except D2 (the educator).
 | # | Decision | Notes |
 |---|---|---|
 | A53 | **Milestone 3 is accepted** by the owner (2026-12-03). C4 is closed. A0 implementation is authorised under the approved plan; **A1 does not start without separate approval** | `docs/MILESTONE_3_CLOSEOUT.md` section 7 |
-| A54 | **A0 is complete.** Strategy S1 met the mandatory no-auto-resume requirement (owner: T7, T8, T9 passed 3 of 3; report text held only for T7 run 1). Recorded with evidence levels in `docs/MILESTONE_4_A0_REPORT.md`. S4 and S5 were not triggered. Recommendation: go for A1; **A1 awaits the owner's separate approval** | iOS untested; evidence for the other tests is the owner's statement |
+| A54 | **A0 is implemented and was run on the owner's phone**; strategy S1 is the candidate for the no-auto-resume requirement. **The gate is NOT formally confirmed by the owner**: it needs T7, T8 and T9 each 3 of 3 with the same strategy, and must not be inferred (see A55). Evidence levels: `docs/MILESTONE_4_A0_REPORT.md`. S4 and S5 were not triggered | iOS untested; only one T7 run is backed by a report text |
+
+Owner decisions on the A1 plan (revision 3) and the A0 gate:
+
+| # | Decision | Notes |
+|---|---|---|
+| A55 | **A0 acceptance gate:** before A1 implementation the owner must explicitly confirm the A0 no-auto-resume requirement: T7 (call), T8 (alarm), T9 (other app) each 3 of 3, all with the same selected strategy. This confirmation is not inferred from repository status or earlier summaries | `docs/MILESTONE_4_A1_PLAN.md` section 0 |
+| A56 | **A1 plan approved as a design; A1 stays "planned, awaiting implementation approval".** Not authorised: A1, A2, or any production recording work, until the owner confirms A0 acceptance and authorises A1 | |
+| A57 | Asset id grammar `<locale>.<speaker>.<category>.<key>`; stable ids with explicit recording **revisions**; `zxx` reserved for genuinely language-neutral audio | A1 plan 2 |
+| A58 | Master, working, candidate and reviewed recordings stay **outside the repository**; no master recordings, personal recording data or private contracts in the repository | `audio-handover.md` |
+| A59 | The `promote` helper may measure technical facts but must **never grant approval or change an approval status automatically** | A1 plan 5.1 |
+| A60 | The manifest schema with `planned` / `pending` defaults; **human approval explicit and auditable** (approval and review references, append-only history); replaced recordings keep revision history and hashes; a production asset is **never silently replaced** | A1 plan 0.1, 3 |
+| A61 | Format profile AAC-LC `.m4a` mono 48 kHz about 64 kbps **subject to validation in A0 and the A3 pilot**; **150 KB per clip and 4 MB per language pack are provisional engineering caps**, not confirmed production guarantees; A3 pilot measurements decide the final encoding and size budgets | A1 plan 7 |
+| A62 | **Metadata-only seeding**; no fake production recordings. A silent test fixture only if strictly test and developer only and excluded from production | A1 plan 8 |
+| A63 | The recording brief, handover document, pronunciation sheet and M4 plan are aligned to the new asset ids and revision model | done with this decision |

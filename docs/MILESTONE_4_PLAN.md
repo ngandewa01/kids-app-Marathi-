@@ -125,35 +125,42 @@ Three kinds of sound, each with its own parent switch (section 9.1):
 
 ## 3. Audio assets: ids, naming, directories
 
-### 3.1 Clip ids
+### 3.1 Asset ids (approved grammar; details in `MILESTONE_4_A1_PLAN.md`)
 
-`<language>/<voice>/<kind>/<key>`, for example:
+`<locale>.<speaker>.<category>.<key>`, for example:
 
-| Id | What it says |
+| Asset id | What it says |
 |---|---|
-| `mr-IN/narrator/item-word/swar.a` | The word for the item, e.g. "अननस" (the item's `name`). |
-| `mr-IN/narrator/item-letter/swar.a` | The letter itself, "अ" (**D2 deferred**: name, sound or both is for a Marathi educator to decide; **not recorded until then**). |
-| `mr-IN/narrator/lesson-title/swar-01` | The lesson's title, "स्वर एक". |
-| `mr-IN/narrator/prompt/pick-name` | A fixed instruction, e.g. "याचं नाव काय आहे?". |
-| `mr-IN/narrator/prompt/pick-picture` | The suffix instruction, e.g. "कुठे आहे?" (spoken after an item word). |
-| `mr-IN/gajju/cheer/03` | A Gajju reaction, e.g. "शाबास!". |
-| `mr-IN/gajju/retry/02` | A gentle "try again". |
-| `mr-IN/gajju/finish/three-stars` | Completion lines by number of stars. |
+| `mr-IN.narrator.word.swar.a` | The word for the item, e.g. "अननस" (the item's `name`). |
+| `mr-IN.narrator.letter.swar.a` | The letter itself (**D2 deferred**: name, sound or both is for a Marathi educator to decide; **not recorded until then**). |
+| `mr-IN.narrator.title.swar-01` | The lesson's spoken title. |
+| `mr-IN.narrator.prompt.pick-name` | A fixed instruction (wording written and reviewed by the educator). |
+| `mr-IN.gajju.reaction.correct.a` | A Gajju reaction variant. |
+| `mr-IN.gajju.reaction.finish.three-stars` | Gajju's line for a three-star finish. |
+| `zxx.fx.effect.soft-tap` | A **genuinely language-neutral** effect (reserved; none in M4, D6). |
 
-Ids derive from the **existing stable content ids** and are never reused. Marathi wording of the prompts above is an illustration only; the real scripts are written and reviewed by a native speaker (section 9).
+Ids are stable, never positional, never paths, never reused, and carry **no version**: a replacement is a new **revision** of the same asset id, and the app refers only to the asset id. Marathi wording above is illustration only.
 
-### 3.2 Directory structure (Proposed)
+### 3.2 Directory structure (approved; see A1 plan section 4)
 
 ```
 audio-src/
-  voices.json                      voice identities (id, role, talent credit, language)
+  voices.json                          voices, rights references, no personal data
   mr-IN/
-    manifest.json                  every clip: id, file, transcript, status, review, rights
-    narrator/  *.m4a               one file per clip, named by id, dots kept (item-word.swar.a.m4a)
-    gajju/     *.m4a
-    scripts/   *.md                recording scripts and pronunciation notes (not bundled)
-src/audio/generated/mr-IN.ts      GENERATED registry: literal require() per APPROVED clip (committed)
+    manifest.json                      the ledger: assets, revisions, review and approval, history, hashes
+    narrator/<category>/<key>.r<N>.m4a approved production files ONLY
+    gajju/<category>/<key>.r<N>.m4a
+src/audio/generated/mr-IN.ts           GENERATED deterministic registry of approved current revisions (committed)
+audio-work/                            git-ignored: working and candidate recordings (never committed)
 ```
+
+- **Delivery format: AAC-LC in `.m4a`, mono, 48 kHz, about 64 kbps** (approved profile, subject to validation in A0 and the A3 pilot). Opus is not played by iOS.
+- **Masters, working, candidate and reviewed recordings are not stored in the repository** (`audio-handover.md`).
+
+### 3.3 Registry and checks (approved design)
+
+- `npm run audio:build` generates the registry from approved current revisions; `audio:check` (CI) runs the 21 rules in the A1 plan (schema, ids, duplicates, missing and unreferenced files, hashes, format, duration and size, unapproved recordings, stale transcripts, content links, rights, letters/D2, masters and tones banned, current revision, required profiles, deterministic registry, registry equals the packaged assets, immutability and history, `zxx` reserved, no personal data).
+- A coverage report lists which items and lessons have no approved audio. **Approvals are only ever written by a person; no tool grants them.**
 
 - **Delivery format: AAC-LC in `.m4a`, mono, 48 kHz, about 64 kbps.** It plays on Android and iOS without extra libraries, is small, and Metro already treats `.m4a` as an asset. (Opus is not played by iOS.)
 - **Masters (WAV 48 kHz, 24-bit) are not stored in the repository** (about 30 MB, rarely read). **Decision D9:** who archives masters (the studio, or a drive of your choice).
@@ -317,7 +324,7 @@ A **Sound** card in the parent area, behind the existing grown-up check. **Stora
 
 ## 10. Pronunciation and native-speaker review workflow (Proposed)
 
-Each clip moves through **recorded status** values in the manifest: `scripted → recorded → technical-ok → pronunciation-reviewed → educator-reviewed → approved`. Only `approved` clips are bundled and visible to children.
+Each recording revision moves through statuses in the manifest ledger: `planned → recorded → in-review → approved` (with the technical, pronunciation, educator and production approvals each recorded separately by a person), or `rejected` / `superseded`. Only the current **approved** revision of an asset is bundled and visible to children.
 
 1. **Scripts** are written from the content (Devanagari and a pronunciation note) by an educator or the owner, using the review sheet **`docs/audio-pronunciation-review.md`**. **Letters are blocked by D2 (deferred): no letter-pronunciation clip is recorded or finalised until a Marathi language educator decides names, sounds or both and the owner approves.** Example words, numbers, colours, object names, lesson titles and fixed prompts do not depend on D2 and can proceed.
 2. **Recording** by the narrator and Gajju artists, following `docs/audio-recording-brief.md`. A pilot batch comes first (11.5).

@@ -1,7 +1,7 @@
 # M4 phase A0 plan: audio device and playback spike
 
 Status: **plan APPROVED by the owner (test scope, T1 to T19, the developer-only synthetic tone, report format and acceptance criteria). A0 is NOT yet authorised to start:**
-Milestone 3 is "implemented, acceptance pending". **Update 2026-12-03: the owner accepted Milestone 3, so A0 implementation was authorised; A0 is now COMPLETE (see `MILESTONE_4_A0_REPORT.md`).** A1 and later phases need separate approval.
+Milestone 3 is "implemented, acceptance pending". **Update 2026-12-03: the owner accepted Milestone 3, so A0 implementation was authorised; A0 was implemented and run (see `MILESTONE_4_A0_REPORT.md`); the owner's formal confirmation of the mandatory gate is still to be given.** A1 and later phases need separate approval.
 Parent plan: `docs/MILESTONE_4_PLAN.md` (section 15, A0; section 8, audio mode).
 
 ## 1. Purpose

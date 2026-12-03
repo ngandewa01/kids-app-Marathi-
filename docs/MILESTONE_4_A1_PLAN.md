@@ -1,14 +1,29 @@
 # M4 phase A1 plan: audio asset tooling and manifest
 
-Revision 2 (after the owner's detailed brief). **Documentation only. A1 is NOT authorised and has not started: no application code, scripts, tests, audio files or dependency changes exist for it.**
+Revision 3. **Status: PLANNED, AWAITING IMPLEMENTATION APPROVAL.** The owner has **approved this plan and its design decisions (section 14)**; that does **not** authorise implementation.
+**Documentation only. A1 has not started: no application code, scripts, tests, audio files or dependency changes exist for it.**
 Parent plan: `MILESTONE_4_PLAN.md`. Related: `MILESTONE_4_A0_REPORT.md`, `audio-handover.md`, `audio-recording-brief.md`, `audio-pronunciation-review.md`.
 
-## 0. Approval boundary and A0 status
+## 0. Approval boundary and the A0 acceptance gate
 
-- **A0 state as recorded in the repository:** the A0 spike is implemented; the owner reported that the device tests passed; the A0 report records this with evidence levels (one T7 run read from a report, the rest on the owner's statement) and recommends "go" for A1.
-  The owner's latest brief describes A0 device testing and its go/no-go report as still pending. **This plan does not assume either reading:** A1 implementation needs the owner to confirm that the A0 report satisfies the mandatory no-auto-resume requirement, **and** to approve this plan separately.
-- A1 does not start automatically. A2 does not start after A1 without its own approval.
+- **This plan and its ten design decisions are approved by the owner** (section 14). **Implementation is NOT authorised.** A1 stays "planned, awaiting implementation approval".
+- **A0 acceptance gate (the owner's wording):** before A1 implementation the owner must **explicitly confirm** the A0 no-auto-resume requirement. The required evidence is:
+  - **T7** call interruption: **3 of 3** passes;
+  - **T8** alarm interruption: **3 of 3** passes;
+  - **T9** other-app interruption: **3 of 3** passes;
+  - **all three tests passed with the same selected strategy.**
+- **This confirmation is not inferred** from any repository status, report or earlier summary. What the repository holds today is recorded honestly in `MILESTONE_4_A0_REPORT.md`: one T7 run read from a report text (strategy S1, pass); the remainder is the owner's earlier statement ("all pass") without report text. **That is not the owner's formal confirmation of the gate**, and nothing in this plan treats A0 as accepted.
+- **Authorisation needed, in order:** (1) the owner explicitly confirms A0 acceptance against the evidence above; (2) the owner explicitly authorises A1 implementation. **A2 and production recording work do not start from either.**
 - Nothing here changes the curriculum, the content database, the lesson engine, progress persistence, lesson screens or parent settings.
+
+## 0.1 Safeguards required by the owner
+
+1. **Human approval is explicit and auditable.** Every approval value (technical, pronunciation, educator, production) is written by a person in a reviewed commit and carries a **reference to the owner's private approval record** (`approvalRef`, `reviewRef`), a role and a date. The tooling never grants or changes an approval status (this includes `audio:promote`). A manifest `history` list is **append-only** (section 3.2) and `audio:check --base <git-ref>` fails if history entries or approved hashes were removed or altered compared with the base branch.
+2. **Revision history and hashes are preserved when a recording is replaced.** A superseded revision keeps its entry and its hash (only its file leaves the repository). Nothing is deleted from the ledger.
+3. **A production asset is never silently replaced.** An approved revision is **immutable**: its file, hash and approval cannot change; the only way to change what the app plays is a new, separately approved revision and a recorded change of `currentRevision` (with `approvalRef`) in the history. A changed hash with no new revision fails the check.
+4. **`zxx` is reserved for genuinely language-neutral audio**: only category `effect` (and non-verbal sounds), with no transcript. Any asset that has a spoken transcript must use its real locale; the check fails otherwise.
+5. **A3 pilot measurements decide the final encoding and size budgets.** The format profile and the 150 KB / 4 MB caps are provisional engineering caps, subject to A0 and A3 validation, not confirmed production guarantees.
+6. **No masters, personal recording data or private contracts in the repository.** The schema is strict (no free-text fields), and a scan rejects strings that look like an email address, telephone number or URL anywhere in `audio-src/` metadata. Only reference numbers and hashes appear.
 
 ## 1. Objective
 
@@ -94,10 +109,10 @@ type Revision = {
   recording: { recordedAt: string; batchRef: string; masterSha256: string } | null;
   review: {
     technical: { status: ReviewStatus; checkedAt: string | null };
-    pronunciation: { status: ReviewStatus; reviewerRole: string | null; date: string | null };
-    educator: { status: ReviewStatus; reviewerRole: string | null; date: string | null };
+    pronunciation: { status: ReviewStatus; reviewerRole: string | null; date: string | null; reviewRef: string | null };
+    educator: { status: ReviewStatus; reviewerRole: string | null; date: string | null; reviewRef: string | null };
   };
-  approval: { status: ReviewStatus; approvedByRole: string | null; date: string | null };
+  approval: { status: ReviewStatus; approvedByRole: string | null; date: string | null; approvalRef: string | null };
   rights: { contractRef: string | null };
 };
 
@@ -113,6 +128,8 @@ type Asset = {
   requiredIn: ('pilot' | 'release')[];
   currentRevision: number | null;   // the revision the registry will use; null until one is approved
   revisions: Revision[];
+  /** Append-only audit trail: approvals, current-revision changes, supersessions, rejections. Never edited or removed. */
+  history: { at: string; action: 'approved' | 'current-changed' | 'superseded' | 'rejected'; revision: number; byRole: string; ref: string }[];
 };
 ```
 
@@ -143,19 +160,20 @@ type Asset = {
           "recording": null,
           "review": {
             "technical":     { "status": "pending", "checkedAt": null },
-            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null },
-            "educator":      { "status": "pending", "reviewerRole": null, "date": null }
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator":      { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
           },
-          "approval": { "status": "pending", "approvedByRole": null, "date": null },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
           "rights": { "contractRef": null }
         }
-      ]
+      ],
+      "history": []
     }
   ]
 }
 ```
 
-**Defaults are never approvals.** Every status starts `planned`/`pending`; tooling never writes `approved`. An approval exists only because a person edited the manifest, and the edit is a reviewed commit.
+**Defaults are never approvals** (and seeding creates metadata only: no recording, no file, no fake production audio). Every status starts `planned`/`pending`; tooling never writes `approved`. An approval exists only because a person edited the manifest, and the edit is a reviewed commit.
 The check refuses an `approved` revision whose review, approval or rights fields are empty.
 
 ### 3.4 `voices.json`
@@ -183,12 +201,12 @@ The manifest is the ledger for every stage; **only stage 4 files are in the repo
 | Command | Does |
 |---|---|
 | `npm run audio:seed` | Creates `planned` entries from the content (111 item words, 25 lesson titles). **No letters (D2), no invented prompt wording.** Idempotent; never changes an existing entry |
-| `npm run audio:promote -- <assetId> <candidate>` | Copies an approved candidate into `audio-src/`, measures duration, size and hash from the file, writes those **technical** fields. **It never sets a review or approval value**; those must already be recorded by a person, or it refuses |
+| `npm run audio:promote -- <assetId> <candidate>` | Copies a candidate whose approvals a person has **already recorded** into `audio-src/`, measures duration, size and hash from the file and writes only those **technical** fields. **It never grants approval and never changes any approval, review or history value or status**; if they are not already recorded, it refuses |
 | `npm run audio:build` | Generates the **deterministic registry** from approved current revisions |
-| `npm run audio:check [-- --profile pilot\|release] [-- --work]` | All validations below. CI runs the default profile; release builds run `--profile release` |
+| `npm run audio:check [-- --profile pilot\|release] [-- --work] [-- --base <git-ref>]` | All validations below. CI runs the default profile; release builds run `--profile release` |
 | `npm run audio:report` | Coverage: per category and per profile, expected, planned, in review, approved; total bytes against the budget; which lessons are fully covered |
 
-### 5.2 Validations (`audio:check`)
+### 5.2 Validations (`audio:check`; rules 19 to 21 added by the owner's safeguards)
 
 | # | Rule | Fails when |
 |---|---|---|
@@ -210,6 +228,9 @@ The manifest is the ledger for every stage; **only stage 4 files are in the repo
 | 16 | **Required assets (profiles)** | with `--profile pilot` or `release`, an asset whose `requiredIn` includes that profile is not approved and valid. **This fails the release build when a required approved asset is missing or invalid** |
 | 17 | **Registry is deterministic and current** | the committed `src/audio/generated/<locale>.ts` differs from what `audio:build` writes; or it lists a non-approved revision or omits an approved one |
 | 18 | **Registry matches the packaged assets** | in the exported app bundle, the audio files present (by hash) differ from the registry's list (section 8) |
+| 19 | **Immutability and history** | an approved revision's file, hash or approval fields differ from the base ref; a history entry was removed or changed; or `currentRevision` changed without a matching history entry and `approvalRef` |
+| 20 | **`zxx` reserved** | an asset with locale `zxx` has a spoken transcript, or a non-effect category |
+| 21 | **No personal or private data** | any manifest or voices string looks like an email address, telephone number or URL; or a free-text field exists |
 
 Each message names the asset id, the rule and the fix.
 
@@ -309,19 +330,21 @@ Unchanged: Expo and React Native, TypeScript, the local-first and offline operat
 | Size estimates mistaken for facts | Marked estimates only; caps are enforced; confirmed after the A3 pilot |
 | The A0 state differs from the owner's reading | Section 0: A1 needs the owner's own confirmation of A0 and a separate approval |
 
-## 14. Unresolved decisions for the owner
+## 14. Owner decisions (approved) and what remains
 
-| # | Decision | Recommendation |
+| # | Decision | Status |
 |---|---|---|
-| 1 | Approve the id grammar `<locale>.<speaker>.<category>.<key>`, `zxx` for language-neutral sounds, and variants as semantic suffixes | Yes |
-| 2 | Revisions: one asset id, an ordered list of revisions, `currentRevision`, old files removed from the repository | Yes |
-| 3 | Candidates stay outside the repository (`audio-work/`, git-ignored) with the manifest as ledger | Yes |
-| 4 | `audio:promote` helper that measures technical facts but never writes approvals | Yes |
-| 5 | Required profiles (`pilot`, `release`) via `requiredIn`, enforced by the release build | Yes |
-| 6 | Caps: 150 KB per clip, 4 MB per language pack, to be confirmed by the A3 pilot | Yes |
-| 7 | Seed only the 111 item words and 25 lesson titles (no letters, no prompt wording) | Yes |
-| 8 | Commit one silent AAC fixture for the header-reader tests | Yes |
-| 9 | Align the recording brief, handover and M4 plan to the new ids once approved | Yes |
-| 10 | Confirm that the A0 report satisfies the mandatory no-auto-resume requirement (section 0) | Needed before A1 starts |
+| 1 | The asset id grammar `<locale>.<speaker>.<category>.<key>`, `zxx` only for genuinely language-neutral audio, variants as semantic suffixes | **Approved** |
+| 2 | Stable asset ids with explicit recording revisions; an ordered revision list and `currentRevision`; superseded files leave the repository; hashes and history are kept | **Approved** |
+| 3 | Master, working, candidate and reviewed recordings stay outside the repository (`audio-work/` git-ignored; the manifest is the ledger) | **Approved** |
+| 4 | The `promote` helper, **never granting approval or changing approval status** | **Approved with restriction** |
+| 5 | The manifest schema with pending and planned defaults | **Approved** |
+| 6 | The format profile (AAC-LC, `.m4a`, mono, 48 kHz, about 64 kbps; 48 to 96 accepted) | **Approved, subject to validation in A0 and the A3 pilot** |
+| 7 | Caps of 150 KB per clip and 4 MB per language pack | **Approved as provisional engineering caps, not confirmed production guarantees** |
+| 8 | **Metadata-only seeding** (111 item words and 25 lesson titles as `planned`; no letters, no prompt wording); no fake production recordings | **Approved** |
+| 9 | A silent test fixture, **strictly test and developer only** and excluded from production | **Approved with that condition** |
+| 10 | Alignment of the recording brief and M4 documentation after this plan is finalised | **Approved; done in this revision's commit** |
 
-**Stopping here. Waiting for the owner's review. A1 implementation is not authorised.**
+**Still open:** the owner's explicit confirmation of the A0 no-auto-resume requirement (section 0), and the explicit authorisation to implement A1. **Neither is given.**
+
+**Status: planned, awaiting implementation approval. Nothing is implemented.**

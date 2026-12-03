@@ -193,21 +193,21 @@ Titles are written with a numeral (for example "स्वर १"). Say how each
 
 Short lines used again and again. Rewrite freely. "Narrator" lines teach and instruct; "Gajju" lines only encourage.
 
-| Id (proposed) | Voice | When | Draft wording | Educator's wording |
+| Asset id (proposed, grammar `<locale>.<speaker>.<category>.<key>`) | Voice | When | Draft wording | Educator's wording |
 |---|---|---|---|---|
-| `prompt/welcome` | Narrator | A lesson opens | चला, हे नवीन शिकूया! | |
-| `prompt/explore` | Narrator | Explore step | प्रत्येकावर बोट ठेवा | |
-| `prompt/pick-answer` | Narrator | A question | बरोबर उत्तर निवडा | |
-| `prompt/pick-name` | Narrator | Picture shown, choose its name | याचं नाव काय आहे? | |
-| `prompt/pick-picture-suffix` | Narrator | After a word, choose the picture | … कुठे आहे? | |
-| `prompt/review` | Narrator | Review step | चला, पुन्हा बघूया | |
-| `prompt/try-again` | Narrator | After a wrong tap (also on screen) | पुन्हा प्रयत्न करा | |
-| `gajju/cheer-1` | Gajju | A right answer | बरोबर! शाबास! | |
-| `gajju/cheer-2` to `cheer-4` | Gajju | A right answer (variety) | (to be written) | |
-| `gajju/retry-1` to `retry-3` | Gajju | A wrong tap | (to be written, gentle) | |
-| `gajju/finish-1-star` | Gajju | Lesson end, 1 star | (to be written) | |
-| `gajju/finish-2-stars` | Gajju | Lesson end, 2 stars | (to be written) | |
-| `gajju/finish-3-stars` | Gajju | Lesson end, 3 stars | शाबास! तू हा धडा खूप छान पूर्ण केलास! | |
+| `mr-IN.narrator.prompt.welcome` | Narrator | A lesson opens | चला, हे नवीन शिकूया! | |
+| `mr-IN.narrator.prompt.explore` | Narrator | Explore step | प्रत्येकावर बोट ठेवा | |
+| `mr-IN.narrator.prompt.pick-answer` | Narrator | A question | बरोबर उत्तर निवडा | |
+| `mr-IN.narrator.prompt.pick-name` | Narrator | Picture shown, choose its name | याचं नाव काय आहे? | |
+| `mr-IN.narrator.prompt.pick-picture-suffix` | Narrator | After a word, choose the picture | … कुठे आहे? | |
+| `mr-IN.narrator.prompt.review` | Narrator | Review step | चला, पुन्हा बघूया | |
+| `mr-IN.narrator.prompt.try-again` | Narrator | After a wrong tap (also on screen) | पुन्हा प्रयत्न करा | |
+| `mr-IN.gajju.reaction.correct.a` | Gajju | A right answer | बरोबर! शाबास! | |
+| `mr-IN.gajju.reaction.correct.b` to `.d` | Gajju | A right answer (variety) | (to be written) | |
+| `mr-IN.gajju.reaction.retry.a` to `.c` | Gajju | A wrong tap | (to be written, gentle) | |
+| `mr-IN.gajju.reaction.finish.one-star` | Gajju | Lesson end, 1 star | (to be written) | |
+| `mr-IN.gajju.reaction.finish.two-stars` | Gajju | Lesson end, 2 stars | (to be written) | |
+| `mr-IN.gajju.reaction.finish.three-stars` | Gajju | Lesson end, 3 stars | शाबास! तू हा धडा खूप छान पूर्ण केलास! | |
 
 Register: the app addresses the child as "तू" (informal). Confirm, or change it.
 

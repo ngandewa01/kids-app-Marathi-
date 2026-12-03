@@ -1,6 +1,6 @@
 # M4 phase A0 report: audio device and playback spike
 
-Status: **A0 complete: implemented, automatically tested, and run on the owner's phone.** Results are labelled by evidence level in section 4 (E = I read the report text; O = stated by the owner without a report text). **Go recommendation for A1 in section 5; A1 is not started and needs the owner's separate approval.**
+Status: **A0 implemented, automatically tested and run on the owner's phone; the owner has NOT yet formally confirmed the no-auto-resume requirement (the A0 acceptance gate, section 5).** Results are labelled by evidence level in section 4 (E = I read the report text; O = stated by the owner without a report text). **A1 is planned only; it needs the owner's explicit A0 confirmation and then separate implementation approval.**
 
 ## 1. What was implemented (developer-only)
 
@@ -72,7 +72,7 @@ cannot give numbers or logs for it. Nothing marked (O) is independently verified
 
 ### Mandatory requirement: no automatic resume
 
-**Result: met with S1, on the owner's statement that T7, T8 and T9 each passed 3 of 3.** The only run for which I hold the report is T7 run 1 (E). The strategy is therefore **provisionally selected**; the A2 manager must
+**Result as recorded here: S1 is the candidate strategy; the owner's earlier statement was that T7, T8 and T9 each passed 3 of 3.** The only run for which I hold the report is T7 run 1 (E). The strategy is therefore **provisionally selected**; the A2 manager must
 re-prove it with its own tests, and A3 must re-check it on the phone with real clips.
 **The requirement was not weakened**: a run with any flagged unrequested sound is a FAIL by construction. If the owner's three-of-three claim for T8 and T9 is later contradicted by a report, this result is withdrawn.
 
@@ -112,7 +112,12 @@ Output latency (the phone's own delay) is not measured by this panel.
 **Open gaps carried forward:** iOS (silent switch, session release, interruption resume, route change; no Mac or Apple account known); one phone and one Android version (36); native memory in the 200-play test not measured; T1 to T6, T10 to T15 rest on the owner's statement without logs.
 Speech intelligibility under ducking can only be judged with real voice clips (A3).
 
+### A0 acceptance gate (owner's rule)
+
+The owner must **explicitly confirm** the no-auto-resume requirement before A1 implementation. The required evidence is **T7 (call), T8 (alarm) and T9 (other app) each 3 of 3, all with the same selected strategy.**
+**This confirmation is not inferred from this report or any status.** What this report holds: one T7 run with S1 read from a report text (pass); the rest is the owner's earlier statement without report text. Until the owner confirms the gate against that evidence, A0 is **not accepted**.
+
 ### Go or no-go for A1
 
-**Recommendation: GO for A1 (asset tooling and manifest), conditional on the owner accepting the evidence level above.** Reasons: the mandatory requirement is met with the simplest strategy (S1), no new dependency or patch is needed (so S4 and S5 were not triggered), and A1 is independent of playback (it needs no recordings).
+**Recommendation: GO for A1 (asset tooling and manifest), conditional on the owner's explicit confirmation of the gate above.** Reasons: the mandatory requirement is met with the simplest strategy (S1), no new dependency or patch is needed (so S4 and S5 were not triggered), and A1 is independent of playback (it needs no recordings).
 The caveats are the unlogged results listed above; if the owner wants them firm, send the report text for T8, T9 and the quick tests and I will fold it in. **A1 does not start without the owner's separate approval.**
