@@ -109,6 +109,20 @@ export const enIN: Strings = {
   settings: {
     title: 'Settings',
     storage: 'Information in this app is stored only on this phone.',
+    lessonsTitle: 'Lessons',
+    lessonsLoading: 'Getting the lessons ready…',
+    lessonsReady: 'The lessons are ready.',
+    lessonsError: {
+      'copy-failed':
+        'The lessons could not be installed. There may not be enough free space on this phone. Free some space, then try again.',
+      'verify-failed': 'The lesson file was damaged while it was being installed. Please try again.',
+      unreadable:
+        'The lesson file could not be opened. Please try again. If it keeps happening, install the app again.',
+      'unsupported-schema': 'These lessons need a newer version of the app. Please update the app.',
+      'invalid-content': 'The lesson file is not valid. Please try again, or install the app again.',
+      unknown: 'The lessons could not be opened. Please try again.',
+    },
+    lessonsDetail: 'Details: {code}',
   },
   parentGate: {
     title: 'A check for grown-ups',

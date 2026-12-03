@@ -30,6 +30,10 @@ The whole file is a working draft. The strings added for the lesson screens (Mil
 | `lessons.stepOf` | पायरी {current} पैकी {total} | Step x of y (screen-reader label) |
 | `a11y.colour` / `a11y.picture` | एक रंग / एक चित्र | A colour / A picture (screen-reader label for a question's colour or picture, which must not give the answer away; added in C4) |
 
+Parent area, lesson status card (added in C4): `settings.lessonsTitle` धडे, `lessonsLoading` धडे तयार होत आहेत…, `lessonsReady` धडे तयार आहेत.,
+`lessonsDetail` तपशील: {code}, and the six explanations in `settings.lessonsError.*` (not enough space, damaged file,
+file could not be opened, newer app needed, file not valid, unknown). These are written for a parent and need a native-speaker check.
+
 Also check the register: the lesson text addresses the child as "तू" (informal). Is that the right choice?
 
 ## Educational content (`content-src/mr-IN/`, `pack.json` review flags)

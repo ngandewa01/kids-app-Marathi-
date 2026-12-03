@@ -9,7 +9,17 @@ import { Screen } from '../../ui/components/Screen';
 import { colors, space } from '../../ui/theme';
 import { AppText } from '../../ui/typography/AppText';
 
-/** Parent area: settings that apply to the whole family. For now, the app language. */
+/**
+ * The lesson status is loaded when this card first draws, not when the app starts: it brings in the
+ * content code, which the bundler would otherwise evaluate before the first screen.
+ */
+function LessonContentStatus() {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { ContentStatusCard } = require('../../features/lessons/ContentStatusCard');
+  return <ContentStatusCard />;
+}
+
+/** Parent area: settings that apply to the whole family: the app language, and whether the lessons are ready. */
 export default function Settings() {
   const router = useRouter();
   const { t, language } = useStrings();
@@ -44,6 +54,8 @@ export default function Settings() {
           <AppText color={colors.muted}>{t('language.noContentYet')}</AppText>
         ) : null}
       </Card>
+
+      <LessonContentStatus />
 
       <Card>
         <AppText color={colors.muted}>{t('settings.storage')}</AppText>

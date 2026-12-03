@@ -9,7 +9,7 @@ import { CurriculumError } from '../../src/content/curriculumChecks';
 import { createContentDb, type ContentDb } from '../../src/data/content/contentDb';
 import { createContentStore } from '../../src/data/content/contentStore';
 import { loadCurriculum } from '../../src/data/content/curriculumRepository';
-import { ensureContentDb, type InstallResult } from '../../src/data/content/installer';
+import { ContentInstallError, ensureContentDb, type InstallResult } from '../../src/data/content/installer';
 import { contentAssetPath, contentFileName } from '../../src/data/content/packNames';
 import { SPIKE_CONTENT_FILE } from '../../src/dev/spikes/contentDb/names';
 import { nodeContentFiles } from '../../test-support/nodeContentFiles';
@@ -150,6 +150,35 @@ describe('the content store', () => {
     await store.getState().init('mr-IN');
     expect(store.getState().status).toBe('ready');
     expect(store.getState().error).toBeNull();
+  });
+
+  it('tells a parent WHY the lessons are not available: the kind of failure is kept as a code', async () => {
+    const failures: [unknown, string][] = [
+      [new ContentInstallError('copy-failed'), 'copy-failed'],
+      [new ContentInstallError('verify-failed'), 'verify-failed'],
+      [new ContentInstallError('unreadable'), 'unreadable'],
+      [new ContentInstallError('unsupported-schema'), 'unsupported-schema'],
+      [new CurriculumError(['broken']), 'invalid-content'],
+      [new Error('something else'), 'unknown'],
+      ['not even an error', 'unknown'],
+    ];
+    for (const [failure, code] of failures) {
+      const store = createContentStore(async () => {
+        throw failure;
+      });
+      await store.getState().init('mr-IN');
+      expect(store.getState()).toMatchObject({ status: 'error', errorCode: code });
+    }
+    // and the code is cleared again by a retry that works
+    let attempt = 0;
+    const store = createContentStore(async () => {
+      attempt += 1;
+      if (attempt === 1) throw new ContentInstallError('copy-failed');
+      return openCommitted();
+    });
+    await store.getState().init('mr-IN');
+    await store.getState().init('mr-IN');
+    expect(store.getState()).toMatchObject({ status: 'ready', error: null, errorCode: null });
   });
 
   it('closes the file even when the content turns out to be invalid', async () => {

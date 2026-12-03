@@ -519,6 +519,56 @@ describe('lessons a child must not reach', () => {
   });
 });
 
+describe('the language or the content changing while a lesson is open', () => {
+  it('shows a calm message instead of breaking, keeps what was saved, and carries on when the lessons are back', async () => {
+    const child = await useData.getState().addProfile(anu);
+    const PlayerScreen = Player();
+    await render(<PlayerScreen lessonId="numbers-01" />);
+    await press('Start');
+    await settle();
+    await press('Next'); // the first card; the step after Start is already saved
+    await settle();
+    const saved = await getLessonProgress(mockDb, child.id, 'numbers-01');
+    expect(saved).toMatchObject({ status: 'in_progress' });
+
+    // the parent switches to a language that has no lessons (or the content is reloading)
+    await act(async () => {
+      useContent.setState({
+        status: 'unavailable',
+        curriculum: null,
+        availability: new Map(),
+        lessonHashes: new Map(),
+      });
+    });
+    expect(screen.getByText('This lesson could not be found.')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Back' })).toBeTruthy();
+    expect(await getLessonProgress(mockDb, child.id, 'numbers-01')).toEqual(saved);
+
+    // the lessons come back: the lesson opens again where it was saved
+    await act(async () => seedContent());
+    await screen.unmount();
+    await render(<PlayerScreen lessonId="numbers-01" />);
+    await waitFor(() => expect(screen.queryByRole('button', { name: 'Start' })).toBeNull());
+    expect(screen.getByTestId(/^card-/)).toBeTruthy(); // back on the saved step, not at the welcome
+    expect(await getLessonProgress(mockDb, child.id, 'numbers-01')).toMatchObject({
+      currentStepKey: saved?.currentStepKey,
+      attempts: 1,
+    });
+  });
+
+  it('shows the loading state while the lessons are being read again', async () => {
+    await useData.getState().addProfile(anu);
+    const PlayerScreen = Player();
+    await render(<PlayerScreen lessonId="numbers-01" />);
+    await press('Start');
+    await settle();
+    await act(async () => {
+      useContent.setState({ status: 'loading' });
+    });
+    expect(screen.getByText('One moment…')).toBeTruthy();
+  });
+});
+
 describe('Marathi', () => {
   it('shows the lesson screens in Marathi when that is the language', async () => {
     await useData.getState().changeLanguage('mr-IN');

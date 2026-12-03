@@ -128,6 +128,19 @@ describe('interrupted or failed copy', () => {
     expect((await ensureContentDb(files(V2), NAME)).status).toBe('replaced');
   });
 
+  it('a phone with no free space (the copy fails with ENOSPC) leaves nothing behind and recovers once space is freed', async () => {
+    const full = files(V2, {
+      copy: (from, to) => {
+        writeFileSync(to, half(from));
+        throw Object.assign(new Error('ENOSPC: no space left on device, write'), { code: 'ENOSPC' });
+      },
+    });
+    await expect(ensureContentDb(full, NAME)).rejects.toMatchObject({ code: 'copy-failed' });
+    expect(existsSync(join(dir, NAME))).toBe(false);
+    expect(existsSync(join(dir, `${NAME}.tmp`))).toBe(false);
+    expect((await ensureContentDb(files(V2), NAME)).status).toBe('installed');
+  });
+
   it('a copy that silently writes too little is caught by the digest check', async () => {
     const short = files(V2, { copy: (from, to) => writeFileSync(to, half(from)) });
     await expect(ensureContentDb(short, NAME)).rejects.toMatchObject({ code: 'verify-failed' });

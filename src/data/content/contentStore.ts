@@ -3,7 +3,10 @@ import type { Curriculum } from '../../content/curriculumSchema';
 import { lessonAvailabilities, type Availability } from '../../domain/lessonAvailability';
 import type { ContentDb } from './contentDb';
 import { loadCurriculum } from './curriculumRepository';
-import type { InstallResult } from './installer';
+import { ContentInstallError, type InstallErrorCode, type InstallResult } from './installer';
+
+/** Why the content is in the `error` state, in terms a parent can act on. */
+export type ContentErrorCode = InstallErrorCode | 'invalid-content' | 'unknown';
 
 export type ContentState = {
   /**
@@ -15,6 +18,8 @@ export type ContentState = {
    */
   status: 'idle' | 'loading' | 'ready' | 'unavailable' | 'error';
   error: string | null;
+  /** The kind of failure while `status` is `error`, otherwise null. The parent area explains it. */
+  errorCode: ContentErrorCode | null;
   curriculum: Curriculum | null;
   contentVersion: string | null;
   lessonHashes: ReadonlyMap<string, string>;
@@ -35,6 +40,7 @@ export function createContentStore(open: OpenContent) {
   return create<ContentState>((set, get) => ({
     status: 'idle',
     error: null,
+    errorCode: null,
     curriculum: null,
     contentVersion: null,
     lessonHashes: new Map(),
@@ -43,7 +49,7 @@ export function createContentStore(open: OpenContent) {
 
     init: async (language) => {
       if (get().status === 'loading') return;
-      set({ status: 'loading', error: null });
+      set({ status: 'loading', error: null, errorCode: null });
       try {
         const opened = await open(language);
         if (!opened) {
@@ -70,8 +76,19 @@ export function createContentStore(open: OpenContent) {
           await opened.db.close(); // everything is in memory now; hold no file open
         }
       } catch (error) {
-        set({ status: 'error', error: error instanceof Error ? error.message : String(error) });
+        set({
+          status: 'error',
+          error: error instanceof Error ? error.message : String(error),
+          errorCode: error instanceof ContentInstallError ? error.code : errorCodeOf(error),
+        });
       }
     },
   }));
+}
+
+/** A damaged or hand-edited database fails the content checks; anything else is unknown. */
+function errorCodeOf(error: unknown): ContentErrorCode {
+  return error instanceof Error && (error.name === 'CurriculumError' || error.name === 'ZodError')
+    ? 'invalid-content'
+    : 'unknown';
 }
