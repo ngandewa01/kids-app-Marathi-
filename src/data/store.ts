@@ -4,6 +4,7 @@ import type { LessonEngine, LessonRun } from '../domain/lessonRun';
 import { useLanguage } from '../i18n';
 import type { Database } from './db';
 import { continueLesson, startLesson, type LessonSession, type StartedLesson } from './lessonRunner';
+import { listChildSettings, setChildSetting, type ChildSettingRow } from './repositories/childSettings';
 import { getFamily, setLanguage as saveLanguage } from './repositories/family';
 import { listLessonProgress, type LessonProgress } from './repositories/lessonProgress';
 import {
@@ -32,6 +33,10 @@ export type DataState = {
   removeProfile: (id: string) => Promise<void>;
   chooseChild: (id: string | null) => Promise<void>;
   changeLanguage: (tag: string) => Promise<void>;
+  /** One child's stored preferences (generic keys and values; the meaning belongs to the feature). Not loaded at start-up. */
+  readChildSettings: (childId: string) => Promise<ChildSettingRow[]>;
+  /** Saves one preference for one child. Throws if it could not be saved. */
+  writeChildSetting: (childId: string, key: string, value: string) => Promise<void>;
   /**
    * Starts, resumes or replays a lesson. Saved for `session.childId`, the child who is starting it,
    * whoever is the active child by the time later steps are saved.
@@ -114,6 +119,10 @@ export function createDataStore(open: () => Promise<Database>) {
         await saveLanguage(need(), tag);
         await reload();
       },
+
+      readChildSettings: (childId) => listChildSettings(need(), childId),
+
+      writeChildSetting: (childId, key, value) => setChildSetting(need(), childId, key, value),
 
       startLesson: async (session, engine) => {
         const started = await startLesson(need(), session, engine);

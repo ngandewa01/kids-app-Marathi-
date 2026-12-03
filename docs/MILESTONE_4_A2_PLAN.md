@@ -1,6 +1,6 @@
 # M4 phase A2 plan: audio manager and child audio settings
 
-Revision 2. **Status: DESIGN APPROVED by the owner (all seven decisions, section 11); IMPLEMENTATION NOT AUTHORISED. A2 stays "planned, awaiting implementation authorisation".** Revision 1 asked the seven questions; revision 2 records the owner's answers and makes the owner's additional requirements explicit (section 0.1). Approving the design does **not** authorise A2, A3, any recording or any other work.
+Revision 2. **Status: IMPLEMENTATION AUTHORISED by the owner on 2026-12-03 (decisions A79); A2 is IN PROGRESS, not accepted.** Design approved (all seven decisions, section 11). Revision 1 asked the seven questions; revision 2 records the owner's answers and makes the owner's additional requirements explicit (section 0.1). Approving the design does **not** authorise A2, A3, any recording or any other work.
 **Documentation only: no application code, scripts, tests, audio files, dependency or curriculum change exists for A2.**
 Parent plan: `MILESTONE_4_PLAN.md` (sections 2, 5, 7, 8, 9, 12, 15). Built on: A0 (`MILESTONE_4_A0_REPORT.md`, accepted), A1 (`MILESTONE_4_A1_REPORT.md`, accepted 2026-12-03).
 
@@ -183,7 +183,9 @@ The same discipline as A0: results are reported with their evidence level, and *
 | Q6 | **Release audio focus after each clip and verify that other audio is restored promptly** (criterion in 2.2 rule 10, to be confirmed) | **Approved** |
 | Q7 | **No new dependency, no library patch and no `mixWithOthers` without separate approval.** If S1 fails on a device, A2 reports it (S5) and waits | **Approved** |
 
-**Not authorised:** A2 implementation, A3, any recording or pilot batch, letter clips, lesson integration, curriculum changes, M5 work.
+**Authorised (2026-12-03, A79):** A2 implementation under this plan. **Final confirmations:** U2 - developer-tools builds reach the Sound screen **through the A2 developer panel only**, never normal parent navigation or a production build; U5 - about one second audio-focus restoration, verified by listening and recorded as an observation; T7, T8, T9 each 3 of 3 on the production AudioManager; T16 mandatory; headphone and Bluetooth tested if hardware is available, else an unverified gap; **no iOS claim without a real iOS device**.
+
+**Not authorised:** A3, any recording or pilot batch, letter clips, lesson integration, curriculum changes, M5 work.
 
 ## 12. Unresolved technical risks (for the owner's review)
 

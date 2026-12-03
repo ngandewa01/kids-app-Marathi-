@@ -8,9 +8,12 @@ const expoConfig = require('eslint-config-expo/flat');
  *   i18n    -> may not use UI, features, data or screens
  *   ui      -> may not use features, data or screens
  *   data    -> may not use ui, features or screens; src/data/content and the user-data code may not use each other
+ *   audio   -> may not use data, domain, content, features, screens, ui, React or React Native (it is pure rules over an engine)
+ *   expo-audio -> imported by exactly one file, src/audio/expoEngine.ts (and the developer-only code in src/dev)
  */
 const restrict = (patterns) => ({
-  'no-restricted-imports': ['error', { patterns }],
+  // `expo-audio` is in every list: only the engine adapter (and src/dev) may import the sound library.
+  'no-restricted-imports': ['error', { patterns: [...patterns, 'expo-audio'] }],
 });
 
 const reactPatterns = ['react', 'react-native', 'react-native-*', 'expo', 'expo-*', '@expo/*', 'zustand'];
@@ -20,9 +23,32 @@ const data = ['**/data/**', 'expo-sqlite'];
 const ui = ['**/ui/**'];
 const audio = ['**/audio/**'];
 
+const domainLayer = ['**/domain/**'];
+const contentLayer = ['**/content/**'];
+
 module.exports = defineConfig([
   expoConfig,
   { ignores: ['dist/*', 'android/*', 'ios/*', '.expo/*', 'node_modules/*', 'coverage/*'] },
+  // Everything in src/ may not import the sound library, except its adapter and the developer-only spikes.
+  {
+    files: ['src/**/*.{ts,tsx}'],
+    ignores: ['src/audio/expoEngine.ts', 'src/dev/**'],
+    rules: restrict([]),
+  },
+  {
+    files: ['src/audio/**/*.{ts,tsx}'],
+    ignores: ['src/audio/expoEngine.ts', 'src/audio/generated/**'],
+    rules: restrict([
+      ...screens,
+      ...features,
+      ...data,
+      ...ui,
+      ...domainLayer,
+      ...contentLayer,
+      ...reactPatterns,
+      'expo-router',
+    ]),
+  },
   {
     files: ['src/domain/**/*.{ts,tsx}'],
     rules: restrict([...reactPatterns, ...screens, ...features, ...data, ...ui, ...audio]),
