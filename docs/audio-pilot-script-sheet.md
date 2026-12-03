@@ -1,9 +1,11 @@
 # Pilot script sheet (wording only; NOTHING HERE IS APPROVED)
 
-Revision 1. Written by the engineer for the owner's review. **This is a draft of wording, delivery guidance and asset ids for the A3 pilot (28 clips, no letters).** It is **not** a recording script yet and **recording is not authorised.**
+Revision 1 (status updated 2026-12-03). Written by the engineer for the owner's review. **This is a draft of wording, delivery guidance and asset ids for the A3 pilot (28 clips, no letters).** It is **not** a recording script yet and **recording is not authorised.**
 It supports `MILESTONE_4_A3_PLAN.md` (section 3). It extends the sheet an educator already reviews (`audio-pronunciation-review.md`, Parts B, C, D) and the artists' brief (`audio-recording-brief.md`).
 
 ## 0. Read this first
+
+**Reviewers (owner's decision, 2026-12-03):** a **qualified Marathi language educator** reviews educational correctness and pronunciation; a **native Marathi speaker** reviews naturalness, clarity and child-friendly delivery; **the owner gives final approval.** Roles only: no names or contact details in this repository. The sheet stays wording only and documentation only until the wording is approved; **no contract and no recording before that and before the recording and usage rights are agreed.**
 
 - **All Marathi wording and all pronunciation in this sheet require approval by a qualified Marathi language educator and a native speaker, and then by the owner, before any recording.** The engineer is not a qualified Marathi speaker. No row is approved. Where the sheet says "source: on-screen string" the text is what the app already shows (also unreviewed, see `docs/review-needed.md`). Where it says "source: DRAFT" the engineer proposed it only so there is something to review; the educator may rewrite it completely.
 - **No pronunciation is given or decided here.** There is no phonetic spelling, no romanisation of the Marathi and no transcription. The "reviewer to confirm" columns are **questions** for the educator and the native speaker, not answers. The pronunciation that the artist will be asked to follow is whatever the educator and native speaker write in their approved version of this sheet.

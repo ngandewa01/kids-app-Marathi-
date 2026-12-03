@@ -1,6 +1,6 @@
 # M4 phase A3 plan: lesson integration and the pilot recordings
 
-Revision 2. **Status: DESIGN DIRECTION APPROVED by the owner (Q1 to Q6, Q8, Q10; Q7 in principle, subject to the count reconciliation in section 3.1, now done); Q9 OPEN. A3 IMPLEMENTATION, THE MANIFEST EDIT AND ANY RECORDING ARE NOT AUTHORISED.** Revision 2 adds the count reconciliation (3.1), the strict progress invariant INV-1 (2.10), the pilot evaluation of the word-plus-reaction sequence (6.4) and the final approval checklist (11).
+Revision 3. **Status: DESIGN APPROVED by the owner (Q1 to Q10, 2026-12-03; section 10). A3 IMPLEMENTATION IS BLOCKED until the owner explicitly confirms A2 acceptance; the manifest edit (A3.2) and any recording are separately NOT authorised.** Documentation only until then. Revision 2 adds the count reconciliation (3.1), the strict progress invariant INV-1 (2.10), the pilot evaluation of the word-plus-reaction sequence (6.4) and the final approval checklist (11).
 **Documentation only: no application code, scripts, tests, audio files, manifest edit, dependency or curriculum change was made for this plan; the manifest still has 136 planned assets.**
 The companion document `audio-pilot-script-sheet.md` (wording only, nothing approved) is submitted separately.
 Parent plan: `MILESTONE_4_PLAN.md` (sections 4, 5, 6, 7, 10, 11.5, 12, 13, 15). Built on: A0, A1 (asset tooling) and A2 (manager, child settings), all accepted or passed by the owner (A2 with deferred checks, `MILESTONE_4_A2_REPORT.md` section 7).
@@ -234,46 +234,45 @@ JavaScript added to the production bundle at most 60 KB (A2 added about 18 KB); 
 10. All automated checks green (typecheck, lint, format, all suites, content and audio checks, Android and iOS exports with bundle guards); the start-up path still has no audio; no change to curriculum, flow, progress rules or the content database.
 11. The A3 report lists implemented, tested, device-tested, not-verified and open gaps. **A3 does not start A4.**
 
-## 10. Owner decisions (status)
+## 10. Owner decisions (status; revision 3 records the owner's review of revision 2)
 
 | # | Decision | Status |
 |---|---|---|
-| Q1 | Pilot of **28 clips** (6 prompts, 10 words, 2 titles, 10 Gajju lines), `pick-answer` held | **Approved** |
-| Q2 | An answer tap says the tapped option's word, then the reaction, judged for talkativeness in the pilot | **Approved**; the evaluation is now specified (6.4) |
-| Q3 | With character voices off, a wrong tap falls back to the narrator's `try-again` line; a right answer then plays only the word | **Approved** |
-| Q4 | Per-clip approval on standalone files **before** in-app listening; a failing clip is replaced by a new revision | **Approved** |
-| Q5 | No preloading in A3 unless the measured cold latency exceeds 400 ms | **Approved** |
-| Q6 | Two comparison sentences, **not for the app**, to judge the word-plus-suffix prosody | **Approved** |
-| Q7 | The metadata-only manifest edit (A3.2) and the `pilot` profile marks | **Approved in principle**, subject to the count reconciliation (3.1, done); **final confirmation and the separate authorisation to make the edit are still needed** |
-| Q8 | The Marathi Sound-screen wording must be reviewed before any build with approved clips goes beyond the owner | **Approved** |
-| Q9 | Who are the educator and the native-speaker reviewer (roles only in the repository), and when casting and contracts can start | **OPEN: the owner has not yet answered** |
-| Q10 | The lesson code (A3.8) may start before recordings exist, because it is invisible without approved clips | **Approved** (still needs the authorisation to implement) |
-| Owner additions | (1) reconcile the asset count; (2) evaluate the sequence for repetition, fatigue and timing; (3) progress parity as a strict invariant | Done in this revision: 3.1, 6.4, 2.10 |
+| Q1 | Pilot of **28 clips** (6 prompts, 10 words, 2 titles, 10 Gajju lines), `pick-answer` held outside the pilot | **Approved and confirmed** |
+| Q2 | An answer tap says the tapped option's word, then the reaction, judged in the pilot (6.4) | **Approved** |
+| Q3 | With character voices off, a wrong tap falls back to the narrator's `try-again`; a right answer then plays only the word | **Approved** |
+| Q4 | Per-clip approval on standalone files before in-app listening; a failing clip is replaced by a new revision | **Approved** |
+| Q5 | No preloading unless the measured cold latency exceeds 400 ms | **Approved** |
+| Q6 | Two comparison sentences, not for the app | **Approved** |
+| Q7 | The metadata-only manifest edit and the `pilot` profile marks: **12 existing planned assets + 16 new pilot assets = 28**; `pick-answer` held; 17 new planned assets in total | **Approved (2026-12-03). The manifest is NOT modified; A3.2 needs its own explicit authorisation** |
+| 6.4 | Pilot evaluation of the word-plus-reaction sequence; initial thresholds **median at most 3.5 s and maximum at most 5 s**; record actual measurements and reviewer feedback | **Approved.** **The thresholds must never be met at the cost of natural Marathi pronunciation or delivery:** a line is never rushed, clipped or re-recorded faster to fit; a threshold miss is resolved by fallbacks F1 to F5 or by the owner changing the threshold, not by compromising delivery |
+| INV-1 | Strict **permanent** invariant (2.10): audio never affects correctness, completion, stars, best stars, resume position, attempt counts, step order, options, control states, or save content and timing; fault-injection and parity tests | **Approved as permanent** (it applies to every later milestone that adds audio, and is not specific to A3) |
+| Q8 | The Marathi Sound-screen wording reviewed before any build with approved clips goes beyond the owner | **Approved** |
+| Q9 | Reviewer roles | **Answered:** (1) a **qualified Marathi language educator** reviews educational correctness and pronunciation; (2) a **native Marathi speaker** reviews naturalness, clarity and child-friendly delivery; (3) **the owner gives final approval**. Names and contact details are never put in the repository (role and reference only). The owner allows **researching and shortlisting voice artists**; **no contract and no recording** until the scripts are approved and recording and usage rights are agreed |
+| Q10 | The lesson code may start before recordings exist | **Approved, but BLOCKED**: A3 implementation waits for the owner's explicit confirmation of A2 acceptance (section 11) |
 
 ## 11. Final A3 approval checklist
 
-**Decided (owner):**
-- [x] A3 design direction; Q1 to Q6, Q8, Q10; Q7 in principle; owner additions (1) to (3).
+**Decided by the owner (2026-12-03):**
+- [x] A3 design (revisions 2 and 3); Q1 to Q10; the count (12 + 16 = 28, `pick-answer` held, 17 new planned assets, manifest 136 to 153 **when authorised**); the 6.4 thresholds (median at most 3.5 s, maximum at most 5 s, never at the cost of natural delivery); INV-1 as a strict permanent invariant; the reviewer roles (educator, native speaker, owner's final approval); voice-artist research and shortlisting allowed.
 
-**Still needed before A3 can be authorised (owner):**
-- [ ] **Q7 final confirmation** after reading the reconciliation in 3.1 (12 existing + 16 new = 28 pilot; 17 new planned assets including the held `pick-answer`; manifest 136 to 153).
-- [ ] **Q9**: name the educator and the native-speaker reviewer **by role** (and who the owner's recording contact is), and say when casting and contracts can start.
-- [ ] Confirm the **proposed thresholds** in 6.4 (median sequence at most 3.5 s, none above 5 s, no repeated line back to back), or change them.
-- [ ] Confirm the **INV-1 statement** (2.10) as the acceptance rule, including that it cannot be waived for a feature.
-- [ ] Explicit **authorisation of A3 implementation** (the code: `lessonClips`, `useLessonAudio`, speaker buttons, reactions, automatic narration, tests). The approval of the design does not authorise it.
+**BLOCKING A3 IMPLEMENTATION (owner):**
+- [ ] **A2 acceptance.** The owner is completing the outstanding A2 device-test report (the checks deferred on 2026-12-03: two-child independence on the phone, start-up timing with the audio build, T16b if wanted, headphones and Bluetooth if hardware exists, screen lock). **A3 code stays blocked until the owner explicitly confirms A2 acceptance**, which has so far been "passed with deferred checks" and not an unconditional acceptance.
 
-**Separate authorisations, each its own explicit message:**
-- [ ] **A3.2 manifest edit** (metadata only, 17 planned assets, `requiredIn` on 28).
-- [ ] **Recording**: only after (a) the educator, native speaker and owner have approved the wording of the script sheet, (b) the artists' contracts and rights checklist are complete, (c) the owner says so.
+**Separate authorisations still required, each its own explicit message:**
+- [ ] **A3 implementation** (after A2 acceptance is confirmed): `lessonClips`, `useLessonAudio`, speaker buttons, reactions, automatic narration, the parity and fault-injection tests.
+- [ ] **A3.2 manifest edit** (metadata only: 17 planned assets; `requiredIn` on the 28). **Not made.**
+- [ ] **Contracts**: none may be entered into until the scripts are approved and recording and usage rights are agreed.
+- [ ] **Recording**: only after (a) the educator, the native speaker and the owner have approved the wording of the script sheet, (b) the artists' contracts and rights checklist are complete, (c) the owner says so.
 
-**Owner and reviewer work that A3 depends on (not engineering):**
-- [ ] Educator completes the wording review of `audio-pilot-script-sheet.md` (the 28 rows, the title spoken forms, the register question, the optional comparison sentences) and the owner approves.
-- [ ] Artists cast; contracts, consent, no-training clause and credit text agreed; contract references available for the manifest (references only; no personal data in the repository).
-- [ ] Studio delivery process agreed (masters and backup outside the repository; `audio-handover.md`).
-- [ ] The Marathi wording of the Sound screen reviewed before any build with approved clips goes beyond the owner (Q8).
+**Work that can proceed now (documentation, research and review; no code, no manifest, no recording, no contract):**
+- [ ] Voice-artist research and shortlisting (see `audio-voice-artist-sourcing.md`; names and contact details are kept **outside** the repository).
+- [ ] The educator and the native speaker review `audio-pilot-script-sheet.md` (28 rows, the title spoken forms, the register question, the optional comparison sentences); the owner approves the wording.
+- [ ] The rights and licensing checklist (`audio-handover.md` section 5) is prepared with the owner's adviser; the contract terms are agreed in principle.
+- [ ] The Marathi wording of the Sound screen is queued for the same reviewers (Q8).
 
-**Carried over and not hidden:** the A2 checks the owner deferred (per-child independence on the phone, start-up timing with the audio build, T16b, headphones and Bluetooth, screen lock, a second device) are repeated in A3.9 where they apply; iOS stays an open gap with no claim.
+**Carried over and not hidden:** the deferred A2 checks (above) are repeated in A3.9 where they apply; iOS stays an open gap with no claim.
 
-**Not authorised by anything in this revision:** A3 implementation, the manifest edit, any recording, letter clips, curriculum changes, M5 work.
+**Not authorised by anything in this revision:** A3 implementation, the manifest edit, contracts, any recording, letter clips, curriculum changes, M5 work.
 
-**Stopping here. Waiting for the owner's confirmation of the open items and explicit authorisation.**
+**Stopping here. A3 stays documentation-only. Waiting for the A2 device report and the owner's explicit confirmation of A2 acceptance.**
