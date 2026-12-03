@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useData } from '../data/store';
+import { useContentStartup } from '../features/lessons/useContentStartup';
 import { markFirstRender } from '../dev/spikes/startup';
 import { useStrings } from '../i18n';
 import { ErrorBoundary } from '../ui/ErrorBoundary';
@@ -14,6 +15,7 @@ export default function RootLayout() {
   const [fontsLoaded, fontError] = useAppFonts();
   const { t } = useStrings();
   const status = useData((state) => state.status);
+  const language = useData((state) => state.language);
 
   useEffect(() => {
     markFirstRender();
@@ -23,6 +25,10 @@ export default function RootLayout() {
   useEffect(() => {
     void useData.getState().init();
   }, []);
+
+  // Load the learning content in the background once the saved data is ready. Nothing here waits
+  // for it, and a content problem never stops profiles, settings or the parent area.
+  useContentStartup(status === 'ready', language);
 
   // Wait for the bundled font. If it fails to load, carry on with the phone's own font.
   if (!fontsLoaded && !fontError) return <LoadingState />;

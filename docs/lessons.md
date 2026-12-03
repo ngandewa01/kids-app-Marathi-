@@ -70,6 +70,32 @@ screens will hide or mark them using `lessonAvailabilities(curriculum)`.
 
 The data store exposes the same two actions and the active child's `progress` by lesson id.
 
-## Not in this milestone yet
+## The lesson screens (checkpoint C3)
 
-Lesson screens and navigation (C3), audio, characters, games, rewards, tracing.
+Child shell: **Learn** (शिका) opens `/lessons`. Routes are in `src/app/(child)/lessons/`; the screens are in
+`src/features/lessons/`.
+
+- **List** (`LessonListScreen`): lessons by topic, **only the available ones**. A lesson whose artwork is not
+  ready is hidden completely: never shown locked, greyed or marked. Every listed lesson is open, in any order.
+  Each card shows a few of its items and the active child's best stars. It asks who is playing if no child is
+  chosen, and says so calmly while loading, when the language has no lessons, or when content failed.
+- **Player** (`LessonPlayerScreen`, logic in `useLessonPlayer`): what is shown is chosen by the step's **type**
+  in the lesson flow (data), never by the lesson: welcome, flashcards, explore grid, questions (practice and
+  review), completion. Everything is silent. A wrong answer only fades; "right" shows the encouraging message and a Next button.
+- **Saving**: every step boundary goes through `useData.continueLesson` (see Saving progress above). **The screen
+  never moves on if the save fails**: the step the child just finished stays, with "Your progress could not be
+  saved" and a retry. Double taps are ignored while saving.
+- **Resume and replay**: opening a lesson that is in progress resumes it automatically. Opening a **completed**
+  lesson shows its best stars first; the replay (a new attempt, see `data.md`) starts only when the child taps
+  "Play again", so just looking at a finished lesson never counts as an attempt.
+- **Completion** shows stars and an encouraging message only. No score, no attempts, no rewards.
+- **The child is fixed when the lesson starts**; progress is saved for that child even if the active child is
+  changed afterwards.
+- **Visuals** (`src/ui/components/ItemVisual.tsx`): a symbol tile, a colour swatch, an illustration, or a
+  designed placeholder tile (no text, no emoji). `ItemVisual` accepts the approved artwork as a prop, so
+  artwork can replace placeholders with no change to lesson logic. **Not built yet:** the lookup from an
+  approved asset id to its image file, which the screens must supply (planned for C4).
+
+## Not in this milestone
+
+Audio, characters and animation, games, rewards, tracing, the Home redesign.

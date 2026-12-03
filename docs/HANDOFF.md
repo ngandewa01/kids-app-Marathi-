@@ -60,6 +60,12 @@ Rules to keep: content and user data never share a table, connection or import; 
 content; object lessons stay unavailable until artwork is approved (no read-only fallback); no
 "audio pending" text for children; the C0 spike uses its own file `content.spike.db`.
 
-**C2 (lesson progress persistence)** is implemented and reviewed; the owner's remaining device check is pending: see `docs/MILESTONE_3_C2_REPORT.md` (it proposes C3, the lesson screens). **Do not start C3
+**C2 (lesson progress persistence)** is closed: see `docs/MILESTONE_3_C2_REPORT.md` (it proposes C3, the lesson screens). **Do not start C3
 without approval.** Progress rules and tables: `docs/data.md`. Migration 2 now runs on the real
 `user.db` when the app starts.
+
+**C3 (lesson screens and player)** is implemented and waiting for the owner's device check: see
+`docs/MILESTONE_3_C3_REPORT.md` (it proposes C4). **Do not start C4 without approval.** Content is now wired into
+app start-up (lazily, after the first screen); do not import the content code (`useContent`, schemas, the content
+store) from any file the app evaluates at start-up, because a test guards it. **Do not mark any illustration
+"approved" until the artwork lookup exists (C4).** All Marathi wording and content: `docs/review-needed.md`.

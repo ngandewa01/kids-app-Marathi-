@@ -149,3 +149,19 @@ implemented and tested; documented in `data.md`.) C2 is not closed until the pen
 2. All available lessons are open. No sequential locking.
 3. Completion shows stars and a positive, encouraging message only. No extra rewards and no pressure.
 4. Marathi interface wording and educational content are marked as **requiring native-speaker review before public release**.
+
+## Milestone 3, C3: lesson screens (engineer choices, change on request)
+
+| Choice | Value | Why |
+|---|---|---|
+| Opening a completed lesson | Shows best stars; a replay starts only on "Play again" | A replay is a new attempt, so it must be a choice |
+| Content loading | After the first screen, and lazily (the content code is not imported by any start-up file) | The schema library is large and the bundler evaluates top-level imports at start-up |
+| Content language | Follows the interface language; English has no lessons | English has no content database yet |
+| Stars | A text glyph (★), not an emoji | No emoji in the UI |
+| Practice layout | Visual shown: pick its name from three words; name shown: pick its visual from three tiles | Both directions of the activity, silently |
+| "Next" after a right answer | Child taps Next (no automatic advance) | No time pressure |
+| Placeholder tile | A dashed soft tile with a plain picture motif, no text | Never gives an answer away |
+| Artwork lookup | Not built (needs the registry, planned for C4); do not approve any illustration yet | No artwork exists |
+
+Owner decisions applied: unavailable object lessons are hidden; all available lessons are open; completion shows
+stars and an encouraging message only; Marathi wording and educational content are marked for review (`docs/review-needed.md`).

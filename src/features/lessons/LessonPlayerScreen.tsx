@@ -1,0 +1,197 @@
+import { StyleSheet, View } from 'react-native';
+import { useRouter } from 'expo-router';
+import { useContent } from '../../data/content/useContent';
+import { useData } from '../../data/store';
+import { useStrings } from '../../i18n';
+import { Button } from '../../ui/components/Button';
+import { Screen } from '../../ui/components/Screen';
+import { EmptyState } from '../../ui/states/EmptyState';
+import { ErrorState } from '../../ui/states/ErrorState';
+import { LoadingState } from '../../ui/states/LoadingState';
+import { AppText } from '../../ui/typography/AppText';
+import { colors, radius, space } from '../../ui/theme';
+import { CompletionStep } from './CompletionStep';
+import { ExploreStep } from './ExploreStep';
+import { PracticeStep } from './PracticeStep';
+import { PresentStep } from './PresentStep';
+import { WelcomeStep } from './WelcomeStep';
+import { useLessonPlayer, type PlayerActions } from './useLessonPlayer';
+
+type Props = { lessonId: string; actions?: PlayerActions };
+
+/**
+ * One lesson, from welcome to completion. Everything the child sees is chosen by the step's type
+ * in the lesson flow (data), not by the lesson. Progress is saved at every step; if a save fails
+ * the child stays on the step they finished, with a calm message and a retry.
+ */
+export function LessonPlayerScreen({ lessonId, actions }: Props) {
+  const router = useRouter();
+  const { t } = useStrings();
+  const startLesson = useData((s) => s.startLesson);
+  const continueLesson = useData((s) => s.continueLesson);
+  const contentStatus = useContent((s) => s.status);
+  const p = useLessonPlayer(lessonId, actions ?? { startLesson, continueLesson });
+
+  const back = () => (router.canGoBack() ? router.back() : router.replace('/'));
+  const backButton = <Button label={t('common.back')} variant="quiet" onPress={back} />;
+
+  if (contentStatus === 'idle' || contentStatus === 'loading')
+    return <LoadingState label={t('common.loading')} />;
+  if (contentStatus === 'error') {
+    return (
+      <Screen>
+        <ErrorState
+          title={t('lessons.errorTitle')}
+          message={t('lessons.errorMessage')}
+          onAction={() => void useContent.getState().init(useData.getState().language)}
+        />
+        {backButton}
+      </Screen>
+    );
+  }
+  if (!p.lesson || !p.available || !p.engine) {
+    // A lesson that does not exist, or whose artwork is not ready, is not shown to a child at all.
+    return (
+      <Screen>
+        <EmptyState title={t('lessons.notFound')} />
+        {backButton}
+      </Screen>
+    );
+  }
+  if (!p.activeChildId) {
+    return (
+      <Screen>
+        <EmptyState
+          title={t('lessons.choosePlayer')}
+          actionLabel={t('shell.chooseChild')}
+          onAction={() => router.push('/profiles')}
+        />
+        {backButton}
+      </Screen>
+    );
+  }
+  if (p.phase === 'failed') {
+    return (
+      <Screen>
+        <ErrorState
+          title={t('lessons.errorTitle')}
+          message={t('lessons.errorMessage')}
+          onAction={p.retryStart}
+        />
+        {backButton}
+      </Screen>
+    );
+  }
+  if (p.phase === 'summary') {
+    return (
+      <Screen scroll>
+        <CompletionStep stars={p.bestStars} best onPlayAgain={p.playAgain} onBack={back} />
+      </Screen>
+    );
+  }
+  if (p.phase !== 'playing' || !p.run) return <LoadingState label={t('common.loading')} />;
+
+  const { run, engine } = p;
+  const step = engine.steps.find((s) => s.key === run.stepKey);
+  const stepNumber = engine.steps.findIndex((s) => s.key === run.stepKey) + 1;
+  const lessonItems = p.lesson.itemIds.map((id) => p.items.get(id)!);
+  const activity = run.activity;
+  const busy = p.saving;
+
+  let body = null;
+  if (run.status === 'completed' || step?.type === 'completion') {
+    body = <CompletionStep stars={run.stars ?? 0} onPlayAgain={p.playAgain} onBack={back} />;
+  } else if (step?.type === 'welcome') {
+    body = (
+      <WelcomeStep
+        title={p.lesson.title}
+        goalText={p.lesson.goalText}
+        items={lessonItems}
+        onStart={p.next}
+        disabled={busy}
+      />
+    );
+  } else if (step?.type === 'present' && activity?.kind === 'flashcard') {
+    const index = Math.min(activity.index, activity.itemIds.length - 1);
+    body = (
+      <PresentStep
+        item={p.items.get(activity.itemIds[index])!}
+        show={activity.show}
+        position={index + 1}
+        total={activity.itemIds.length}
+        onNext={p.nextCard}
+        disabled={busy}
+      />
+    );
+  } else if (step?.type === 'explore' && activity?.kind === 'explore') {
+    body = (
+      <ExploreStep
+        items={lessonItems}
+        tapped={activity.tapped}
+        onTap={p.tap}
+        canContinue={engine.canContinue(run)}
+        onNext={p.next}
+        disabled={busy}
+      />
+    );
+  } else if ((step?.type === 'practice' || step?.type === 'review') && activity?.kind === 'multiple_choice') {
+    const question = activity.questions[activity.index];
+    if (question) {
+      body = (
+        <PracticeStep
+          question={question}
+          items={p.items}
+          solved={activity.solved}
+          eliminated={activity.eliminated}
+          position={activity.index + 1}
+          total={activity.questions.length}
+          onAnswer={p.answer}
+          onNext={p.nextCard}
+          disabled={busy}
+        />
+      );
+    }
+  }
+
+  return (
+    <Screen scroll>
+      <View style={styles.header}>
+        <Button label={t('common.back')} variant="quiet" onPress={back} />
+        <View
+          style={styles.track}
+          accessible
+          accessibilityLabel={t('lessons.stepOf', { current: stepNumber, total: engine.steps.length })}
+        >
+          <View style={[styles.fill, { width: `${(stepNumber / engine.steps.length) * 100}%` }]} />
+        </View>
+      </View>
+      {body}
+      {busy ? (
+        <AppText color={colors.muted} style={styles.centered}>
+          {t('lessons.saving')}
+        </AppText>
+      ) : null}
+      {p.saveFailed ? (
+        <View style={styles.error} accessibilityRole="alert" testID="save-failed">
+          <AppText bold style={styles.centered}>
+            {t('lessons.saveFailed')}
+          </AppText>
+          <Button label={t('common.retry')} onPress={p.retrySave} />
+        </View>
+      ) : null}
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  header: { gap: space.sm },
+  track: {
+    height: 12,
+    borderRadius: radius.pill,
+    backgroundColor: 'rgba(62, 39, 35, 0.12)',
+    overflow: 'hidden',
+  },
+  fill: { height: 12, borderRadius: radius.pill, backgroundColor: colors.accent },
+  centered: { textAlign: 'center' },
+  error: { gap: space.sm, padding: space.md, borderRadius: radius.card, backgroundColor: colors.surface },
+});

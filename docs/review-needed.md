@@ -1,0 +1,42 @@
+# Needs native-speaker review before public release
+
+Nothing below has been reviewed by a native Marathi speaker or an educator. The wording and the
+educational content were written by the engineer. **Do not release publicly until each item is checked.**
+
+## Interface wording (`src/i18n/packs/mr-IN.ts`)
+
+The whole file is a working draft. The strings added for the lesson screens (Milestone 3, C3) are:
+
+| Key | Marathi (draft) | Meaning |
+|---|---|---|
+| `shell.learn` | शिका | Learn |
+| `lessons.title` | चला शिकूया | Let's learn |
+| `lessons.choosePlayer` | आधी कोण खेळणार आहे ते निवडा. | First choose who is playing. |
+| `lessons.none` | आत्ता कोणताही धडा उपलब्ध नाही. | No lesson is available right now. |
+| `lessons.errorTitle` / `errorMessage` | धडे उघडता आले नाहीत / कृपया पुन्हा प्रयत्न करा. | The lessons could not be opened / please try again |
+| `lessons.notFound` | हा धडा सापडला नाही. | This lesson could not be found. |
+| `lessons.start` / `next` | सुरू करा / पुढे | Start / Next |
+| `lessons.playAgain` / `backToLessons` | पुन्हा खेळा / धड्यांकडे परत | Play again / Back to lessons |
+| `lessons.pickAnswer` | बरोबर उत्तर निवडा | Pick the right answer |
+| `lessons.correct` | बरोबर! शाबास! | Right! Well done! |
+| `lessons.tryAgain` | पुन्हा प्रयत्न करा | Try again |
+| `lessons.saveFailed` | प्रगती जतन झाली नाही. पुन्हा प्रयत्न करा. | Progress could not be saved |
+| `lessons.saving` | जतन करत आहे… | Saving… |
+| `lessons.exploreHint` | प्रत्येकावर बोट ठेवा | Touch each one |
+| `lessons.welcomeLine` | चला, हे नवीन शिकूया! | Let's learn something new! |
+| `lessons.completeTitle` / `completeMessage` | शाबास! / तू हा धडा खूप छान पूर्ण केलास! | Well done! / You did a great job |
+| `lessons.earned` / `yourBest` | मिळालेले तारे / तुझे सर्वोत्तम तारे | Stars earned / Your best stars |
+| `lessons.option` | पर्याय {n} | Choice {n} (screen-reader label) |
+| `lessons.stepOf` | पायरी {current} पैकी {total} | Step x of y (screen-reader label) |
+
+Also check the register: the lesson text addresses the child as "तू" (informal). Is that the right choice?
+
+## Educational content (`content-src/mr-IN/`, `pack.json` review flags)
+
+- **Romanised ids** (`swar.aa`, `vyanjan.tta`, `vyanjan.dnya` ...). `romanisedIds: unreviewed`.
+- **Lesson titles** (`स्वर १` ...). `lessonTitles: unreviewed`.
+- **Example words** for each letter (अ for अननस, क for कमळ ...), carried over from the earlier app version. Are they the right words for a young child, and is each one a good example of the sound?
+- **Lesson grouping** (about five items per lesson): placeholder curriculum, not a finalised order.
+- **Learning goals** (`goalText`) are not written yet. An educator writes them.
+- **Colour swatches** (hex values): `swatchColours: proposed`. Colour names are the earlier app's words.
+- **Object names** (fruits, vegetables, vehicles, birds, animals): their lessons are hidden until artwork is approved, but the names still need review.

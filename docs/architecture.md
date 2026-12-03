@@ -33,7 +33,8 @@ import fails `npm run lint`.
 
 ```
 src/app/            routes only: (child)/, (parent)/ (behind the grown-up check), +not-found, spikes (developer only)
-src/ui/             theme/tokens, typography/, components/, states/, ErrorBoundary
+src/ui/             theme/tokens, typography/, components/ (incl. ItemVisual), states/, ErrorBoundary
+src/features/       lessons/: lesson list and player screens, their logic, and the start-up content loader
 src/domain/         quiz, progress, speech, profile rules; lesson engine: lessonFlow, lessonRun,
                     lessonAvailability, activities/ (pure TypeScript, tested)
 src/data/           user.db: database wrapper, migration runner, migrations (1 profiles, 2 lesson progress),

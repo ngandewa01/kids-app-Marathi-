@@ -33,12 +33,41 @@ export const mrIN = {
   },
   shell: {
     subtitle: 'खेळता खेळता शिका',
-    foundationNote: 'हा पाया तयार करण्याचा टप्पा आहे. धडे आणि खेळ लवकरच येतील.',
+    learn: 'शिका',
     openParent: 'पालक विभाग',
     hello: 'नमस्कार, {name}!',
     chooseChild: 'कोण खेळणार आहे?',
     switchChild: 'दुसरं मूल निवडा',
     noProfiles: 'सुरू करण्यासाठी पालकांनी मुलाचं प्रोफाइल तयार करावं.',
+  },
+  /*
+   * Lesson screens (Milestone 3, C3). This wording was written by the engineer and has NOT been
+   * reviewed by a native speaker. It must be reviewed before public release (see docs/review-needed.md).
+   */
+  lessons: {
+    title: 'चला शिकूया',
+    choosePlayer: 'आधी कोण खेळणार आहे ते निवडा.',
+    none: 'आत्ता कोणताही धडा उपलब्ध नाही.',
+    errorTitle: 'धडे उघडता आले नाहीत',
+    errorMessage: 'कृपया पुन्हा प्रयत्न करा.',
+    notFound: 'हा धडा सापडला नाही.',
+    start: 'सुरू करा',
+    next: 'पुढे',
+    playAgain: 'पुन्हा खेळा',
+    backToLessons: 'धड्यांकडे परत',
+    pickAnswer: 'बरोबर उत्तर निवडा',
+    correct: 'बरोबर! शाबास!',
+    tryAgain: 'पुन्हा प्रयत्न करा',
+    saveFailed: 'प्रगती जतन झाली नाही. पुन्हा प्रयत्न करा.',
+    saving: 'जतन करत आहे…',
+    exploreHint: 'प्रत्येकावर बोट ठेवा',
+    welcomeLine: 'चला, हे नवीन शिकूया!',
+    completeTitle: 'शाबास!',
+    completeMessage: 'तू हा धडा खूप छान पूर्ण केलास!',
+    earned: 'मिळालेले तारे',
+    yourBest: 'तुझे सर्वोत्तम तारे',
+    option: 'पर्याय {n}',
+    stepOf: 'पायरी {current} पैकी {total}',
   },
   parent: {
     title: 'पालक विभाग',

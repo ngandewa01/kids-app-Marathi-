@@ -13,8 +13,8 @@ import { AppText } from '../../ui/typography/AppText';
 
 /**
  * The shell the rest of the app grows from. It greets the child who is playing, lets a child
- * pick who is playing, and leads to the parent area (behind the grown-up check). Lessons, the
- * real Home screen and games arrive in later milestones.
+ * pick who is playing, leads to the lessons, and to the parent area (behind the grown-up check).
+ * The real Home screen and games arrive in later milestones.
  */
 export default function ChildShell() {
   const router = useRouter();
@@ -55,9 +55,7 @@ export default function ChildShell() {
         />
       )}
 
-      <Card>
-        <AppText>{t('shell.foundationNote')}</AppText>
-      </Card>
+      <Button label={t('shell.learn')} onPress={() => router.push('/lessons')} />
 
       <Button label={t('shell.openParent')} variant="secondary" onPress={() => router.push('/parent')} />
       {SPIKES_ENABLED ? (

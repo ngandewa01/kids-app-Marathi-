@@ -54,8 +54,12 @@ small, so it is read once and the file is closed. `createContentStore` wraps thi
 (`ready`, `unavailable` for a language with no content, or `error`); a content problem never touches
 the profile store.
 
-**Not connected to app start-up yet.** C1 deliberately leaves start-up alone: nothing in a normal
-build opens the content database. The developer screen can run the real access layer on a phone.
+**Connected to app start-up (since C3), safely.** Once the saved data is ready, `useContentStartup` (called by the
+root layout) loads the content in the background for the current language. Nothing waits for it, and a failure
+only puts the content store in an `error` state: profiles, settings and the parent area are unaffected. The
+content code is loaded **inside that effect and when the lesson routes first open**, never at the top of a
+start-up file, because the bundler evaluates every top-level import when the app starts and the schema library is
+large. A test (`startupPath.test.tsx`) fails if that regresses. English has no content database, so it simply has no lessons.
 
 ## Changing the layout
 

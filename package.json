@@ -64,6 +64,9 @@
     "preset": "jest-expo",
     "setupFilesAfterEnv": [
       "<rootDir>/jest.setup.ts"
-    ]
+    ],
+    "moduleNameMapper": {
+      "\\.db$": "<rootDir>/test-support/fileStub.js"
+    }
   }
 }

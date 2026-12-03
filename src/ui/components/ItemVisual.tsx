@@ -1,0 +1,93 @@
+import { Image, StyleSheet, View, type ImageSourcePropType } from 'react-native';
+import type { Visual } from '../../content/curriculumSchema';
+import { AppText } from '../typography/AppText';
+import { colors, radius } from '../theme';
+
+type Props = {
+  visual: Visual;
+  size?: number;
+  /**
+   * The approved artwork for an `illustration` visual, once it exists. Until then a designed
+   * placeholder tile is drawn. Passing artwork needs no change to any lesson logic.
+   */
+  illustration?: ImageSourcePropType;
+  testID?: string;
+};
+
+/** Tile colours: a placeholder palette, like the rest of the design values. */
+const tile = { symbolBackground: '#FFE0B2', placeholderBackground: '#E0F2F1', placeholderLine: '#80CBC4' };
+
+/**
+ * What a child looks at for an item, drawn on a consistent rounded tile:
+ *  - a symbol (letter or numeral) in large type,
+ *  - a swatch (a solid colour),
+ *  - an illustration, or the designed placeholder tile while the artwork is not approved.
+ * No emoji. The tile is not announced by screen readers: whoever shows it labels it, because the
+ * right label depends on whether the tile is a question or an answer.
+ */
+export function ItemVisual({ visual, size = 120, illustration, testID }: Props) {
+  const box = { width: size, height: size, borderRadius: Math.min(radius.card, size / 4) };
+
+  if (visual.kind === 'symbol') {
+    const letters = Array.from(visual.text).length;
+    const fontSize = size * (letters <= 1 ? 0.55 : letters === 2 ? 0.42 : 0.32);
+    return (
+      <View
+        testID={testID}
+        accessibilityElementsHidden
+        importantForAccessibility="no-hide-descendants"
+        style={[styles.tile, box, { backgroundColor: tile.symbolBackground }]}
+      >
+        <AppText bold color={colors.brandDark} style={{ fontSize, lineHeight: fontSize * 1.4 }}>
+          {visual.text}
+        </AppText>
+      </View>
+    );
+  }
+
+  if (visual.kind === 'swatch') {
+    return (
+      <View
+        testID={testID}
+        accessibilityElementsHidden
+        importantForAccessibility="no-hide-descendants"
+        style={[styles.tile, styles.swatchBorder, box, { backgroundColor: visual.hex }]}
+      />
+    );
+  }
+
+  if (illustration) {
+    return (
+      <View
+        testID={testID}
+        accessibilityElementsHidden
+        importantForAccessibility="no-hide-descendants"
+        style={[styles.tile, box, { backgroundColor: colors.surface, overflow: 'hidden' }]}
+      >
+        <Image source={illustration} resizeMode="contain" style={{ width: size * 0.9, height: size * 0.9 }} />
+      </View>
+    );
+  }
+
+  // The designed placeholder: a soft tile with a plain "picture" motif and no text, so it never
+  // gives an answer away and never looks like a mistake.
+  return (
+    <View
+      testID={testID ?? 'item-visual-placeholder'}
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+      style={[styles.tile, styles.placeholder, box, { backgroundColor: tile.placeholderBackground }]}
+    >
+      <View style={[styles.sun, { width: size * 0.2, height: size * 0.2, borderRadius: size * 0.1 }]} />
+      <View style={[styles.hill, { width: size * 0.5, height: size * 0.16, borderRadius: size * 0.08 }]} />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  tile: { alignItems: 'center', justifyContent: 'center' },
+  swatchBorder: { borderWidth: 3, borderColor: 'rgba(62, 39, 35, 0.2)' },
+  placeholder: { borderWidth: 3, borderStyle: 'dashed', borderColor: tile.placeholderLine, gap: 6 },
+  sun: { backgroundColor: tile.placeholderLine },
+  hill: { backgroundColor: tile.placeholderLine },
+});

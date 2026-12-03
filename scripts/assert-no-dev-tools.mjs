@@ -23,9 +23,6 @@ for (const file of files.filter((f) => /\.(hbc|js)$/.test(f))) {
     'CONTENT_C1_DEVICE_CHECK',
     'PROGRESS_C2_DEVICE_CHECK',
     'c2-check.db',
-    // Milestone 3 C1 only: nothing in a normal build opens the content database yet. Remove this
-    // marker when start-up wiring lands (C3), because a normal build will then contain it.
-    'content.mr-IN.db',
     'content.spike.db',
   ]) {
     if (text.includes(marker)) problems.push(`${file} contains developer-only text "${marker}"`);
@@ -36,8 +33,25 @@ for (const file of files.filter((f) => f.includes('/assets/'))) {
   if (size > 1_000_000) problems.push(`${file} is a ${(size / 1e6).toFixed(1)} MB asset in a normal build`);
 }
 
+// Since Milestone 3 C3 the learning content is part of the app: a normal build MUST contain the
+// production content database. It is bundled as a hashed asset, so it is recognised by its content:
+// a SQLite file with the production tables. (The small developer test databases do not have them.)
+const hasContentDatabase = files
+  .filter((f) => f.includes('/assets/'))
+  .some((file) => {
+    const bytes = readFileSync(file);
+    return (
+      bytes.subarray(0, 15).toString('latin1') === 'SQLite format 3' &&
+      bytes.includes('lesson_items') &&
+      bytes.includes('flow_template_steps')
+    );
+  });
+if (!hasContentDatabase) {
+  problems.push('the bundle does not contain the content database: it is not wired into the app');
+}
+
 if (problems.length) {
   console.error(problems.join('\n'));
   process.exit(1);
 }
-console.log('Normal bundle contains no developer tools and no large test assets.');
+console.log('Normal bundle contains no developer tools, no large test assets, and the content database.');
