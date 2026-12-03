@@ -62,14 +62,21 @@ export function manifestAtRef(ref: string | undefined, locale: string, cwd: stri
   return JSON.parse(git(['show', `${base}:${path}`]));
 }
 
+/** EAS build profiles that are developer or test builds. Any other profile name is treated as a release build. */
+export const NON_RELEASE_EAS_PROFILES = ['development', 'preview'] as const;
+
 /**
- * Which audio profile a build must satisfy (a production build is always `release`). Ordinary development, CI and preview builds need none (they must not fail only
- * because no production recording exists). A production build must satisfy `release`.
- * AUDIO_PROFILE (none|pilot|release) overrides; otherwise EAS_BUILD_PROFILE=production means release.
+ * Which audio profile a build must satisfy.
+ * - On EAS (`EAS_BUILD=true` or `EAS_BUILD_PROFILE` set; names per the Expo environment-variable reference): only the profiles
+ *   in NON_RELEASE_EAS_PROFILES are developer builds. EVERY other profile, `production` included, and a missing profile name,
+ *   is a release build: `release`, and no override can lower it (fail closed, so a new profile name cannot slip past).
+ * - Outside EAS (CI, a developer's machine, the test APK workflow): none, unless AUDIO_PROFILE names `pilot` or `release`.
+ * Ordinary development builds therefore never fail only because no production recording exists.
  */
 export function profileForBuild(env: Record<string, string | undefined>): 'pilot' | 'release' | null {
-  // A production build can never be switched down: no override applies to it.
-  if (env.EAS_BUILD_PROFILE === 'production') return 'release';
+  const onEas = env.EAS_BUILD === 'true' || env.EAS_BUILD_PROFILE !== undefined;
+  if (onEas && !(NON_RELEASE_EAS_PROFILES as readonly string[]).includes(env.EAS_BUILD_PROFILE ?? ''))
+    return 'release';
   const explicit = env.AUDIO_PROFILE?.trim();
   if (!explicit || explicit === 'none') return null;
   if (explicit === 'pilot' || explicit === 'release') return explicit;

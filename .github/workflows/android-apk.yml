@@ -20,11 +20,13 @@ on:
         description: 'Include the developer-only compatibility screen (Milestone 0 checks)'
         type: boolean
         default: false
-      audio_profile:
-        description: 'Require this audio profile before building (none = ordinary test build)'
+      # "test" (default, and what every push builds): a debug-signed APK for trying on a phone; needs no approved recordings.
+      # "release": ALWAYS requires every release-required audio asset to be approved (no way to skip that), and refuses developer tools.
+      build_kind:
+        description: 'test = phone-testing APK (debug-signed); release = production candidate, audio release gate always enforced'
         type: choice
-        options: [none, pilot, release]
-        default: none
+        options: [test, release]
+        default: test
       dev_client:
         description: 'Build a development-client APK (debug) instead of a release APK'
         type: boolean
@@ -63,11 +65,23 @@ jobs:
       - name: Run tests
         run: npm test
 
-      # Ordinary builds need no recordings. A build marked pilot or release is refused unless the required audio is approved.
+      # No `if:` on these two steps: they run for every build. A release build is refused unless every required audio asset is
+      # approved and valid; a test build only needs the audio files that exist to be valid (zero recordings is fine).
       - name: Audio gate
         run: npm run audio:gate
         env:
-          AUDIO_PROFILE: ${{ inputs.audio_profile || 'none' }}
+          AUDIO_PROFILE: ${{ inputs.build_kind == 'release' && 'release' || '' }}
+
+      - name: A release build carries no developer tools
+        run: |
+          if [ "$KIND" = "release" ] && { [ "$DEV_TOOLS" = "true" ] || [ "$DEV_CLIENT" = "true" ]; }; then
+            echo "A release build cannot include developer tools or be a development client." >&2
+            exit 1
+          fi
+        env:
+          KIND: ${{ inputs.build_kind }}
+          DEV_TOOLS: ${{ inputs.include_dev_tools }}
+          DEV_CLIENT: ${{ inputs.dev_client }}
 
       - name: Accept Android SDK licences and install platform 36
         run: |
@@ -116,7 +130,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: ${{ !inputs.dev_client }}
         with:
-          name: kids-learning-apk
+          name: ${{ inputs.build_kind == 'release' && 'kids-learning-release-candidate-apk' || 'kids-learning-test-apk' }}
           path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
