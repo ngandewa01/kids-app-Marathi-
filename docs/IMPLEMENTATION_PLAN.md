@@ -1,6 +1,6 @@
 # Implementation plan
 
-Status: **approved** (Milestones 0 and 1 accepted; Milestone 2 implemented and awaiting review). Work proceeds one milestone at a time. After each
+Status: **approved** (Milestones 0, 1 and 2 accepted). Work proceeds one milestone at a time. After each
 milestone: what was built, files changed, test and build results, remaining issues, and the
 recommended next milestone, then stop for approval.
 

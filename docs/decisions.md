@@ -72,3 +72,9 @@ and what is unverified.
 
 Accepted by the product owner on 2026-12-03 after a second run on one Android phone. Known gaps:
 no low-end phone test, iOS not run natively, Rive limited to a rendering check. Rive stays optional.
+
+## Milestone 2 acceptance
+
+Accepted by the product owner on 2026-12-03 after testing on a phone ("everything is good"). Known
+gaps remain as listed in the Milestone 2 report: no low-end phone, iOS not run natively, interface
+wording not yet reviewed by a native speaker, no compliance review.
