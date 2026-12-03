@@ -99,8 +99,9 @@ export function buildReport({ meta, entries, strategies }: ReportInput): string 
   lines.push('', '== Not testable here ==');
   for (const item of NOT_TESTABLE) lines.push(`- ${item}`);
 
-  lines.push('', '== Event log (latest last) ==');
-  for (const entry of entries)
+  // Latest 250 entries only, so the report stays short enough to send in one message.
+  lines.push('', `== Event log (latest last, ${Math.min(entries.length, 250)} of ${entries.length}) ==`);
+  for (const entry of entries.slice(-250))
     lines.push(`${formatTime(entry.at)} ${entry.kind.toUpperCase()} ${entry.text}`);
   return lines.join('\n');
 }

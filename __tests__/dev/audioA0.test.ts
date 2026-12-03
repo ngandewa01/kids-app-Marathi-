@@ -305,3 +305,29 @@ describe('the A0 report numbers', () => {
     expect(text).toContain('NOTE hello');
   });
 });
+
+describe('the log stays short enough to send', () => {
+  it('records state changes and a 5-second tick, not a line per 100 ms status update', async () => {
+    const { library, guard } = setup('S1');
+    await guard.play(LONG, 'long');
+    const player = [...library.registered][0];
+    for (let i = 0; i < 200; i += 1) player.emit(status({ playing: true, currentTime: i / 10 })); // 20 s of 100 ms updates
+    const lines = getEntries().filter((e) => e.kind === 'status');
+    expect(lines.length).toBeLessThan(12);
+    expect(lines.some((e) => e.text.startsWith('still playing'))).toBe(true);
+  });
+
+  it('puts the latency of every play in the log, even outside a numbered series', async () => {
+    const { guard } = setup('S1');
+    await guard.play(LONG, 'long');
+    expect(getEntries().some((e) => e.text.startsWith('playing after'))).toBe(true);
+  });
+
+  it('keeps only the latest 250 entries in the report', () => {
+    const entries = Array.from({ length: 400 }, (_, i) => ({ at: i, kind: 'note' as const, text: `n${i}` }));
+    const text = buildReport({ meta: {}, entries, strategies: ['S1'] });
+    expect(text).toContain('250 of 400');
+    expect(text).toContain('n399');
+    expect(text).not.toContain('NOTE n100');
+  });
+});

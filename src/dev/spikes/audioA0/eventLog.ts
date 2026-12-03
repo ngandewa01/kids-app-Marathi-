@@ -14,7 +14,7 @@ export type LogKind =
 
 export type LogEntry = { at: number; kind: LogKind; text: string };
 
-const MAX_ENTRIES = 600;
+const MAX_ENTRIES = 1500;
 let entries: LogEntry[] = [];
 const listeners = new Set<() => void>();
 const counters = { unrequestedPlays: 0, interruptions: 0, plays: 0 };

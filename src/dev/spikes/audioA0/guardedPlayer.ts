@@ -63,6 +63,9 @@ export function createGuardedPlayer(api: AudioApi, getStrategy: () => Strategy, 
   let requestedAt = 0;
   let unrequestedEpisode = false;
   let label = '';
+  /** The last logged state, so a status that only moves the clock forward is not logged 10 times a second. */
+  let lastStateKey = '';
+  let lastTickLogged = -1;
 
   const fmt = (s: StatusLike) =>
     `playing=${s.playing} loaded=${s.isLoaded} finished=${s.didJustFinish} t=${s.currentTime.toFixed(2)} state=${s.playbackState ?? '-'} control=${s.timeControlStatus ?? '-'} wait=${s.reasonForWaitingToPlay ?? '-'}${s.error ? ` error=${s.error}` : ''}`;
@@ -132,7 +135,23 @@ export function createGuardedPlayer(api: AudioApi, getStrategy: () => Strategy, 
   }
 
   function onStatus(status: StatusLike) {
-    log('status', fmt(status));
+    // Log every CHANGE of state, and only a short tick every 5 s while playing (a report with a line per 100 ms is too long to send).
+    const key = [
+      status.playing,
+      status.isLoaded,
+      status.didJustFinish,
+      status.playbackState,
+      status.timeControlStatus,
+      status.reasonForWaitingToPlay,
+      status.error,
+    ].join('|');
+    if (key !== lastStateKey) {
+      lastStateKey = key;
+      log('status', fmt(status));
+    } else if (status.playing && Math.floor(status.currentTime / 5) > lastTickLogged) {
+      lastTickLogged = Math.floor(status.currentTime / 5);
+      log('status', `still playing t=${status.currentTime.toFixed(1)}`);
+    }
     if (status.playing) {
       if (!expectedPlaying) {
         flagUnrequested('status reported playing');
@@ -140,7 +159,9 @@ export function createGuardedPlayer(api: AudioApi, getStrategy: () => Strategy, 
       }
       if (!hasStarted) {
         hasStarted = true;
-        events.onLatency?.(Math.round((api.now() - requestedAt) * 10) / 10);
+        const ms = Math.round((api.now() - requestedAt) * 10) / 10;
+        log('guard', `playing after ${ms} ms (${label})`);
+        events.onLatency?.(ms);
       }
       return;
     }
@@ -163,6 +184,8 @@ export function createGuardedPlayer(api: AudioApi, getStrategy: () => Strategy, 
       log('guard', 'player created');
     }
     unrequestedEpisode = false;
+    lastStateKey = '';
+    lastTickLogged = -1;
     label = name;
     hasStarted = false;
     expectedPlaying = true;

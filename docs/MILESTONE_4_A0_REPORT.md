@@ -64,6 +64,19 @@ Audio mode under test (D5): duck other audio, iOS silent switch respected, no ba
 **Not yet determined.** Rule: 3 of 3 passes each for T7, T8 and T9 with the same strategy. If no strategy meets it (S1 to S3), the report will state the limitation and propose an
 alternative (S5), and **nothing will be patched or replaced without the owner's approval.** The requirement is not weakened.
 
+### First report from the phone (20:08, S1): inconclusive, and a defect found in the tool
+
+What it showed (Android 36, the OnePlus phone):
+- The app going to the background was detected and handled by the guard (log: "INTERRUPTED (app went to background); strategy S1").
+- One 20 s tone played from a **new player: 110 ms from the request to the player reporting "playing"** (19.096 to 19.206), with the clock then advancing normally (to at least 18 s), and no errors. This is one informational sample, not a numbered test.
+- The library reports several duplicate status events at the start (idle, buffering, then playing).
+
+What it did **not** contain: **no recorded test run, no latency series, and no interruption test**, so **no requirement result**.
+The report was also **cut off** (about 20 s into the clip) because the log wrote a line for every 100 ms status update, making the report far too long to send.
+
+**Tool defect, fixed in the A0 panel (developer-only):** the log now records state changes, a short tick every 5 s while playing, and "playing after N ms" for every play; the report keeps the latest 250 entries.
+Three tests cover it. The device tests T1 to T19 must be run again with the new build; nothing from this first report counts toward the results table below.
+
 ## 5. To be completed after the device runs
 
 Library facts (T17), the audio configuration recommended for A2, the confirmed or revised latency budgets, the iOS open gap, and a **go or no-go recommendation for A1**. Then the owner decides separately on A1.
