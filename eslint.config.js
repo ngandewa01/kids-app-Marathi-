@@ -7,6 +7,7 @@ const expoConfig = require('eslint-config-expo/flat');
  *   content -> may not use UI, features or screens
  *   i18n    -> may not use UI, features, data or screens
  *   ui      -> may not use features, data or screens
+ *   data    -> may not use ui, features or screens
  */
 const restrict = (patterns) => ({
   'no-restricted-imports': ['error', { patterns }],
@@ -37,6 +38,10 @@ module.exports = defineConfig([
   {
     files: ['src/ui/**/*.{ts,tsx}'],
     rules: restrict([...screens, ...features, ...data]),
+  },
+  {
+    files: ['src/data/**/*.{ts,tsx}'],
+    rules: restrict([...screens, ...features, ...ui]),
   },
   {
     files: ['__tests__/**/*.{ts,tsx}', 'jest.setup.ts'],

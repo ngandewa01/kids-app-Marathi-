@@ -8,7 +8,7 @@ One application, built with Expo (React Native, TypeScript), supporting several 
 app (screens)  ->  features  ->  domain
       \                \
        ui  ---------->  i18n  ->  content
-data   (database, from Milestone 2)      audio  (from Milestone 4)
+data   (user.db, Milestone 2)            audio  (from Milestone 4)
 ```
 
 | Layer | Folder | May use | May not use |
@@ -19,20 +19,22 @@ data   (database, from Milestone 2)      audio  (from Milestone 4)
 | Domain rules | `src/domain` | content types | React, React Native, Expo, ui, data, audio, features, screens |
 | Content | `src/content` | | ui, features, screens |
 | Localization | `src/i18n` | content | ui, features, data, screens |
+| Data | `src/data` | domain, content, i18n | ui, features, screens |
 | Developer tools | `src/dev` | anything | (never imported by product code) |
 
 These rules are enforced by `eslint.config.js` and tested in `__tests__/architecture`. A wrong-way
 import fails `npm run lint`.
 
-## Folders in Milestone 1
+## Folders (after Milestone 2)
 
 ```
-src/app/            routes only: (child)/, (parent)/, +not-found, spikes (developer only)
+src/app/            routes only: (child)/, (parent)/ (behind the grown-up check), +not-found, spikes (developer only)
 src/ui/             theme/tokens, typography/, components/, states/, ErrorBoundary
-src/domain/         quiz, progress and speech rules (pure TypeScript, tested)
+src/domain/         quiz, progress, speech and profile rules (pure TypeScript, tested)
+src/data/           user.db: database wrapper, migration runner, migrations, repositories, store
 src/content/        schema (Zod), Devanagari check, language pack registry, Marathi content file
 src/i18n/           typed language files (packs/), translate(), useStrings()
-src/dev/spikes/     Milestone 0 compatibility checks; removed or kept out of releases later
+src/dev/spikes/     Milestone 0 compatibility checks; kept out of normal builds (see below)
 ```
 
 ## Localization
@@ -43,8 +45,8 @@ src/dev/spikes/     Milestone 0 compatibility checks; removed or kept out of rel
   itself, so a gap is visible.
 - The language registry (`src/content/packs.ts`) says which languages exist and which have
   learning content. English currently has interface text only, to prove the mechanism.
-- The chosen language is held in memory. Saving it on the device comes with the data layer
-  (Milestone 2).
+- The chosen language is saved in `user.db` (see `docs/data.md`) and applied when the app starts.
+  It is a parent setting, changed in the parent area.
 
 ## Design base
 
@@ -62,3 +64,16 @@ developer console only; nothing is sent anywhere.
 
 `npm run check` runs the type check, lint (including the layer rules), formatting and all tests.
 CI repeats these and also bundles for Android and iOS and generates the iOS project.
+
+## Developer tools are not in normal builds
+
+The route `src/app/spikes/index.tsx` loads the developer screen only inside
+`if (process.env.EXPO_PUBLIC_ENABLE_SPIKES === '1')`. When the variable is not set, the bundler
+removes that block, so the developer screen, its code and the 2.6 MB test animation are not in the
+app. `npm run check:bundle` (run in CI after the Android bundle) fails if they are.
+
+## Parent area
+
+`src/app/(parent)/_layout.tsx` shows the grown-up check for every screen in the group, including
+a direct link to one screen. The area locks again when the app goes to the background or the parent
+leaves it. The check is a sum with three answers. It keeps children out; it is not a security lock.

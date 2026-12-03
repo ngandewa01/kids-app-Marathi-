@@ -12,7 +12,15 @@ left unchanged), **unconfirmed** (not approved; do not assume), **open** (not ye
 | A3 | Database: **hand-written SQL with a migration runner**; no ORM for now | Applies from Milestone 2 |
 | A4 | Localization: **typed language files and a simple layer**; no `i18next` for now | Built in Milestone 1 |
 | A5 | **Rive stays optional.** Placeholders and lightweight animation first | Final character rendering waits for approved artwork |
-| A6 | Roadmap and architecture in `docs/IMPLEMENTATION_PLAN.md` | Milestone 1 approved; later milestones need their own approval |
+| A6 | Roadmap and architecture in `docs/IMPLEMENTATION_PLAN.md` | Milestones 0 and 1 accepted; each later milestone needs its own approval |
+| A7 | Milestone 2 builds **only `user.db`**; `content.db` waits for the curriculum and lesson-engine milestone | |
+| A8 | **Several independent child profiles under one family profile** | One `family` row, many `child_profiles` |
+| A9 | A profile keeps **only** a nickname or first name, age information and an avatar choice | No surname, birth date, photo or contact details |
+| A10 | Languages: Marathi and English preferences now, **more can be added later** | Language is a validated tag, not a database constraint |
+| A11 | Profile deletion is **transactional** and removes all of the child's data | Guarded by a test |
+| A12 | Profile management and parent settings are **behind the parental gate** | |
+| A13 | Age is **flexible**: stored in months with the date entered | Finer bands can come later without changing stored data |
+| A14 | **No** cloud sync, sign-in, analytics, ads or subscriptions | Not in Milestone 2 |
 
 ## Defaults, unchanged
 
@@ -30,12 +38,24 @@ No platform configuration was changed. A different minimum would add `expo-build
 - The app's final name, icon and bundle identifiers. `com.kidslearning.marathi` and the working
   title are **placeholders**.
 
+## Choices made by the engineer in Milestone 2 (change on request)
+
+| Choice | Value | Why |
+|---|---|---|
+| Maximum profiles | 6 | A family size limit; one constant (`MAX_PROFILES`) |
+| Nickname | 1 to 20 letters, no control characters, unique ignoring capitals | Keeps lists readable; avoids two identical profiles |
+| Age picker | Whole years 2 to 8; stored as months (accepts 1 to 11 years) | Matches the target audience; the schema is wider on purpose |
+| Avatars | 8 colours with the child's first letter | Placeholder until approved artwork |
+| Language setting | Moved from the home screen into the parent **Settings** | It is a family setting, and the parent area is gated |
+| Gate behaviour | One check per visit; locks when the app goes to the background | |
+| Active child | The first profile created is selected; deleting the selected child leaves none selected | Children choose who is playing on the child side |
+
 ## Open (see the plan for the full list)
 
 Animation approach (Rive, Lottie or images); narrator and character voices; curriculum scope and
 lesson counts; free versus premium and pricing; game order; reward items; hosting for downloadable
 packs; crash reporting; privacy policy and legal review; definition of "learning time" and data
-retention; child profile fields (age or birth year).
+retention. (Child profile fields were settled in Milestone 2: nickname, age in months, avatar.)
 
 ## Milestone 0
 

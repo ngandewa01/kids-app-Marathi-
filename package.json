@@ -50,6 +50,7 @@
     "format:check": "prettier --check .",
     "test": "jest",
     "validate:content": "jest __tests__/content",
+    "check:bundle": "node scripts/assert-no-dev-tools.mjs",
     "export:android": "expo export --platform android",
     "export:ios": "expo export --platform ios",
     "check": "npm run typecheck && npm run lint && npm run format:check && npm test"

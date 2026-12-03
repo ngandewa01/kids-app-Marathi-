@@ -25,3 +25,9 @@ jest.mock('react-native-reanimated', () => {
     withRepeat: same,
   };
 });
+
+/** Safe-area insets come from the phone; in tests a plain View stands in for the wrapper. */
+jest.mock('react-native-safe-area-context', () => {
+  const { View } = jest.requireActual('react-native');
+  return { SafeAreaView: View, SafeAreaProvider: View };
+});

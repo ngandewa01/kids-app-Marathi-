@@ -1,0 +1,32 @@
+import { ScrollView, StyleSheet, Text } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { AudioSpike } from './AudioSpike';
+import { DeviceInfo } from './DeviceInfo';
+import { DevanagariSpike } from './DevanagariSpike';
+import { LottieSpike } from './LottieSpike';
+import { PerfSpike } from './PerfSpike';
+import { RiveSpike } from './RiveSpike';
+import { colors, space } from '../../ui/theme';
+
+/** Milestone 0: compatibility checks for libraries and fonts, run on a real phone. Developer only. */
+export function SpikesScreen() {
+  return (
+    <SafeAreaView style={styles.screen}>
+      <ScrollView contentContainerStyle={styles.content}>
+        <Text style={styles.heading}>Milestone 0 · compatibility checks</Text>
+        <DeviceInfo />
+        <AudioSpike />
+        <LottieSpike />
+        <RiveSpike />
+        <DevanagariSpike />
+        <PerfSpike />
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, backgroundColor: colors.background },
+  content: { padding: space.md, gap: space.md },
+  heading: { fontSize: 22, fontWeight: '900', color: colors.ink },
+});

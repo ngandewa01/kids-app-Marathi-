@@ -1,6 +1,6 @@
 # Implementation plan
 
-Status: **approved** (Milestone 1 approved; Milestone 0 is **not closed**). Work proceeds one milestone at a time. After each
+Status: **approved** (Milestones 0 and 1 accepted; Milestone 2 implemented and awaiting review). Work proceeds one milestone at a time. After each
 milestone: what was built, files changed, test and build results, remaining issues, and the
 recommended next milestone, then stop for approval.
 
@@ -53,7 +53,7 @@ Estimates are rough, for one engineer, and exclude waiting on art, audio and rev
 |---|---|---|---|
 | 0 | Compatibility spikes: Rive, Lottie, audio, Devanagari rendering, budget-phone baseline | S–M | 3–5 days |
 | 1 | Foundation: restructure, design tokens, i18n, navigation shell, error states, migrations, CI | M | 1–2 weeks |
-| 2 | Profiles, parent gate, parent shell | M | 1–2 weeks |
+| 2 | Profiles, saved settings, parent gate and shell, `user.db` and migrations (`content.db` deferred to 3) | M | 1–2 weeks |
 | 3 | Content and lesson engine | L | 2–3 weeks |
 | 4 | Audio system | M | 1–2 weeks |
 | 5 | Characters and animation layer | M–L | 1–3 weeks |

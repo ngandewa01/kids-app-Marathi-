@@ -3,8 +3,8 @@
 A children's learning app for ages 2–8, Marathi first, built with Expo (React Native,
 TypeScript) for Android and iOS. One application supports several language packs.
 
-Status: **Milestone 1 (foundation) is implemented**; Milestone 0 (compatibility checks) is
-accepted, with known gaps. See `docs/IMPLEMENTATION_PLAN.md`, `docs/decisions.md`, `docs/architecture.md` and
+Status: Milestones 0 and 1 are accepted. **Milestone 2 (profiles, saved settings, parent area,
+`user.db`) is implemented and awaiting review.** See `docs/IMPLEMENTATION_PLAN.md`, `docs/decisions.md`, `docs/architecture.md`, `docs/data.md` and
 `docs/MILESTONE_0_REPORT.md`. There are no lessons or games yet.
 
 ## Commands
@@ -18,6 +18,7 @@ npm run format          # format with Prettier (format:check only checks)
 npm test                # Jest tests
 npm run validate:content   # content and Devanagari checks only
 npm run export:android  # bundle for Android (proves it builds)
+npm run check:bundle    # after an export: fails if developer tools are in a normal bundle
 npm run export:ios      # bundle for iOS
 npx expo start          # development server (needs a development build on the phone)
 ```
@@ -38,7 +39,8 @@ npx expo start          # development server (needs a development build on the p
 ```
 src/app/        screens and navigation (Expo Router)
 src/ui/         design tokens, text, buttons, cards, state screens, error boundary
-src/domain/     pure rules: quiz, progress, speech
+src/domain/     pure rules: quiz, progress, speech, child profiles
+src/data/       user.db: migrations, repositories, store (hand-written SQL)
 src/content/    content schema, Devanagari check, language pack registry, Marathi content
 src/i18n/       typed language files and the translate function
 src/dev/        developer-only Milestone 0 checks

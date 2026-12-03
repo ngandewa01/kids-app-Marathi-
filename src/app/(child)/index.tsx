@@ -1,8 +1,10 @@
 import { StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { findPack } from '../../content/packs';
+import { useData } from '../../data/store';
 import { SPIKES_ENABLED } from '../../dev/spikes/enabled';
+import { avatarColor } from '../../domain/profile';
 import { useStrings } from '../../i18n';
+import { Avatar } from '../../ui/components/Avatar';
 import { Button } from '../../ui/components/Button';
 import { Card } from '../../ui/components/Card';
 import { Screen } from '../../ui/components/Screen';
@@ -10,13 +12,16 @@ import { colors, space } from '../../ui/theme';
 import { AppText } from '../../ui/typography/AppText';
 
 /**
- * The shell the rest of the app grows from. For now it shows that the language layer works and
- * leads to the parent area. Lessons, the real Home screen and games arrive in later milestones.
+ * The shell the rest of the app grows from. It greets the child who is playing, lets a child
+ * pick who is playing, and leads to the parent area (behind the grown-up check). Lessons, the
+ * real Home screen and games arrive in later milestones.
  */
 export default function ChildShell() {
   const router = useRouter();
-  const { t, language, setLanguage, languages } = useStrings();
-  const pack = findPack(language);
+  const { t } = useStrings();
+  const profiles = useData((state) => state.profiles);
+  const activeChildId = useData((state) => state.activeChildId);
+  const active = profiles.find((profile) => profile.id === activeChildId);
 
   return (
     <Screen scroll>
@@ -29,28 +34,26 @@ export default function ChildShell() {
         </AppText>
       </View>
 
-      <Card>
-        <AppText variant="heading" bold>
-          {t('language.title')}
-        </AppText>
-        <AppText color={colors.muted}>
-          {t('language.current', { name: pack?.nativeName ?? language })}
-        </AppText>
-        <View style={styles.languages}>
-          {languages.map((option) => (
-            <Button
-              key={option.tag}
-              label={option.nativeName}
-              variant={option.tag === language ? 'primary' : 'quiet'}
-              style={styles.language}
-              onPress={() => setLanguage(option.tag)}
-            />
-          ))}
-        </View>
-        {pack && !pack.hasContent ? (
-          <AppText color={colors.muted}>{t('language.noContentYet')}</AppText>
-        ) : null}
-      </Card>
+      {active ? (
+        <Card style={styles.greeting}>
+          <Avatar color={avatarColor(active.avatarId)} name={active.nickname} size={80} />
+          <AppText variant="title" bold style={styles.hello}>
+            {t('shell.hello', { name: active.nickname })}
+          </AppText>
+        </Card>
+      ) : null}
+
+      {profiles.length === 0 ? (
+        <Card>
+          <AppText>{t('shell.noProfiles')}</AppText>
+        </Card>
+      ) : (
+        <Button
+          label={active ? t('shell.switchChild') : t('shell.chooseChild')}
+          variant={active ? 'quiet' : 'primary'}
+          onPress={() => router.push('/profiles')}
+        />
+      )}
 
       <Card>
         <AppText>{t('shell.foundationNote')}</AppText>
@@ -66,6 +69,6 @@ export default function ChildShell() {
 
 const styles = StyleSheet.create({
   header: { gap: space.xs, paddingVertical: space.md },
-  languages: { flexDirection: 'row', gap: space.sm },
-  language: { flex: 1 },
+  greeting: { flexDirection: 'row', alignItems: 'center', gap: space.md },
+  hello: { flex: 1 },
 });

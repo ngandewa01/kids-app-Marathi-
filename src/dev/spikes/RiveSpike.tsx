@@ -32,6 +32,7 @@ export function RiveSpike() {
         {bundled ? (
           <Rive
             key={bundled}
+            // eslint-disable-next-line @typescript-eslint/no-require-imports
             source={require('../../../assets/spikes/sobo.riv')}
             artboardName={bundled}
             autoplay

@@ -72,6 +72,24 @@ describe('layer rules', () => {
     ).toBe(0);
   });
 
+  test('data may not use the UI layer', () => {
+    expect(
+      restrictedImportErrors(
+        'src/data/x.ts',
+        "import { colors } from '../ui/theme';\nexport const c = colors;\n",
+      ),
+    ).toBe(1);
+  });
+
+  test('data may use domain rules, content and translations', () => {
+    expect(
+      restrictedImportErrors(
+        'src/data/x.ts',
+        "import { MAX_PROFILES } from '../domain/profile';\nimport { findPack } from '../content/packs';\nimport { useLanguage } from '../i18n';\nexport const x = [MAX_PROFILES, findPack, useLanguage];\n",
+      ),
+    ).toBe(0);
+  });
+
   test('content may not use the UI layer', () => {
     expect(
       restrictedImportErrors(

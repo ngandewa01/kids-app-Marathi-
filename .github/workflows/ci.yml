@@ -43,6 +43,10 @@ jobs:
       - name: Bundle for Android
         run: npm run export:android
 
+      # A normal build must not carry the Milestone 0 developer screen or its test files.
+      - name: Check the normal bundle has no developer tools
+        run: node scripts/assert-no-dev-tools.mjs
+
       - name: Bundle for iOS
         run: npm run export:ios
 

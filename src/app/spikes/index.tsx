@@ -1,35 +1,15 @@
 import { Redirect } from 'expo-router';
-import { ScrollView, StyleSheet, Text } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { AudioSpike } from '../../dev/spikes/AudioSpike';
-import { DeviceInfo } from '../../dev/spikes/DeviceInfo';
-import { DevanagariSpike } from '../../dev/spikes/DevanagariSpike';
-import { LottieSpike } from '../../dev/spikes/LottieSpike';
-import { PerfSpike } from '../../dev/spikes/PerfSpike';
-import { RiveSpike } from '../../dev/spikes/RiveSpike';
-import { SPIKES_ENABLED } from '../../dev/spikes/enabled';
-import { colors, space } from '../../ui/theme';
 
-/** Milestone 0: compatibility checks for libraries and fonts, run on a real phone. Developer only. */
+/**
+ * Milestone 0 developer tools. The check is written against the environment variable itself,
+ * inside an `if` block, so when it is not set the bundler removes the block and its require().
+ * None of the developer code or test files (such as the 2.6 MB Rive file) are then in the build.
+ */
 export default function Spikes() {
-  if (!SPIKES_ENABLED) return <Redirect href="/" />;
-  return (
-    <SafeAreaView style={styles.screen}>
-      <ScrollView contentContainerStyle={styles.content}>
-        <Text style={styles.heading}>Milestone 0 · compatibility checks</Text>
-        <DeviceInfo />
-        <AudioSpike />
-        <LottieSpike />
-        <RiveSpike />
-        <DevanagariSpike />
-        <PerfSpike />
-      </ScrollView>
-    </SafeAreaView>
-  );
+  if (process.env.EXPO_PUBLIC_ENABLE_SPIKES === '1') {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { SpikesScreen } = require('../../dev/spikes/SpikesScreen');
+    return <SpikesScreen />;
+  }
+  return <Redirect href="/" />;
 }
-
-const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.background },
-  content: { padding: space.md, gap: space.md },
-  heading: { fontSize: 22, fontWeight: '900', color: colors.ink },
-});
