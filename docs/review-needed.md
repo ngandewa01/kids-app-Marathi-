@@ -39,8 +39,11 @@ Also check the register: the lesson text addresses the child as "तू" (inform
 - **Lesson grouping.** The consonants (व्यंजने) follow the rows of the printed alphabet chart the owner supplied, one row per
   lesson (owner's instruction). The other topics (vowels, numbers, colours, objects) are still about five items per
   lesson, in order: placeholder curriculum, not a finalised order.
-- **Letters on the chart that the app does not have:** ङ and ञ (the chart shows them with no example word), so the first
-  two consonant lessons have four letters instead of five. Decide whether to add them, and with which example word.
+- **ङ and ञ are left out of the lessons (owner's explanation).** They do not begin everyday Marathi words (the nasal sound is
+  usually written with the anusvara ं, as in गंगा, रंग, अंग), and the chart shows them with no example word. The lessons
+  match a letter with a word that begins with it, which these two cannot do. Revisit with an educator if they should be
+  taught another way. (ञ is treated the same way; the owner has not confirmed that separately.) So the first two
+  consonant lessons have four letters.
 - **An example word that differs from the chart:** for ऐ the app has ऐरावत; the chart has **ऐरण** (an anvil). Decide which is right.
 - **Learning goals** (`goalText`) are not written yet. An educator writes them.
 - **Colour swatches** (hex values): `swatchColours: proposed`. Colour names are the earlier app's words.
