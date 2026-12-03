@@ -121,7 +121,38 @@ Speech intelligibility under ducking can only be judged with real voice clips (A
 
 **Third screenshot (owner, 9:39 pm), with T9 selected and strategy S1: "T9 S1 passes in a row 3 / 3"** (and the line "PASS recorded for T9 with S1 (unrequested sounds: 0)").
 
-**So the panel's own counters, read from screenshots (E), now show T7 3/3, T8 3/3 and T9 3/3, all with strategy S1.** That is the evidence the gate asks for. What the screenshots do not show: the individual run records and logs of T7 runs 2 and 3, T8 and T9 (only the counters), so the per-run detail remains unseen by me. **The owner's explicit confirmation of the gate is still to be given;** it is not inferred from this.
+**So the panel's own counters, read from screenshots (E), showed T7 3/3, T8 3/3 and T9 3/3 with strategy S1. CORRECTION: the full report later showed that one T9 run in that counter was invalid (see below), so T9 has 2 valid passes.** What the screenshots do not show: the individual run records and logs of T7 runs 2 and 3, T8 and T9 (only the counters), so the per-run detail remains unseen by me. **The owner's explicit confirmation of the gate is still to be given;** it is not inferred from this.
+
+### The full report from the phone (21:42, S1): read in detail (E), and a correction
+
+The owner shared the whole report text (9 recorded runs, 228 log lines). I checked every recorded run against the log, not only the counters.
+
+| Run | Started | Tone interrupted at | Interruption over pressed | Result recorded | Valid? |
+|---|---|---|---|---|---|
+| T7 #1 | 20:56:26 | 4.20 s | 20:56:37 | 20:57:39 PASS | **valid** |
+| T7 #2 | 20:58:03 | 5.82 s | 20:58:19 | 20:59:21 PASS | **valid** |
+| T7 #3 | 20:59:29 | 4.69 s | 20:59:41 | 21:00:43 PASS | **valid** |
+| T8 #1 | 21:00:52 | 3.41 s | 21:01:00 | 21:02:02 PASS | **valid** |
+| T8 #2 | 21:02:25 | 1.77 s | 21:02:30 | 21:03:32 PASS | **valid** |
+| T8 #3 | 21:03:52 | 2.41 s | 21:03:59 | 21:05:01 PASS | **valid** |
+| **T9 #1** | 21:05:30 (started as **T8**) | **never**: the tone played the full 20 s | 21:06:04 | 21:29:55 PASS (recorded as **T9**) | **INVALID** |
+| T9 #2 | 21:36:34 | 2.59 s | 21:36:45 | 21:37:48 PASS | **valid** |
+| T9 #3 | 21:38:38 | 5.66 s | 21:38:48 | 21:39:51 PASS | **valid** |
+
+**Finding: the panel's "T9 3/3" counter includes one invalid run, so T9 has only 2 valid passes.** What happened on the invalid run: it was started as a T8 test, the tone finished untouched (no interruption), the owner pressed "Interruption is over", then left the app for about 23 minutes (the 60 s watch timer runs in JavaScript and was suspended while the app was in the background), changed the test chip to T9, and the watch ended at 21:29:55. Two tool flaws combined to turn this into a recorded "T9 PASS":
+(1) the run was recorded under the test chip selected at the END, not the one it started with; (2) "the app went to the background" was counted as an interruption even when no clip was playing.
+So the run should have been INCONCLUSIVE and was not.
+
+**Fixed in the panel (developer-only, next build):** a run keeps the test, strategy and condition it started with; the test chips are locked while a test is running; and only an interruption of a clip that is actually playing counts (backgrounding while nothing plays is logged as "not an interruption of a test"). Three tests cover it.
+
+What the log confirms for the valid runs (E):
+- Every interruption was detected as "the player stopped without being asked to" (`playing=false`, `control=paused`) within 0.6 to 5.8 s of the start, and the guard applied S1 in **7 to 9 ms**.
+- **There is no "UNREQUESTED PLAYBACK" flag and no `playing=true` event after any interruption**, in any run, including the 60 s watches.
+- Each interruption was followed by the library's `state=ended` / `finished=true` for the cleared source (to be ignored by the manager).
+- Latency from request to "playing" (JavaScript-visible, one sample per run, a 20 s clip on the kept player): 155.1, 115.7, 111.3, 117.7, 112.9, 105.7, 135.6, 197.1, 104.5 ms: **n=9, median 115.7, worst 197.1 ms**. Informational only (not a numbered T1 series); all under the provisional 400 ms, and the worst just under the 200 ms preloaded budget.
+- T1 to T6 and T10 to T15 left **no runs, series or numbered results in this report** (the earlier "all pass" statement for them stays at evidence level O).
+
+**Gate evidence, honestly counted:** T7 **3/3 valid**, T8 **3/3 valid**, T9 **2/3 valid** (S1 for all). One more valid T9 run, ideally three on the fixed build, is needed before the gate evidence is complete. The owner has not confirmed the gate.
 
 ### A0 acceptance gate (owner's rule)
 

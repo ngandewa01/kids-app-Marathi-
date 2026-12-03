@@ -108,11 +108,21 @@ export function createGuardedPlayer(api: AudioApi, getStrategy: () => Strategy, 
 
   /** Any pause or stop the guard did not ask for. */
   function interrupted(reason: string) {
+    // Only an interruption of a clip that is actually playing counts. The app going to the background while
+    // nothing plays is cleaned up (so nothing can resume later) but is NOT an interruption of a test.
+    const wasPlaying = expectedPlaying;
     expectedPlaying = false;
     hasStarted = false;
     const strategy = getStrategy();
-    log('guard', `INTERRUPTED (${reason}); strategy ${strategy}`);
-    events.onInterrupted?.(reason);
+    if (wasPlaying) {
+      log('guard', `INTERRUPTED (${reason}); strategy ${strategy}`);
+      events.onInterrupted?.(reason);
+    } else {
+      log(
+        'guard',
+        `${reason}: no clip was playing, so this is not an interruption of a test; strategy ${strategy}`,
+      );
+    }
     if (strategy === 'none' || !player) return;
     if (strategy === 'S1') {
       try {

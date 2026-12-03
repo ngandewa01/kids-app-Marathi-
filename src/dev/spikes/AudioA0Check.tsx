@@ -87,6 +87,12 @@ export function AudioA0Check() {
   /** The guided interruption test: armed (tone playing), interrupted, watching (60 s), done. */
   const [phase, setPhase] = useState<'idle' | 'armed' | 'interrupted' | 'watching' | 'done'>('idle');
   const [outcome, setOutcome] = useState('');
+  /** The test, strategy and condition the run STARTED with: changing the chips later must not change what gets recorded. */
+  const [session, setSession] = useState({
+    test: 'T7' as string,
+    strategy: 'S1' as string,
+    condition: 'normal' as string,
+  });
   const [tick, setTick] = useState(0);
 
   const entries = useSyncExternalStore(subscribe, getEntries);
@@ -135,11 +141,12 @@ export function AudioA0Check() {
       const counters = getCounters();
       const decision = decideVerdict(counters);
       if (decision !== 'INCONCLUSIVE') {
-        const repeat = runs.filter((r) => r.test === test && r.strategy === strategy).length + 1;
+        const repeat =
+          runs.filter((r) => r.test === session.test && r.strategy === session.strategy).length + 1;
         runs.push({
-          test,
-          strategy,
-          condition,
+          test: session.test,
+          strategy: session.strategy,
+          condition: session.condition,
           repeat,
           verdict: decision,
           unrequested: counters.unrequestedPlays,
@@ -149,13 +156,13 @@ export function AudioA0Check() {
       const text =
         decision === 'INCONCLUSIVE'
           ? 'INCONCLUSIVE: the tone was never interrupted, so nothing was recorded. Run the test again.'
-          : `${decision} recorded for ${test} with ${strategy} (unrequested sounds: ${counters.unrequestedPlays}).`;
-      log('note', `TEST RESULT ${test} ${strategy}: ${text}`);
+          : `${decision} recorded for ${session.test} with ${session.strategy} (unrequested sounds: ${counters.unrequestedPlays}).`;
+      log('note', `TEST RESULT ${session.test} ${session.strategy}: ${text}`);
       setOutcome(text);
       setPhase('done');
     }, 1000);
     return () => clearTimeout(timer);
-  }, [phase, watchLeft, test, strategy, condition]);
+  }, [phase, watchLeft, session]);
 
   const playShort = async (index: number, key: string) => {
     config.seriesKey = key;
@@ -226,6 +233,7 @@ export function AudioA0Check() {
   const startTest = async () => {
     setOutcome('');
     setWatchLeft(0);
+    setSession({ test, strategy, condition });
     setPhase('armed');
     log('note', `TEST START ${test} ${strategy}: play the tone, then cause the interruption`);
     await playLong();
@@ -351,7 +359,14 @@ export function AudioA0Check() {
       </Text>
       <View style={spikeStyles.buttons}>
         {RUN_TESTS.map((t) => (
-          <Chip key={t} label={t} selected={t === test} onPress={() => setTest(t)} />
+          <Chip
+            key={t}
+            label={t}
+            selected={t === test}
+            onPress={() => {
+              if (phase === 'idle' || phase === 'done') setTest(t);
+            }}
+          />
         ))}
       </View>
       <View style={spikeStyles.buttons}>

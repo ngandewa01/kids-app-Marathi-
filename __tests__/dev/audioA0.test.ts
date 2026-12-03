@@ -356,3 +356,32 @@ describe('the guided interruption test decides its own verdict', () => {
     expect(decideVerdict(getCounters())).toBe('FAIL');
   });
 });
+
+describe('only an interruption of a clip that is playing counts (found in the owner’s full report)', () => {
+  it('the app going to the background while nothing plays is not an interruption, so a tone that finished untouched is INCONCLUSIVE', async () => {
+    const { library, guard, events } = setup('S1');
+    await guard.play(LONG, 'long');
+    [...library.registered][0].finish(); // the 20 s tone played to the end, nobody interrupted it
+    guard.interrupt('app went to background'); // the owner leaves the app afterwards
+    guard.interrupt('app went to background');
+    expect(getCounters().interruptions).toBe(0);
+    expect(events.onInterrupted).not.toHaveBeenCalled();
+    expect(decideVerdict(getCounters())).toBe('INCONCLUSIVE');
+    expect(getEntries().some((e) => e.text.includes('not an interruption of a test'))).toBe(true);
+  });
+
+  it('still cleans up when nothing was playing (S2 releases the player, so nothing can resume later)', async () => {
+    const { library, guard } = setup('S2');
+    await guard.play(LONG, 'long');
+    [...library.registered][0].finish();
+    guard.interrupt('app went to background');
+    expect(library.registered.size).toBe(0);
+  });
+
+  it('a clip that really is playing when the app goes to the background still counts', async () => {
+    const { guard } = setup('S1');
+    await guard.play(LONG, 'long');
+    guard.interrupt('app went to background');
+    expect(getCounters().interruptions).toBe(1);
+  });
+});
