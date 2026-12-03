@@ -44,7 +44,7 @@ Also check the register: the lesson text addresses the child as "तू" (inform
   match a letter with a word that begins with it, which these two cannot do. Revisit with an educator if they should be
   taught another way. (ञ is treated the same way; the owner has not confirmed that separately.) So the first two
   consonant lessons have four letters.
-- **An example word that differs from the chart:** for ऐ the app has ऐरावत; the chart has **ऐरण** (an anvil). Decide which is right.
+- **An example word that differs from the chart (decided):** for ऐ the app uses **ऐरावत** (Indra's elephant); the printed chart has ऐरण (an anvil). The owner chose ऐरावत. A native speaker or educator may still want to confirm it is a good first word for a young child.
 - **Learning goals** (`goalText`) are not written yet. An educator writes them.
 - **Colour swatches** (hex values): `swatchColours: proposed`. Colour names are the earlier app's words.
 - **Object names** (fruits, vegetables, vehicles, birds, animals): their lessons are hidden until artwork is approved, but the names still need review.
