@@ -20,6 +20,11 @@ on:
         description: 'Include the developer-only compatibility screen (Milestone 0 checks)'
         type: boolean
         default: false
+      audio_profile:
+        description: 'Require this audio profile before building (none = ordinary test build)'
+        type: choice
+        options: [none, pilot, release]
+        default: none
       dev_client:
         description: 'Build a development-client APK (debug) instead of a release APK'
         type: boolean
@@ -57,6 +62,12 @@ jobs:
 
       - name: Run tests
         run: npm test
+
+      # Ordinary builds need no recordings. A build marked pilot or release is refused unless the required audio is approved.
+      - name: Audio gate
+        run: npm run audio:gate
+        env:
+          AUDIO_PROFILE: ${{ inputs.audio_profile || 'none' }}
 
       - name: Accept Android SDK licences and install platform 36
         run: |

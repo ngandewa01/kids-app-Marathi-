@@ -63,7 +63,9 @@
     "audio:build": "tsx scripts/audio-build.ts",
     "audio:check": "tsx scripts/audio-check.ts",
     "audio:report": "tsx scripts/audio-report.ts",
-    "check:audio-bundle": "tsx scripts/assert-audio-bundle.ts"
+    "check:audio-bundle": "tsx scripts/assert-audio-bundle.ts",
+    "audio:gate": "tsx scripts/audio-gate.ts",
+    "eas-build-post-install": "npm run audio:gate"
   },
   "private": true,
   "jest": {

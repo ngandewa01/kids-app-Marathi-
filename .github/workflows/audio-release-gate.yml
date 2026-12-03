@@ -1,0 +1,40 @@
+name: Audio release gate
+
+# Run by hand, or when a release tag is pushed. Fails unless every asset the chosen profile requires is approved and valid,
+# and the exported bundles carry only registered audio. Ordinary CI (ci.yml) does NOT require approved recordings.
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: 'Audio profile every required asset must satisfy'
+        type: choice
+        options: [release, pilot]
+        default: release
+  push:
+    tags: ['v*', 'release-*']
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Required audio is approved and valid
+        run: npm run audio:check -- --profile "$PROFILE"
+        env:
+          PROFILE: ${{ inputs.profile || 'release' }}
+      - name: Bundle for Android
+        run: npm run export:android
+      - name: Android bundle audio is exactly the registry
+        run: npm run check:audio-bundle
+      - name: Bundle for iOS
+        run: npm run export:ios
+      - name: iOS bundle audio is exactly the registry
+        run: npm run check:audio-bundle
