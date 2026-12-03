@@ -88,9 +88,9 @@ Each run shows a playing tone interrupted by the system ("the player stopped wit
 - The manager settings shown in the report have `autoNarrate: true` (the owner turned it on for the active child through the Sound screen); all test requests were taps, so this did not affect them.
 - Alarm interruptions begin on the minute (hh:mm:00), consistent with alarms.
 
-**Still missing for acceptance (A2 stays NOT accepted):**
+**Still missing for acceptance (A2 stays NOT accepted); a second report with the same log (91 lines) added only the T17 observation:**
 1. **T16 rapid replacement: 0 of 3.** The test was not run. It is mandatory.
-2. **T17 focus restoration:** the five clips were played with music in another app (00:34:58 to 00:35:09, all finished), but **no YES/NO observation was recorded**, so the result is unknown.
+2. **T17 focus restoration: OBSERVED, YES.** The five clips were played with music in another app (00:34:58 to 00:35:09, all finished, session release OFF = the default) and the owner recorded **"T17: YES" at 00:36:21** (music returned to normal volume within about one second). **This is an observation by ear, recorded about 70 seconds after the clips, not a measurement** (the library reports no focus events). With the default configuration no extra session release is needed, so `releaseSessionAfterClip` stays OFF.
 3. **Per-child device check:** the log shows a single "child settings applied" (00:11:50) and no child switch, so silent switching and per-child independence were **not exercised on the device** (they are covered by automated tests only).
 4. **Headphones and Bluetooth (T18):** no observation; remains an unverified gap unless hardware is tried.
 5. Not tested and not claimed: screen lock as distinct from background (the log shows "app went to background" entries; whether a lock-screen press occurred is not identifiable), iOS, a second phone or Android version.
