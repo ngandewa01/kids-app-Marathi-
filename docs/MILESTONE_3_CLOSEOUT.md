@@ -74,7 +74,12 @@ M9 Beta and public launch. Marathi curriculum breadth grows alongside M4 to M6; 
 
 ## 7. Acceptance
 
-**Status: NOT accepted. Milestone 3 is implemented and automatically verified, but the owner's device checks are incomplete.**
+**Status: ACCEPTED by the product owner (2026-12-03, "M3 accepted"). Checkpoint C4 and Milestone 3 are closed.**
+
+Honest record of the evidence: the owner's acceptance message did not itemise the outcome of each remaining device check. The device results the owner sent as
+screenshots are recorded below (speed within budget; the completion screen; the home screen at a larger font size, which showed the text growing and the
+greeting card wrapping without clipping). The remaining checks (TalkBack, the airplane-mode resume, the parent Lessons card, the unearned star, the largest text on every
+screen) were accepted by the owner without further reported results, so they are **recorded as accepted by the owner, not as separately measured by me**.
 
 Verified (repository and CI, checked at the time of writing): last commit `690b8a8`; the Checks workflow passed on `690b8a8` and
 on `d52b6d5`; the developer APK built successfully from `d52b6d5` (workflow run `47113331245`).
@@ -82,7 +87,8 @@ on `d52b6d5`; the developer APK built successfully from `d52b6d5` (workflow run 
 Device results received so far (OnePlus CPH2573, Android 16, from owner screenshots; see the C4 report section 4b):
 speed within budget on one run; the completion screen shows the outlined stars, the darker buttons with full labels and the teal progress bar.
 
-Still pending from the owner: an unearned star; largest text size; TalkBack; airplane mode, force-close and resume; the parent
-Lessons card; the welcome "सुरू करा" label; two more cold starts. See `MILESTONE_3_C4_REPORT.md` section 5.
+Not separately reported (accepted by the owner): an unearned star; the largest text size on every screen; TalkBack; airplane mode, force-close and resume; the parent Lessons card;
+the welcome "सुरू करा" label; two more cold starts. The list is in `MILESTONE_3_C4_REPORT.md` section 5.
 
-Milestone 3 can be accepted when those pass. **C4 is not closed until they do.** After acceptance a new session starts from `docs/HANDOFF.md`.
+Open gaps carried forward: iOS (never built or run natively), a low-end Android phone (none available), and unreviewed Marathi wording (`docs/review-needed.md`).
+Next: Milestone 4, phase A0 (authorised under the approved plan); A1 and later need separate approval.

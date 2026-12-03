@@ -58,16 +58,14 @@ Gajju's helper; Chintu, human boy; Gauri, human girl. Profiles use selectable il
 
 ## Where things stand (verified at the start of the M4 planning session)
 
-- **Milestone 3 is NOT accepted yet.** Everything is implemented and the automated checks pass (last commit `690b8a8`; Checks green on it
-  and on `d52b6d5`; developer APK built from `d52b6d5`). Device results received: speed within budget (one run) and the completion
-  screen looks right. The other device checks are **pending** and listed in `docs/MILESTONE_3_CLOSEOUT.md` section 7.
+- **Milestone 3 is ACCEPTED** (owner, 2026-12-03); C4 is closed. See `docs/MILESTONE_3_CLOSEOUT.md` section 7 for exactly which device results were reported
+  and which checks were accepted by the owner without separate results. Open gaps: iOS, low-end phone, unreviewed Marathi.
 - **Milestone 4 (audio and narration) is only planned**: `docs/MILESTONE_4_PLAN.md`. Approved: D1 (adult artists), D3 (no autoplay, separate controls),
   D4 (per-child settings in `child_settings`, no migration), D5 (duck, silent switch, **never auto-resume**), D6 (effects channel and setting kept, no production effects
   in M4), D8 (no volume slider), D9 (masters outside the repo; `docs/audio-handover.md`), D11 (phases A0 to A4), D12 (pilot, about 30 clips, no letters). Deferred: D2
-  (letters wait for a qualified Marathi educator; `docs/audio-pronunciation-review.md`) and D7 (to M6). The A0 plan (`docs/MILESTONE_4_A0_PLAN.md`) is **approved**, but A0 coding starts only after the owner explicitly confirms M3 acceptance (S1 to S3 allowed; S4 and S5 need separate approval; 3 of 3 no-resume tests are mandatory).
+  (letters wait for a qualified Marathi educator; `docs/audio-pronunciation-review.md`) and D7 (to M6). The A0 plan (`docs/MILESTONE_4_A0_PLAN.md`) is **approved**, and authorised now that M3 is accepted (S1 to S3 allowed; S4 and S5 need separate approval; 3 of 3 no-resume tests are mandatory).
   **Mandatory:** audio must never resume automatically; if `expo-audio` does, the manager must prevent it or A0 reports the limitation and an alternative.
-  The recording brief is `docs/audio-recording-brief.md`. **No M4 implementation has started** (no audio code, assets or dependencies), and none may start while M3
-  acceptance is pending; A0 needs the owner's explicit confirmation of M3 acceptance, and every later phase (A1 onward) separate approval.
+  The recording brief is `docs/audio-recording-brief.md`. **A0 is now authorised** (M3 accepted) and is being implemented under `docs/MILESTONE_4_A0_PLAN.md`: developer-only, no lesson, curriculum, production-audio or M5 work. **A1 and later phases need separate approval**; after A0 the owner receives the full report and a go or no-go.
 
 ## Milestone 3 status (updated at the end of checkpoint C1)
 

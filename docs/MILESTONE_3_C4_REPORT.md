@@ -157,4 +157,4 @@ second and third cold-start runs.
 ## 6. Decisions
 
 Decided by the owner after review: the four contrast fixes (done above), and raising the text-size cap to 200% (done above).
-Remaining: accept Milestone 3 (see `docs/MILESTONE_3_CLOSEOUT.md`) once the device steps pass. **C4 is not closed until you complete them.**
+**Closed: the owner accepted Milestone 3 on 2026-12-03** (see `docs/MILESTONE_3_CLOSEOUT.md` section 7 for exactly what was and was not separately reported).

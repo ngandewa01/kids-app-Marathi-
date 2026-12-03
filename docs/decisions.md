@@ -209,7 +209,7 @@ three letters, so (like any 3-item lesson) it skips the explore grid and the mix
 | A36 | All production Marathi recordings are approved by a native Marathi speaker; recordings stay independent of curriculum data and lesson progress; no network audio streaming; missing or corrupt audio never blocks lesson completion | Plan sections 7, 10 |
 | A37 | The audio size (213 clips, 2.6 MB) is an estimate, re-derived from sample durations after a pilot; a small pilot recording batch (about 30 clips, no letters) comes before the full production recording | Plan 11.4, 11.5 |
 | A38 | Phases A0 to A4, each with its own plan, acceptance criteria and approval; no phase starts without approval, and none starts while Milestone 3 acceptance is pending | Plan section 15 |
-| A39 | Milestone 3 stays "implemented, acceptance pending" until the outstanding device checks are done and recorded | `docs/MILESTONE_3_CLOSEOUT.md` section 7 |
+| A39 | Milestone 3 stayed "implemented, acceptance pending" until the owner confirmed acceptance (done: A53) | `docs/MILESTONE_3_CLOSEOUT.md` section 7 |
 
 Further M4 decisions (owner, after the revision-2 review):
 
@@ -234,4 +234,8 @@ Owner approval of the A0 plan and clarifications:
 | A51 | No-auto-resume is mandatory: **3 of 3** successful tests each for calls, alarms and other-app interruptions | |
 | A52 | The synthetic tones and all A0 utilities are excluded from normal production builds. A1 is not started automatically: after A0 a full report and a go or no-go recommendation, then a separate approval | |
 
-No M4 decision is open except D2 (the educator). A0 is approved but gated on M3 acceptance.
+No M4 decision is open except D2 (the educator).
+
+| # | Decision | Notes |
+|---|---|---|
+| A53 | **Milestone 3 is accepted** by the owner (2026-12-03). C4 is closed. A0 implementation is authorised under the approved plan; **A1 does not start without separate approval** | `docs/MILESTONE_3_CLOSEOUT.md` section 7 |

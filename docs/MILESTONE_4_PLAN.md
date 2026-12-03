@@ -6,9 +6,7 @@ Wording in the product direction comes from the owner's M4 brief.
 
 ## 0. Summary and decision status
 
-**Revision 3, after the owner's second review (D4, D6 to D9 decided; A0 plan written).** Documentation only; nothing in M4 has been implemented. **Milestone 3 is "implemented, acceptance
-pending"** (device checks outstanding, `docs/MILESTONE_3_CLOSEOUT.md` section 7). **No M4 implementation starts while M3 acceptance
-is pending, and no phase starts without its own approval.**
+**Revision 3, after the owner's second review (D4, D6 to D9 decided; A0 plan written).** Documentation only; nothing in M4 has been implemented. **Milestone 3 is accepted (2026-12-03).** A0 is authorised; no later phase starts without its own approval.
 
 | Question | Answer |
 |---|---|
@@ -467,7 +465,7 @@ The owner and a native speaker approve the pilot before any more recording is co
 ## 15. Phases A0 to A4 (D11 approved)
 
 **Rule for every phase:** it has its own plan (written and approved before it starts), acceptance criteria, and an approval checkpoint where the owner reviews a report and says go
-or no-go. **No phase starts without that approval, and no phase starts while Milestone 3 acceptance is pending.** Each phase reports what is implemented, tested,
+or no-go. **No phase starts without that approval.** (Milestone 3 was accepted on 2026-12-03.) Each phase reports what is implemented, tested,
 device-tested and not verified, separately, as in Milestone 3.
 
 | Phase | Scope | Recordings needed |
@@ -576,4 +574,4 @@ The table in section 0.1 is authoritative. After the owner's latest review:
 | D11 | Approved |
 | D12 | Approved in principle; list confirmed at A3 |
 
-**Still open:** D2 (the educator). The A0 plan is **approved**; its start is gated on the owner confirming M3 acceptance. **Gates:** Milestone 3 acceptance is pending, so nothing in M4 starts. The A0 plan (`docs/MILESTONE_4_A0_PLAN.md`) is approved; A0 starts only when the owner explicitly confirms M3 acceptance. A1 and later phases need separate approval.
+**Still open:** D2 (the educator). **Milestone 3 was accepted on 2026-12-03; the A0 plan (`docs/MILESTONE_4_A0_PLAN.md`) is approved and A0 is authorised.** A1 and later phases need separate approval.
