@@ -61,11 +61,13 @@ Gajju's helper; Chintu, human boy; Gauri, human girl. Profiles use selectable il
 - **Milestone 3 is NOT accepted yet.** Everything is implemented and the automated checks pass (last commit `690b8a8`; Checks green on it
   and on `d52b6d5`; developer APK built from `d52b6d5`). Device results received: speed within budget (one run) and the completion
   screen looks right. The other device checks are **pending** and listed in `docs/MILESTONE_3_CLOSEOUT.md` section 7.
-- **Milestone 4 (audio and narration) is only planned**: `docs/MILESTONE_4_PLAN.md` (revision 2, with the owner's decisions). Approved:
-  D1 (adult artists), D3 (no autoplay, separate controls), D5 (duck, silent switch, no auto-resume), D11 (phases A0 to A4). Deferred: D2 (letter
-  pronunciation; a Marathi educator decides; review sheet `docs/audio-pronunciation-review.md`). Open: D4, D6, D7, D8, D9. The recording brief is
-  `docs/audio-recording-brief.md`. **No M4 implementation has started** (no audio code, assets or dependencies), and none may start while M3
-  acceptance is pending; each phase (A0 first) needs its own plan and approval.
+- **Milestone 4 (audio and narration) is only planned**: `docs/MILESTONE_4_PLAN.md`. Approved: D1 (adult artists), D3 (no autoplay, separate controls),
+  D4 (per-child settings in `child_settings`, no migration), D5 (duck, silent switch, **never auto-resume**), D6 (effects channel and setting kept, no production effects
+  in M4), D8 (no volume slider), D9 (masters outside the repo; `docs/audio-handover.md`), D11 (phases A0 to A4), D12 (pilot, about 30 clips, no letters). Deferred: D2
+  (letters wait for a qualified Marathi educator; `docs/audio-pronunciation-review.md`) and D7 (to M6). The A0 plan (`docs/MILESTONE_4_A0_PLAN.md`) awaits approval.
+  **Mandatory:** audio must never resume automatically; if `expo-audio` does, the manager must prevent it or A0 reports the limitation and an alternative.
+  The recording brief is `docs/audio-recording-brief.md`. **No M4 implementation has started** (no audio code, assets or dependencies), and none may start while M3
+  acceptance is pending; A0 needs the owner's approval of its plan, and every later phase separate approval.
 
 ## Milestone 3 status (updated at the end of checkpoint C1)
 

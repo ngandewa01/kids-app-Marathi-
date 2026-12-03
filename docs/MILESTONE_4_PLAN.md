@@ -6,7 +6,7 @@ Wording in the product direction comes from the owner's M4 brief.
 
 ## 0. Summary and decision status
 
-**Revision 2, after the owner's review.** Documentation only; nothing in M4 has been implemented. **Milestone 3 is "implemented, acceptance
+**Revision 3, after the owner's second review (D4, D6 to D9 decided; A0 plan written).** Documentation only; nothing in M4 has been implemented. **Milestone 3 is "implemented, acceptance
 pending"** (device checks outstanding, `docs/MILESTONE_3_CLOSEOUT.md` section 7). **No M4 implementation starts while M3 acceptance
 is pending, and no phase starts without its own approval.**
 
@@ -27,15 +27,20 @@ is pending, and no phase starts without its own approval.**
 | D1 | Voice artists | **Approved** | Adult artists for both. Narrator: warm, clear, consistent native Marathi teaching voice. Gajju: distinct, cheerful, playful, child-friendly **performance**; no reliance on artificial pitch-shifting for the character. |
 | D2 | Marathi letter pronunciation | **Deferred** | A Marathi language educator decides names, sounds or both. **No letter-pronunciation clip is recorded or finalised before that.** A review sheet is prepared: `docs/audio-pronunciation-review.md`. |
 | D3 | Autoplay | **Approved with clarification** | No unexpected audio on opening a screen. Narration autoplay off by default, with a parent setting. Character reactions may play after the child's interaction if enabled. Separate controls for narration, character voices and sound effects (section 9.1). |
-| D4 | Where sound settings live | **Not yet decided** (proposed: per child, in `child_settings`, no migration; local-first) | Needs your answer. |
+| D4 | Where sound settings live | **Approved** | Per child, in the existing `child_settings` structure. **No migration.** Switching child profiles applies the correct child's preferences (tested in A2). |
 | D5 | Audio mode | **Approved with clarification** | iOS silent switch respected. **Duck** other audio during short clips (not pause), restore the previous behaviour immediately after, stop on navigation, backgrounding, calls and headphone disconnection, **never resume automatically** (section 8). |
-| D6 | Sound effects | **Changed by your requirement**: a separate sound-effects control is required. | Effects exist as a channel and a setting. **Which sounds, and who produces them, is not decided** (proposal: a very small set, section 2.3). Needs your answer. |
-| D7 | A "listen and pick" activity | **Not decided** (proposed: not in M4) | Out of scope unless you say otherwise. |
-| D8 | In-app volume slider | **Not yet decided** (proposed: none; the phone's volume) | Needs your answer. |
-| D9 | Where master recordings are kept | **Not yet decided** (proposed: studio or the owner's storage, never the repository) | Needs your answer. |
+| D6 | Sound effects | **Approved with deferred production** | The separate sound-effects channel and parent setting stay in the architecture. **No production effects library is created or recorded in M4.** Initial effects scope: empty, or developer-only test tones. No background music, no repetitive effects. Production effects may be considered in a later milestone. |
+| D7 | "Listen and pick" activity | **Deferred to M6** (Games and Activities) | Not implemented in M4. |
+| D8 | In-app volume slider | **Approved: none** | The device's volume controls are used. Narration, character voices and sound effects keep separate on/off settings. |
+| D9 | Master recordings | **Approved** | Masters stay **outside the repository**: the studio keeps its originals, and a separate private backup is kept under the owner's control. The repository holds only approved, production-ready audio the app build needs. Process: `docs/audio-handover.md`. |
 | D10 | Budgets | **Treated as caps, not promises** | The size budget is re-derived from real sample durations after the pilot (section 11.4, 13). Latency and memory budgets are confirmed after A0. |
 | D11 | Checkpoints A0 to A4 | **Approved** | Each with its own plan, acceptance criteria and approval checkpoint; none starts without approval (section 15). |
 | D12 | Pilot batch | **Approved in principle** (requirement 9) | A small representative batch (about 30 clips, **no letters**) before the full recording is approved. Exact list confirmed at A3 (section 15). |
+
+**Mandatory A0 requirement (owner): no automatic resume.** If `expo-audio` resumes playback after a call, alarm or other interruption, the audio manager must
+reliably prevent it. **The requirement is not weakened to suit the library.** If the library cannot meet it, A0 reports the limitation and proposes an alternative
+(section 8.2 and `docs/MILESTONE_4_A0_PLAN.md`). **D2 stays deferred** until a qualified Marathi language educator is identified and approves the pronunciation
+convention; no letter clip is finalised or recorded before then.
 
 ### 0.2 Your additional requirements and where they are met
 
@@ -107,9 +112,10 @@ Three kinds of sound, each with its own parent switch (section 9.1):
 
 - Narrator and Gajju share the **voice channel** and never overlap (two voices at once is unintelligible to a child). They are separate voice
   identities (separate recordings, folders and ids) so each can be switched on or off on its own.
-- The **effect channel** is a second player. **What the effects are is not decided.** Proposal, for your decision: a very small set
-  (a soft tap, a "right" chime, a lesson-finished flourish), about 3 to 6 sounds of 0.3 to 1.5 s, **commissioned or clearly licensed**, with the same
-  rights record as voices. Effects are not generated placeholders: until real effects exist the effects switch has nothing to control and is hidden.
+- The **effect channel** is a second player, kept in the architecture with its own parent setting (**D6**). **M4 produces no production sound effects.** The initial
+  effects set is **empty**, or limited to **developer-only test tones** (never in a normal build). Production effects, if wanted, are a later-milestone decision with
+  their own licensing. There is **no background music and no repeating effect** in M4. Because nothing production exists to switch, the effects row in the parent
+  Sound card is hidden until real effects exist (the setting key is defined from the start so no migration or rewrite is needed later).
 - The voice list is data (`voices.json`): `narrator` and `gajju` today; Mithu, Chintu, Gauri and others are added later with no code change.
 
 ### 2.4 Keeping audio separate from the curriculum (Proposed, as required)
@@ -192,7 +198,7 @@ Rule: **no unexpected audio when a screen opens, and spoken instructions can alw
 | **The child taps a speaker button** | Replay the instruction or the word on this card | Always works while sound is on | Master + narration (or character voices) |
 | **The child taps the thing itself** | Tapping an item in the explore step says its word; tapping an answer says that word | On | Master + narration |
 | **A reaction after the child's interaction** | Gajju cheers after a right answer, or gently encourages after a wrong one | On | Master + **character voices** |
-| **A sound effect after an interaction** | A soft tap, a "right" chime | On, if effects exist | Master + **sound effects** |
+| **A sound effect after an interaction** | None in M4 (no production effects) | n/a | Master + **sound effects**, when effects exist |
 | **Automatic narration when a step opens** | The narrator reads the instruction as the step appears | **Off by default** | Parent setting "Read each step aloud" (per child) |
 
 Nothing speaks on opening a screen unless a parent has turned automatic narration on. Even then it is suppressed while a screen reader is active
@@ -254,14 +260,29 @@ Sentences are built from **a fixed instruction clip plus the item's word clip**,
 - **Stop** playback on: navigation away, the app going to the background or the screen locking, an incoming call or alarm, and headphone or Bluetooth disconnection.
 - **Never resume interrupted audio automatically.**
 
-### 8.2 Finding from reading the `expo-audio` source: automatic resume must be actively prevented
+### 8.2 Finding from reading the `expo-audio` source: automatic resume must be actively prevented (MANDATORY)
 
-On **Android**, when audio focus is lost temporarily (a call, an alarm) the library pauses and marks the player, and when focus returns it **resumes** those players
-itself (`resumeInterruptedPlayables`). On **iOS**, its interruption handler resumes when the system says the interruption ended with "should resume". Left alone, a clip
-could therefore restart seconds after a call: exactly what you ruled out. So:
+What the source shows (read, not yet tested on a device):
 
-- The manager treats **any pause or stop it did not request** as an interruption, and at once **stops and unloads** the player (pause plus clearing the source), cancels queued clips and does not touch the player again until the child's next tap. Whether this beats the library's resume in time on both platforms is **an A0 acceptance test**.
-- If A0 shows the library resumes before the manager can clear it, the fallback is to release and recreate the player on interruption (still no new dependency).
+- **Android:** on a temporary loss of audio focus (a call, an alarm) the library pauses a playing player and sets an internal "paused by the system" flag; when focus returns it **resumes**
+  those players itself (`resumeInterruptedPlayables`). A permanent loss (another app starts playing) pauses without a later resume.
+- **iOS:** on an interruption the library pauses the player (in `doNotMix`/`mixWithOthers` modes) and, when the system says the interruption ended with "should resume", **resumes** it. In the
+  `duckOthers` mode that D5 selects it instead only lowers our volume and later restores it (no restart), but whether the system lets a clip carry on through a call is unverified.
+  Headphone removal pauses all players.
+- Therefore the library alone **may** violate "never resume automatically" (clearly so on Android).
+
+**The requirement is mandatory and is not weakened.** The manager must treat any pause or stop it did not request as an interruption and **make resume impossible**. The strategy ladder
+below is tried in order during A0; the first strategy that passes every no-resume test on the owner's phone is adopted:
+
+| Strategy | Idea |
+|---|---|
+| S1 | On the first unrequested pause: pause, clear the source, cancel the queue; create a **fresh** player on the child's next tap. |
+| S2 | Release (`remove()`) the player on interruption, so the library has nothing registered to resume; recreate on the next tap. |
+| S3 | S2 plus deactivating the audio session (`setIsAudioActiveAsync(false)`) on any interruption and background. |
+| S4 | Use `mixWithOthers` (the library then holds no audio focus and so has nothing to resume), accepting no ducking. **This contradicts the approved ducking (D5), so it needs your explicit approval.** |
+| S5 | If none of S1 to S3 is reliable: **report the limitation and propose an alternative**, for example a small config-plugin patch to the library's resume code, or a different audio library. A new dependency or a patch needs your approval; nothing is adopted silently. |
+
+Playback must never resume on its own, and the manager must prove it in the A0 spike on a real phone (tests T7 to T9 in `docs/MILESTONE_4_A0_PLAN.md`) before A2 builds on it.
 
 ### 8.3 Risks to settle in A0
 
@@ -275,17 +296,17 @@ could therefore restart seconds after a call: exactly what you ruled out. So:
 
 ### 9.1 Parent settings (D3; D4 still open on where they live)
 
-A **Sound** card in the parent area, behind the existing grown-up check. Proposed storage: per child, in `child_settings` (no migration; local only), pending **D4**.
+A **Sound** card in the parent area, behind the existing grown-up check. **Storage (D4 approved): per child, in the existing `child_settings` table; no migration; local only.** Switching the active child applies that child's settings (a child with no stored values gets the defaults below). While a lesson is open its preferences are those of the child who started it, as with progress; changing the active child stops any audio that is playing.
 
 | Setting (key) | Default | What it controls |
 |---|---|---|
 | **Sound** (`audio.enabled`), the master switch | on | Off: nothing plays and no speaker buttons or sound reactions appear. Overrides the three below. |
 | **Narration** (`audio.narration`) | on | The narrator: speaker buttons, taps on items and answers |
 | **Character voices** (`audio.characters`) | on | Gajju's reactions (and later characters) |
-| **Sound effects** (`audio.effects`) | on | Short effects (hidden while no real effects exist) |
+| **Sound effects** (`audio.effects`) | on | Short effects. The key exists from A2; **the row is hidden while no production effects exist** (D6) |
 | **Read each step aloud** (`audio.autoNarrate`) | **off** | Automatic narration when a step opens (needs narration on) |
 
-Volume is the phone's own volume unless you decide otherwise (D8). A child cannot reach these switches.
+**There is no in-app volume slider (D8 approved); the device's volume controls are used.** A child cannot reach these switches.
 
 ### 9.2 Accessibility
 
@@ -374,7 +395,7 @@ by measured values from the pilot (11.5). The previous "213 clips, 2.6 MB" came 
 | Letters, names and sounds | 262 | 327 s | 2.48 MB | **3.14 MB** | 4.44 MB |
 | Same, if every clip is **50% longer** than assumed, at 64 kbps | 164 / 213 / 262 | 358 / 424 / 490 s | | **3.19 / 3.82 / 4.44 MB** | |
 
-Sound effects, if approved, add well under 0.1 MB. **Reading:** a realistic range is **about 2.2 to 3.2 MB at 64 kbps**, and a pessimistic one is about 4.4 MB. The 4 MB figure
+No production sound effects are included in M4 (D6), so they add nothing; developer-only test tones are not in normal builds. **Reading:** a realistic range is **about 2.2 to 3.2 MB at 64 kbps**, and a pessimistic one is about 4.4 MB. The 4 MB figure
 in section 13 is therefore a **cap to design against, not a promise**. The pilot measures the real mean duration, and the cap is then confirmed or changed (A1/A3).
 Speech at 48 to 64 kbps AAC-LC mono is generally clear; **a listening test of the pilot at 48, 64 and 96 kbps on a phone speaker and earbuds decides the bitrate.**
 
@@ -463,12 +484,14 @@ device-tested and not verified, separately, as in Milestone 3.
 the owner offers one; it is never committed). Measures what `expo-audio` really does on the owner's phone and tests the interruption-handling design (8.2). **No lesson, setting or production change.**
 **Out of scope:** lesson integration, settings, any real voice clip, any new dependency.
 
+**The detailed A0 plan, test cases and report formats are in `docs/MILESTONE_4_A0_PLAN.md` (awaiting your approval).** Developer-only: no change to lesson behaviour, curriculum or production audio.
+
 **Acceptance criteria** (each recorded as pass, fail or not testable, with numbers where measured):
 
 1. **Latency:** tap-to-playing for a preloaded clip and a cold clip, 20 taps each; report median and worst; compare with the provisional budgets (200 ms and 400 ms).
 2. **Replace and interrupt:** 10 rapid taps and a tap during playback never produce overlapping or doubled sound with the "replace the source and play" approach; replay restarts from the start.
 3. **Ducking and restore (Android):** with another app playing music, our clip ducks it (does not pause it) and the music returns to full volume promptly after the clip, measured with a stopwatch (target: within about 0.5 s). Record what the library does with focus.
-4. **No automatic resume after interruption (the key test):** an incoming call or alarm during a clip stops it, and **after the call or alarm ends no sound resumes**, with the manager's stop-and-unload on the first unrequested pause. Also try another app starting playback. If the library resumes anyway, record it and prove the fallback (recreate the player).
+4. **No automatic resume after interruption (MANDATORY; the key test):** an incoming call or alarm during a clip stops it, and **after the call or alarm ends no sound resumes**. Also another app starting playback. If the library resumes on its own, A0 proves a strategy from the ladder in 8.2 that stops it reliably (repeated, not once); if none does, A0 **reports the limitation and proposes an alternative**. A0 does not pass this item by weakening it.
 5. **Headphone or Bluetooth disconnect** mid-clip: playback stops and does **not** continue on the speaker.
 6. **Background, screen lock and navigation away:** playback stops, nothing plays on return.
 7. **Airplane mode:** unaffected.
@@ -489,7 +512,7 @@ fields, stale-transcript check, size-budget check, coverage report, script templ
 ### A2. Audio manager and parent settings
 
 **Scope:** `AudioManager`, the engine adapter (the only `expo-audio` import), the fake engine, `SpeakerButton`, the Sound card with the five settings (9.1), settings storage (D4), the lint rule.
-**Acceptance criteria:** one voice at a time; a new request interrupts; sequences ordered and cancelled together; stop on step change, unmount, background; **no automatic resume after an interruption**; a failing clip is silent and does not block anything; the master switch overrides the others; narration, character voices and effects are switchable independently; automatic narration defaults to off; settings persist per the D4 decision and survive restart; parent area only; the start-up path stays free of audio (test); developer-panel check on the phone; all automated checks green.
+**Acceptance criteria:** one voice at a time; a new request interrupts; sequences ordered and cancelled together; stop on step change, unmount, background; **no automatic resume after an interruption**; a failing clip is silent and does not block anything; the master switch overrides the others; narration, character voices and effects are switchable independently; automatic narration defaults to off; settings persist per child in `child_settings` (no migration) and survive restart; **switching the active child applies that child's own preferences** (tested with two children with different settings), and a child with no stored values gets the defaults; no in-app volume slider exists; parent area only; the start-up path stays free of audio (test); developer-panel check on the phone; all automated checks green.
 **Approval checkpoint:** the owner reviews the manager, the settings screen and the device results, and approves A3.
 
 ### A3. Lesson integration and pilot recordings
@@ -508,7 +531,7 @@ fields, stale-transcript check, size-budget check, coverage report, script templ
 
 ## 16. Files expected to change or be created (Proposed)
 
-**New:** `audio-src/` (voices, manifest, scripts, clips); `src/audio/` (manager, engine interface and Expo adapter, catalogue, `useLessonAudio` lives in `src/features/lessons/`), `src/audio/generated/mr-IN.ts`; `src/ui/components/SpeakerButton.tsx`; `src/features/parent/SoundCard.tsx` (or beside the settings screen); `scripts/audio/` (build, check, mp4 duration reader); `docs/audio.md`, `docs/audio-authoring.md`, `docs/MILESTONE_4_*_REPORT.md` (already written in this revision: `docs/audio-recording-brief.md`, `docs/audio-pronunciation-review.md`); tests under `__tests__/audio/` and a fake engine in `test-support/`.
+**New:** `audio-src/` (voices, manifest, scripts, clips); `src/audio/` (manager, engine interface and Expo adapter, catalogue, `useLessonAudio` lives in `src/features/lessons/`), `src/audio/generated/mr-IN.ts`; `src/ui/components/SpeakerButton.tsx`; `src/features/parent/SoundCard.tsx` (or beside the settings screen); `scripts/audio/` (build, check, mp4 duration reader); `docs/audio.md`, `docs/audio-authoring.md`, `docs/MILESTONE_4_*_REPORT.md` (already written: `docs/audio-recording-brief.md`, `docs/audio-pronunciation-review.md`, `docs/audio-handover.md`, `docs/MILESTONE_4_A0_PLAN.md`); tests under `__tests__/audio/` and a fake engine in `test-support/`.
 
 **Changed:** `src/features/lessons/{WelcomeStep,PresentStep,ExploreStep,PracticeStep,CompletionStep,LessonPlayerScreen}.tsx` (speaker buttons, no logic change); `src/app/(parent)/settings.tsx` (Sound card, lazy like the Lessons card); `src/i18n/packs/{mr-IN,en-IN}.ts` (labels only); `src/data/store.ts` or a small settings module (read and write the three keys); `eslint.config.js` (audio layer rules); `package.json` (scripts: `audio:build`, `audio:check`); `.github/workflows/ci.yml` (audio check); `scripts/assert-no-dev-tools.mjs` (any developer audio panel marker); `docs/architecture.md`, `docs/HANDOFF.md`, `docs/decisions.md`.
 
@@ -534,17 +557,24 @@ fields, stale-transcript check, size-budget check, coverage report, script templ
 
 ---
 
-## 18. Decisions: status and what is still needed
+## 18. Decisions: final status
 
-The full table is in section 0.1. **Still needed from you:**
+The table in section 0.1 is authoritative. After the owner's latest review:
 
-| # | Question | My recommendation |
-|---|---|---|
-| D4 | Where do sound settings live? | Per child, in `child_settings` (no migration, local-first) |
-| D6 | Which sound effects, if any, and who makes them? | A tiny set (about 3 to 6, under 1.5 s each), commissioned or clearly licensed; or none until later (the effects switch stays hidden) |
-| D7 | A "listen and pick" activity | Not in M4 |
-| D8 | An in-app volume slider | None: use the phone's volume |
-| D9 | Where master recordings are kept | Studio or the owner's storage, never the repository |
-| D2 | (deferred) Who is the Marathi language educator, and by when? | Needed before any letter clip; the review sheet is ready |
+| # | Status |
+|---|---|
+| D1 | Approved |
+| D2 | **Deferred**: until a qualified Marathi language educator is identified and approves the pronunciation convention; nothing about letters is finalised or recorded before that |
+| D3 | Approved with clarification |
+| D4 | Approved: per child in `child_settings`, no migration, profile switching applies the right child's settings |
+| D5 | Approved with clarification |
+| D6 | Approved with deferred production: channel and setting in the architecture; no production effects in M4 |
+| D7 | Deferred to M6 |
+| D8 | Approved: no in-app volume slider |
+| D9 | Approved: masters outside the repository; studio originals plus a private backup under the owner's control; process in `docs/audio-handover.md` |
+| D10 | Caps confirmed after A0 and the pilot |
+| D11 | Approved |
+| D12 | Approved in principle; list confirmed at A3 |
 
-**Gates:** Milestone 3 acceptance is pending, so nothing in M4 starts. After M3 is accepted, the owner approves the A0 plan and A0 starts. Each later phase starts only on approval.
+**Still open:** D2 (the educator) and the A0 plan approval. **Gates:** Milestone 3 acceptance is pending, so nothing in M4 starts. After M3 is accepted, the owner approves the A0 plan
+(`docs/MILESTONE_4_A0_PLAN.md`) and only then does A0 start. A1 and later phases need separate approval.

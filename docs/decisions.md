@@ -211,4 +211,17 @@ three letters, so (like any 3-item lesson) it skips the explore grid and the mix
 | A38 | Phases A0 to A4, each with its own plan, acceptance criteria and approval; no phase starts without approval, and none starts while Milestone 3 acceptance is pending | Plan section 15 |
 | A39 | Milestone 3 stays "implemented, acceptance pending" until the outstanding device checks are done and recorded | `docs/MILESTONE_3_CLOSEOUT.md` section 7 |
 
-Still open for M4: D4 (where settings live), D6 (which sound effects), D7, D8, D9 (see the plan, section 18).
+Further M4 decisions (owner, after the revision-2 review):
+
+| # | Decision | Notes |
+|---|---|---|
+| A40 | D4: sound preferences are stored **per child in the existing `child_settings` table; no database migration**; switching the active child applies that child's preferences | Plan 9.1; tested in A2 |
+| A41 | D6: the separate sound-effects **channel and parent setting stay in the architecture**; **no production sound-effects library is created or recorded in M4**; initial effects scope empty or developer-only test tones; no background music, no repetitive effects; production effects may be considered later | Plan 2.3 |
+| A42 | D7: the "listen and pick" activity is **deferred to M6** (Games and Activities); not implemented in M4 | |
+| A43 | D8: **no in-app volume slider**; device volume controls; separate on/off settings for narration, character voices and sound effects | Plan 9.1 |
+| A44 | D9: **master recordings stay outside the repository**; the studio keeps its originals and the owner keeps a separate private backup under their control; the repository holds only approved, production-ready audio the build needs; backup, licensing and handover are documented | `docs/audio-handover.md` |
+| A45 | **Mandatory A0 requirement: audio must never resume automatically** after a call, alarm or other interruption. If `expo-audio` resumes, the manager must reliably prevent it; if the library cannot, A0 reports the limitation and proposes an alternative. **The requirement is not weakened** to suit the library. A0 stays developer-only and does not touch lesson behaviour, curriculum or production audio | Plan 8.2; `docs/MILESTONE_4_A0_PLAN.md` |
+| A46 | D2 stays **deferred** until a qualified Marathi language educator is identified and approves the pronunciation convention; letter clips are not finalised or recorded before that | `docs/audio-pronunciation-review.md` |
+| A47 | The A0 plan (test cases, expected reports, acceptance criteria) is written and awaits approval; A0 does not start until Milestone 3 is accepted and the plan approved; A1 and later phases need separate approval | `docs/MILESTONE_4_A0_PLAN.md` |
+
+No M4 decision is open except D2 (the educator) and approval of the A0 plan.
