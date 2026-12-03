@@ -1,6 +1,6 @@
 # M4 phase A2 report: audio manager and child audio settings
 
-Status: **A2 IMPLEMENTED IN CODE, NOT ACCEPTED. Device checks PARTLY done (section 5.1): the mandatory no-resume requirement T7, T8, T9 is MET on the owner's phone; T16, the focus observation and the per-child device check are still missing.** Acceptance needs every criterion in `MILESTONE_4_A2_PLAN.md` section 9, including **T7, T8, T9 each 3 of 3 on the production manager (same strategy) and T16**, run by the owner on a phone with the developer APK. Nothing below claims a device result.
+Status: **A2 PASSED BY THE OWNER ON 2026-12-03 WITH DEFERRED CHECKS (section 7).** The mandatory T7, T8, T9 requirement (3 of 3 each on the production manager) is MET and T16 passed 3 of 3; the checks listed in section 7 were deferred by the owner and are **NOT verified**. Acceptance needs every criterion in `MILESTONE_4_A2_PLAN.md` section 9, including **T7, T8, T9 each 3 of 3 on the production manager (same strategy) and T16**, run by the owner on a phone with the developer APK. Nothing below claims a device result.
 Authorised by the owner on 2026-12-03 (decisions A79). Plan: `MILESTONE_4_A2_PLAN.md` revision 2. A3, recordings, letters, lesson integration, curriculum and M5 are untouched.
 
 ## 1. What was built
@@ -99,3 +99,22 @@ Each run shows a playing tone interrupted by the system ("the player stopped wit
 ## 6. Unresolved technical risks (state)
 
 U1 late events from a replaced source: **tested on the fake and mocked library only; the device test T16 is pending.** U2 resolved by the owner's decision (panel only). U3 headphones/Bluetooth, U4 iOS (no claim), U5 focus (observation), U6 one phone and one Android version, U8 lock versus background: **all device-dependent and open.** U7 settings read failure: implemented and tested (defaults, never automatic narration). U9 Marathi wording: unreviewed, listed. U10 `expo-audio` API: read from the SDK 58 docs source and installed types; matches. U11 lazy loading: tested; JS bundle grew 0.4%. U12 the parent grown-up check: unchanged.
+
+### 5.2 Fourth report (owner, 00:44 to 00:45): gating and sequence observed on the device (evidence level E)
+
+A short session after an app restart (counters restarted; no recorded runs, so the T7 to T9 and T16 records above come from the earlier reports). The log shows, with the child's settings in force (all on, `autoNarrate` on): a narration tap, a character tap and an automatic request each **accepted**; a new request **interrupting** the clip that was playing (the 00:45:27 automatic request got no "finished" because the 00:45:28 tap replaced it, and that tap was replaced by the 00:45:30 character tap); the three-clip sequence playing in order (tone-1, tone-2, tone-3 finished at 00:45:32, :33 and :34); a **missing clip blocked silently** (`blocked: 1`, no sound, nothing else affected); and a started T9 test that was interrupted but not completed (not recorded, correctly). `unrequested: 0`, `failures: 0`.
+
+## 7. Owner's decision to pass A2, and what was deferred
+
+On 2026-12-03, after reading the status of the outstanding checks, the owner wrote: **"Finish it off... Let's see this later...for now pass it"**. Recorded as the owner passing A2 for now with the remaining checks deferred to later. This is **not** a statement that those checks passed.
+
+**Evidence the pass rests on (device, Android 36, owner's reports read by me):** T7, T8, T9 each 3 of 3 valid with S1 on the production manager; T16 3 of 3 (with the caveat in 5.1); T17 focus restoration YES by ear; a silent child switch; gating, interruption of a playing clip by a new request, sequence order and a silent missing clip (5.2). Automated: 689 tests, lint, typecheck, format, both bundle guards and the real GitHub CI.
+
+**Deferred by the owner and NOT verified (to be done later):**
+1. **Per-child independence on the device** (two children with different switches), beyond the automated tests; silent switching itself was observed.
+2. **Start-up and first Learn tap timing** with the A2 build (the existing timing check); only the automated start-up tests (no audio code loaded) support this.
+3. **T16b** (replacement of a clip while it is actually playing, then its stale finish): covered by automated tests only; T16 as defined never replaced a clip mid-play (stale events ignored: 0).
+4. **Headphones and Bluetooth disconnection** (no hardware tried), **screen lock** as distinct from background, **iOS** (no claim), **a second phone or Android version**.
+5. The Marathi settings wording is an unreviewed draft; the Sound screen is hidden until an approved clip exists, so its on-device appearance for a parent was only seen inside the developer panel.
+
+**Not authorised by this pass:** A3, recordings, letter clips, lesson integration, curriculum, M5. The A0 prototype is still in the repository; deleting it is the separate cleanup commit approved in Q4, **not yet done** (awaiting the owner's go).
