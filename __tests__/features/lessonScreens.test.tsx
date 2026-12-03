@@ -7,6 +7,13 @@ import { lessonAvailabilities } from '../../src/domain/lessonAvailability';
 import { useLanguage } from '../../src/i18n';
 import { engineFor, marathi, playActivity } from '../../test-support/lessons';
 
+/**
+ * These tests render real screens against a real database. The first test in a file also pays for
+ * loading all of that, and CI runs files in parallel on a slower machine, so the default 5 seconds
+ * is too tight (one first test timed out there while passing locally). Slow here is not a failure.
+ */
+jest.setTimeout(30_000);
+
 const mockRouter = { push: jest.fn(), back: jest.fn(), replace: jest.fn(), canGoBack: jest.fn(() => true) };
 let mockDb: import('../../src/data/db').Database;
 
