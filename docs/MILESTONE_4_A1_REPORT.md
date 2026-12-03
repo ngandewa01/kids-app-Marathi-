@@ -193,4 +193,4 @@ On 2026-12-03 the owner accepted and closed **M4 A1, Audio Asset Tooling and Man
 5. **Test APKs remain available** for development and device testing (`build_kind=test`, debug-signed, the default for pushes).
 6. All **136 seeded assets remain `planned` and unapproved**.
 7. **No production recordings exist.**
-8. **No A2 implementation has started.** The A2 plan (documentation only) is `MILESTONE_4_A2_PLAN.md`, awaiting review and explicit approval.
+8. **No A2 implementation has started.** The A2 plan (documentation only) is `MILESTONE_4_A2_PLAN.md`, design approved by the owner; implementation not authorised (see `decisions.md` A70).

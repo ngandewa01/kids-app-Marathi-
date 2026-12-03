@@ -479,7 +479,7 @@ device-tested and not verified, separately, as in Milestone 3.
 |---|---|---|
 | A0 | Audio device and playback spike | No |
 | A1 | Audio asset tooling and manifest (**ACCEPTED by the owner 2026-12-03**; `MILESTONE_4_A1_REPORT.md`) | No (synthetic test fixtures only) |
-| A2 | Audio manager and parent settings | No |
+| A2 | Audio manager and child audio settings (**design approved 2026-12-03; implementation NOT authorised**; `MILESTONE_4_A2_PLAN.md` revision 2) | No |
 | A3 | Lesson integration and pilot recordings | Pilot (about 30 clips) |
 | A4 | Production recording set and close-out | Full approved set |
 

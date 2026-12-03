@@ -265,3 +265,17 @@ Delivery of A1:
 | A67 | **A1 final acceptance audit:** the approved plan is `MILESTONE_4_A1_PLAN.md` revision 3 (commit `ee7157a`). A gap was found and closed: release and pilot profiles were not run by any build, so they now gate EAS production builds, a release workflow and an optional APK input; ordinary builds are unaffected. The `--base` check now fails closed and uses the merge base. EAS hook name unverified (docs unreachable) | `docs/MILESTONE_4_A1_REPORT.md` section 8 |
 | A68 | **A1 production gate verification:** every EAS profile except `development` and `preview` is a release build (fail closed); the APK workflow's `audio_profile` was replaced by `build_kind` test or release, and release cannot skip the gate; hook and variable names verified from Expo's docs source, but **not yet seen running in a real EAS build**; no branch protection or tag rules exist (owner setup in the report). **Owner to decide:** whether push-triggered phone-test APKs may stay un-gated as `test` builds | `docs/MILESTONE_4_A1_REPORT.md` section 9 |
 | A69 | **A1 accepted and closed by the owner (2026-12-03)**, commits 1e3f7b9, 313834b, 5ef9e3f, 119362b. EAS hook execution in a real production build stays unverified; branch protection and tag rules stay owner tasks; test APKs stay available; 136 assets planned and unapproved; no recordings; A2 not started. The owner asked for the A2 plan only (`MILESTONE_4_A2_PLAN.md`) | `docs/MILESTONE_4_A1_REPORT.md` section 10 |
+
+Owner decisions on the A2 plan (2026-12-03):
+
+| # | Decision | Notes |
+|---|---|---|
+| A70 | **A2 design approved; A2 implementation NOT authorised.** The seven decisions below are approved; nothing is implemented | `docs/MILESTONE_4_A2_PLAN.md` revision 2 |
+| A71 | A reusable presentational `SpeakerButton` is built in A2 and is **not placed on lesson screens** (that is A3) | Q1 |
+| A72 | The parent **Sound screen entry is hidden until at least one approved production clip exists** (`hasApprovedClips()` on the registry; developer tones and fixtures never count); the screen, route, storage and tests are complete in A2 | Q2, R8 |
+| A73 | A **separate Sound screen with child-selection chips**, not the profile editor | Q3 |
+| A74 | The **A0 prototype is kept until A2 is accepted**, then deleted only in a separate cleanup commit | Q4 |
+| A75 | **T7, T8 and T9 must each pass 3 of 3 on the production AudioManager with the same interruption-handling strategy**; mandatory for A2 acceptance | Q5 |
+| A76 | **Audio focus is released after each clip and prompt restoration of other audio is verified** (observation, proposed criterion about one second) | Q6 |
+| A77 | **No new dependency, library patch or `mixWithOthers` without separate approval** | Q7 |
+| A78 | Explicit A2 requirements R1 to R8: per-child independence; no audio on launch, Home, screen open or profile switch; stop on navigation, background, calls, alarms, other apps and headphone disconnect; never auto-resume; ignore late events from cleared or replaced sources; graceful missing or invalid clips; lazy loading; settings architecture ready for A3 while the Sound screen is hidden. New device test T16 (rapid replace) added | plan section 0.1 |
