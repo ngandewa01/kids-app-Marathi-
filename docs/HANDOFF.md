@@ -61,8 +61,11 @@ Gajju's helper; Chintu, human boy; Gauri, human girl. Profiles use selectable il
 - **Milestone 3 is NOT accepted yet.** Everything is implemented and the automated checks pass (last commit `690b8a8`; Checks green on it
   and on `d52b6d5`; developer APK built from `d52b6d5`). Device results received: speed within budget (one run) and the completion
   screen looks right. The other device checks are **pending** and listed in `docs/MILESTONE_3_CLOSEOUT.md` section 7.
-- **Milestone 4 (audio and narration) is only planned**: `docs/MILESTONE_4_PLAN.md`, awaiting the owner's approval and decisions
-  D1 to D12. **No M4 implementation has started** (no audio code, assets or dependencies were added).
+- **Milestone 4 (audio and narration) is only planned**: `docs/MILESTONE_4_PLAN.md` (revision 2, with the owner's decisions). Approved:
+  D1 (adult artists), D3 (no autoplay, separate controls), D5 (duck, silent switch, no auto-resume), D11 (phases A0 to A4). Deferred: D2 (letter
+  pronunciation; a Marathi educator decides; review sheet `docs/audio-pronunciation-review.md`). Open: D4, D6, D7, D8, D9. The recording brief is
+  `docs/audio-recording-brief.md`. **No M4 implementation has started** (no audio code, assets or dependencies), and none may start while M3
+  acceptance is pending; each phase (A0 first) needs its own plan and approval.
 
 ## Milestone 3 status (updated at the end of checkpoint C1)
 

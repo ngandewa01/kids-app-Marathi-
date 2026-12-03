@@ -197,3 +197,18 @@ three letters, so (like any 3-item lesson) it skips the explore grid and the mix
 | A29 | The latest 3D mockup is a **conceptual reference only**, kept in `docs/visual-reference/`; the first mockup is superseded | Not final artwork; not a pixel-perfect specification |
 | A30 | C4 is technical hardening and Milestone 3 close-out only. No visual redesign; budgets: first screen under 1 s, lesson list under 500 ms, lesson open under 500 ms; legacy removal in its own commit | `docs/MILESTONE_3_C4_PLAN.md` |
 | A31 | C4 final accessibility decisions: buttons darkened for 4.5:1 with white text (orange `#D23F10`, teal `#007F72`), stars outlined, explored outline strengthened; text follows the phone's size setting up to 200% | Enforced by tests; same hues, no other visual change. C4 stays open until the owner's device checks pass |
+
+## Milestone 4 (audio and narration), owner decisions after the plan review
+
+| # | Decision | Notes |
+|---|---|---|
+| A32 | D1: adult voice artists for the narrator and for Gajju. Narrator warm, clear, consistent, native Marathi; Gajju cheerful and playful by performance, **no reliance on pitch-shifting** | `docs/MILESTONE_4_PLAN.md` section 4, `docs/audio-recording-brief.md` |
+| A33 | D2 **deferred**: a Marathi language educator decides whether letters are taught by name, sound or both. No letter clip is recorded or finalised before that | Review sheet: `docs/audio-pronunciation-review.md` |
+| A34 | D3: no unexpected audio on opening a screen; automatic narration off by default with a parent setting; character reactions may follow the child's interaction when enabled; **separate controls** for narration, character voices and sound effects, plus a master switch | Plan 5.1 and 9.1 |
+| A35 | D5: respect the iOS silent switch; duck (not pause) other audio during short clips and restore immediately after; stop on navigation, backgrounding, calls and headphone disconnection; **never resume automatically** | Plan section 8 (the library can auto-resume; the manager must prevent it; tested in A0) |
+| A36 | All production Marathi recordings are approved by a native Marathi speaker; recordings stay independent of curriculum data and lesson progress; no network audio streaming; missing or corrupt audio never blocks lesson completion | Plan sections 7, 10 |
+| A37 | The audio size (213 clips, 2.6 MB) is an estimate, re-derived from sample durations after a pilot; a small pilot recording batch (about 30 clips, no letters) comes before the full production recording | Plan 11.4, 11.5 |
+| A38 | Phases A0 to A4, each with its own plan, acceptance criteria and approval; no phase starts without approval, and none starts while Milestone 3 acceptance is pending | Plan section 15 |
+| A39 | Milestone 3 stays "implemented, acceptance pending" until the outstanding device checks are done and recorded | `docs/MILESTONE_3_CLOSEOUT.md` section 7 |
+
+Still open for M4: D4 (where settings live), D6 (which sound effects), D7, D8, D9 (see the plan, section 18).

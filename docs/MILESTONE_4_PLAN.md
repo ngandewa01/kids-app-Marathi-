@@ -4,18 +4,53 @@ Status: **proposal. Nothing in M4 has been implemented, and no application code 
 Every item below is one of: **Implemented** (exists today), **Proposed** (my suggestion), or **Decision** (needs your approval).
 Wording in the product direction comes from the owner's M4 brief.
 
-## 0. Summary
+## 0. Summary and decision status
+
+**Revision 2, after the owner's review.** Documentation only; nothing in M4 has been implemented. **Milestone 3 is "implemented, acceptance
+pending"** (device checks outstanding, `docs/MILESTONE_3_CLOSEOUT.md` section 7). **No M4 implementation starts while M3 acceptance
+is pending, and no phase starts without its own approval.**
 
 | Question | Answer |
 |---|---|
 | Goal | A Marathi-first spoken layer on the existing lessons: a warm narrator teaches and instructs, Gajju cheers. Offline, never surprising, always replayable. |
-| What changes in the lesson engine, curriculum, progress rules? | **Nothing.** Audio is a layer that listens to what the screens show; the engine, content database and `user.db` lesson tables are untouched. |
-| New dependency? | **None.** `expo-audio` is already installed and configured (no microphone, no background playback). |
-| New database migration? | **None.** Sound settings reuse the existing per-child `child_settings` table. |
-| Biggest dependency | **Recorded Marathi voices.** The code can be finished and tested without them; the feature cannot ship without them. About **220 clips**, two voices. |
-| Voice | **Recorded by human voice artists.** No text-to-speech as the shipped voice, and no synthetic placeholder is ever bundled as production audio. |
-| Estimated added size | About **2.5 to 3 MB** of audio for Marathi (proposed budget: 4 MB), plus under 60 KB of JavaScript. |
-| Suggested approach | Four checkpoints (A0 to A3), each needing your approval, like Milestone 3. |
+| Lesson engine, curriculum, progress rules | **Unchanged.** Audio is a layer that follows what the screens show. |
+| New dependency or migration | **None.** `expo-audio` is installed; sound settings reuse the per-child `child_settings` table. |
+| Voices | **Recorded by adult human voice artists** (D1 approved). No text-to-speech or synthetic placeholder is ever shipped as production audio. |
+| Estimated audio size | **Re-estimated in section 11.4: about 1.8 to 3.2 MB** depending on bitrate and on letters (D2). An estimate, not a commitment; the real figure comes from the pilot. |
+| Biggest dependencies | Recorded and approved Marathi voices; the educator's letter decision (D2). |
+| Phases | A0 to A4 (section 15), each with its own plan, acceptance criteria and approval checkpoint. |
+
+### 0.1 Final decision status (D1 to D12)
+
+| # | Decision | Status | Resolution |
+|---|---|---|---|
+| D1 | Voice artists | **Approved** | Adult artists for both. Narrator: warm, clear, consistent native Marathi teaching voice. Gajju: distinct, cheerful, playful, child-friendly **performance**; no reliance on artificial pitch-shifting for the character. |
+| D2 | Marathi letter pronunciation | **Deferred** | A Marathi language educator decides names, sounds or both. **No letter-pronunciation clip is recorded or finalised before that.** A review sheet is prepared: `docs/audio-pronunciation-review.md`. |
+| D3 | Autoplay | **Approved with clarification** | No unexpected audio on opening a screen. Narration autoplay off by default, with a parent setting. Character reactions may play after the child's interaction if enabled. Separate controls for narration, character voices and sound effects (section 9.1). |
+| D4 | Where sound settings live | **Not yet decided** (proposed: per child, in `child_settings`, no migration; local-first) | Needs your answer. |
+| D5 | Audio mode | **Approved with clarification** | iOS silent switch respected. **Duck** other audio during short clips (not pause), restore the previous behaviour immediately after, stop on navigation, backgrounding, calls and headphone disconnection, **never resume automatically** (section 8). |
+| D6 | Sound effects | **Changed by your requirement**: a separate sound-effects control is required. | Effects exist as a channel and a setting. **Which sounds, and who produces them, is not decided** (proposal: a very small set, section 2.3). Needs your answer. |
+| D7 | A "listen and pick" activity | **Not decided** (proposed: not in M4) | Out of scope unless you say otherwise. |
+| D8 | In-app volume slider | **Not yet decided** (proposed: none; the phone's volume) | Needs your answer. |
+| D9 | Where master recordings are kept | **Not yet decided** (proposed: studio or the owner's storage, never the repository) | Needs your answer. |
+| D10 | Budgets | **Treated as caps, not promises** | The size budget is re-derived from real sample durations after the pilot (section 11.4, 13). Latency and memory budgets are confirmed after A0. |
+| D11 | Checkpoints A0 to A4 | **Approved** | Each with its own plan, acceptance criteria and approval checkpoint; none starts without approval (section 15). |
+| D12 | Pilot batch | **Approved in principle** (requirement 9) | A small representative batch (about 30 clips, **no letters**) before the full recording is approved. Exact list confirmed at A3 (section 15). |
+
+### 0.2 Your additional requirements and where they are met
+
+| # | Requirement | Where |
+|---|---|---|
+| 1 | Every production Marathi recording approved by a native Marathi speaker | 10, 11, `audio-recording-brief.md` |
+| 2 | Recordings independent of curriculum data and lesson progression | 2.4, 14 |
+| 3 | No network audio streaming; works offline | 7 |
+| 4 | Missing or corrupt audio never blocks lesson completion | 7 |
+| 5 | A clear retry or replay action where appropriate | 5.3, 7 |
+| 6 | Parent-controlled master setting plus narration, character voice and sound-effect settings | 9.1 |
+| 7 | A recording brief and a pronunciation approval workflow | `docs/audio-recording-brief.md`, `docs/audio-pronunciation-review.md`, 10 |
+| 8 | Recalculate the size from durations, codec, bitrate and clip count; 213 clips / 2.6 MB is an estimate | 11.4 |
+| 9 | A small representative pilot before the full production recording | 11.5, 15 (A3) |
+| 10 | Compatible with the local-first architecture | 2, 7, 14 |
 
 ---
 
@@ -60,11 +95,22 @@ domain, data, content: never import audio, and audio never imports them
 | `SpeakerButton` (UI component) | The visible, replayable "hear it" control. |
 | Sound settings (`data` + parent screen) | Per-child toggles stored in `child_settings` (section 9). |
 
-### 2.3 Voices and channels (Proposed)
+### 2.3 Voices and channels (Proposed; updated for the owner's three sound controls)
 
-- **Voice channel:** narrator and Gajju share it. They never overlap, because two voices at once is unintelligible to a child. Narrator and Gajju are separate *voice identities* (different recordings, different folders, different ids) on one channel.
-- **Effect channel:** a second player for short sounds. **Decision D6** whether M4 includes sound effects at all (see section 14).
-- The voice list is data (`voices.json`): `narrator`, `gajju` today; further voices (for example Chintu and Gauri) are added later as new entries and new clips, with no code change.
+Three kinds of sound, each with its own parent switch (section 9.1):
+
+| Kind | What | Channel |
+|---|---|---|
+| **Narration** | The narrator: words, titles, instructions | Voice channel |
+| **Character voices** | Gajju's cheers and encouragement (Mithu and others later) | Voice channel |
+| **Sound effects** | Short non-voice sounds | Effect channel |
+
+- Narrator and Gajju share the **voice channel** and never overlap (two voices at once is unintelligible to a child). They are separate voice
+  identities (separate recordings, folders and ids) so each can be switched on or off on its own.
+- The **effect channel** is a second player. **What the effects are is not decided.** Proposal, for your decision: a very small set
+  (a soft tap, a "right" chime, a lesson-finished flourish), about 3 to 6 sounds of 0.3 to 1.5 s, **commissioned or clearly licensed**, with the same
+  rights record as voices. Effects are not generated placeholders: until real effects exist the effects switch has nothing to control and is hidden.
+- The voice list is data (`voices.json`): `narrator` and `gajju` today; Mithu, Chintu, Gauri and others are added later with no code change.
 
 ### 2.4 Keeping audio separate from the curriculum (Proposed, as required)
 
@@ -82,7 +128,7 @@ domain, data, content: never import audio, and audio never imports them
 | Id | What it says |
 |---|---|
 | `mr-IN/narrator/item-word/swar.a` | The word for the item, e.g. "अननस" (the item's `name`). |
-| `mr-IN/narrator/item-letter/swar.a` | The sound of the letter itself, "अ" (**Decision D2**: letter sound or letter name). |
+| `mr-IN/narrator/item-letter/swar.a` | The letter itself, "अ" (**D2 deferred**: name, sound or both is for a Marathi educator to decide; **not recorded until then**). |
 | `mr-IN/narrator/lesson-title/swar-01` | The lesson's title, "स्वर एक". |
 | `mr-IN/narrator/prompt/pick-name` | A fixed instruction, e.g. "याचं नाव काय आहे?". |
 | `mr-IN/narrator/prompt/pick-picture` | The suffix instruction, e.g. "कुठे आहे?" (spoken after an item word). |
@@ -118,34 +164,39 @@ src/audio/generated/mr-IN.ts      GENERATED registry: literal require() per APPR
 
 ## 4. Narrator and character voices
 
-| Voice | Role (Proposed) | Casting |
-|---|---|---|
-| **Narrator** | Warm, calm, native Marathi, one consistent voice for every teaching word, instruction and lesson title. | **Decision D1**: voice artist, gender/age impression, regional accent (for example standard Pune/Mumbai Marathi). |
-| **Gajju** | Distinct, cheerful, playful: "शाबास!", "चल पुन्हा!", completion lines. Few, short, varied lines (about 16). | **Decision D1**: an adult performing a friendly child-like elephant voice is recommended (simpler consent and contracts than a child actor). |
-| Other characters (Mithu, Chintu, Gauri) | **Not in M4.** Added later as new voices in `voices.json` with their own clips. | Future. |
+**Approved (D1): adult voice artists for both.**
 
-Strategy rules:
-- A teaching word is **always the narrator**, never Gajju, so a child hears one consistent model of pronunciation.
-- Gajju never teaches a word and never speaks an instruction a child needs to understand the task; he only encourages.
-- Every spoken sentence also exists as visible text where a child could read it, so nothing is audio-only (accessibility, section 9).
-- Per language, there is a separate recording set. Voices are not translated by machine and not cloned from another language.
+| Voice | Role | Direction |
+|---|---|---|
+| **Narrator** | Teaches every word, instruction and lesson title | Warm, clear, consistent, native Marathi; a kind teacher. One artist, one room and microphone chain, for every narrator clip. Accent to be agreed with the owner. |
+| **Gajju** | Distinct, cheerful, playful, child-friendly encouragement (about 16 short lines) | Character from **performance** (energy, rhythm, a smile in the voice), **not from pitch-shifting**. A light, consistent finish (level, warmth) is allowed; the identity must not depend on processing. |
+| Other characters (Mithu, Chintu, Gauri) | **Not in M4** | Added later as new voices with their own clips and briefs |
+
+Rules:
+- A teaching word is **always the narrator**, so a child hears one consistent model of pronunciation. Gajju never teaches a word and never speaks an
+  instruction a child needs in order to do the task; he only encourages.
+- Every spoken sentence also exists as visible text where a child could read it, so nothing is audio-only.
+- Per language there is a separate recording set. Voices are not machine-translated and not cloned from another language.
+- The full brief for the artists is `docs/audio-recording-brief.md`.
 
 ---
 
 ## 5. Playback controls and lesson integration
 
-### 5.1 When sound plays (Proposed; **Decision D3** on the defaults)
+### 5.1 When sound plays (D3 approved with clarification)
 
-Your rule: **no audio autoplays unexpectedly, and spoken instructions can be replayed.** I propose three kinds of triggers:
+Rule: **no unexpected audio when a screen opens, and spoken instructions can always be replayed.**
 
-| Trigger | Example | Default |
-|---|---|---|
-| **The child taps a speaker button** | Replay the instruction or the word on this card | Always works |
-| **The child taps the thing itself** | Tapping an item in the explore step says its word; tapping an answer says that word | On: it is a direct result of the child's own tap |
-| **A reaction to the child's answer** | Gajju says a cheer after a right answer or a gentle retry | On, with its own parent switch ("Gajju's reactions") |
-| **Automatic reading of a step when it opens** | The narrator reads the instruction as soon as the step appears | **Off by default**, parent switch "Read each step aloud automatically" per child |
+| Trigger | Example | Default | Controlled by |
+|---|---|---|---|
+| **The child taps a speaker button** | Replay the instruction or the word on this card | Always works while sound is on | Master + narration (or character voices) |
+| **The child taps the thing itself** | Tapping an item in the explore step says its word; tapping an answer says that word | On | Master + narration |
+| **A reaction after the child's interaction** | Gajju cheers after a right answer, or gently encourages after a wrong one | On | Master + **character voices** |
+| **A sound effect after an interaction** | A soft tap, a "right" chime | On, if effects exist | Master + **sound effects** |
+| **Automatic narration when a step opens** | The narrator reads the instruction as the step appears | **Off by default** | Parent setting "Read each step aloud" (per child) |
 
-**D3 recommendation:** nothing speaks when a screen opens until a parent turns that switch on. For 2 to 4 year olds who cannot read, a parent will likely turn it on; I recommend you decide whether that default should instead be on for the youngest age band. Hearing the child's own action answered is treated as expected, not "autoplay".
+Nothing speaks on opening a screen unless a parent has turned automatic narration on. Even then it is suppressed while a screen reader is active
+(section 9.2). Character reactions follow the child's own tap and play only when the character-voice setting is on.
 
 ### 5.2 Mapping to the existing lesson steps (Proposed; no change to flow, order, progress)
 
@@ -163,7 +214,7 @@ Sentences are built from **a fixed instruction clip plus the item's word clip**,
 
 ### 5.3 Behaviour rules (Proposed)
 
-- The **speaker button** is large (at least 56 dp, like all child targets), always in the same place, and shows a clear "playing" state. Replay stops the current clip and restarts it.
+- The **speaker button** is large (at least 56 dp, like all child targets), always in the same place, and shows a clear "playing" state. **Pressing it again replays the clip from the start** (a clear replay action, requirement 5). If a clip fails to play, the child can press again; the button stays until a clip has failed twice in a session (section 7).
 - The button **appears only when the clip is approved** and present. It never shows an "audio pending" or error label (existing rule A20). English, which has no audio, shows no speaker buttons.
 - Leaving a step, the screen or the app **stops the voice immediately** and drops anything queued.
 - A new tap **interrupts** the current voice (the child is in charge); queued sequences are cancelled with it.
@@ -182,42 +233,59 @@ Sentences are built from **a fixed instruction clip plus the item's word clip**,
 
 ---
 
-## 7. Offline behaviour and missing or corrupt audio (Proposed)
+## 7. Offline behaviour and missing or corrupt audio (Proposed; requirements 3, 4, 5, 10)
 
-- **Everything is bundled.** There is no network access for audio. Airplane mode changes nothing.
-- **Missing clip** (not recorded yet or not approved): the speaker button is not shown for it; the screen is exactly today's silent screen. This is the same "unavailable until approved" idea as object illustrations.
-- **Bad clip at runtime** (cannot decode, player error): the manager stops quietly, remembers the clip as bad for the rest of the session so it does not retry on every tap, and the speaker button for that clip disappears. The child sees nothing. A counter is kept for the developer tools panel.
-- **Bad clip at build time** is the main defence: `audio:check` rejects a truncated or empty file, a wrong duration, a wrong format, or a stale transcript.
-- A partial set is allowed: lessons keep working with whichever clips are approved (important for the pilot, section 12).
+- **Everything is bundled and local.** No audio is ever streamed or downloaded from a network, and no third-party audio service is used. Airplane mode changes nothing. This is the same local-first rule as the rest of the app.
+- **Missing audio never blocks anything.** A clip that is not recorded or not approved simply has no speaker button; the screen is today's silent screen. The step, the save and the lesson completion do not wait for, depend on, or check audio.
+- **Corrupt or failing audio never blocks anything.** A play error is swallowed; the step carries on. The manager remembers a clip as failed for the rest of the session. The child can **press the speaker button again** (a retry); after two failures of the same clip in a session its button is hidden quietly, with no message to the child.
+- Because audio events are not saved and do not count as answers, **lesson completion, stars, resume and replay are identical with audio on, off or failing** (a test compares them).
+- **Build-time defence (main protection):** `audio:check` rejects a truncated or empty file, a wrong format or duration, and a stale transcript, so a bad clip should never reach a phone.
+- A partial set is allowed: lessons keep working with whichever clips are approved (essential for the pilot).
+- The developer tools panel counts failed clips so they can be found; children never see an error.
 
 ---
 
-## 8. Interruptions (Proposed; checked against what `expo-audio` does)
+## 8. Interruptions and audio mode (D5 approved with clarification)
 
-What the library already does, read from its source: on Android it requests audio focus, **pauses** when focus is lost (a call, an alarm, another app), and has a "duck" mode; on iOS it observes the audio-session interruption notification.
+### 8.1 Approved behaviour
 
-Our rules on top of it:
-- **A phone call, alarm or other app takes the sound:** the clip stops and is **not resumed** afterwards (resuming speech seconds later, out of context, would be an unexpected sound).
-- **App goes to the background or the screen locks:** stop everything and cancel queued sequences. Background playback stays disabled in the app config (already set).
-- **Navigating away or the step changing:** stop at once.
-- **Headphones unplugged or Bluetooth disconnected:** stop (the system pauses; we do not resume), so audio never jumps to the phone speaker unexpectedly.
-- **Audio mode (Decision D5):** I recommend `interruptionMode: 'doNotMix'` for the voice (other apps' audio pauses only while a short clip plays, so the child can hear the word), and `playsInSilentMode: false` on iOS (a phone on silent stays silent, in line with "no unexpected audio"). The M0 spike used `playsInSilentMode: true`; I recommend changing that. Say if you prefer narration to play even on silent.
+- **Respect the iOS silent switch** (`playsInSilentMode: false`). The Milestone 0 spike used `true`; M4 changes that.
+- During a short voice clip **duck** other apps' audio rather than pausing it (`interruptionMode: 'duckOthers'`), and **restore the previous audio behaviour immediately after the clip**: the app must release audio focus (Android) or deactivate the session (iOS) as soon as a clip ends, so a parent's music returns to full volume at once.
+- **Stop** playback on: navigation away, the app going to the background or the screen locking, an incoming call or alarm, and headphone or Bluetooth disconnection.
+- **Never resume interrupted audio automatically.**
+
+### 8.2 Finding from reading the `expo-audio` source: automatic resume must be actively prevented
+
+On **Android**, when audio focus is lost temporarily (a call, an alarm) the library pauses and marks the player, and when focus returns it **resumes** those players
+itself (`resumeInterruptedPlayables`). On **iOS**, its interruption handler resumes when the system says the interruption ended with "should resume". Left alone, a clip
+could therefore restart seconds after a call: exactly what you ruled out. So:
+
+- The manager treats **any pause or stop it did not request** as an interruption, and at once **stops and unloads** the player (pause plus clearing the source), cancels queued clips and does not touch the player again until the child's next tap. Whether this beats the library's resume in time on both platforms is **an A0 acceptance test**.
+- If A0 shows the library resumes before the manager can clear it, the fallback is to release and recreate the player on interruption (still no new dependency).
+
+### 8.3 Risks to settle in A0
+
+- **Ducking reduces how clearly a child hears the word** if loud music plays behind it; judged on a device with speech-like content in A0 and with real clips in A3.
+- **Restoring volume promptly** depends on the library abandoning focus when a clip ends (it has code to release focus when no player is active); A0 measures it with another app playing music.
+- The iOS behaviour (silent switch, session deactivation, interruption resume) **cannot be tested** without a Mac or Apple account: recorded as an open gap, as in Milestone 3.
 
 ---
 
 ## 9. Accessibility and parent settings
 
-### 9.1 Parent settings (Proposed; inside the existing grown-up check)
+### 9.1 Parent settings (D3; D4 still open on where they live)
 
-Per child, stored in `child_settings` (no migration), edited on a new **Sound** card in the parent area:
+A **Sound** card in the parent area, behind the existing grown-up check. Proposed storage: per child, in `child_settings` (no migration; local only), pending **D4**.
 
-| Setting (key) | Default | Meaning |
+| Setting (key) | Default | What it controls |
 |---|---|---|
-| `audio.enabled` | on | Master switch. Off: no speaker buttons, nothing plays. |
-| `audio.autoRead` | **off** (D3) | Read each step aloud automatically when it opens. |
-| `audio.gajju` | on | Gajju's reactions after answers and at the end of a lesson. |
+| **Sound** (`audio.enabled`), the master switch | on | Off: nothing plays and no speaker buttons or sound reactions appear. Overrides the three below. |
+| **Narration** (`audio.narration`) | on | The narrator: speaker buttons, taps on items and answers |
+| **Character voices** (`audio.characters`) | on | Gajju's reactions (and later characters) |
+| **Sound effects** (`audio.effects`) | on | Short effects (hidden while no real effects exist) |
+| **Read each step aloud** (`audio.autoNarrate`) | **off** | Automatic narration when a step opens (needs narration on) |
 
-Volume is the phone's own volume; the app does not add a second slider (**Decision D8**, recommended). A child cannot reach these switches.
+Volume is the phone's own volume unless you decide otherwise (D8). A child cannot reach these switches.
 
 ### 9.2 Accessibility
 
@@ -232,10 +300,10 @@ Volume is the phone's own volume; the app does not add a second slider (**Decisi
 
 Each clip moves through **recorded status** values in the manifest: `scripted → recorded → technical-ok → pronunciation-reviewed → educator-reviewed → approved`. Only `approved` clips are bundled and visible to children.
 
-1. **Scripts** are written from the content (Devanagari, a pronunciation note, and for letters the intended sound), by an educator or the owner. Letters are the hardest: the lessons teach ~49 letters and each needs a decision (**D2**: say the *sound* "क" as in ka, or the letter *name*; schwa handling for consonants; ळ, ॲ, ऑ, अं, अः, क्ष, ज्ञ).
-2. **Recording** by the narrator and Gajju artists (section 11). A pilot batch comes first.
+1. **Scripts** are written from the content (Devanagari and a pronunciation note) by an educator or the owner, using the review sheet **`docs/audio-pronunciation-review.md`**. **Letters are blocked by D2 (deferred): no letter-pronunciation clip is recorded or finalised until a Marathi language educator decides names, sounds or both and the owner approves.** Example words, numbers, colours, object names, lesson titles and fixed prompts do not depend on D2 and can proceed.
+2. **Recording** by the narrator and Gajju artists, following `docs/audio-recording-brief.md`. A pilot batch comes first (11.5).
 3. **Technical check:** automatic (format, duration, loudness, clipping) plus a listen-through.
-4. **Native-speaker pronunciation review:** per clip, with a pass/fail and a note. Reviewer name and date go into the manifest (never into the app).
+4. **Native-speaker pronunciation review (required for every production clip):** per clip, with a pass/fail and a note. Reviewer name and date go into the manifest (never into the app).
 5. **Educator review:** is the word a good example for a young child, is the pace and tone right.
 6. **Approval** by the owner; the status change is a commit, so it is traceable.
 
@@ -245,7 +313,8 @@ The existing review list (`docs/review-needed.md`) gains the scripts. Reviewers 
 
 ## 11. Licensing and production recording requirements
 
-**Rights (must be settled before any clip is committed):**
+### 11.1 Rights (must be settled before any clip is committed)
+
 - A written agreement per voice artist: perpetual, worldwide, all media, for this app and its updates; **assignment or an exclusive licence** to the owner; moral-rights waiver where applicable; **a clause forbidding use of the recordings, and the artist's voice, to train or clone voices** (and the app owner agrees not to do so without a new contract); consent to the character use (Gajju).
 - Fees including re-records for corrections, and **later recording of new lines in the same voice** (the artist must be available for future updates, or a re-cast replaces the whole voice).
 - If any artist is a minor, guardian consent and local child-performer rules apply (one reason to prefer an adult performing Gajju).
@@ -253,7 +322,10 @@ The existing review list (`docs/review-needed.md`) gains the scripts. Reviewers 
 - Sound effects and any music: only owner-commissioned or clearly licensed material, with the licence kept alongside.
 - **No text-to-speech, voice cloning or generated placeholder is shipped as production audio.** Tools may be used privately to time a script, but nothing synthetic enters `audio-src/`.
 
-**Recording specification (Proposed):**
+### 11.2 Recording specification (Proposed)
+
+The artists' version is `docs/audio-recording-brief.md`.
+
 
 | Item | Value |
 |---|---|
@@ -265,18 +337,61 @@ The existing review list (`docs/review-needed.md`) gains the scripts. Reviewers 
 | Pace and tone | Slow and clear for a 2 to 8 year old; every instance of one word read the same way |
 | Script handling | Each clip as a **separate take** (never cut from running speech), two takes of any difficult letter |
 
-**Estimated clip counts (from the current content; Marathi only):**
+### 11.3 Clip counts (from the current content; Marathi only)
 
-| Clips | Count |
+| Clips | Count | Depends on D2? |
+|---|---|---|
+| Item words (111 items, including the example word of each letter) | 111 | No |
+| Lesson titles | 25 | No |
+| Fixed instructions, welcome, hints, prompts (narrator) | about 12 | No |
+| Gajju cheers, retries, finish lines | about 16 | No |
+| **Subtotal without letter clips** | **about 164** | |
+| Letter clips: 49 letters, one set (names *or* sounds) | +49 = 213 | **Yes** |
+| Letter clips: both names and sounds | +98 = 262 | **Yes** |
+
+The 43 object names are recorded with the other words; the object *lessons* stay hidden until artwork is approved, as today.
+
+### 11.4 Recalculated size (an estimate, not a commitment)
+
+**What this is based on, honestly:** there are **no real speech samples yet.** The only audio in the repository is two synthetic developer tones (a 1.6 s tone and a short
+effect), which say nothing about spoken Marathi. So the durations below are **engineer's assumptions**, each including about 0.3 s of head and tail silence, and are to be replaced
+by measured values from the pilot (11.5). The previous "213 clips, 2.6 MB" came from 213 x 1.5 s x 8 KB/s and ignored file overhead; it is superseded.
+
+**Method:** size per clip = duration x bitrate / 8 + about 2 KB container overhead (M4A header and AAC priming). Codec: **AAC-LC in `.m4a`, mono, 48 kHz.**
+
+| Assumed average duration (incl. padding) | Clips |
 |---|---|
-| Item words (111 items) | 111 |
-| Letter sounds (15 vowels + 34 consonants) | 49 |
-| Lesson titles | 25 |
-| Fixed instructions, welcome, hints, prompts (narrator) | about 12 |
-| Gajju cheers, retries, completion lines | about 16 |
-| **Total** | **about 213** |
+| Item word | 1.2 s (111) |
+| Lesson title | 1.6 s (25) |
+| Fixed narrator line | 2.5 s (12) |
+| Gajju line | 2.2 s (16) |
+| Letter clip | 0.9 s (49 per set) |
 
-At about 1.5 s per clip and 64 kbps that is **about 2.6 MB**. The 43 object names are recorded with the other words; the object *lessons* stay hidden until artwork is approved, as today.
+| Scenario | Clips | Audio time | 48 kbps | **64 kbps (proposed)** | 96 kbps |
+|---|---|---|---|---|---|
+| No letter clips (D2 undecided) | 164 | 238 s | 1.76 MB | **2.24 MB** | 3.19 MB |
+| Letters, one set | 213 | 283 s | 2.12 MB | **2.69 MB** | 3.82 MB |
+| Letters, names and sounds | 262 | 327 s | 2.48 MB | **3.14 MB** | 4.44 MB |
+| Same, if every clip is **50% longer** than assumed, at 64 kbps | 164 / 213 / 262 | 358 / 424 / 490 s | | **3.19 / 3.82 / 4.44 MB** | |
+
+Sound effects, if approved, add well under 0.1 MB. **Reading:** a realistic range is **about 2.2 to 3.2 MB at 64 kbps**, and a pessimistic one is about 4.4 MB. The 4 MB figure
+in section 13 is therefore a **cap to design against, not a promise**. The pilot measures the real mean duration, and the cap is then confirmed or changed (A1/A3).
+Speech at 48 to 64 kbps AAC-LC mono is generally clear; **a listening test of the pilot at 48, 64 and 96 kbps on a phone speaker and earbuds decides the bitrate.**
+
+### 11.5 Pilot batch (D12; requirement 9)
+
+A small representative batch, **about 30 clips**, before the full recording is commissioned:
+
+| Group | Clips |
+|---|---|
+| Fixed narrator prompts | about 12 |
+| Item words for `numbers-01` (5) and `colors-01` (5) | 10 |
+| Lesson titles for those two lessons | 2 |
+| Gajju lines (cheers, retries, one finish line) | about 6 |
+| **Letters** | **none** (D2 is open) |
+
+It covers every voice, every step type's prompts, numerals and colours (the `swatch` lessons need no artwork), and gives the real durations for the size estimate.
+The owner and a native speaker approve the pilot before any more recording is commissioned.
 
 ---
 
@@ -288,6 +403,9 @@ At about 1.5 s per clip and 64 kbps that is **about 2.6 MB**. The 43 object name
 - Lesson integration: **zero play calls on mount** (the "no autoplay" guarantee); speaker button shown only for approved clips; correct clip requested for every step type; answers and taps request the right clips; Gajju's reactions switch; reading automatically only when the parent enabled it and a screen reader is not active; progress and saved data **identical** with audio on, off and failing (a test compares them).
 - Start-up guard: no audio module in the start-up path; bundle guards for any developer audio panel.
 - Accessibility: labels in both languages, tap size, 200% text with the speaker button.
+- Settings: the master switch overrides narration, character voices and effects; each of the three works alone; automatic narration defaults off; settings survive restart.
+- Interruptions: a pause the manager did not request is treated as an interruption and nothing resumes by itself (fake engine, plus the A0 device result).
+- **Missing or corrupt audio never blocks lesson completion**: a test plays a whole lesson with every clip missing, then with every clip failing, and compares the saved progress with the silent run.
 
 **On a real phone (Proposed; none of this exists yet):**
 1. Tap-to-sound latency for a preloaded and a cold clip (budgets in section 13), measured by the developer panel.
@@ -302,16 +420,16 @@ At about 1.5 s per clip and 64 kbps that is **about 2.6 MB**. The 43 object name
 
 ---
 
-## 13. Budgets (Proposed; confirm or change)
+## 13. Budgets (caps to design against, confirmed after A0 and the pilot; D10)
 
-| Budget | Value |
-|---|---|
-| Audio size in the installed app (Marathi) | **At most 4 MB** (estimate 2.6 MB) |
-| JavaScript added to the production bundle | **At most 60 KB** |
-| First screen | Unchanged: under 1 s (today 74 ms); audio is not loaded at start |
-| Tap to sound, preloaded clip | **At most 200 ms**; cold clip at most 400 ms (first measurement on the pilot, then fix the numbers) |
-| Concurrent players | 2; preloaded clips at most 8 |
-| Failures | A missing or bad clip never delays a screen by more than a frame |
+| Budget | Value | Status |
+|---|---|---|
+| Audio size in the installed app (Marathi) | **Cap 4 MB.** Estimate 1.8 to 3.2 MB (section 11.4); pessimistic about 4.4 MB | Cap confirmed after the pilot gives real durations |
+| JavaScript added to the production bundle | At most 60 KB | Proposed |
+| First screen | Unchanged: under 1 s (74 ms measured on the owner's phone); audio is not loaded at start | Existing budget |
+| Tap to sound, preloaded clip | At most 200 ms; cold clip at most 400 ms | **Provisional**: never measured; fixed after A0 |
+| Concurrent players | 2 (voice, effect); preloaded clips at most 8 | Proposed |
+| Failure cost | A missing or bad clip never delays a screen by more than a frame and never blocks completion | Rule |
 
 ---
 
@@ -325,23 +443,72 @@ At about 1.5 s per clip and 64 kbps that is **about 2.6 MB**. The 43 object name
 
 ---
 
-## 15. Checkpoints (Proposed; each needs your approval, as in Milestone 3)
+## 15. Phases A0 to A4 (D11 approved)
 
-| Checkpoint | Scope | Needs recordings? |
+**Rule for every phase:** it has its own plan (written and approved before it starts), acceptance criteria, and an approval checkpoint where the owner reviews a report and says go
+or no-go. **No phase starts without that approval, and no phase starts while Milestone 3 acceptance is pending.** Each phase reports what is implemented, tested,
+device-tested and not verified, separately, as in Milestone 3.
+
+| Phase | Scope | Recordings needed |
 |---|---|---|
-| **A0, verification spike** | Developer-only: measure expo-audio latency, interruptions (call, headphones, background), overlap and memory on your phone, using the existing spike tones. Decide the audio mode. No lesson changes. | No |
-| **A1, audio data and tooling** | `audio-src/` layout, manifest schema, `audio:build` and `audio:check`, rights fields, review statuses, size budget, coverage report, script templates. No playback in lessons. | No (synthetic test fixtures only) |
-| **A2, manager and settings** | `AudioManager`, engine adapter, `SpeakerButton`, the Sound card in the parent area, settings in `child_settings`. Tested on the fake engine and the developer panel. | No |
-| **A3, lesson integration and pilot** | `useLessonAudio` and speaker buttons across the steps. Pilot batch of real clips (suggested: the fixed phrases, lesson `swar-01` and `numbers-01`) to prove the full path on a phone. | **Yes: the pilot batch** |
-| **A4, production batch and close-out** | All approved clips, review sign-offs, device verification, bundle and size budgets, M4 close-out report. | **Yes: the full set** |
+| A0 | Audio device and playback spike | No |
+| A1 | Audio asset tooling and manifest | No (synthetic test fixtures only) |
+| A2 | Audio manager and parent settings | No |
+| A3 | Lesson integration and pilot recordings | Pilot (about 30 clips) |
+| A4 | Production recording set and close-out | Full approved set |
 
-The recording and review work is **the critical path**: code for A0 to A2 can run while scripts are written and artists are cast.
+### A0. Audio device and playback spike
+
+**Scope:** developer-only panel in the developer-tools build, using only the existing synthetic spike tones (and an owner-supplied private test recording only if
+the owner offers one; it is never committed). Measures what `expo-audio` really does on the owner's phone and tests the interruption-handling design (8.2). **No lesson, setting or production change.**
+**Out of scope:** lesson integration, settings, any real voice clip, any new dependency.
+
+**Acceptance criteria** (each recorded as pass, fail or not testable, with numbers where measured):
+
+1. **Latency:** tap-to-playing for a preloaded clip and a cold clip, 20 taps each; report median and worst; compare with the provisional budgets (200 ms and 400 ms).
+2. **Replace and interrupt:** 10 rapid taps and a tap during playback never produce overlapping or doubled sound with the "replace the source and play" approach; replay restarts from the start.
+3. **Ducking and restore (Android):** with another app playing music, our clip ducks it (does not pause it) and the music returns to full volume promptly after the clip, measured with a stopwatch (target: within about 0.5 s). Record what the library does with focus.
+4. **No automatic resume after interruption (the key test):** an incoming call or alarm during a clip stops it, and **after the call or alarm ends no sound resumes**, with the manager's stop-and-unload on the first unrequested pause. Also try another app starting playback. If the library resumes anyway, record it and prove the fallback (recreate the player).
+5. **Headphone or Bluetooth disconnect** mid-clip: playback stops and does **not** continue on the speaker.
+6. **Background, screen lock and navigation away:** playback stops, nothing plays on return.
+7. **Airplane mode:** unaffected.
+8. **Repetition and memory:** 200 plays of 6 clips: no crash, no audible degradation, latency in the last 50 plays within 20% of the first 50; native memory observed if the owner can run a memory dump (otherwise stated as not measured).
+9. **Normal builds unaffected:** the spike is excluded from the normal bundle (guard checked both ways), first screen and Learn-tap times unchanged.
+10. **iOS items** (silent switch, session release, interruption resume) listed as **not testable** (no Mac or Apple account known) and carried as an open gap.
+11. **Report:** a short A0 report with results, the audio configuration chosen for A2, any change to the budgets, and a **go or no-go** for A1.
+
+**Approval checkpoint:** the owner reviews the A0 report and approves A1 (or asks for changes).
+
+### A1. Audio asset tooling and manifest
+
+**Scope:** `audio-src/` layout, `voices.json`, manifest schema, id rules, `audio:build` and `audio:check`, the generated registry, M4A header and duration reader, rights and review-status
+fields, stale-transcript check, size-budget check, coverage report, script templates. No playback in lessons.
+**Acceptance criteria:** a clip with a missing file, wrong format, wrong duration, stale transcript, missing rights, missing review status, reused id or unknown content id fails the check, each with a test (mutation-checked); the registry contains only `approved` clips; the generated registry matches the committed one (drift check in CI); the coverage report lists missing audio; the size budget fails when exceeded; the content database and `content-src/` are unchanged; no new dependency; normal bundle size change within budget; all tests, lint, typecheck, format green.
+**Approval checkpoint:** the owner reviews the manifest design and the checks, and approves A2.
+
+### A2. Audio manager and parent settings
+
+**Scope:** `AudioManager`, the engine adapter (the only `expo-audio` import), the fake engine, `SpeakerButton`, the Sound card with the five settings (9.1), settings storage (D4), the lint rule.
+**Acceptance criteria:** one voice at a time; a new request interrupts; sequences ordered and cancelled together; stop on step change, unmount, background; **no automatic resume after an interruption**; a failing clip is silent and does not block anything; the master switch overrides the others; narration, character voices and effects are switchable independently; automatic narration defaults to off; settings persist per the D4 decision and survive restart; parent area only; the start-up path stays free of audio (test); developer-panel check on the phone; all automated checks green.
+**Approval checkpoint:** the owner reviews the manager, the settings screen and the device results, and approves A3.
+
+### A3. Lesson integration and pilot recordings
+
+**Scope:** `useLessonAudio` and speaker buttons across the steps; the approved pilot batch (about 30 clips, no letters) delivered, reviewed and approved; real-device verification with real voices.
+**Acceptance criteria:** **zero play calls when a screen opens** unless the parent turned automatic narration on; speaker buttons only for approved clips; every step type requests the right clips; answers and taps request the right word; Gajju's reactions follow the child's interaction and the setting; progress, stars, resume and replay **identical** with audio on, off and failing (test); a missing or corrupt clip never blocks completion; pilot clips each have a native-speaker approval, rights record and measured duration; real size and latency compared with the budgets and the cap confirmed or changed; a listening test of the bitrate options; the owner's device checks (interruptions, airplane mode, TalkBack, 200% text with the speaker button).
+**Approval checkpoint:** the owner (and a native speaker) approves the pilot; the owner approves commissioning the full set.
+
+### A4. Production recording set and close-out
+
+**Scope:** the full recordings (letters only after D2 is decided and approved), review sign-offs, integration of all approved clips, final device verification, M4 close-out report.
+**Acceptance criteria:** every bundled clip approved by a native Marathi speaker, with rights and review records; coverage matches the agreed scope; size within the confirmed cap; budgets met on the owner's phone; device checks pass and are recorded; no change to lesson content or progress rules; M4 close-out report with implemented, tested, device-tested, not-verified and open gaps.
+**Approval checkpoint:** the owner accepts Milestone 4.
 
 ---
 
 ## 16. Files expected to change or be created (Proposed)
 
-**New:** `audio-src/` (voices, manifest, scripts, clips); `src/audio/` (manager, engine interface and Expo adapter, catalogue, `useLessonAudio` lives in `src/features/lessons/`), `src/audio/generated/mr-IN.ts`; `src/ui/components/SpeakerButton.tsx`; `src/features/parent/SoundCard.tsx` (or beside the settings screen); `scripts/audio/` (build, check, mp4 duration reader); `docs/audio.md`, `docs/audio-authoring.md`, `docs/MILESTONE_4_*_REPORT.md`; tests under `__tests__/audio/` and a fake engine in `test-support/`.
+**New:** `audio-src/` (voices, manifest, scripts, clips); `src/audio/` (manager, engine interface and Expo adapter, catalogue, `useLessonAudio` lives in `src/features/lessons/`), `src/audio/generated/mr-IN.ts`; `src/ui/components/SpeakerButton.tsx`; `src/features/parent/SoundCard.tsx` (or beside the settings screen); `scripts/audio/` (build, check, mp4 duration reader); `docs/audio.md`, `docs/audio-authoring.md`, `docs/MILESTONE_4_*_REPORT.md` (already written in this revision: `docs/audio-recording-brief.md`, `docs/audio-pronunciation-review.md`); tests under `__tests__/audio/` and a fake engine in `test-support/`.
 
 **Changed:** `src/features/lessons/{WelcomeStep,PresentStep,ExploreStep,PracticeStep,CompletionStep,LessonPlayerScreen}.tsx` (speaker buttons, no logic change); `src/app/(parent)/settings.tsx` (Sound card, lazy like the Lessons card); `src/i18n/packs/{mr-IN,en-IN}.ts` (labels only); `src/data/store.ts` or a small settings module (read and write the three keys); `eslint.config.js` (audio layer rules); `package.json` (scripts: `audio:build`, `audio:check`); `.github/workflows/ci.yml` (audio check); `scripts/assert-no-dev-tools.mjs` (any developer audio panel marker); `docs/architecture.md`, `docs/HANDOFF.md`, `docs/decisions.md`.
 
@@ -361,25 +528,23 @@ The recording and review work is **the critical path**: code for A0 to A2 can ru
 | Audio gets loaded into the start-up path | First screen slows | Lazy loading and the existing start-up test, extended |
 | An edited word makes a clip say the wrong thing | A child hears a different word than they read | Stale-transcript check fails CI |
 | Rights gaps | Legal exposure, removal at store review | Rights fields mandatory; no clip without a contract reference |
+| The language educator for D2 is not found or is late | Letter lessons stay silent; the full recording set is delayed | Everything except letters can proceed; letters are the last group recorded |
+| The library resumes audio after a call | A clip restarts out of context | A0 test 4 and the stop-and-unload design (8.2) |
 | Children's content policies (Play Families, Apple Kids) | Review rejection | No microphone, no network, no ads, no data; sound controls in the parent area |
 
 ---
 
-## 18. Decisions needed from you
+## 18. Decisions: status and what is still needed
 
-| # | Decision | My recommendation |
+The full table is in section 0.1. **Still needed from you:**
+
+| # | Question | My recommendation |
 |---|---|---|
-| D1 | Voice artists and casting: narrator (warm, native Marathi, accent) and Gajju (cheerful) | Adult artists for both; Gajju an adult performing a playful, child-friendly voice |
-| D2 | Letters: teach the **sound** or the **name**; how consonants end (schwa) | Decide with an educator before recording; pilot 5 letters first |
-| D3 | Autoplay policy | Nothing plays when a screen opens by default; child taps and reactions to the child's own answers are fine; parent switch for automatic reading, per child |
-| D4 | Where sound settings live | Per child, in `child_settings` (no migration) |
-| D5 | Audio mode | `doNotMix` for the voice; iOS silent switch respected (`playsInSilentMode: false`) |
-| D6 | Sound effects in M4 | Leave out of M4 (narration only); add as a small later item if wanted |
-| D7 | A "listen and pick" activity | Not in M4; separate design later |
-| D8 | In-app volume slider | None: use the phone's volume |
-| D9 | Where the master recordings are kept | Studio or owner's drive, never the repository |
-| D10 | Budgets in section 13 | Accept as proposed, then fix numbers after the pilot |
-| D11 | Checkpoint plan A0 to A4 | Approve the sequence; each checkpoint separately |
-| D12 | Pilot batch scope for A3 | Fixed phrases, `swar-01`, `numbers-01`: about 40 clips |
+| D4 | Where do sound settings live? | Per child, in `child_settings` (no migration, local-first) |
+| D6 | Which sound effects, if any, and who makes them? | A tiny set (about 3 to 6, under 1.5 s each), commissioned or clearly licensed; or none until later (the effects switch stays hidden) |
+| D7 | A "listen and pick" activity | Not in M4 |
+| D8 | An in-app volume slider | None: use the phone's volume |
+| D9 | Where master recordings are kept | Studio or the owner's storage, never the repository |
+| D2 | (deferred) Who is the Marathi language educator, and by when? | Needed before any letter clip; the review sheet is ready |
 
-**I will not implement anything in M4 until you approve this plan, and then only the checkpoint you approve.**
+**Gates:** Milestone 3 acceptance is pending, so nothing in M4 starts. After M3 is accepted, the owner approves the A0 plan and A0 starts. Each later phase starts only on approval.
