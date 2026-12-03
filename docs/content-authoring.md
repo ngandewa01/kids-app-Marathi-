@@ -59,8 +59,10 @@ The build prints how many lessons are unavailable and how many illustrations are
 
 ## Lessons and flows
 
-`lessons.json` groups items. The grouping (about five per lesson) is **placeholder curriculum
-data**, not a finalized Marathi curriculum: change it freely.
+`lessons.json` groups items. The grouping is **placeholder curriculum data**, not a finalized Marathi curriculum:
+change it freely. (The consonants currently follow the rows of the printed alphabet chart; other topics are about five
+per lesson.) Changing which items a lesson holds changes that lesson's hash, so a child's interrupted attempt at it
+restarts from step 1; best stars are kept.
 
 `shared/flows.json` defines the steps a lesson goes through. A step has a unique `key`, a `type`,
 and optionally:

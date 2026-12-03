@@ -80,6 +80,24 @@ describe('the Marathi content source', () => {
     expect(unavailable).toHaveLength(11);
   });
 
+  it('groups the consonants (व्यंजने) one lesson per row of the printed alphabet chart', () => {
+    const letters = new Map(
+      curriculum.items.map((i) => [i.id, i.visual.kind === 'symbol' ? i.visual.text : '']),
+    );
+    const rows = curriculum.lessons
+      .filter((l) => l.categoryId === 'vyanjan')
+      .map((l) => l.itemIds.map((id) => letters.get(id)).join(' '));
+    expect(rows).toEqual([
+      'क ख ग घ',
+      'च छ ज झ',
+      'ट ठ ड ढ ण',
+      'त थ द ध न',
+      'प फ ब भ म',
+      'य र ल व श',
+      'ष स ह ळ क्ष ज्ञ',
+    ]);
+  });
+
   it('proposes nine distinct colour swatches (listed for the owner to review)', () => {
     const swatches = curriculum.items
       .filter((i) => i.visual.kind === 'swatch')

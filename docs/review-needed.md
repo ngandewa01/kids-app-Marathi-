@@ -36,7 +36,12 @@ Also check the register: the lesson text addresses the child as "तू" (inform
 - **Romanised ids** (`swar.aa`, `vyanjan.tta`, `vyanjan.dnya` ...). `romanisedIds: unreviewed`.
 - **Lesson titles** (`स्वर १` ...). `lessonTitles: unreviewed`.
 - **Example words** for each letter (अ for अननस, क for कमळ ...), carried over from the earlier app version. Are they the right words for a young child, and is each one a good example of the sound?
-- **Lesson grouping** (about five items per lesson): placeholder curriculum, not a finalised order.
+- **Lesson grouping.** The consonants (व्यंजने) follow the rows of the printed alphabet chart the owner supplied, one row per
+  lesson (owner's instruction). The other topics (vowels, numbers, colours, objects) are still about five items per
+  lesson, in order: placeholder curriculum, not a finalised order.
+- **Letters on the chart that the app does not have:** ङ and ञ (the chart shows them with no example word), so the first
+  two consonant lessons have four letters instead of five. Decide whether to add them, and with which example word.
+- **An example word that differs from the chart:** for ऐ the app has ऐरावत; the chart has **ऐरण** (an anvil). Decide which is right.
 - **Learning goals** (`goalText`) are not written yet. An educator writes them.
 - **Colour swatches** (hex values): `swatchColours: proposed`. Colour names are the earlier app's words.
 - **Object names** (fruits, vegetables, vehicles, birds, animals): their lessons are hidden until artwork is approved, but the names still need review.

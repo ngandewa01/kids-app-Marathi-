@@ -25,49 +25,49 @@
       "id": "vyanjan-01",
       "categoryId": "vyanjan",
       "title": "व्यंजने १",
-      "itemIds": ["vyanjan.ka", "vyanjan.kha", "vyanjan.ga", "vyanjan.gha", "vyanjan.cha"],
+      "itemIds": ["vyanjan.ka", "vyanjan.kha", "vyanjan.ga", "vyanjan.gha"],
       "flowId": "standard"
     },
     {
       "id": "vyanjan-02",
       "categoryId": "vyanjan",
       "title": "व्यंजने २",
-      "itemIds": ["vyanjan.chha", "vyanjan.ja", "vyanjan.jha", "vyanjan.tta", "vyanjan.ttha"],
+      "itemIds": ["vyanjan.cha", "vyanjan.chha", "vyanjan.ja", "vyanjan.jha"],
       "flowId": "standard"
     },
     {
       "id": "vyanjan-03",
       "categoryId": "vyanjan",
       "title": "व्यंजने ३",
-      "itemIds": ["vyanjan.dda", "vyanjan.ddha", "vyanjan.nna", "vyanjan.ta", "vyanjan.tha"],
+      "itemIds": ["vyanjan.tta", "vyanjan.ttha", "vyanjan.dda", "vyanjan.ddha", "vyanjan.nna"],
       "flowId": "standard"
     },
     {
       "id": "vyanjan-04",
       "categoryId": "vyanjan",
       "title": "व्यंजने ४",
-      "itemIds": ["vyanjan.da", "vyanjan.dha", "vyanjan.na", "vyanjan.pa", "vyanjan.pha"],
+      "itemIds": ["vyanjan.ta", "vyanjan.tha", "vyanjan.da", "vyanjan.dha", "vyanjan.na"],
       "flowId": "standard"
     },
     {
       "id": "vyanjan-05",
       "categoryId": "vyanjan",
       "title": "व्यंजने ५",
-      "itemIds": ["vyanjan.ba", "vyanjan.bha", "vyanjan.ma", "vyanjan.ya", "vyanjan.ra"],
+      "itemIds": ["vyanjan.pa", "vyanjan.pha", "vyanjan.ba", "vyanjan.bha", "vyanjan.ma"],
       "flowId": "standard"
     },
     {
       "id": "vyanjan-06",
       "categoryId": "vyanjan",
       "title": "व्यंजने ६",
-      "itemIds": ["vyanjan.la", "vyanjan.va", "vyanjan.sha", "vyanjan.ssha", "vyanjan.sa"],
+      "itemIds": ["vyanjan.ya", "vyanjan.ra", "vyanjan.la", "vyanjan.va", "vyanjan.sha"],
       "flowId": "standard"
     },
     {
       "id": "vyanjan-07",
       "categoryId": "vyanjan",
       "title": "व्यंजने ७",
-      "itemIds": ["vyanjan.ha", "vyanjan.lla", "vyanjan.ksha", "vyanjan.dnya"],
+      "itemIds": ["vyanjan.ssha", "vyanjan.sa", "vyanjan.ha", "vyanjan.lla", "vyanjan.ksha", "vyanjan.dnya"],
       "flowId": "standard"
     },
     {

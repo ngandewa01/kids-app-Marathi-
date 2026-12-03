@@ -173,3 +173,10 @@ stars and an encouraging message only; Marathi wording and educational content a
 | The button that moves a lesson on lives in a fixed footer, never in the scrolling part | A child must never scroll to find it; seen on a 792 dp phone |
 | Button labels span the full button width | A label sized from its text was clipped to its first word |
 | A symbol's size depends on how many letters a reader sees, not on code points | क्ष and अं are one letter each |
+
+## Lesson grouping of the consonants (owner)
+
+The व्यंजने lessons follow the printed alphabet chart: **one chart row is one lesson** (क ख ग घ / च छ ज झ / ट ठ ड ढ ण /
+त थ द ध न / प फ ब भ म / य र ल व श / ष स ह ळ क्ष ज्ञ). Lesson ids are unchanged, so progress stays attached to them: best
+stars from the old grouping stay on the same lesson id, and an interrupted attempt restarts (the content hash changed).
+Open questions are in `docs/review-needed.md` (ङ and ञ; ऐरावत or ऐरण; whether the vowels should follow chart rows too: 6, 6 and 3).

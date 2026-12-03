@@ -30,7 +30,7 @@ describe('a lesson played without mistakes', () => {
   });
 
   it('skips mixed practice in a 4-item lesson and the explore grid as well in a 3-item lesson', () => {
-    expect(playLesson(engineFor('vyanjan-07')).keys).toEqual([
+    expect(playLesson(engineFor('vyanjan-01')).keys).toEqual([
       'welcome',
       'introduction',
       'look_listen',
