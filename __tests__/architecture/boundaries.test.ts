@@ -52,7 +52,7 @@ describe('layer rules', () => {
     expect(
       restrictedImportErrors(
         'src/domain/x.ts',
-        "import type { Item } from '../content/schema';\nexport type T = Item;\n",
+        "import type { Lesson } from '../content/curriculumSchema';\nexport type T = Lesson;\n",
       ),
     ).toBe(0);
   });

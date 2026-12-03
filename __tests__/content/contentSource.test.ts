@@ -46,6 +46,17 @@ describe('the Marathi content source', () => {
     expect(contentQualityProblems(curriculum).filter((p) => /vowel sign|virama|nukta/.test(p))).toEqual([]);
   });
 
+  it('keeps the chart words and writes the candra letters as single characters', () => {
+    const symbol = (id: string) => {
+      const visual = curriculum.items.find((item) => item.id === id)?.visual;
+      return visual?.kind === 'symbol' ? visual.text : undefined;
+    };
+    const name = (id: string) => curriculum.items.find((item) => item.id === id)?.name;
+    expect([symbol('swar.a'), name('swar.a')]).toEqual(['अ', 'अननस']);
+    expect([symbol('swar.ai'), name('swar.ai')]).toEqual(['ऐ', 'ऐरावत']);
+    expect(symbol('swar.ae')).toBe('\u0972'); // ॲ
+  });
+
   it('groups every item into a lesson of 3 to 6 items from one category', () => {
     const counts = new Map<string, number>();
     for (const lesson of curriculum.lessons) {

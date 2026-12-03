@@ -17,11 +17,11 @@ No games, rewards or advanced audio unless essential to the lesson engine.
 lint-enforced rules), `docs/data.md` (user.db, migrations, delete rules), `docs/IMPLEMENTATION_PLAN.md`.
 
 ## Existing pieces M3 should reuse
-- `src/content/`: Zod schema (`schema.ts`, schemaVersion 1: categories with items), loader,
-  `marathi.json` (swar 15, vyanjan 34, numbers, colors, fruits, vegetables, vehicles, birds,
-  animals), Devanagari validator, language pack registry.
-- `src/domain/`: `quiz.ts` (3-choice rounds, wrong tap removes a choice, stars from first-try
-  answers), `progress.ts` (best stars per topic), `speech.ts` (letter, pause, word), `profile.ts`.
+- `src/content/`: the curriculum schema and checks (`curriculumSchema.ts`, `curriculumChecks.ts`), the Devanagari
+  validator and the language pack registry. The authored content is in `content-src/` (the old `marathi.json`,
+  its schema and loader were removed in C4).
+- `src/domain/`: the lesson engine and activities, `quiz.ts` (`shuffled`, `starsFor`), `progress.ts` (best stars
+  per topic, no emoji), `profile.ts`.
 - `src/data/`: `Database` wrapper with transactions, `migrate.ts` and numbered migrations
   (next is migration 2), repositories, zustand store. Child-owned tables must have `child_id`
   referencing `child_profiles` ON DELETE CASCADE and be listed in `CHILD_OWNED_TABLES`

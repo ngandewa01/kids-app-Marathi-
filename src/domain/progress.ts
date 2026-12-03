@@ -27,10 +27,3 @@ export function badgeFor(best: BestStars, topicCount: number): Badge {
   if (fraction >= 0.2) return 'bronze';
   return 'none';
 }
-
-export const BADGE_ICON: Record<Badge, string> = {
-  none: '🌱',
-  bronze: '🥉',
-  silver: '🥈',
-  gold: '🥇',
-};

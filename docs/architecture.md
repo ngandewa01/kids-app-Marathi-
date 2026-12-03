@@ -40,7 +40,7 @@ src/domain/         quiz, progress, speech, profile rules; lesson engine: lesson
 src/data/           user.db: database wrapper, migration runner, migrations (1 profiles, 2 lesson progress),
                     repositories, lessonRunner (when progress is saved), store
 src/data/content/   content database: installer, read-only access, curriculum repository, content store
-src/content/        legacy content schema (kept until C4), curriculum schema and checks, Devanagari check,
+src/content/        curriculum schema and checks, Devanagari check,
                     language pack registry
 src/i18n/           typed language files (packs/), translate(), useStrings()
 src/dev/spikes/     Milestone 0 and C0 compatibility checks; kept out of normal builds (see below)
