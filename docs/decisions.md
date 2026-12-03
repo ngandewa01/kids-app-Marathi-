@@ -41,3 +41,9 @@ retention; child profile fields (age or birth year).
 
 Not closed. See `docs/MILESTONE_0_REPORT.md` for what is implemented, what was tested on a device,
 and what is unverified.
+
+## Third-party assets and credits
+
+| Asset | Author | License | Use |
+|---|---|---|---|
+| `assets/spikes/sobo.riv` ("Sobo", Rive Community) | Patgrivet | CC BY | Milestone 0 developer test only. Not part of the product. Credit the author and link the license if it is ever shipped; note any changes. Source link not yet recorded. |

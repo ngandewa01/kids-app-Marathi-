@@ -1,5 +1,6 @@
 import { Redirect } from 'expo-router';
-import { SafeAreaView, ScrollView, StyleSheet, Text } from 'react-native';
+import { ScrollView, StyleSheet, Text } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { AudioSpike } from '../../dev/spikes/AudioSpike';
 import { DeviceInfo } from '../../dev/spikes/DeviceInfo';
 import { DevanagariSpike } from '../../dev/spikes/DevanagariSpike';
