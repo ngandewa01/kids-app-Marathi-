@@ -51,10 +51,9 @@ rewards or tracing.** Content is not connected to app start-up.
   unchanged (1 child, 0 settings). Phone model and Android version were not recorded.
 - **Later run (owner's second screenshot, about 22 minutes after the first): every line passed again,
   and the first line reported install `current`** (same content `844f41506a5a`, so the installed file
-  was kept and not recopied). Load time 65 ms first, 58 ms second. The screenshot does not show whether
-  the app had been force-closed before this run; that is still to be confirmed.
-- **Still to do (confirm):** press "Run C1 checks" a second time (the first line should then say `current`
-  instead of `installed`), then force-close, reopen and run it again.
+  was kept and not recopied). Load time 65 ms first, 58 ms second. The owner confirmed the app was
+  force-closed and reopened before this run, so the restart case passed.
+- **C1 device verification is complete** (first install, later run after force-close, load times).
 
 **Not verified**
 - Restart behaviour of the production layer (the second press and the force-close run above). Runtime code deliberately avoids

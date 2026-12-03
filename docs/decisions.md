@@ -113,3 +113,9 @@ wording not yet reviewed by a native speaker, no compliance review.
 - For C2 the owner recommends accepting: replay completed lessons; keep best stars plus the resume point;
   keep progress for removed lessons. Extra requirement: replaying a completed lesson creates a new attempt
   and never deletes the previous best result.
+
+## Milestone 3, C1 closed
+
+Closed by the product owner on 2026-12-03 after two Android device runs (first install, then a run
+after force-close with the installed database reused). Known gaps: one Android phone (model not
+recorded), iOS not run natively, no low-end phone, wording and colours unreviewed. C2 needs its own approval.

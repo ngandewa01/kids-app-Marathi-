@@ -45,9 +45,9 @@ One app, multiple language packs; hand-written SQL, no ORM; typed i18n, no i18ne
 ## Milestone 3 status (updated at the end of checkpoint C1)
 
 M3 is split into checkpoints, each needing the product owner's approval. **C0** (content database
-install spike) is approved and complete. **C1** (content and lesson domain) is implemented and waiting
-for review: see `docs/MILESTONE_3_C1_REPORT.md`, which also proposes C2 (progress persistence).
-**Do not start C2 without approval.** C3 is screens, C4 hardening.
+install spike) is approved and complete. **C1** (content and lesson domain) is approved and closed: see
+`docs/MILESTONE_3_C1_REPORT.md`, which also proposes C2 (progress persistence).
+**Do not start C2 without its own approval.** C3 is screens, C4 hardening.
 
 New in C1: `content-src/` (authored JSON), `assets/content/content.mr-IN.db` (generated and committed;
 `npm run content:build` / `content:check`), `src/data/content/` (installer and read-only access),
