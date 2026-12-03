@@ -1,4 +1,4 @@
-import { act, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, render, renderHook, screen, waitFor, within } from '@testing-library/react-native';
 import type { Curriculum } from '../../src/content/curriculumSchema';
 import { useContent } from '../../src/data/content/useContent';
 import { getLessonProgress } from '../../src/data/repositories/lessonProgress';
@@ -16,6 +16,13 @@ jest.setTimeout(30_000);
 
 const mockRouter = { push: jest.fn(), back: jest.fn(), replace: jest.fn(), canGoBack: jest.fn(() => true) };
 let mockDb: import('../../src/data/db').Database;
+let mockWindowHeight = 1334;
+
+// The phone's window height, which the player uses to size the question tile.
+jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({
+  __esModule: true,
+  default: () => ({ width: 360, height: mockWindowHeight, scale: 2, fontScale: 1 }),
+}));
 
 jest.mock('expo-router', () => ({ useRouter: () => mockRouter, useLocalSearchParams: () => ({}) }));
 jest.mock('../../src/data/content/openContentDatabase', () => ({
@@ -317,6 +324,83 @@ describe('playing a lesson', () => {
     await fireEvent.press(start);
     await settle();
     expect(continueLesson).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('the layout of a lesson screen', () => {
+  afterEach(() => {
+    mockWindowHeight = 1334;
+  });
+
+  const inBody = (name: string) => within(screen.getByTestId('player-body')).queryByRole('button', { name });
+  const inFooter = (name: string) =>
+    within(screen.getByTestId('player-footer')).queryByRole('button', { name });
+  const flat = (style: unknown) => Object.assign({}, ...[style].flat(Infinity).filter(Boolean));
+
+  it('keeps the button that moves the lesson on in a fixed footer, never in the scrolling part', async () => {
+    await useData.getState().addProfile(anu);
+    const PlayerScreen = Player();
+    await render(<PlayerScreen lessonId="swar-01" />);
+
+    expect(await screen.findByRole('button', { name: 'Start' })).toBeTruthy();
+    expect(inFooter('Start')).toBeTruthy();
+    expect(inBody('Start')).toBeNull();
+
+    await press('Start');
+    await settle();
+    expect(inFooter('Next')).toBeTruthy(); // a flashcard
+    expect(inBody('Next')).toBeNull();
+
+    for (let i = 0; i < 10; i += 1) await press('Next'); // both card steps
+    await settle();
+    expect(screen.queryAllByTestId(/^explore-/).length).toBeGreaterThan(0);
+    expect(inFooter('Next')?.props.accessibilityState.disabled).toBe(true); // not until every tile was touched
+    for (const cell of screen.getAllByTestId(/^explore-/)) await fireEvent.press(cell);
+    expect(inFooter('Next')?.props.accessibilityState.disabled).toBe(false);
+    await press('Next');
+    await settle();
+
+    const target = screen.getByTestId(/^question-/).props.testID.replace('question-', '');
+    expect(inFooter('Next')).toBeNull(); // nothing to press until the answer is right
+    await fireEvent.press(screen.getByTestId(`option-${target}`));
+    expect(inFooter('Next')).toBeTruthy();
+    expect(inBody('Next')).toBeNull();
+  });
+
+  it('shows the completion buttons in the footer, and centres the stars', async () => {
+    await useData.getState().addProfile(anu);
+    const PlayerScreen = Player();
+    await render(<PlayerScreen lessonId="swar-01" />);
+    await playToTheEnd();
+    expect(inFooter('Play again')).toBeTruthy();
+    expect(inFooter('Back to lessons')).toBeTruthy();
+    expect(inBody('Play again')).toBeNull();
+    expect(flat(screen.getByTestId('completion-stars').props.style).alignItems).toBe('center');
+  });
+
+  it('draws the question tile smaller on a short screen, so the answers fit without scrolling', async () => {
+    await useData.getState().addProfile(anu);
+    const PlayerScreen = Player();
+    const sizeOfPrompt = async (height: number, lessonId: string) => {
+      mockWindowHeight = height;
+      await render(<PlayerScreen lessonId={lessonId} />);
+      await press('Start');
+      await settle();
+      for (let guard = 0; guard < 30 && !screen.queryByTestId(/^question-/); guard += 1) {
+        if (screen.queryByTestId(/^card-/)) await press('Next');
+        else if (screen.queryAllByTestId(/^explore-/).length) {
+          for (const cell of screen.getAllByTestId(/^explore-/)) await fireEvent.press(cell);
+          await press('Next');
+        }
+        await settle();
+      }
+      const tile = screen.getByTestId('prompt-visual', { includeHiddenElements: true });
+      const size = flat(tile.props.style).width as number;
+      await screen.unmount();
+      return size;
+    };
+    expect(await sizeOfPrompt(1200, 'swar-01')).toBe(190);
+    expect(await sizeOfPrompt(600, 'swar-02')).toBe(120);
   });
 });
 

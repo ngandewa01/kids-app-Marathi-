@@ -14,6 +14,35 @@ type Props = {
   testID?: string;
 };
 
+/** Marks that join the letter before them (vowel signs, anusvara, visarga, virama, nukta). They add no width of their own. */
+const isCombining = (c: number) =>
+  (c >= 0x0900 && c <= 0x0903) ||
+  c === 0x093c ||
+  (c >= 0x093e && c <= 0x094f) ||
+  (c >= 0x0951 && c <= 0x0957) ||
+  c === 0x0962 ||
+  c === 0x0963;
+const VIRAMA = 0x094d;
+
+/**
+ * How many letters a symbol shows, as a reader sees them: क्ष (three code points) and अं are ONE letter,
+ * १० is two. Used to size the text so every letter looks the same size on its tile.
+ */
+export function letterCount(text: string): number {
+  let count = 0;
+  let afterVirama = false;
+  for (const ch of text) {
+    const c = ch.codePointAt(0) as number;
+    if (isCombining(c)) {
+      afterVirama = c === VIRAMA;
+      continue;
+    }
+    if (!afterVirama) count += 1; // a letter right after a virama joins the one before it (a conjunct)
+    afterVirama = false;
+  }
+  return Math.max(count, 1);
+}
+
 /** Tile colours: a placeholder palette, like the rest of the design values. */
 const tile = { symbolBackground: '#FFE0B2', placeholderBackground: '#E0F2F1', placeholderLine: '#80CBC4' };
 
@@ -29,7 +58,7 @@ export function ItemVisual({ visual, size = 120, illustration, testID }: Props) 
   const box = { width: size, height: size, borderRadius: Math.min(radius.card, size / 4) };
 
   if (visual.kind === 'symbol') {
-    const letters = Array.from(visual.text).length;
+    const letters = letterCount(visual.text);
     const fontSize = size * (letters <= 1 ? 0.55 : letters === 2 ? 0.42 : 0.32);
     return (
       <View

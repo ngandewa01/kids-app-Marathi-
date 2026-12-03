@@ -1,7 +1,5 @@
 import { StyleSheet, View } from 'react-native';
 import type { LearningItem } from '../../content/curriculumSchema';
-import { useStrings } from '../../i18n';
-import { Button } from '../../ui/components/Button';
 import { ItemVisual } from '../../ui/components/ItemVisual';
 import { AppText } from '../../ui/typography/AppText';
 import { colors, space } from '../../ui/theme';
@@ -12,13 +10,10 @@ type Props = {
   show: 'visual' | 'visual_name';
   position: number;
   total: number;
-  onNext: () => void;
-  disabled?: boolean;
 };
 
 /** Steps 2 and 3: one flashcard at a time. Silent: the child looks, then moves on. */
-export function PresentStep({ item, show, position, total, onNext, disabled }: Props) {
-  const { t } = useStrings();
+export function PresentStep({ item, show, position, total }: Props) {
   return (
     <View style={styles.box} testID={`card-${item.id}`}>
       <ItemVisual visual={item.visual} size={220} />
@@ -28,7 +23,6 @@ export function PresentStep({ item, show, position, total, onNext, disabled }: P
         </AppText>
       ) : null}
       <AppText color={colors.muted}>{`${position} / ${total}`}</AppText>
-      <Button label={t('lessons.next')} onPress={onNext} disabled={disabled} />
     </View>
   );
 }

@@ -165,3 +165,11 @@ implemented and tested; documented in `data.md`.) C2 is not closed until the pen
 
 Owner decisions applied: unavailable object lessons are hidden; all available lessons are open; completion shows
 stars and an encouraging message only; Marathi wording and educational content are marked for review (`docs/review-needed.md`).
+
+## Milestone 3, C3: layout rules found on the phone
+
+| Rule | Why |
+|---|---|
+| The button that moves a lesson on lives in a fixed footer, never in the scrolling part | A child must never scroll to find it; seen on a 792 dp phone |
+| Button labels span the full button width | A label sized from its text was clipped to its first word |
+| A symbol's size depends on how many letters a reader sees, not on code points | क्ष and अं are one letter each |

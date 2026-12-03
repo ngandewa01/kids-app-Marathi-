@@ -1,4 +1,5 @@
-import { StyleSheet, View } from 'react-native';
+import type { ReactNode } from 'react';
+import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useContent } from '../../data/content/useContent';
 import { useData } from '../../data/store';
@@ -15,6 +16,7 @@ import { ExploreStep } from './ExploreStep';
 import { PracticeStep } from './PracticeStep';
 import { PresentStep } from './PresentStep';
 import { WelcomeStep } from './WelcomeStep';
+import { PlayerLayout } from './PlayerLayout';
 import { useLessonPlayer, type PlayerActions } from './useLessonPlayer';
 
 type Props = { lessonId: string; actions?: PlayerActions };
@@ -27,6 +29,7 @@ type Props = { lessonId: string; actions?: PlayerActions };
 export function LessonPlayerScreen({ lessonId, actions }: Props) {
   const router = useRouter();
   const { t } = useStrings();
+  const { height } = useWindowDimensions();
   const startLesson = useData((s) => s.startLesson);
   const continueLesson = useData((s) => s.continueLesson);
   const contentStatus = useContent((s) => s.status);
@@ -82,11 +85,18 @@ export function LessonPlayerScreen({ lessonId, actions }: Props) {
       </Screen>
     );
   }
+  const playAgainAndBack = (
+    <>
+      <Button label={t('lessons.playAgain')} onPress={p.playAgain} disabled={p.saving} />
+      <Button label={t('lessons.backToLessons')} variant="quiet" onPress={back} />
+    </>
+  );
+
   if (p.phase === 'summary') {
     return (
-      <Screen scroll>
-        <CompletionStep stars={p.bestStars} best onPlayAgain={p.playAgain} onBack={back} />
-      </Screen>
+      <PlayerLayout footer={playAgainAndBack}>
+        <CompletionStep stars={p.bestStars} best />
+      </PlayerLayout>
     );
   }
   if (p.phase !== 'playing' || !p.run) return <LoadingState label={t('common.loading')} />;
@@ -97,20 +107,18 @@ export function LessonPlayerScreen({ lessonId, actions }: Props) {
   const lessonItems = p.lesson.itemIds.map((id) => p.items.get(id)!);
   const activity = run.activity;
   const busy = p.saving;
+  // A smaller question tile on a short screen, so the answers fit without scrolling.
+  const promptSize = Math.max(120, Math.min(190, Math.round(height * 0.2)));
 
+  // What is shown (body) and the one action that moves on (footer). The footer never scrolls.
   let body = null;
+  let action: ReactNode = null;
   if (run.status === 'completed' || step?.type === 'completion') {
-    body = <CompletionStep stars={run.stars ?? 0} onPlayAgain={p.playAgain} onBack={back} />;
+    body = <CompletionStep stars={run.stars ?? 0} />;
+    action = playAgainAndBack;
   } else if (step?.type === 'welcome') {
-    body = (
-      <WelcomeStep
-        title={p.lesson.title}
-        goalText={p.lesson.goalText}
-        items={lessonItems}
-        onStart={p.next}
-        disabled={busy}
-      />
-    );
+    body = <WelcomeStep title={p.lesson.title} goalText={p.lesson.goalText} items={lessonItems} />;
+    action = <Button label={t('lessons.start')} onPress={p.next} disabled={busy} />;
   } else if (step?.type === 'present' && activity?.kind === 'flashcard') {
     const index = Math.min(activity.index, activity.itemIds.length - 1);
     body = (
@@ -119,20 +127,13 @@ export function LessonPlayerScreen({ lessonId, actions }: Props) {
         show={activity.show}
         position={index + 1}
         total={activity.itemIds.length}
-        onNext={p.nextCard}
-        disabled={busy}
       />
     );
+    action = <Button label={t('lessons.next')} onPress={p.nextCard} disabled={busy} />;
   } else if (step?.type === 'explore' && activity?.kind === 'explore') {
-    body = (
-      <ExploreStep
-        items={lessonItems}
-        tapped={activity.tapped}
-        onTap={p.tap}
-        canContinue={engine.canContinue(run)}
-        onNext={p.next}
-        disabled={busy}
-      />
+    body = <ExploreStep items={lessonItems} tapped={activity.tapped} onTap={p.tap} />;
+    action = (
+      <Button label={t('lessons.next')} onPress={p.next} disabled={!engine.canContinue(run) || busy} />
     );
   } else if ((step?.type === 'practice' || step?.type === 'review') && activity?.kind === 'multiple_choice') {
     const question = activity.questions[activity.index];
@@ -146,40 +147,51 @@ export function LessonPlayerScreen({ lessonId, actions }: Props) {
           position={activity.index + 1}
           total={activity.questions.length}
           onAnswer={p.answer}
-          onNext={p.nextCard}
           disabled={busy}
+          promptSize={promptSize}
         />
       );
+      if (activity.solved) action = <Button label={t('lessons.next')} onPress={p.nextCard} disabled={busy} />;
     }
   }
 
-  return (
-    <Screen scroll>
-      <View style={styles.header}>
-        <Button label={t('common.back')} variant="quiet" onPress={back} />
-        <View
-          style={styles.track}
-          accessible
-          accessibilityLabel={t('lessons.stepOf', { current: stepNumber, total: engine.steps.length })}
-        >
-          <View style={[styles.fill, { width: `${(stepNumber / engine.steps.length) * 100}%` }]} />
-        </View>
+  const header = (
+    <View style={styles.header}>
+      <Button label={t('common.back')} variant="quiet" onPress={back} />
+      <View
+        style={styles.track}
+        accessible
+        accessibilityLabel={t('lessons.stepOf', { current: stepNumber, total: engine.steps.length })}
+      >
+        <View style={[styles.fill, { width: `${(stepNumber / engine.steps.length) * 100}%` }]} />
       </View>
+    </View>
+  );
+
+  return (
+    <PlayerLayout
+      header={header}
+      footer={
+        <>
+          {busy ? (
+            <AppText color={colors.muted} style={styles.centered}>
+              {t('lessons.saving')}
+            </AppText>
+          ) : null}
+          {p.saveFailed ? (
+            <View style={styles.error} accessibilityRole="alert" testID="save-failed">
+              <AppText bold style={styles.centered}>
+                {t('lessons.saveFailed')}
+              </AppText>
+              <Button label={t('common.retry')} onPress={p.retrySave} />
+            </View>
+          ) : null}
+          {action}
+        </>
+      }
+    >
       {body}
-      {busy ? (
-        <AppText color={colors.muted} style={styles.centered}>
-          {t('lessons.saving')}
-        </AppText>
-      ) : null}
-      {p.saveFailed ? (
-        <View style={styles.error} accessibilityRole="alert" testID="save-failed">
-          <AppText bold style={styles.centered}>
-            {t('lessons.saveFailed')}
-          </AppText>
-          <Button label={t('common.retry')} onPress={p.retrySave} />
-        </View>
-      ) : null}
-    </Screen>
+    </PlayerLayout>
   );
 }
 

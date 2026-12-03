@@ -71,5 +71,7 @@ const styles = StyleSheet.create({
     paddingVertical: space.sm,
   },
   disabled: { opacity: 0.5 },
-  label: { textAlign: 'center' },
+  // The label's box is as wide as the button, not measured from its text, so a label can never be
+  // clipped to part of its text by a stale measurement.
+  label: { textAlign: 'center', alignSelf: 'stretch' },
 });

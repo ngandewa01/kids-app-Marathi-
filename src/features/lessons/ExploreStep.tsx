@@ -1,7 +1,6 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 import type { LearningItem } from '../../content/curriculumSchema';
 import { useStrings } from '../../i18n';
-import { Button } from '../../ui/components/Button';
 import { ItemVisual } from '../../ui/components/ItemVisual';
 import { AppText } from '../../ui/typography/AppText';
 import { colors, radius, space } from '../../ui/theme';
@@ -10,13 +9,10 @@ type Props = {
   items: readonly LearningItem[];
   tapped: readonly string[];
   onTap: (itemId: string) => void;
-  canContinue: boolean;
-  onNext: () => void;
-  disabled?: boolean;
 };
 
 /** Step 4: the child touches each item to look at it again. Done when every one has been touched. */
-export function ExploreStep({ items, tapped, onTap, canContinue, onNext, disabled }: Props) {
+export function ExploreStep({ items, tapped, onTap }: Props) {
   const { t } = useStrings();
   return (
     <View style={styles.box}>
@@ -46,7 +42,6 @@ export function ExploreStep({ items, tapped, onTap, canContinue, onNext, disable
           );
         })}
       </View>
-      <Button label={t('lessons.next')} onPress={onNext} disabled={!canContinue || disabled} />
     </View>
   );
 }

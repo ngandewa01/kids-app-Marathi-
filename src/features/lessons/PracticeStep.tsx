@@ -2,7 +2,6 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import type { LearningItem } from '../../content/curriculumSchema';
 import type { Question } from '../../domain/activities/multipleChoice';
 import { useStrings } from '../../i18n';
-import { Button } from '../../ui/components/Button';
 import { ItemVisual } from '../../ui/components/ItemVisual';
 import { AppText } from '../../ui/typography/AppText';
 import { colors, radius, space, touch } from '../../ui/theme';
@@ -15,8 +14,9 @@ type Props = {
   position: number;
   total: number;
   onAnswer: (optionId: string) => void;
-  onNext: () => void;
   disabled?: boolean;
+  /** Size of the question tile: smaller on a short screen so the answers fit. */
+  promptSize?: number;
 };
 
 /**
@@ -31,8 +31,8 @@ export function PracticeStep({
   position,
   total,
   onAnswer,
-  onNext,
   disabled,
+  promptSize = 190,
 }: Props) {
   const { t } = useStrings();
   const target = items.get(question.targetId) as LearningItem;
@@ -45,7 +45,7 @@ export function PracticeStep({
       </AppText>
 
       {askVisual ? (
-        <ItemVisual visual={target.visual} size={190} />
+        <ItemVisual visual={target.visual} size={promptSize} testID="prompt-visual" />
       ) : (
         <AppText variant="display" bold style={styles.centered}>
           {target.name}
@@ -86,12 +86,9 @@ export function PracticeStep({
       </View>
 
       {solved ? (
-        <>
-          <AppText variant="heading" bold color={colors.success} style={styles.centered}>
-            {t('lessons.correct')}
-          </AppText>
-          <Button label={t('lessons.next')} onPress={onNext} disabled={disabled} />
-        </>
+        <AppText variant="heading" bold color={colors.success} style={styles.centered}>
+          {t('lessons.correct')}
+        </AppText>
       ) : eliminated.length > 0 ? (
         <AppText variant="heading" color={colors.muted} style={styles.centered}>
           {t('lessons.tryAgain')}
@@ -102,7 +99,7 @@ export function PracticeStep({
 }
 
 const styles = StyleSheet.create({
-  box: { gap: space.lg, alignItems: 'center' },
+  box: { gap: space.md, alignItems: 'center' },
   centered: { textAlign: 'center' },
   column: { alignSelf: 'stretch', gap: space.md },
   row: { flexDirection: 'row', gap: space.md, justifyContent: 'center', flexWrap: 'wrap' },

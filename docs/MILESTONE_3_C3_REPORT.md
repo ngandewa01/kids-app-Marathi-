@@ -91,6 +91,23 @@ build was started). Install it. You need at least one child profile (Parent area
 11. **Regression.** On the Developer tools screen press **Run C1 checks** and **3 · Check the real user.db upgrade**: still all ✓.
 12. Send me any ✗ lines, anything that looked wrong, and the numbers from step 10.
 
+## 4b. Fixes made after the first look on the phone (owner's screenshots)
+
+The owner's screenshots of the first C3 build showed five layout flaws. All are fixed in the next build:
+
+1. **The main button was below the fold** on a question (the letter tile plus three answers filled the screen, and
+   "पुढे" was half hidden behind the phone's bottom bar). The lesson screens now have a fixed footer for the one
+   button that moves the lesson on; only the step itself scrolls, and only if it must. The question tile is also
+   drawn smaller on a short screen. Tests check the button is never inside the scrolling part.
+2. **Two-word button labels were cut to their first word** ("पुन्हा खेळा" shown as "पुन्हा", "सुरू करा" as "सुरू"),
+   centred exactly: the label's box was sized from its text. The label now spans the full width of its button.
+   The cause of the original intermittent fault is not proven, so this is a fix for the pattern: **please confirm on the new build**.
+3. **Buttons were narrow in places** (the question's Next button): footer buttons are now full width.
+4. **The star row sat at the left edge**: now centred.
+5. **Letters were different sizes** (क्ष, ज्ञ, अं, अः much smaller than क or अ) because size was chosen by counting code
+   points. It is now chosen by counting letters as a reader sees them: every single letter is the same size and only
+   two-letter symbols such as १० are smaller.
+
 ## 5. Risks and findings
 
 - **Production bundle size and start-up.** Content brings the schema library into the app: the Android bytecode grew from

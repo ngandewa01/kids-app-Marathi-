@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react-native';
 import type { Visual } from '../../src/content/curriculumSchema';
-import { ItemVisual } from '../../src/ui/components/ItemVisual';
+import { ItemVisual, letterCount } from '../../src/ui/components/ItemVisual';
 import { Stars } from '../../src/ui/components/Stars';
 
 const EMOJI = /\p{Extended_Pictographic}|️/u;
@@ -38,17 +38,40 @@ describe('ItemVisual', () => {
     expect(screen.getByTestId('art', all)).toBeTruthy();
   });
 
-  it('makes long symbols (such as क्ष or १०) smaller so they fit the tile', async () => {
-    await render(<ItemVisual visual={{ kind: 'symbol', text: 'अ' }} size={100} />);
-    const single = screen.getByText('अ', all).props.style;
-    await screen.unmount();
-    await render(<ItemVisual visual={{ kind: 'symbol', text: 'क्ष' }} size={100} />);
+  it('draws every single letter at the same size, however many code points it takes: क्ष, ज्ञ, अं and अः match अ', async () => {
     const size = (style: unknown) =>
       ([style].flat(Infinity) as { fontSize?: number }[])
         .map((s) => s?.fontSize)
         .filter(Boolean)
         .pop() as number;
-    expect(size(screen.getByText('क्ष', all).props.style)).toBeLessThan(size(single));
+    const sizeOf = async (text: string) => {
+      await render(<ItemVisual visual={{ kind: 'symbol', text }} size={100} />);
+      const fontSize = size(screen.getByText(text, all).props.style);
+      await screen.unmount();
+      return fontSize;
+    };
+    const plain = await sizeOf('अ');
+    for (const letter of ['क', 'क्ष', 'ज्ञ', 'अं', 'अः', 'ऋ', 'औ', '१'])
+      expect(await sizeOf(letter)).toBe(plain);
+  });
+
+  it('makes a two-letter symbol such as १० smaller so it fits the tile', async () => {
+    const size = (style: unknown) =>
+      ([style].flat(Infinity) as { fontSize?: number }[])
+        .map((s) => s?.fontSize)
+        .filter(Boolean)
+        .pop() as number;
+    await render(<ItemVisual visual={{ kind: 'symbol', text: 'अ' }} size={100} />);
+    const one = size(screen.getByText('अ', all).props.style);
+    await screen.unmount();
+    await render(<ItemVisual visual={{ kind: 'symbol', text: '१०' }} size={100} />);
+    expect(size(screen.getByText('१०', all).props.style)).toBeLessThan(one);
+  });
+
+  it('counts letters the way a reader sees them', () => {
+    expect(['अ', 'क', 'क्ष', 'ज्ञ', 'अं', 'अः', 'कि', 'को'].map(letterCount)).toEqual([1, 1, 1, 1, 1, 1, 1, 1]);
+    expect(['१०', 'कम'].map(letterCount)).toEqual([2, 2]);
+    expect(letterCount('')).toBe(1);
   });
 
   it('hides the tile from screen readers: whoever shows it labels it', async () => {

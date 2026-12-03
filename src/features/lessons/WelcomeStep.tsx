@@ -1,7 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import type { LearningItem } from '../../content/curriculumSchema';
 import { useStrings } from '../../i18n';
-import { Button } from '../../ui/components/Button';
 import { ItemVisual } from '../../ui/components/ItemVisual';
 import { AppText } from '../../ui/typography/AppText';
 import { colors, space } from '../../ui/theme';
@@ -10,12 +9,10 @@ type Props = {
   title: string;
   goalText?: string;
   items: readonly LearningItem[];
-  onStart: () => void;
-  disabled?: boolean;
 };
 
 /** Step 1: what this lesson is about, with a first look at what will be learned. */
-export function WelcomeStep({ title, goalText, items, onStart, disabled }: Props) {
+export function WelcomeStep({ title, goalText, items }: Props) {
   const { t } = useStrings();
   return (
     <View style={styles.box}>
@@ -30,7 +27,6 @@ export function WelcomeStep({ title, goalText, items, onStart, disabled }: Props
           <ItemVisual key={item.id} visual={item.visual} size={64} />
         ))}
       </View>
-      <Button label={t('lessons.start')} onPress={onStart} disabled={disabled} />
     </View>
   );
 }
