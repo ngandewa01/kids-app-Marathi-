@@ -112,6 +112,15 @@ Output latency (the phone's own delay) is not measured by this panel.
 **Open gaps carried forward:** iOS (silent switch, session release, interruption resume, route change; no Mac or Apple account known); one phone and one Android version (36); native memory in the 200-play test not measured; T1 to T6, T10 to T15 rest on the owner's statement without logs.
 Speech intelligibility under ducking can only be judged with real voice clips (A3).
 
+### New evidence: two screenshots of the panel (owner, 9:32 pm), read by me (E)
+
+- With **T7** selected and strategy **S1**: the panel shows "**T7 S1 passes in a row 3 / 3**".
+- With **T8** selected and strategy **S1**: "**T8 S1 passes in a row 3 / 3**".
+- Both screenshots show the latest outcome line "**PASS recorded for T9 with S1 (unrequested sounds: 0)**", so a T9 run with S1 also passed most recently.
+- **Not visible:** the T9 count of passes in a row (the T9 chip was not selected), and the report text itself (run records, logs). A screenshot of the panel with **T9** selected, or the shared report, would show it.
+
+So the panel's own counters now show **T7 3/3 and T8 3/3 with S1**, consistent with the owner's statement. T9 3/3 is still to be shown. The gate below needs all three.
+
 ### A0 acceptance gate (owner's rule)
 
 The owner must **explicitly confirm** the no-auto-resume requirement before A1 implementation. The required evidence is **T7 (call), T8 (alarm) and T9 (other app) each 3 of 3, all with the same selected strategy.**
