@@ -83,8 +83,9 @@ export function createExpoEngine(options: ExpoEngineOptions = {}): AudioEngine {
   };
 
   function onStatus(status: Status) {
-    // A status right after a request is the previous clip's: ignore it (but keep watching for sound nobody asked for).
-    if (expectedToken !== null && now() < settleUntil) return;
+    // A status right after a request or a clear is the previous clip's: ignore it. Sound nobody asked for is still
+    // caught: the watchdog looks again once the window has passed.
+    if (now() < settleUntil) return;
     if (status.error) {
       emit({ token: expectedToken, type: 'failed', message: String(status.error) });
       return;
@@ -121,7 +122,7 @@ export function createExpoEngine(options: ExpoEngineOptions = {}): AudioEngine {
       subscription = player.addListener('playbackStatusUpdate', onStatus);
       // Catches a resume the status events might not report: the player says it is playing while nothing was requested.
       watchdog = setInterval(() => {
-        if (player && player.playing && expectedToken === null)
+        if (player && player.playing && expectedToken === null && now() >= settleUntil)
           emit({ token: null, type: 'unexpected-playing' });
       }, options.watchdogMs ?? 250);
     }
@@ -164,6 +165,7 @@ export function createExpoEngine(options: ExpoEngineOptions = {}): AudioEngine {
     clear() {
       expectedToken = null;
       started = false;
+      settleUntil = now() + settleMs;
       if (!player) return;
       try {
         player.pause();

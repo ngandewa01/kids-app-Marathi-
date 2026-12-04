@@ -268,12 +268,36 @@ describe("status events right after a request belong to the previous clip (found
     ]);
   });
 
-  it('sound nobody asked for is still reported inside the settle window (nothing was requested)', async () => {
+  it("a stale 'playing' right after a clear is the cleared clip's, not sound nobody asked for (found on the owner's phone)", async () => {
+    const { engine, events } = setup();
+    engine.play(1, 5);
+    await flush();
+    emitReal(mockPlayers[0], status({ playing: true }));
+    events.length = 0;
+    engine.clear(); // the step changed and nothing new was requested
+    jest.advanceTimersByTime(11);
+    mockPlayers[0].emit(status({ playing: true })); // the old clip's last status, 11 ms later
+    expect(events).toEqual([]);
+  });
+
+  it('sound nobody asked for is still reported once the settle window after a clear has passed', async () => {
     const { engine, events } = setup();
     engine.play(1, 5);
     await flush();
     engine.clear();
-    mockPlayers[0].emit(status({ playing: true }));
+    emitReal(mockPlayers[0], status({ playing: true }));
+    expect(events.at(-1)).toEqual({ token: null, type: 'unexpected-playing' });
+  });
+
+  it('the watchdog stays quiet inside the window after a clear and reports after it', async () => {
+    const { engine, events } = setup({ watchdogMs: 20 });
+    engine.play(1, 5);
+    await flush();
+    engine.clear();
+    mockPlayers[0].playing = true;
+    jest.advanceTimersByTime(40);
+    expect(events).toEqual([]);
+    jest.advanceTimersByTime(40);
     expect(events.at(-1)).toEqual({ token: null, type: 'unexpected-playing' });
   });
 });
