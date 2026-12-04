@@ -1,5 +1,7 @@
 # M4 phase A0 report: audio device and playback spike
 
+> **Cleanup note (2026-12-04, A94):** the A0 prototype code (panel, guarded-player prototype and its tests) was removed from the working tree after A2 and A3 acceptance. This report and its evidence are unchanged; the code remains in git history (last present at commit `3b60602`). The seven tone files are kept because the A2 and A3 developer panels use them.
+
 Status: **A0 implemented, automatically tested and run on the owner's phone; the owner has NOT yet formally confirmed the no-auto-resume requirement (the A0 acceptance gate, section 5).** Results are labelled by evidence level in section 4 (E = I read the report text; O = stated by the owner without a report text). **A1 is planned only; it needs the owner's explicit A0 confirmation and then separate implementation approval.**
 
 ## 1. What was implemented (developer-only)
