@@ -38,6 +38,7 @@ export function SpeakerButton({ label, state = 'idle', onPress, showLabel = fals
         />
       </View>
       {showLabel ? (
+        // Never squeezed or cut: the whole label is shown (it wraps to a second line at the largest text size).
         <AppText bold color={playing ? colors.onBrand : colors.ink} style={styles.label}>
           {label}
         </AppText>
@@ -56,12 +57,13 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
     borderWidth: 3,
     borderColor: colors.brand,
-    paddingHorizontal: space.sm,
+    paddingHorizontal: space.md,
+    paddingVertical: space.xs,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: space.sm,
-    alignSelf: 'flex-start',
+    alignSelf: 'center',
   },
   playing: { backgroundColor: colors.brand },
   // A fixed-size drawing (it does not grow with the text size).
@@ -86,5 +88,5 @@ const styles = StyleSheet.create({
   },
   waveSmall: { left: 15, width: 7, height: 12, top: 7 },
   waveLarge: { left: 19, width: 10, height: 20, top: 3 },
-  label: { flexShrink: 1 },
+  label: { flexShrink: 0, textAlign: 'center' },
 });

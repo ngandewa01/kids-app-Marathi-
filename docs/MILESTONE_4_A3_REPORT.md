@@ -92,6 +92,13 @@ Because no clip is approved, **a normal build plays nothing and shows no speaker
 
 **Report each result with what you actually saw.** If a step could not be done (for example no call possible), say so; it stays unverified.
 
+### First device observations (owner, developer APK, 2026-12-04; evidence level: screenshots read by me, partial)
+
+- **The speaker button appears on a flashcard** (the "एक / 1 of 5" card) once the tones were installed and the child's Sound settings allowed it; **pressing it plays a developer tone** (a beep). This is expected: **no recording exists**, so a tone stands in for each word; the real words ("एक") can only be heard after recordings are approved, and no synthetic voice is used.
+- Before that the owner saw **no button** on a card: the panel showed the tones ON, and my test harness shows that **Narration OFF or Sound OFF for the child hides the button on the welcome page and the cards** (with Character voices off only, the button stays). The owner then saw the button after checking the settings; the exact setting that had been off was **not stated**.
+- **Two cosmetic defects seen in the screenshot:** the button was left-aligned instead of centred, and its visible label showed only "पुन्हा" instead of "पुन्हा ऐका". Both are fixed in the code (centred; the label is no longer squeezed) with a test of the visible text; **the fix is not yet in a built APK and not yet confirmed on the device**. The cause of the cut label was not established from the screenshot, so the fix is defensive and must be re-checked on the next build.
+- **Everything else in the device checklist (steps 3 to 8 above) has not been reported yet and remains unverified.**
+
 ### Still open (not hidden)
 
 Deferred from A2 and untested: start-up and first Learn tap timing with the audio build, T16b (replace a clip while it plays), headphones and Bluetooth, a second phone. iOS is unverified (no iOS device; no claim). Real voices, real durations, the real naturalness of "word then reaction", and the pilot evaluation of 6.4 can only be done after the pilot is recorded, reviewed and approved, which is **not authorised yet**.

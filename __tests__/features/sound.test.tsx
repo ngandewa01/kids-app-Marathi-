@@ -82,6 +82,14 @@ describe('SpeakerButton', () => {
     expect(screen.getByRole('button').props.accessibilityState).toEqual({ busy: true });
   });
 
+  it('shows the WHOLE label as visible text (not only as the screen-reader name), centred, and never squeezed', async () => {
+    await render(<SpeakerButton label="पुन्हा ऐका" onPress={jest.fn()} showLabel />);
+    expect(screen.getByText('पुन्हा ऐका')).toBeTruthy(); // the visible text is the full label
+    const button = screen.getByRole('button', { name: 'पुन्हा ऐका' });
+    expect(flatStyle(button.props.style).alignSelf).toBe('center');
+    expect(flatStyle(screen.getByText('पुन्हा ऐका').props.style).flexShrink).toBe(0);
+  });
+
   it('shows its label only when asked, and draws no emoji', async () => {
     await render(<SpeakerButton label="Hear it again" onPress={jest.fn()} showLabel />);
     expect(screen.getByText('Hear it again')).toBeTruthy();
