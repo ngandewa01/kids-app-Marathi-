@@ -451,7 +451,7 @@ The owner and a native speaker approve the pilot before any more recording is co
 | Budget | Value | Status |
 |---|---|---|
 | Audio size in the installed app (Marathi) | **Cap 4 MB.** Estimate 1.8 to 3.2 MB (section 11.4); pessimistic about 4.4 MB | Cap confirmed after the pilot gives real durations |
-| JavaScript added to the production bundle | At most 60 KB | Proposed |
+| JavaScript added to the production bundle (cumulative M4 growth since A1) | **Hard ceiling 75 KB** (decision A93, 2026-12-04; a ceiling, not a target). Originally proposed at 60 KB; A3 measured +71.7 KB (11.7 KB over that proposal). Above 75 KB: investigate and obtain explicit owner approval first | **Approved (A93)** |
 | First screen | Unchanged: under 1 s (74 ms measured on the owner's phone); audio is not loaded at start | Existing budget |
 | Tap to sound, preloaded clip | At most 200 ms; cold clip at most 400 ms | **Provisional**: never measured; fixed after A0 |
 | Concurrent players | 2 (voice, effect); preloaded clips at most 8 | Proposed |

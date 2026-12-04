@@ -202,7 +202,7 @@ Play a whole `numbers-01` and `colors-01` with sound on: every step's speaker bu
 
 ## 7. Budgets
 
-JavaScript added to the production bundle at most 60 KB (A2 added about 18 KB); audio in the app within the 4 MB cap (provisional until measured); first screen unchanged (74 ms measured on the owner's phone in M3); the tap-to-sound budgets above; a missing or bad clip never delays a screen by more than a frame and never blocks completion.
+JavaScript added to the production bundle at most 60 KB (A2 added about 18 KB) **[historical proposal; superseded 2026-12-04 by the owner's 75 KB hard ceiling, decision A93]**; audio in the app within the 4 MB cap (provisional until measured); first screen unchanged (74 ms measured on the owner's phone in M3); the tap-to-sound budgets above; a missing or bad clip never delays a screen by more than a frame and never blocks completion.
 
 ## 8. Risks
 
@@ -275,4 +275,4 @@ JavaScript added to the production bundle at most 60 KB (A2 added about 18 KB); 
 
 **Not authorised by anything in this revision:** A3 implementation, the manifest edit, contracts, any recording, letter clips, curriculum changes, M5 work.
 
-**Implementation notes (added after the code, 2026-12-03):** (1) answer reactions are driven by observing the lesson's state after it changes, not by wrapping the answer handler (stricter than the plan's wording; INV-1); (2) in the pilot a wrong tap on an option that is not one of the ten pilot words plays only the reaction, because options come from the whole category (a partial-set consequence; resolved by A4); (3) the normal JS bundle grew by about 53 KB in A3 because `expo-audio`'s JavaScript now reaches it; the cumulative growth since A1 (+71.7 KB) is over the 60 KB figure proposed in the parent plan, for the owner to accept or raise; (4) the lesson's audio settings follow the child active when the lesson screen opened.
+**Implementation notes (added after the code, 2026-12-03):** (1) answer reactions are driven by observing the lesson's state after it changes, not by wrapping the answer handler (stricter than the plan's wording; INV-1); (2) in the pilot a wrong tap on an option that is not one of the ten pilot words plays only the reaction, because options come from the whole category (a partial-set consequence; resolved by A4); (3) the normal JS bundle grew by about 53 KB in A3 because `expo-audio`'s JavaScript now reaches it; the cumulative growth since A1 (+71.7 KB) was over the 60 KB figure proposed in the parent plan (**resolved 2026-12-04, A93: the owner raised the ceiling to 75 KB**; the 60 KB wording is the historical proposal); (4) the lesson's audio settings follow the child active when the lesson screen opened.
