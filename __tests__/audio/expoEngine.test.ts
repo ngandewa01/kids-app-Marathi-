@@ -56,6 +56,11 @@ jest.mock('expo-audio', () => ({
     (mockSetActive as unknown as (...x: unknown[]) => Promise<void>)(...a),
 }));
 
+/** A real status for a clip comes at least ~100 ms after its request: step past the settle window first. */
+const emitReal = (player: { emit(s: Record<string, unknown>): void }, s: Record<string, unknown>) => {
+  jest.advanceTimersByTime(70);
+  player.emit(s);
+};
 const flush = async () => {
   for (let i = 0; i < 5; i++) await Promise.resolve();
 };
@@ -118,9 +123,9 @@ describe('mapping the library to events', () => {
     const { engine, events } = setup();
     engine.play(1, 5);
     await flush();
-    mockPlayers[0].emit(status({ playing: true }));
-    mockPlayers[0].emit(status({ playing: true })); // a repeat is not a second start
-    mockPlayers[0].emit(status({ didJustFinish: true }));
+    emitReal(mockPlayers[0], status({ playing: true }));
+    emitReal(mockPlayers[0], status({ playing: true })); // a repeat is not a second start
+    emitReal(mockPlayers[0], status({ didJustFinish: true }));
     expect(events).toEqual([
       { token: 5, type: 'started' },
       { token: 5, type: 'finished' },
@@ -131,9 +136,9 @@ describe('mapping the library to events', () => {
     const { engine, events } = setup();
     engine.play(1, 5);
     await flush();
-    mockPlayers[0].emit(status({ playing: true }));
-    mockPlayers[0].emit(status({ playing: false }));
-    mockPlayers[0].emit(status({ playing: false }));
+    emitReal(mockPlayers[0], status({ playing: true }));
+    emitReal(mockPlayers[0], status({ playing: false }));
+    emitReal(mockPlayers[0], status({ playing: false }));
     expect(events.filter((e) => e.type === 'paused')).toEqual([{ token: 5, type: 'paused' }]);
   });
 
@@ -141,7 +146,7 @@ describe('mapping the library to events', () => {
     const { engine, events } = setup();
     engine.play(1, 5);
     await flush();
-    mockPlayers[0].emit(status({ playing: false }));
+    emitReal(mockPlayers[0], status({ playing: false }));
     expect(events).toEqual([]);
   });
 
@@ -149,7 +154,7 @@ describe('mapping the library to events', () => {
     const { engine, events } = setup();
     engine.play(1, 5);
     await flush();
-    mockPlayers[0].emit(status({ error: 'decode' }));
+    emitReal(mockPlayers[0], status({ error: 'decode' }));
     expect(events).toEqual([{ token: 5, type: 'failed', message: 'decode' }]);
   });
 
@@ -180,9 +185,9 @@ describe('clear: strategy S1, nothing left to resume (R4, R5)', () => {
     const { engine, events } = setup();
     engine.play(1, 5);
     await flush();
-    mockPlayers[0].emit(status({ playing: true }));
+    emitReal(mockPlayers[0], status({ playing: true }));
     engine.clear();
-    mockPlayers[0].emit(status({ didJustFinish: true }));
+    emitReal(mockPlayers[0], status({ didJustFinish: true }));
     expect(events.at(-1)).toEqual({ token: null, type: 'finished' });
   });
 
@@ -190,10 +195,10 @@ describe('clear: strategy S1, nothing left to resume (R4, R5)', () => {
     const { engine, events } = setup();
     engine.play(1, 5);
     await flush();
-    mockPlayers[0].emit(status({ playing: true }));
+    emitReal(mockPlayers[0], status({ playing: true }));
     engine.clear();
-    mockPlayers[0].emit(status({ playing: false }));
-    mockPlayers[0].emit(status({ playing: true }));
+    emitReal(mockPlayers[0], status({ playing: false }));
+    emitReal(mockPlayers[0], status({ playing: true }));
     expect(events.filter((e) => e.type === 'paused')).toEqual([]);
     expect(events.at(-1)).toEqual({ token: null, type: 'unexpected-playing' });
   });
@@ -221,11 +226,55 @@ describe('clear: strategy S1, nothing left to resume (R4, R5)', () => {
     const { engine, events } = setup();
     engine.play(1, 5);
     await flush();
-    mockPlayers[0].emit(status({ playing: true }));
+    emitReal(mockPlayers[0], status({ playing: true }));
     engine.play(2, 6);
     await flush();
-    mockPlayers[0].emit(status({ didJustFinish: true })); // the old clip's finish
+    emitReal(mockPlayers[0], status({ didJustFinish: true })); // the old clip's finish
     expect(events.at(-1)).toEqual({ token: 6, type: 'finished' }); // the manager drops it: token 6 has not started
+  });
+});
+
+describe("status events right after a request belong to the previous clip (found on the owner's phone)", () => {
+  it('a status from the PREVIOUS clip right after a new request is ignored: no false start, no false interruption', async () => {
+    const { engine, events } = setup();
+    engine.play(1, 5);
+    await flush();
+    emitReal(mockPlayers[0], status({ playing: true })); // clip 5 is really playing
+    events.length = 0;
+    engine.clear();
+    engine.play(2, 6); // the step changed
+    await flush();
+    mockPlayers[0].emit(status({ playing: true })); // clip 5's status, delivered late (about 16 ms after the request)
+    mockPlayers[0].emit(status({ playing: false })); // and then the pause of clip 5
+    expect(events).toEqual([]); // not a start of clip 6, and not a pause of it
+    emitReal(mockPlayers[0], status({ playing: true })); // clip 6 really starts
+    emitReal(mockPlayers[0], status({ didJustFinish: true }));
+    expect(events).toEqual([
+      { token: 6, type: 'started' },
+      { token: 6, type: 'finished' },
+    ]);
+  });
+
+  it('a real interruption of a clip that is playing is still reported', async () => {
+    const { engine, events } = setup();
+    engine.play(1, 5);
+    await flush();
+    emitReal(mockPlayers[0], status({ playing: true }));
+    jest.advanceTimersByTime(2000);
+    mockPlayers[0].emit(status({ playing: false })); // the system paused it, seconds into the clip
+    expect(events).toEqual([
+      { token: 5, type: 'started' },
+      { token: 5, type: 'paused' },
+    ]);
+  });
+
+  it('sound nobody asked for is still reported inside the settle window (nothing was requested)', async () => {
+    const { engine, events } = setup();
+    engine.play(1, 5);
+    await flush();
+    engine.clear();
+    mockPlayers[0].emit(status({ playing: true }));
+    expect(events.at(-1)).toEqual({ token: null, type: 'unexpected-playing' });
   });
 });
 
@@ -243,16 +292,16 @@ describe('release and the optional session release', () => {
     const plain = setup();
     plain.engine.play(1, 5);
     await flush();
-    mockPlayers[0].emit(status({ playing: true }));
-    mockPlayers[0].emit(status({ didJustFinish: true }));
+    emitReal(mockPlayers[0], status({ playing: true }));
+    emitReal(mockPlayers[0], status({ didJustFinish: true }));
     expect(mockSetActive).not.toHaveBeenCalled();
 
     mockPlayers.length = 0;
     const opt = setup({ releaseSessionAfterClip: true });
     opt.engine.play(1, 5);
     await flush();
-    mockPlayers[0].emit(status({ playing: true }));
-    mockPlayers[0].emit(status({ didJustFinish: true }));
+    emitReal(mockPlayers[0], status({ playing: true }));
+    emitReal(mockPlayers[0], status({ didJustFinish: true }));
     await flush();
     expect(mockSetActive).toHaveBeenCalledWith(true);
     expect(mockSetActive).toHaveBeenLastCalledWith(false);

@@ -13,6 +13,11 @@ import type { AudioEngine, EngineEvent } from './engine';
  *  - status events carry no source identity, so each event is tagged with the token of the request that is current in
  *    THIS file. A replaced source's late event can only be tagged with the new token, so a finish is reported only after
  *    that request has been seen playing (the manager enforces the same rule).
+ *  - FOUND ON THE OWNER'S PHONE (A3 device report): right after a step changed, a status from the PREVIOUS clip ("playing",
+ *    then "not playing") arrived 10 to 16 ms after the next clip was requested and was taken for the new clip starting and
+ *    then being paused by the system: the new clip was cut and counted as an interruption. A real clip cannot start sooner
+ *    than about 100 ms after its request (A0 measured 105 to 197 ms), so every status in the first SETTLE_MS after a
+ *    request is ignored. A clip that is really playing, and a real interruption of it, are unaffected.
  *
  * Nothing here runs until the first clip is requested: no player, no audio mode, no timer (requirement R7).
  */
@@ -47,6 +52,9 @@ export type ExpoEngineOptions = {
   releaseSessionAfterClip?: boolean;
   /** How often the watchdog looks for sound nobody asked for, in milliseconds. */
   watchdogMs?: number;
+  /** Status events this soon after a request cannot be about the new clip and are ignored (see above). */
+  settleMs?: number;
+  now?: () => number;
 };
 
 export function createExpoEngine(options: ExpoEngineOptions = {}): AudioEngine {
@@ -59,6 +67,10 @@ export function createExpoEngine(options: ExpoEngineOptions = {}): AudioEngine {
   let expectedToken: number | null = null;
   let started = false;
   let sessionActive = false;
+  const settleMs = options.settleMs ?? 60;
+  const now = options.now ?? Date.now;
+  /** Until this time, status events belong to an earlier clip. */
+  let settleUntil = 0;
 
   const emit = (event: EngineEvent) => {
     for (const listener of [...listeners]) {
@@ -71,6 +83,8 @@ export function createExpoEngine(options: ExpoEngineOptions = {}): AudioEngine {
   };
 
   function onStatus(status: Status) {
+    // A status right after a request is the previous clip's: ignore it (but keep watching for sound nobody asked for).
+    if (expectedToken !== null && now() < settleUntil) return;
     if (status.error) {
       emit({ token: expectedToken, type: 'failed', message: String(status.error) });
       return;
@@ -127,6 +141,7 @@ export function createExpoEngine(options: ExpoEngineOptions = {}): AudioEngine {
     play(source, token) {
       expectedToken = token;
       started = false;
+      settleUntil = now() + settleMs;
       const p = ensurePlayer();
       // The audio mode is set once, on the first request (never at start-up). A failure is not fatal: the library default applies.
       modeReady ??= setAudioModeAsync(AUDIO_MODE).catch(() => undefined);
@@ -140,6 +155,7 @@ export function createExpoEngine(options: ExpoEngineOptions = {}): AudioEngine {
           }
           p.replace(source);
           p.play();
+          settleUntil = now() + settleMs; // from the moment the new clip was really started
         } catch (error) {
           emit({ token, type: 'failed', message: String(error) });
         }
