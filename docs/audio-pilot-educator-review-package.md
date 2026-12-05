@@ -1,0 +1,413 @@
+# Marathi educator and native-speaker review package: pilot questions and instructions
+
+> **DRAFT / UNAPPROVED. For review only.** Every Marathi line, every English gloss and every proposal in this package is a draft. **No line is approved by an educator, by a native speaker or by the owner, and no line is approved for recording.** The decisions below are blank until a reviewer fills them in. Recording is not authorised. The English glosses were written by the engineer, who is **not** a qualified Marathi speaker; they are not authoritative and not approved translations.
+
+Prepared 2026-12-05 from `audio-pilot-language-review.md` (section 8, commit `7a7908f`), `audio-pilot-script-sheet.md` (revision 3) and decisions A96 to A98. **This package changes nothing else:** the current pilot is still **28 clips** in a **153-asset** manifest with **0 approved**; the script sheet, the review log, the manifest, the lesson mapping and the code are untouched. Roles only: no reviewer names, contact details or contracts belong in this document.
+
+## Part A. How to use this package
+
+**Who reviews, in this order:** (1) the **Qualified Marathi Educator** (educational correctness, grammar and pronunciation); (2) the **Native Marathi Speaker** (naturalness, clarity, and whether a child aged 2 to 8 understands it); (3) the **Owner** gives the final confirmation. Each question in Part C has a decision box for each role. A later reviewer sees the earlier decisions. **If a line's wording is changed after a stage, the later stages for that line start again.**
+
+**What you are asked to do:** read Part B (what the child sees and hears), then answer each question in Part C. You may accept the proposal, choose another option, or write your own wording. **Judge whole sentences as the child will hear them (Part D), not isolated phrases.** Where you are unsure, say so; do not guess.
+
+**The app in brief:** a learning app for children aged 2 to 8, Marathi first. A **narrator** (an adult voice) teaches words, asks questions and gives instructions. **Gajju**, a friendly baby elephant (a second voice), only reacts after a child's answer and at the end of a lesson; **Gajju never says an item word and never asks a question**. Each line is a separate short audio clip; the app plays clips one after another with a short gap (currently 250 ms).
+
+**Status vocabulary used in this package:** *owner-selected* (the owner chose this wording; not reviewed by anyone else yet); *proposal* (the engineer suggests it; the owner has not chosen it); *pending* (waiting for a reviewer).
+
+## Part B. What the child sees and hears
+
+**The two pilot lessons.** *Numbers 1* shows the numerals १ to ५ (the words एक, दोन, तीन, चार, पाच). *Colours 1* shows five colour swatches (the words लाल, निळा, हिरवा, पिवळा, नारिंगी). Both lessons use the same instructions.
+
+**Where each kind of line is heard:**
+
+| Moment | What is on the screen | What the child hears |
+|---|---|---|
+| Lesson opening | the lesson title ("अंक १" or "रंग १") | the title clip, then `welcome` |
+| Flashcard (the "present" step) | one item card: the numeral, the colour swatch or, in other lessons, a picture | the item word, said alone |
+| Explore | all the items of the lesson at once; the child touches each | `explore`, and the item word when a cell is touched |
+| Question, picture or symbol shown | one item shown; several written names to choose from | `pick-name` ("हे काय आहे, सांग बरं?"); the item word is **not** spoken |
+| Question, name said | several items shown; the child must find the named one | the **item word**, a short gap, then a **question or command** (the "picture-finding" line) |
+| After a wrong or right tap | the answer is marked | the tapped item's word, then **Gajju's** reaction |
+| Review step, after mistakes | the first review question | `review`, then the question |
+| End of a lesson | stars, the title "शाबास!" and the message "तू हा धडा खूप छान पूर्ण केलास!" | **Gajju's** finish line for 1, 2 or 3 stars |
+
+## Part C. The questions that need a decision
+
+Each question gives the context, the options, the engineer's **non-authoritative** screening note and the decision fields. "Owner-selected" lines are shown exactly as recorded; a reviewer who thinks one should change writes the replacement in the box.
+
+### Q1. Variation 2 for colours: "कुठे दिसतंय?" or "कुठे दिसतोय?"
+
+**Heard as:** the colour word, a short gap, then the line: "लाल… कुठे दिसतंय?" Used **only after colour words** (not after numbers).
+
+| Option | Marathi | Status |
+|---|---|---|
+| A | कुठे दिसतंय? | **owner-selected** (neuter form: "it") |
+| B | कुठे दिसतोय? | **alternative requiring educator review** (masculine form, agreeing with an unspoken masculine subject such as "रंग") |
+| C | drop this variation (the colour pool keeps three) | option |
+
+**Screening note (non-authoritative):** verbs agree with their subject; if the subject is the colour (masculine "रंग"), B agrees and A is the colloquial neuter. If either is acceptable, **one clip serves all five colours**; separate per-word forms would be needed only if some colour behaves differently, which would multiply clips.
+
+**Please judge it after each colour** (tick what is natural; "either" means both are fine):
+
+| Colour word | Educator | Native speaker | Note |
+|---|---|---|---|
+| लाल (red) | [ ] दिसतंय [ ] दिसतोय [ ] either [ ] neither | [ ] दिसतंय [ ] दिसतोय [ ] either [ ] neither | |
+| निळा (blue) | [ ] दिसतंय [ ] दिसतोय [ ] either [ ] neither | [ ] दिसतंय [ ] दिसतोय [ ] either [ ] neither | |
+| हिरवा (green) | [ ] दिसतंय [ ] दिसतोय [ ] either [ ] neither | [ ] दिसतंय [ ] दिसतोय [ ] either [ ] neither | |
+| पिवळा (yellow) | [ ] दिसतंय [ ] दिसतोय [ ] either [ ] neither | [ ] दिसतंय [ ] दिसतोय [ ] either [ ] neither | |
+| नारिंगी (orange) | [ ] दिसतंय [ ] दिसतोय [ ] either [ ] neither | [ ] दिसतंय [ ] दिसतोय [ ] either [ ] neither | |
+
+**Decision and sign-off for Q1** (tick one per role; leave blank until the reviewer acts):
+
+| Role | Decision | Changed wording or note | Reference | Date |
+|---|---|---|---|---|
+| Qualified Marathi Educator | [ ] A (दिसतंय) [ ] B (दिसतोय) [ ] C (drop) [ ] Other | | | |
+| Native Marathi Speaker | [ ] A (दिसतंय) [ ] B (दिसतोय) [ ] C (drop) [ ] Other | | | |
+| Owner (final confirmation) | [ ] A (दिसतंय) [ ] B (दिसतोय) [ ] C (drop) [ ] Other | | | |
+
+
+### Q2. Number commands: "हा अंक शोधून दाखव!" and "हा अंक दाखव बरं!"
+
+**Why:** after a **number** word, "शोधून दाखव!" or "दाखव बरं!" alone can mean a **quantity** ("find or show three things") and not the **numeral** on the screen. The proposal adds the noun "अंक" (numeral; the same word as the lesson title "चला, अंक शिकूया!"). **Heard as:** "तीन… हा अंक शोधून दाखव!" Used **only after number words**.
+
+| Candidate | Marathi | English gloss (engineer) | Status |
+|---|---|---|---|
+| N1 | हा अंक कुठे आहे? | Where is this number? | optional alternative (not needed if "कुठे आहे?" is accepted, Q3) |
+| N2 | हा अंक शोधून दाखव! | Find this number and show me! | **proposal** |
+| N3 | हा अंक दाखव बरं! | Show me this number, will you! | **proposal** |
+
+**Please assess:** natural Marathi after a number word? Is "हा" (this) right, or "तो" (that)? Is "अंक" the right word, or "संख्या"? Is the numeral meaning clear for a child of 2 to 8? Is "शोधून" too long for the youngest (about 2 to 3)?
+
+**Decision and sign-off for Q2** (tick one per role; leave blank until the reviewer acts):
+
+| Role | Decision | Changed wording or note | Reference | Date |
+|---|---|---|---|---|
+| Qualified Marathi Educator | [ ] Adopt N2 and N3 [ ] Also adopt N1 [ ] Change (write below) [ ] Reject | | | |
+| Native Marathi Speaker | [ ] Adopt N2 and N3 [ ] Also adopt N1 [ ] Change (write below) [ ] Reject | | | |
+| Owner (final confirmation) | [ ] Adopt N2 and N3 [ ] Also adopt N1 [ ] Change (write below) [ ] Reject | | | |
+
+
+### Q3. The shared question "कुठे आहे?" (owner-selected)
+
+**Heard as:** "लाल… कुठे आहे?" and "तीन… कुठे आहे?". It is **one clip used after both colours and numbers**. Does it sound natural and unambiguous after **every** one of the ten words, and when joined to a word clip that ends with a settled, falling tone?
+
+**Decision and sign-off for Q3** (tick one per role; leave blank until the reviewer acts):
+
+| Role | Decision | Changed wording or note | Reference | Date |
+|---|---|---|---|---|
+| Qualified Marathi Educator | [ ] Acceptable after all ten words [ ] Not after numbers [ ] Not after colours [ ] Change (write below) | | | |
+| Native Marathi Speaker | [ ] Acceptable after all ten words [ ] Not after numbers [ ] Not after colours [ ] Change (write below) | | | |
+| Owner (final confirmation) | [ ] Acceptable after all ten words [ ] Not after numbers [ ] Not after colours [ ] Change (write below) | | | |
+
+
+### Q4. The other colour variations: "शोधून दाखव!" and "दाखव बरं!" (owner-selected)
+
+**Heard as:** "निळा… शोधून दाखव!" and "निळा… दाखव बरं!" (colours only). Natural and clear after each colour? Is "शोधून" (having found) suitable for the youngest, or should it be left out of the pilot?
+
+**Decision and sign-off for Q4** (tick one per role; leave blank until the reviewer acts):
+
+| Role | Decision | Changed wording or note | Reference | Date |
+|---|---|---|---|---|
+| Qualified Marathi Educator | [ ] Both acceptable [ ] Drop "शोधून दाखव!" [ ] Change (write below) [ ] Reject | | | |
+| Native Marathi Speaker | [ ] Both acceptable [ ] Drop "शोधून दाखव!" [ ] Change (write below) [ ] Reject | | | |
+| Owner (final confirmation) | [ ] Both acceptable [ ] Drop "शोधून दाखव!" [ ] Change (write below) [ ] Reject | | | |
+
+
+### Q5. Separate number and colour pools
+
+**Proposal:** a colour pool of four lines (कुठे आहे? / कुठे दिसतंय? or दिसतोय? / शोधून दाखव! / दाखव बरं!) and a number pool of three (कुठे आहे? / हा अंक शोधून दाखव! / हा अंक दाखव बरं!), chosen by the lesson's category. The alternative is **one common pool** for both, accepting the number ambiguity. Is separating them the right solution for grammar and clarity?
+
+**Decision and sign-off for Q5** (tick one per role; leave blank until the reviewer acts):
+
+| Role | Decision | Changed wording or note | Reference | Date |
+|---|---|---|---|---|
+| Qualified Marathi Educator | [ ] Separate pools [ ] One common pool [ ] Other | | | |
+| Native Marathi Speaker | [ ] Separate pools [ ] One common pool [ ] Other | | | |
+| Owner (final confirmation) | [ ] Separate pools [ ] One common pool [ ] Other | | | |
+
+
+### Q6. The "explore" sentence, in three contexts
+
+**The complete owner-selected sentence:** **प्रत्येक चित्राला हात लावून बघा.** (gloss: Touch each picture and see.) It is heard in the **explore** step, which shows all of a lesson's items at once and asks the child to touch each one. The same sentence is used in **every** lesson.
+
+**Please assess the sentence in each context:**
+
+| Context | What is on the screen | Is the sentence right? |
+|---|---|---|
+| Flashcard-type lessons (for example animals or fruits, other lessons that use pictures) | pictures of things | [ ] yes [ ] no, change: |
+| Numbers lesson | numerals १ to ५ (no pictures) | [ ] yes [ ] no, change: |
+| Colours lesson | colour swatches (no pictures) | [ ] yes [ ] no, change: |
+
+**Options for the sentence:**
+
+| Option | Marathi | Note |
+|---|---|---|
+| A (owner-selected) | प्रत्येक चित्राला हात लावून बघा. | polite or plural command; "चित्र" = picture |
+| B | प्रत्येक चित्राला हात लावून बघ. | informal singular, like the other direct commands ("सांग", "दाखव") and Gajju |
+| C | प्रत्येकाला हात लावून बघ. | informal; "प्रत्येकाला" (each one) instead of "चित्राला" |
+| D | प्रत्येकाला हात लावून बघा. | polite or plural; "प्रत्येकाला" |
+| E | write your own | |
+
+(For information: the app's current on-screen text is "प्रत्येकावर बोट ठेवा", which is different again; the spoken line is the owner's choice and the screen text is a separate decision.)
+
+**Decision and sign-off for Q6** (tick one per role; leave blank until the reviewer acts):
+
+| Role | Decision | Changed wording or note | Reference | Date |
+|---|---|---|---|---|
+| Qualified Marathi Educator | [ ] A [ ] B [ ] C [ ] D [ ] E (write below) | | | |
+| Native Marathi Speaker | [ ] A [ ] B [ ] C [ ] D [ ] E (write below) | | | |
+| Owner (final confirmation) | [ ] A [ ] B [ ] C [ ] D [ ] E (write below) | | | |
+
+
+### Q7. Is "चित्र" (picture) suitable across contexts?
+
+"चित्र" is accurate for flashcards of pictures, but the **numbers** lesson shows numerals and the **colours** lesson shows colour swatches, which are not pictures. Options: keep "चित्र" for all lessons; use a neutral "प्रत्येकाला"; or use different wording per lesson type (this would add clips and is not proposed). Does "चित्राला" mislead a child in the numbers and colours lessons?
+
+**Decision and sign-off for Q7** (tick one per role; leave blank until the reviewer acts):
+
+| Role | Decision | Changed wording or note | Reference | Date |
+|---|---|---|---|---|
+| Qualified Marathi Educator | [ ] Keep "चित्र" [ ] Neutral "प्रत्येकाला" [ ] Per lesson type [ ] Other | | | |
+| Native Marathi Speaker | [ ] Keep "चित्र" [ ] Neutral "प्रत्येकाला" [ ] Per lesson type [ ] Other | | | |
+| Owner (final confirmation) | [ ] Keep "चित्र" [ ] Neutral "प्रत्येकाला" [ ] Per lesson type [ ] Other | | | |
+
+
+### Q8. Narrator register: informal or polite commands
+
+**What the owner selected:** inclusive invitations ("शिकूया", "पाहूया", "करूया"), **one polite or plural** command ("बघा" in `explore`), and informal singular commands ("सांग बरं", "शोधून दाखव!", "दाखव बरं!", and all of Gajju's lines such as "पुन्हा करून बघ!"). **Question:** should the narrator's direct commands use **one** form? If informal singular (to the child), `explore` becomes "बघ" (Q6 B or C) and the rest stay; if polite or plural, the informal commands change ("सांगा बरं?", "शोधून दाखवा!", "दाखवा बरं!"). Gajju stays informal either way.
+
+| Line | Owner-selected | If all informal | If all polite or plural |
+|---|---|---|---|
+| `explore` | प्रत्येक चित्राला हात लावून बघा. | प्रत्येक चित्राला हात लावून बघ. | (as selected) |
+| `pick-name` | हे काय आहे, सांग बरं? | (as selected) | हे काय आहे, सांगा बरं? |
+| colour pool, variation 3 | शोधून दाखव! | (as selected) | शोधून दाखवा! |
+| colour pool, variation 4 | दाखव बरं! | (as selected) | दाखवा बरं! |
+| number pool | हा अंक शोधून दाखव! / हा अंक दाखव बरं! | (as proposed) | हा अंक शोधून दाखवा! / हा अंक दाखवा बरं! |
+
+**Decision and sign-off for Q8** (tick one per role; leave blank until the reviewer acts):
+
+| Role | Decision | Changed wording or note | Reference | Date |
+|---|---|---|---|---|
+| Qualified Marathi Educator | [ ] All informal [ ] All polite or plural [ ] Keep the mix [ ] Other | | | |
+| Native Marathi Speaker | [ ] All informal [ ] All polite or plural [ ] Keep the mix [ ] Other | | | |
+| Owner (final confirmation) | [ ] All informal [ ] All polite or plural [ ] Keep the mix [ ] Other | | | |
+
+
+### Q9. Other open language points already recorded
+
+These come from the script sheet and the earlier review. **Each point has its own decision fields** (write "ok" or the changed wording; leave blank until you act).
+
+| # | Point | Where | Educator | Native speaker | Owner (final) |
+|---|---|---|---|---|---|
+| Q9.1 | `correct.c` "एकदम छान!" contains the letters of the number word "एक" (one), inside the different word "एकदम". Acceptable next to the number "एक"? | Gajju | | | |
+| Q9.2 | The title "चला, अंक शिकूया!" is followed by `welcome` "चला, आज काहीतरी नवीन शिकूया!": both start with "चला" and end with "शिकूया!". Repetitive? | opening | | | |
+| Q9.3 | "हरकत नाही" appears in `try-again`, `retry.b` and `retry.c`. Too close? | narrator and Gajju | | | |
+| Q9.4 | `pick-name` "हे काय आहे, सांग बरं?" is also used for numerals and colour swatches. Is "काय" natural for a number or a colour? | questions | | | |
+| Q9.5 | `review` uses "पाहूया" while Gajju's `retry.a` uses "बघूया". One verb? | review and retry | | | |
+| Q9.6 | `correct.a` "अगदी बरोबर! वा, छान केलंस!" is the longest cheer (about 2.5 s). Acceptable? | Gajju | | | |
+| Q9.7 | `retry.c` "हरकत नाही, पुन्हा करून बघ!": is "करून बघ" an instruction the child needs (Gajju should only encourage), or only encouragement? | Gajju | | | |
+| Q9.8 | `finish.three-stars` "शाबास! तू हा धडा खूप छान पूर्ण केलास!" is one spoken line made from two on-screen texts (the title "शाबास!" and the message). One sentence, or two? (The owner has kept it as one clip.) | end of lesson | | | |
+| Q9.9 | The titles are spoken as sentences ("चला, अंक शिकूया!", "चला, रंग शिकूया!") while the screen shows "अंक १" and "रंग १". Right as spoken titles? | opening | | | |
+| Q9.10 | Spoken lines that differ from the app's current on-screen text (`welcome`, `explore`, `try-again`, the titles). Should the screen text later follow the spoken line? (a separate content decision) | screens | | | |
+
+Reference and date for each decision above: record them in the overall sign-off (Part F) or in the note column of the reviewer's own copy.
+
+### Q10. Pronunciation conventions the artist will need (educator only)
+
+The engineer gives no pronunciation. Please state, in your own words, what the artist is to do for: **चार** (the first consonant); **पाच** (the final consonant); **निळा** and **पिवळा** (the letter ळ, and how it differs from ल); **नारिंगी** (the nasal mark, अनुस्वार); **तीन** (how the long vowel is held); and for every item word the one agreed spoken form (the owner accepted the ten forms as spoken words: एक, दोन, तीन, चार, पाच, लाल, निळा, हिरवा, पिवळा, नारिंगी, spelling exactly as shown; **नारिंगी is not to be replaced**). These notes must not contradict the letter-sound convention to be decided later for the alphabet (decision D2).
+
+| Word | Educator's pronunciation note | Native speaker's note |
+|---|---|---|
+| चार | | |
+| पाच | | |
+| निळा | | |
+| पिवळा | | |
+| नारिंगी | | |
+| तीन | | |
+| other words | | |
+
+**Decision and sign-off for Q10** (tick one per role; leave blank until the reviewer acts):
+
+| Role | Decision | Changed wording or note | Reference | Date |
+|---|---|---|---|---|
+| Qualified Marathi Educator | [ ] Notes complete [ ] Notes incomplete | | | |
+| Native Marathi Speaker | [ ] Notes complete [ ] Notes incomplete | | | |
+| Owner (final confirmation) | [ ] Notes complete [ ] Notes incomplete | | | |
+
+
+### Q11. Owner-only decisions (not language questions; no reviewer decision needed)
+
+| # | Decision | Options | Owner decision | Reference | Date |
+|---|---|---|---|---|---|
+| Q11.1 | The id structure (Part E) | Option B lettered ids with `num-a` and `num-b`, or another | | | |
+| Q11.2 | Pilot size | 28 today; 31 (one pool of four); **33 proposed**; 34 (with N1) | | | |
+| Q11.3 | Whether to authorise the manifest, mapping, code and test changes as a separate step | not authorised by this package | | | |
+
+## Part D. The complete owner-selected wording, in context (fixed text for review)
+
+These are the lines **exactly as currently recorded**. They are shown so that reviewers hear the whole picture. **Nothing here is changed by this package.**
+
+**Narrator prompts (5):**
+
+| Asset id | Where it is heard | Marathi (owner-selected, exactly as recorded) | English gloss (engineer, NOT authoritative) |
+|---|---|---|---|
+| `mr-IN.narrator.prompt.welcome` | Welcome step; the speaker, played right after the lesson title | चला, आज काहीतरी नवीन शिकूया! | Come, let us learn something new today! |
+| `mr-IN.narrator.prompt.explore` | Explore step; the speaker | प्रत्येक चित्राला हात लावून बघा. | Touch each picture and see. |
+| `mr-IN.narrator.prompt.pick-name` | A question that shows a picture or symbol | हे काय आहे, सांग बरं? | What is this? Tell me, will you? |
+| `mr-IN.narrator.prompt.review` | First line of the review step, after mistakes | चला, आता पुन्हा एकदा पाहूया! | Come, now let us look once more! |
+| `mr-IN.narrator.prompt.try-again` | Wrong tap with the character voice switched off | काही हरकत नाही, पुन्हा प्रयत्न करूया! | No problem, let us try again! |
+
+**The picture-finding line that exists today (variation 1, owner-selected):**
+
+| Asset id | Where it is heard | Marathi (owner-selected, exactly as recorded) | English gloss (engineer, NOT authoritative) |
+|---|---|---|---|
+| `mr-IN.narrator.prompt.pick-picture-suffix` | Name-to-picture question; played straight after the item word. **Variation 1 of 4** (section 3.1.1) | कुठे आहे? | Where is it? |
+
+**Lesson titles (2):**
+
+| Asset id | Where it is heard | Marathi (owner-selected, exactly as recorded) | English gloss (engineer, NOT authoritative) |
+|---|---|---|---|
+| `mr-IN.narrator.title.numbers-01` | Welcome step; the speaker, before `prompt.welcome`. The app shows "अंक १" | चला, अंक शिकूया! | Come, let us learn numbers! |
+| `mr-IN.narrator.title.colors-01` | Welcome step; the speaker, before `prompt.welcome`. The app shows "रंग १" | चला, रंग शिकूया! | Come, let us learn colours! |
+
+**Item words (10; accepted by the owner as spoken forms; not a pronunciation sign-off):**
+
+| Asset id | Where it is heard | Marathi (owner-selected, exactly as recorded) | English gloss (engineer, NOT authoritative) |
+|---|---|---|---|
+| `mr-IN.narrator.word.numbers.1` | Present step, explore taps, name questions and answers (the app shows १); said alone, and also joined to `prompt.pick-picture-suffix` | एक | one |
+| `mr-IN.narrator.word.numbers.2` | Present step, explore taps, name questions and answers (the app shows २); said alone, and also joined to `prompt.pick-picture-suffix` | दोन | two |
+| `mr-IN.narrator.word.numbers.3` | Present step, explore taps, name questions and answers (the app shows ३); said alone, and also joined to `prompt.pick-picture-suffix` | तीन | three |
+| `mr-IN.narrator.word.numbers.4` | Present step, explore taps, name questions and answers (the app shows ४); said alone, and also joined to `prompt.pick-picture-suffix` | चार | four |
+| `mr-IN.narrator.word.numbers.5` | Present step, explore taps, name questions and answers (the app shows ५); said alone, and also joined to `prompt.pick-picture-suffix` | पाच | five |
+| `mr-IN.narrator.word.colors.red` | Present step, explore taps, name questions and answers (the app shows a red swatch); said alone, and also joined to `prompt.pick-picture-suffix` | लाल | red |
+| `mr-IN.narrator.word.colors.blue` | Present step, explore taps, name questions and answers (the app shows a blue swatch); said alone, and also joined to `prompt.pick-picture-suffix` | निळा | blue |
+| `mr-IN.narrator.word.colors.green` | Present step, explore taps, name questions and answers (the app shows a green swatch); said alone, and also joined to `prompt.pick-picture-suffix` | हिरवा | green |
+| `mr-IN.narrator.word.colors.yellow` | Present step, explore taps, name questions and answers (the app shows a yellow swatch); said alone, and also joined to `prompt.pick-picture-suffix` | पिवळा | yellow |
+| `mr-IN.narrator.word.colors.orange` | Present step, explore taps, name questions and answers (the app shows an orange swatch); said alone, and also joined to `prompt.pick-picture-suffix` | नारिंगी | orange |
+
+**Gajju reactions (10):**
+
+| Asset id | Where it is heard | Marathi (owner-selected, exactly as recorded) | English gloss (engineer, NOT authoritative) |
+|---|---|---|---|
+| `mr-IN.gajju.reaction.correct.a` | After a right answer | अगदी बरोबर! वा, छान केलंस! | Exactly right! Wow, you did well! |
+| `mr-IN.gajju.reaction.correct.b` | After a right answer | अरे वा! मस्त केलंस! | Oh wow! You did great! |
+| `mr-IN.gajju.reaction.correct.c` | After a right answer | एकदम छान! | Absolutely lovely! |
+| `mr-IN.gajju.reaction.correct.d` | After a right answer | वा! खूप छान जमलं! | Wow! That went very well! |
+| `mr-IN.gajju.reaction.retry.a` | After a wrong tap | चल, पुन्हा बघूया! | Come on, let us look again! |
+| `mr-IN.gajju.reaction.retry.b` | After a wrong tap | काही हरकत नाही! छान प्रयत्न! | No problem! A good try! |
+| `mr-IN.gajju.reaction.retry.c` | After a wrong tap | हरकत नाही, पुन्हा करून बघ! | No problem, do it again and see! |
+| `mr-IN.gajju.reaction.finish.one-star` | Completion step; played from the speaker. The app shows the stars, the title "शाबास!" and the message | छान प्रयत्न केलास! चल, पुन्हा खेळूया! | You tried well! Come, let us play again! |
+| `mr-IN.gajju.reaction.finish.two-stars` | Completion step; played from the speaker | वा! खूपच छान केलंस! चल, आणखी छान करूया! | Wow! You did very well! Come, let us do even better! |
+| `mr-IN.gajju.reaction.finish.three-stars` | Completion step; played from the speaker. See 4.1: the draft spoken line is NOT the app's on-screen text word for word | शाबास! तू हा धडा खूप छान पूर्ण केलास! | Well done! You completed this lesson very well! |
+
+### D.1 Complete spoken sequences
+
+Each sequence is the clips as the child hears them: **narrator clip, gap (about 250 ms), narrator clip.** The word clip is always the plain word. Which line is heard follows a fixed rule (Part E), not chance.
+
+**Opening of a lesson:** `title` then `welcome`. Numbers: "चला, अंक शिकूया!" then "चला, आज काहीतरी नवीन शिकूया!". Colours: "चला, रंग शिकूया!" then "चला, आज काहीतरी नवीन शिकूया!". *(Q9.2)*
+
+**Review step, first question:** `review` "चला, आता पुन्हा एकदा पाहूया!" then `pick-name` "हे काय आहे, सांग बरं?" *(Q8, Q9.4, Q9.5)*
+
+**Colours (five words, each with the four colour-pool lines; variation 2 shown as owner-selected, with the alternative to be decided in Q1):**
+
+| Item word | Clip 1 | Clip 2 | Heard as |
+|---|---|---|---|
+| लाल (red) | `word.colors.*`: लाल | `…suffix.a`: कुठे आहे? | लाल… कुठे आहे? |
+| लाल (red) | `word.colors.*`: लाल | `…suffix.b`: कुठे दिसतंय? (alternative: कुठे दिसतोय?, Q1) | लाल… कुठे दिसतंय? |
+| लाल (red) | `word.colors.*`: लाल | `…suffix.c`: शोधून दाखव! | लाल… शोधून दाखव! |
+| लाल (red) | `word.colors.*`: लाल | `…suffix.d`: दाखव बरं! | लाल… दाखव बरं! |
+| निळा (blue) | `word.colors.*`: निळा | `…suffix.a`: कुठे आहे? | निळा… कुठे आहे? |
+| निळा (blue) | `word.colors.*`: निळा | `…suffix.b`: कुठे दिसतंय? (alternative: कुठे दिसतोय?, Q1) | निळा… कुठे दिसतंय? |
+| निळा (blue) | `word.colors.*`: निळा | `…suffix.c`: शोधून दाखव! | निळा… शोधून दाखव! |
+| निळा (blue) | `word.colors.*`: निळा | `…suffix.d`: दाखव बरं! | निळा… दाखव बरं! |
+| हिरवा (green) | `word.colors.*`: हिरवा | `…suffix.a`: कुठे आहे? | हिरवा… कुठे आहे? |
+| हिरवा (green) | `word.colors.*`: हिरवा | `…suffix.b`: कुठे दिसतंय? (alternative: कुठे दिसतोय?, Q1) | हिरवा… कुठे दिसतंय? |
+| हिरवा (green) | `word.colors.*`: हिरवा | `…suffix.c`: शोधून दाखव! | हिरवा… शोधून दाखव! |
+| हिरवा (green) | `word.colors.*`: हिरवा | `…suffix.d`: दाखव बरं! | हिरवा… दाखव बरं! |
+| पिवळा (yellow) | `word.colors.*`: पिवळा | `…suffix.a`: कुठे आहे? | पिवळा… कुठे आहे? |
+| पिवळा (yellow) | `word.colors.*`: पिवळा | `…suffix.b`: कुठे दिसतंय? (alternative: कुठे दिसतोय?, Q1) | पिवळा… कुठे दिसतंय? |
+| पिवळा (yellow) | `word.colors.*`: पिवळा | `…suffix.c`: शोधून दाखव! | पिवळा… शोधून दाखव! |
+| पिवळा (yellow) | `word.colors.*`: पिवळा | `…suffix.d`: दाखव बरं! | पिवळा… दाखव बरं! |
+| नारिंगी (orange) | `word.colors.*`: नारिंगी | `…suffix.a`: कुठे आहे? | नारिंगी… कुठे आहे? |
+| नारिंगी (orange) | `word.colors.*`: नारिंगी | `…suffix.b`: कुठे दिसतंय? (alternative: कुठे दिसतोय?, Q1) | नारिंगी… कुठे दिसतंय? |
+| नारिंगी (orange) | `word.colors.*`: नारिंगी | `…suffix.c`: शोधून दाखव! | नारिंगी… शोधून दाखव! |
+| नारिंगी (orange) | `word.colors.*`: नारिंगी | `…suffix.d`: दाखव बरं! | नारिंगी… दाखव बरं! |
+
+**Numbers (five words, each with the three number-pool lines):**
+
+| Item word | Clip 1 | Clip 2 | Heard as |
+|---|---|---|---|
+| एक (one) | `word.numbers.*`: एक | `…suffix.a`: कुठे आहे? | एक… कुठे आहे? |
+| एक (one) | `word.numbers.*`: एक | `…suffix.num-a`: हा अंक शोधून दाखव! | एक… हा अंक शोधून दाखव! |
+| एक (one) | `word.numbers.*`: एक | `…suffix.num-b`: हा अंक दाखव बरं! | एक… हा अंक दाखव बरं! |
+| दोन (two) | `word.numbers.*`: दोन | `…suffix.a`: कुठे आहे? | दोन… कुठे आहे? |
+| दोन (two) | `word.numbers.*`: दोन | `…suffix.num-a`: हा अंक शोधून दाखव! | दोन… हा अंक शोधून दाखव! |
+| दोन (two) | `word.numbers.*`: दोन | `…suffix.num-b`: हा अंक दाखव बरं! | दोन… हा अंक दाखव बरं! |
+| तीन (three) | `word.numbers.*`: तीन | `…suffix.a`: कुठे आहे? | तीन… कुठे आहे? |
+| तीन (three) | `word.numbers.*`: तीन | `…suffix.num-a`: हा अंक शोधून दाखव! | तीन… हा अंक शोधून दाखव! |
+| तीन (three) | `word.numbers.*`: तीन | `…suffix.num-b`: हा अंक दाखव बरं! | तीन… हा अंक दाखव बरं! |
+| चार (four) | `word.numbers.*`: चार | `…suffix.a`: कुठे आहे? | चार… कुठे आहे? |
+| चार (four) | `word.numbers.*`: चार | `…suffix.num-a`: हा अंक शोधून दाखव! | चार… हा अंक शोधून दाखव! |
+| चार (four) | `word.numbers.*`: चार | `…suffix.num-b`: हा अंक दाखव बरं! | चार… हा अंक दाखव बरं! |
+| पाच (five) | `word.numbers.*`: पाच | `…suffix.a`: कुठे आहे? | पाच… कुठे आहे? |
+| पाच (five) | `word.numbers.*`: पाच | `…suffix.num-a`: हा अंक शोधून दाखव! | पाच… हा अंक शोधून दाखव! |
+| पाच (five) | `word.numbers.*`: पाच | `…suffix.num-b`: हा अंक दाखव बरं! | पाच… हा अंक दाखव बरं! |
+
+**Picture shown, name asked (no item word is spoken; the same for all ten words):** narrator `pick-name`: "हे काय आहे, सांग बरं?"
+
+**After the child's answer (illustrative pairings; the real reaction is chosen by a fixed rotation and never repeats back to back). The word is the narrator; the reaction is Gajju, a different voice, and contains no item word:**
+
+| Item word | Narrator | Gajju (illustrative) | Heard as |
+|---|---|---|---|
+| एक (one) | narrator: the tapped option's word clip (right answer) | Gajju `correct.a`: अगदी बरोबर! वा, छान केलंस! | एक… अगदी बरोबर! वा, छान केलंस! |
+| दोन (two) | narrator: the tapped option's word clip (right answer) | Gajju `correct.b`: अरे वा! मस्त केलंस! | दोन… अरे वा! मस्त केलंस! |
+| तीन (three) | narrator: the tapped option's word clip (right answer) | Gajju `correct.c`: एकदम छान! | तीन… एकदम छान! |
+| चार (four) | narrator: the tapped option's word clip (right answer) | Gajju `correct.d`: वा! खूप छान जमलं! | चार… वा! खूप छान जमलं! |
+| पाच (five) | narrator: the tapped option's word clip (wrong answer) | Gajju `retry.a`: चल, पुन्हा बघूया! | पाच… चल, पुन्हा बघूया! |
+| लाल (red) | narrator: the tapped option's word clip (wrong answer) | Gajju `retry.b`: काही हरकत नाही! छान प्रयत्न! | लाल… काही हरकत नाही! छान प्रयत्न! |
+| निळा (blue) | narrator: the tapped option's word clip (wrong answer) | Gajju `retry.c`: हरकत नाही, पुन्हा करून बघ! | निळा… हरकत नाही, पुन्हा करून बघ! |
+| हिरवा (green) | narrator: the tapped option's word clip (right answer) | Gajju `correct.a`: अगदी बरोबर! वा, छान केलंस! | हिरवा… अगदी बरोबर! वा, छान केलंस! |
+| पिवळा (yellow) | narrator: the tapped option's word clip (right answer) | Gajju `correct.b`: अरे वा! मस्त केलंस! | पिवळा… अरे वा! मस्त केलंस! |
+| नारिंगी (orange) | narrator: the tapped option's word clip (right answer) | Gajju `correct.c`: एकदम छान! | नारिंगी… एकदम छान! |
+
+**Explore step:** `explore` "प्रत्येक चित्राला हात लावून बघा." *(Q6, Q7)*; touching an item then plays that item's word alone.
+
+**End of a lesson:** Gajju `finish.one-star`, `finish.two-stars` or `finish.three-stars` (three-star: "शाबास! तू हा धडा खूप छान पूर्ण केलास!"), played with the stars and the on-screen title and message. *(Q9.8)*
+
+## Part E. Proposed asset-id structure and counts (proposal; nothing is changed yet)
+
+**For information; reviewers do not decide this (Q11).** Each audio line has an id of the form `<locale>.<speaker>.<category>.<key>`. The picture-finding lines would be:
+
+| Id | Marathi | Used after |
+|---|---|---|
+| `mr-IN.narrator.prompt.pick-picture-suffix.a` | कुठे आहे? | colours and numbers (shared) |
+| `mr-IN.narrator.prompt.pick-picture-suffix.b` | कुठे दिसतंय? or कुठे दिसतोय? (Q1) | colours only |
+| `mr-IN.narrator.prompt.pick-picture-suffix.c` | शोधून दाखव! | colours only |
+| `mr-IN.narrator.prompt.pick-picture-suffix.d` | दाखव बरं! | colours only |
+| `mr-IN.narrator.prompt.pick-picture-suffix.num-a` | हा अंक शोधून दाखव! | numbers only |
+| `mr-IN.narrator.prompt.pick-picture-suffix.num-b` | हा अंक दाखव बरं! | numbers only |
+
+The existing id `mr-IN.narrator.prompt.pick-picture-suffix` (today's single "कुठे आहे?" line, planned and unapproved) would be retired. Choosing the line is a **fixed rule** of the lesson category, the lesson, the step and the question number (so it is the same after the child leaves and returns), never random and never the same line twice in a row.
+
+| Group | Voice | Clips (proposed) |
+|---|---|---|
+| Fixed prompts (`welcome`, `explore`, `pick-name`, `review`, `try-again`) | narrator | 5 |
+| Picture-finding lines (colour pool 4; number pool 2 more plus the shared one) | narrator | 6 |
+| Lesson titles | narrator | 2 |
+| Item words | narrator | 10 |
+| Reactions | Gajju | 10 |
+| **Proposed pilot** | | **33** |
+
+**Today:** the manifest and the lesson mapping hold **28** pilot clips (153 assets, none approved). The proposed 33 is not in the manifest or the code and **does not change until a separate authorisation.**
+
+## Part F. Overall sign-off (blank)
+
+| Role | Overall decision on this package (resolved / resolved with changes / not resolved) | Package reference | Date |
+|---|---|---|---|
+| Qualified Marathi Educator | | | |
+| Native Marathi Speaker | | | |
+| Owner (final confirmation) | | | |
+
+**How the answers are used:** after the reviewers have filled in Part C, a **separate, authorised step** would consolidate the decisions into the script sheet and the review log and, only if the owner then authorises it, change the manifest, the mapping and the code. **This package authorises none of that.** Nothing in it approves a line for recording; recording approval is a later per-clip phase.
+
+**Status of this package: DRAFT / UNAPPROVED. Decisions pending: Q1 to Q10 (reviewers), Q11 (owner). Recording is not authorised. A3.4 (casting and contracts) and M5 are not started.**
