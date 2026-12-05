@@ -146,14 +146,16 @@ Why 28 and not the 12 prompts and 6 Gajju lines of the parent plan: the parent p
 |---|---|---|---|
 | A3.1 | This plan approved; script sheet reviewed | Owner | Owner's explicit approval |
 | A3.2 | Add the 17 planned assets and `requiredIn` marks (metadata only) | Engineer | Owner authorises A3 implementation |
-| A3.3 | Casting: narrator and Gajju artists; contracts and rights per `audio-handover.md` section 5; the educator and a native-speaker reviewer named by role | Owner | Contracts signed before any recording |
-| A3.4 | Wording approved: the educator completes the review sheet (Part B for the 10 words, Part C titles, Part D prompts and Gajju lines) and the owner approves | Educator, owner | **No recording before this** |
+| A3.3 | **Pilot script review** (renumbered 2026-12-05, A96): the educator, then a native speaker, then the owner review `audio-pilot-script-sheet.md` revision 2, clip by clip, and sign off in `audio-pilot-review-log.md` (wording approved: Part B for the 10 words, Part C titles, Part D prompts and Gajju lines) | Educator, native speaker, owner | **No contract and no recording before this**; documents only; the manifest stays unapproved |
+| A3.4 | **Voice artist casting and contracts** (renumbered, A96; was A3.3): narrator and Gajju artists; contracts and rights per `audio-handover.md` section 5; the educator and a native-speaker reviewer named by role | Owner | Only after A3.3 wording approval; contracts signed before any recording; **not started, not authorised** |
 | A3.5 | Recording of the pilot (masters stay outside the repository) | Studio | Per the recording brief |
 | A3.6 | Per-clip review: technical, native-speaker pronunciation, educator; then owner approval; each recorded by a person in the manifest (A1 workflow) | Reviewers, owner | Per-clip approvals |
 | A3.7 | `audio:promote`, `audio:build`, `audio:check --profile pilot`; commit | Engineer | The pilot gate passes |
 | A3.8 | Code: `lessonClips`, `useLessonAudio`, speaker buttons, reactions, automatic narration, tests (can be done while A3.3 to A3.6 happen; with zero clips nothing is visible) | Engineer | Owner authorisation |
 | A3.9 | Device verification with real voices on the owner's phone (section 6.3), the bitrate listening test (48, 64, 96 kbps), measurements | Owner, engineer | Recorded with evidence levels |
 | A3.10 | A3 report and the owner's decision on commissioning the full set (A4) | Owner | Owner acceptance |
+
+*(Renumbering, decision A96, 2026-12-05: the script review is now A3.3 and casting and contracts are A3.4; earlier documents that say "A3.3 casting" or "A3.4 wording" mean the other number.)*
 
 **In-app listening happens after approval.** The registry contains only approved revisions (A1 rule), so the pilot clips are first reviewed as standalone files (technical, native-speaker, educator) and approved, then heard in the lessons. If a clip fails in the lesson, it is **replaced by a new revision** with its own review and approval (A1 immutability: the old revision is superseded, its history kept). This is a deliberate consequence of "approved audio is immutable"; the alternative (a candidate pack built from files outside the repository) would need a local build the owner does not have and a new bypass of the approval rule, so it is **not** proposed.
 

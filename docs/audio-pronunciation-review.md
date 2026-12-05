@@ -5,6 +5,8 @@ wording of fixed prompts is an unreviewed draft. This sheet supports Milestone 4
 
 **No letter-pronunciation clip will be recorded or finalised until the educator has completed Part A and the owner has approved it.**
 
+> **Pilot (A3.3, decision A96):** for the 28 pilot clips the per-clip wording, context and sign-off are in `audio-pilot-script-sheet.md` (revision 2) and `audio-pilot-review-log.md`. This sheet remains the full review for all items, titles and letters.
+
 ## How to use this sheet
 
 1. Read Part A and decide how letters are taught (names, sounds, or both). Fill in the decision box.
