@@ -153,16 +153,24 @@ describe('A3.3: Gajju lines contain no item-word teaching content', () => {
     expect(gajjuRows).toHaveLength(10);
   });
 
-  it('no Gajju draft contains an item word as a whole word, a substring, or any numeral', () => {
+  it('no Gajju draft contains an item word as a whole word, or any numeral', () => {
     for (const row of gajjuRows) {
       const text = row.cells[4];
-      const tokens = text.split(/[^ऀ-ॿ]+/).filter(Boolean);
-      for (const word of marathiWords) {
+      const tokens = text.split(/[^\u0900-\u097F]+/).filter(Boolean);
+      for (const word of marathiWords)
         expect([row.id, word, tokens.includes(word)]).toEqual([row.id, word, false]);
-        expect([row.id, word, text.includes(word)]).toEqual([row.id, word, false]);
-      }
-      expect(text).not.toMatch(/[0-9०-९]/);
+      expect(text).not.toMatch(/[0-9\u0966-\u096F]/);
     }
+  });
+
+  it('the only substring overlap with an item word is the documented one (correct.c "एकदम" contains "एक")', () => {
+    const hits: string[] = [];
+    for (const row of gajjuRows)
+      for (const word of marathiWords) if (row.cells[4].includes(word)) hits.push(`${row.id} ${word}`);
+    expect(hits).toEqual([`${L}.gajju.reaction.correct.c एक`]);
+    expect(sheet).toMatch(/4\.2/);
+    expect(sheet).toMatch(/एकदम/);
+    expect(sheet).toMatch(/the educator decides/);
   });
 
   it('Gajju rows come from the Gajju voice only, and no narrator row is a reaction', () => {
@@ -180,32 +188,48 @@ describe('A3.3: Gajju lines contain no item-word teaching content', () => {
 });
 
 describe('A3.3: the review log', () => {
-  it('has the same 28 clips as the sheet, every one Not reviewed by all three roles', () => {
+  it('has the same 28 clips as the sheet: owner wording selected, everything else pending', () => {
     expect(logRows.map((r) => r.id).sort()).toEqual(sheetRows.map((r) => r.id).sort());
     for (const row of logRows) {
-      expect(row.cells).toHaveLength(6);
-      expect(row.cells.slice(3)).toEqual(['Not reviewed', 'Not reviewed', 'Not reviewed']);
+      expect(row.cells).toHaveLength(8);
+      const isWord = /\.word\./.test(row.id);
+      expect(row.cells.slice(3)).toEqual([
+        isWord ? 'Accepted as spoken form' : 'Selected',
+        'Pending',
+        'Pending',
+        'Pending',
+        'Pending, not authorised',
+      ]);
     }
   });
 
-  it('names the three roles in the approval order and keeps sign-off fields empty', () => {
-    const header = log
-      .split('\n')
-      .find((l) => /Qualified Marathi Educator \| Native Marathi Speaker \| Owner/.test(l))!;
-    expect(header).toBeDefined();
+  it('distinguishes the four statuses and claims no educator, native-speaker or recording approval', () => {
+    expect(log).toMatch(/Owner wording selection/);
+    expect(log).toMatch(/Educator review/);
+    expect(log).toMatch(/Native-speaker review/);
+    expect(log).toMatch(/Recording approval/);
+    expect(log).toMatch(/educator review 0 of 28/);
+    expect(log).toMatch(/native-speaker review 0 of 28/);
+    expect(log).toMatch(/recording approval 0 of 28 and not authorised/);
+    expect(log).not.toMatch(/\| (Approved|Approved with changes) \|/);
+  });
+
+  it('names the three roles and keeps the whole-sheet sign-off fields empty', () => {
     for (const role of ['Qualified Marathi Educator', 'Native Marathi Speaker', 'Owner'])
       expect(log).toContain(role);
     const whole = log
       .split('\n')
-      .filter((l) => /^\| (Qualified Marathi Educator|Native Marathi Speaker|Owner) \|/.test(l));
+      .filter((l) =>
+        /^\| (Qualified Marathi Educator|Native Marathi Speaker|Owner \(final confirmation\)) \|/.test(l),
+      );
     expect(whole).toHaveLength(3);
-    for (const line of whole)
-      expect(
-        line
-          .replace(/\|/g, '')
-          .replace(/Qualified Marathi Educator|Native Marathi Speaker|Owner/, '')
-          .trim(),
-      ).toBe('');
+    for (const line of whole) {
+      const cells = line
+        .replace(/^\||\|\s*$/g, '')
+        .split('|')
+        .map((c) => c.trim());
+      expect(cells.slice(1).every((c) => c === '')).toBe(true);
+    }
   });
 
   it('states the order and the reset rule in both documents', () => {
@@ -232,7 +256,121 @@ describe('A3.3: nothing leaks into the manifest', () => {
       expect(asset.currentRevision).toBeNull();
       expect(asset.revisions.every((r) => r.status === 'planned' && r.file === null)).toBe(true);
     }
-    for (const row of sheetRows.filter((r) => !/\.word\.|\.title\./.test(r.id)))
+    for (const row of sheetRows.filter((r) => !/\.word\./.test(r.id)))
       expect(manifestText).not.toContain(row.cells[4]);
+  });
+});
+
+const OWNER_WORDING: Record<string, string> = {
+  'narrator.prompt.welcome': 'चला, आज काहीतरी नवीन शिकूया!',
+  'narrator.prompt.explore': 'प्रत्येक चित्राला हात लावून बघा.',
+  'narrator.prompt.pick-name': 'हे काय आहे, सांग बरं?',
+  'narrator.prompt.pick-picture-suffix': 'कुठे आहे?',
+  'narrator.prompt.review': 'चला, आता पुन्हा एकदा पाहूया!',
+  'narrator.prompt.try-again': 'काही हरकत नाही, पुन्हा प्रयत्न करूया!',
+  'narrator.title.numbers-01': 'चला, अंक शिकूया!',
+  'narrator.title.colors-01': 'चला, रंग शिकूया!',
+  'narrator.word.numbers.1': 'एक',
+  'narrator.word.numbers.2': 'दोन',
+  'narrator.word.numbers.3': 'तीन',
+  'narrator.word.numbers.4': 'चार',
+  'narrator.word.numbers.5': 'पाच',
+  'narrator.word.colors.red': 'लाल',
+  'narrator.word.colors.blue': 'निळा',
+  'narrator.word.colors.green': 'हिरवा',
+  'narrator.word.colors.yellow': 'पिवळा',
+  'narrator.word.colors.orange': 'नारिंगी',
+  'gajju.reaction.correct.a': 'अगदी बरोबर! वा, छान केलंस!',
+  'gajju.reaction.correct.b': 'अरे वा! मस्त केलंस!',
+  'gajju.reaction.correct.c': 'एकदम छान!',
+  'gajju.reaction.correct.d': 'वा! खूप छान जमलं!',
+  'gajju.reaction.retry.a': 'चल, पुन्हा बघूया!',
+  'gajju.reaction.retry.b': 'काही हरकत नाही! छान प्रयत्न!',
+  'gajju.reaction.retry.c': 'हरकत नाही, पुन्हा करून बघ!',
+  'gajju.reaction.finish.one-star': 'छान प्रयत्न केलास! चल, पुन्हा खेळूया!',
+  'gajju.reaction.finish.two-stars': 'वा! खूपच छान केलंस! चल, आणखी छान करूया!',
+  'gajju.reaction.finish.three-stars': 'शाबास! तू हा धडा खूप छान पूर्ण केलास!',
+};
+
+describe("A3.3: the owner's wording decisions (A97) are consolidated exactly", () => {
+  it('all 28 existing ids remain, each with exactly the owner-selected Marathi text and punctuation', () => {
+    expect(Object.keys(OWNER_WORDING)).toHaveLength(28);
+    for (const [key, text] of Object.entries(OWNER_WORDING)) {
+      const row = sheetRows.find((r) => r.id === `${L}.${key}`);
+      expect([key, row?.cells[4]]).toEqual([key, text]);
+    }
+  });
+
+  it('each row records that the owner selected the wording and that reviews and recording approval are pending', () => {
+    for (const row of sheetRows) {
+      expect(row.cells[1]).toMatch(/owner (wording selected|accepted the spoken form)/);
+      expect(row.cells[1]).toMatch(/pending/);
+    }
+    for (const row of sheetRows.filter((r) => /\.word\./.test(r.id)))
+      expect(row.cells[1]).toMatch(/not a pronunciation sign-off/);
+    expect(sheet).toMatch(/Educator review: pending/);
+    expect(sheet).toMatch(/Native-speaker naturalness review: pending/);
+    expect(sheet).toMatch(/Production recording approval: pending and not authorised/);
+  });
+
+  it('नारिंगी is kept as written and is not silently replaced by केशरी', () => {
+    expect(OWNER_WORDING['narrator.word.colors.orange']).toBe('नारिंगी');
+    expect(sheet).toMatch(/नारिंगी is \*\*not\*\* replaced by केशरी/);
+    const orange = sheetRows.find((r) => r.id === `${L}.narrator.word.colors.orange`)!;
+    expect(orange.cells[4]).toBe('नारिंगी');
+  });
+
+  it('the three-star line stays one clip, with the spoken-versus-on-screen distinction kept', () => {
+    expect(sheetRows.filter((r) => /finish\.three-stars/.test(r.id))).toHaveLength(1);
+    expect(sheet).toMatch(/Do not split|one clip, unchanged/);
+    expect(sheet).toMatch(/completeTitle/);
+    expect(sheet).toMatch(/completeMessage/);
+  });
+
+  it('English glosses are still labelled non-authoritative and the reset rule is kept', () => {
+    expect(sheet).toMatch(/NOT authoritative/);
+    expect(sheet).toMatch(/not approved translations/i);
+    expect(sheet).toMatch(/any change to a clip's wording after a review stage resets every later approval/);
+  });
+});
+
+describe('A3.3: four picture-finding variations are PROPOSED (31 clips), the manifest stays at 28', () => {
+  const VARIATIONS = ['कुठे आहे?', 'कुठे दिसतंय?', 'शोधून दाखव!', 'दाखव बरं!'];
+  const section = sheet.slice(sheet.indexOf('#### 3.1.1'), sheet.indexOf('### 3.2 Lesson titles'));
+
+  it('documents all four variations as narrator lines, with the scheme options and migration implications', () => {
+    expect(section.length).toBeGreaterThan(500);
+    for (const v of VARIATIONS) expect(section).toContain(v);
+    expect(section).toMatch(/narrator/);
+    expect(section).toMatch(/Option A/);
+    expect(section).toMatch(/Option B/);
+    expect(section).toMatch(/Migration implications/);
+    expect(section).toMatch(/stable across a lesson resume/);
+    expect(section).toMatch(/INV-1/);
+  });
+
+  it('proposed ids are marked proposed and none of them exists in the manifest', () => {
+    const proposed = section.match(/`proposed:mr-IN\.narrator\.prompt\.pick-picture-suffix\.[a-d]`/g) ?? [];
+    expect(proposed).toHaveLength(4);
+    const manifestIds = new Set(manifest.assets.map((a) => a.id));
+    for (const raw of proposed) expect(manifestIds.has(raw.replace(/`|proposed:/g, ''))).toBe(false);
+    expect(manifestIds.has(`${L}.narrator.prompt.pick-picture-suffix`)).toBe(true);
+  });
+
+  it('says plainly: proposed pilot 31, manifest and mapping 28, nothing changes until separately authorised', () => {
+    expect(sheet).toMatch(/\*\*28\*\* pilot clips/);
+    expect(sheet).toMatch(/proposed 31-clip pilot/);
+    expect(sheet).toMatch(/separately authorised/);
+    expect(section).toMatch(/\*\*31\*\* clips/);
+    expect(section).toMatch(/153 to \*\*156\*\*/);
+  });
+
+  it('the manifest and the lesson mapping still hold exactly 28 pilot clips and 153 assets, none approved', () => {
+    expect(manifest.assets.filter((a) => a.requiredIn.includes('pilot'))).toHaveLength(28);
+    expect(MAPPING_IDS).toHaveLength(28);
+    expect(manifest.assets).toHaveLength(153);
+    expect(manifest.assets.every((a) => a.currentRevision === null && a.history.length === 0)).toBe(true);
+    const manifestText = read('audio-src/mr-IN/manifest.json');
+    for (const v of VARIATIONS.slice(1)) expect(manifestText).not.toContain(v);
   });
 });

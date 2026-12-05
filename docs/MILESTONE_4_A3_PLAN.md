@@ -107,6 +107,9 @@ Approved clips enter the app only through the A1 flow (`audio:promote`, `audio:b
 
 ## 3. The pilot set (28 clips, no letters)
 
+**Update 2026-12-05 (decision A97): owner wording selected, and a proposed pilot of 31.** The owner personally reviewed the 28 pilot clips and selected the Marathi wording (now in `audio-pilot-script-sheet.md` revision 3; wording decisions only, not recording approvals; educator review, native-speaker review and recording approval are all pending). The owner also approved a **variation-based picture-finding question**: four narrator variations (कुठे आहे? / कुठे दिसतंय? / शोधून दाखव! / दाखव बरं!) instead of one fixed suffix. That needs **three more assets, a proposed 31-clip pilot** (6 prompts become 9, titles 2, words 10, Gajju lines 10). **The manifest and the lesson mapping still hold 28 pilot clips (153 assets) and do not change until a separate authorisation**; the id scheme (recommended: `prompt.pick-picture-suffix.a` to `.d`, retiring the planned, unapproved, unsuffixed id), the migration of code and tests and the deterministic, resume-stable selection rule are proposed in the sheet (3.1.1). Section 3 below describes the 28-clip pilot as approved on 2026-12-03.
+
+
 Detailed wording, notes and delivery guidance are in `audio-pilot-script-sheet.md` (wording only; nothing approved). Counts:
 
 | Group | Voice | Clips | Asset ids (A1 grammar) |
@@ -146,7 +149,7 @@ Why 28 and not the 12 prompts and 6 Gajju lines of the parent plan: the parent p
 |---|---|---|---|
 | A3.1 | This plan approved; script sheet reviewed | Owner | Owner's explicit approval |
 | A3.2 | Add the 17 planned assets and `requiredIn` marks (metadata only) | Engineer | Owner authorises A3 implementation |
-| A3.3 | **Pilot script review** (renumbered 2026-12-05, A96): the educator, then a native speaker, then the owner review `audio-pilot-script-sheet.md` revision 2, clip by clip, and sign off in `audio-pilot-review-log.md` (wording approved: Part B for the 10 words, Part C titles, Part D prompts and Gajju lines) | Educator, native speaker, owner | **No contract and no recording before this**; documents only; the manifest stays unapproved |
+| A3.3 | **Pilot script review** (renumbered 2026-12-05, A96; owner wording selected, A97; educator and native-speaker reviews pending): the educator, then a native speaker, then the owner review `audio-pilot-script-sheet.md` revision 2, clip by clip, and sign off in `audio-pilot-review-log.md` (wording approved: Part B for the 10 words, Part C titles, Part D prompts and Gajju lines) | Educator, native speaker, owner | **No contract and no recording before this**; documents only; the manifest stays unapproved |
 | A3.4 | **Voice artist casting and contracts** (renumbered, A96; was A3.3): narrator and Gajju artists; contracts and rights per `audio-handover.md` section 5; the educator and a native-speaker reviewer named by role | Owner | Only after A3.3 wording approval; contracts signed before any recording; **not started, not authorised** |
 | A3.5 | Recording of the pilot (masters stay outside the repository) | Studio | Per the recording brief |
 | A3.6 | Per-clip review: technical, native-speaker pronunciation, educator; then owner approval; each recorded by a person in the manifest (A1 workflow) | Reviewers, owner | Per-clip approvals |
