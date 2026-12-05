@@ -73,7 +73,7 @@ describe('EAS production builds: the hook is the one Expo documents, and it gate
   });
 
   describe('reproducible: run the hook as an EAS build would', () => {
-    it('production FAILS today (136 required assets are unapproved) and says the build is refused', () => {
+    it('production FAILS today (every required asset is unapproved) and says the build is refused', () => {
       const result = runHook({ EAS_BUILD: 'true', EAS_BUILD_PROFILE: 'production' });
       expect(result.status).not.toBe(0);
       expect(result.stderr).toMatch(/\[rule 16 required asset\]/);

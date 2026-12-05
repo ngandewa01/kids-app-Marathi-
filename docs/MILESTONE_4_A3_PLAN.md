@@ -1,7 +1,7 @@
 # M4 phase A3 plan: lesson integration and the pilot recordings
 
 Revision 3. **Status: DESIGN APPROVED (Q1 to Q10); A3 CODE IMPLEMENTED 2026-12-03 under the owner's authorisation (A87), NOT ACCEPTED, not device-tested (`MILESTONE_4_A3_REPORT.md`). The A3.2 manifest edit, any recording, contracts, curriculum and M5 remain NOT authorised.** Revision 2 adds the count reconciliation (3.1), the strict progress invariant INV-1 (2.10), the pilot evaluation of the word-plus-reaction sequence (6.4) and the final approval checklist (11).
-**Documentation only: no application code, scripts, tests, audio files, manifest edit, dependency or curriculum change was made for this plan; the manifest still has 136 planned assets.**
+**Documentation only: no application code, scripts, tests, audio files, manifest edit, dependency or curriculum change was made for this plan; the manifest still has 136 planned assets.** *(Update 2026-12-05, A95: the A3.2 metadata edit was later authorised and made; the manifest now has 153 planned assets, 0 approved. The text of this plan before that edit describes the 136-asset state.)*
 The companion document `audio-pilot-script-sheet.md` (wording only, nothing approved) is submitted separately.
 Parent plan: `MILESTONE_4_PLAN.md` (sections 4, 5, 6, 7, 10, 11.5, 12, 13, 15). Built on: A0, A1 (asset tooling) and A2 (manager, child settings), all accepted or passed by the owner (A2 with deferred checks, `MILESTONE_4_A2_REPORT.md` section 7).
 
@@ -261,7 +261,7 @@ JavaScript added to the production bundle at most 60 KB (A2 added about 18 KB) *
 
 **Separate authorisations still required, each its own explicit message:**
 - [ ] **A3 implementation** (after A2 acceptance is confirmed): `lessonClips`, `useLessonAudio`, speaker buttons, reactions, automatic narration, the parity and fault-injection tests.
-- [ ] **A3.2 manifest edit** (metadata only: 17 planned assets; `requiredIn` on the 28). **Not made.**
+- [x] **A3.2 manifest edit** (metadata only: 17 planned assets; `requiredIn` on the 28). **Made 2026-12-05 under the owner's authorisation (A95): 153 planned assets, 0 approved, 28 required in the pilot profile; `pick-answer` held (`requiredIn: ["release"]` only).**
 - [ ] **Contracts**: none may be entered into until the scripts are approved and recording and usage rights are agreed.
 - [ ] **Recording**: only after (a) the educator, the native speaker and the owner have approved the wording of the script sheet, (b) the artists' contracts and rights checklist are complete, (c) the owner says so.
 

@@ -6,6 +6,516 @@
   "decisions": { "letters": { "status": "deferred" } },
   "assets": [
     {
+      "id": "mr-IN.gajju.reaction.correct.a",
+      "locale": "mr-IN",
+      "speaker": "gajju",
+      "category": "reaction",
+      "source": { "type": "free" },
+      "transcript": null,
+      "requiredIn": ["pilot", "release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.gajju.reaction.correct.b",
+      "locale": "mr-IN",
+      "speaker": "gajju",
+      "category": "reaction",
+      "source": { "type": "free" },
+      "transcript": null,
+      "requiredIn": ["pilot", "release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.gajju.reaction.correct.c",
+      "locale": "mr-IN",
+      "speaker": "gajju",
+      "category": "reaction",
+      "source": { "type": "free" },
+      "transcript": null,
+      "requiredIn": ["pilot", "release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.gajju.reaction.correct.d",
+      "locale": "mr-IN",
+      "speaker": "gajju",
+      "category": "reaction",
+      "source": { "type": "free" },
+      "transcript": null,
+      "requiredIn": ["pilot", "release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.gajju.reaction.finish.one-star",
+      "locale": "mr-IN",
+      "speaker": "gajju",
+      "category": "reaction",
+      "source": { "type": "free" },
+      "transcript": null,
+      "requiredIn": ["pilot", "release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.gajju.reaction.finish.three-stars",
+      "locale": "mr-IN",
+      "speaker": "gajju",
+      "category": "reaction",
+      "source": { "type": "free" },
+      "transcript": null,
+      "requiredIn": ["pilot", "release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.gajju.reaction.finish.two-stars",
+      "locale": "mr-IN",
+      "speaker": "gajju",
+      "category": "reaction",
+      "source": { "type": "free" },
+      "transcript": null,
+      "requiredIn": ["pilot", "release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.gajju.reaction.retry.a",
+      "locale": "mr-IN",
+      "speaker": "gajju",
+      "category": "reaction",
+      "source": { "type": "free" },
+      "transcript": null,
+      "requiredIn": ["pilot", "release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.gajju.reaction.retry.b",
+      "locale": "mr-IN",
+      "speaker": "gajju",
+      "category": "reaction",
+      "source": { "type": "free" },
+      "transcript": null,
+      "requiredIn": ["pilot", "release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.gajju.reaction.retry.c",
+      "locale": "mr-IN",
+      "speaker": "gajju",
+      "category": "reaction",
+      "source": { "type": "free" },
+      "transcript": null,
+      "requiredIn": ["pilot", "release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.prompt.explore",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "prompt",
+      "source": { "type": "free" },
+      "transcript": null,
+      "requiredIn": ["pilot", "release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.prompt.pick-answer",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "prompt",
+      "source": { "type": "free" },
+      "transcript": null,
+      "requiredIn": ["release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.prompt.pick-name",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "prompt",
+      "source": { "type": "free" },
+      "transcript": null,
+      "requiredIn": ["pilot", "release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.prompt.pick-picture-suffix",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "prompt",
+      "source": { "type": "free" },
+      "transcript": null,
+      "requiredIn": ["pilot", "release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.prompt.review",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "prompt",
+      "source": { "type": "free" },
+      "transcript": null,
+      "requiredIn": ["pilot", "release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.prompt.try-again",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "prompt",
+      "source": { "type": "free" },
+      "transcript": null,
+      "requiredIn": ["pilot", "release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
+      "id": "mr-IN.narrator.prompt.welcome",
+      "locale": "mr-IN",
+      "speaker": "narrator",
+      "category": "prompt",
+      "source": { "type": "free" },
+      "transcript": null,
+      "requiredIn": ["pilot", "release"],
+      "currentRevision": null,
+      "revisions": [
+        {
+          "revision": 1,
+          "status": "planned",
+          "file": null,
+          "format": null,
+          "durationMs": null,
+          "bytes": null,
+          "sha256": null,
+          "recording": null,
+          "review": {
+            "technical": { "status": "pending", "checkedAt": null },
+            "pronunciation": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null },
+            "educator": { "status": "pending", "reviewerRole": null, "date": null, "reviewRef": null }
+          },
+          "approval": { "status": "pending", "approvedByRole": null, "date": null, "approvalRef": null },
+          "rights": { "contractRef": null }
+        }
+      ],
+      "history": []
+    },
+    {
       "id": "mr-IN.narrator.title.animals-01",
       "locale": "mr-IN",
       "speaker": "narrator",
@@ -162,7 +672,7 @@
       "category": "title",
       "source": { "type": "lesson", "lessonId": "colors-01", "title": "रंग १" },
       "transcript": null,
-      "requiredIn": ["release"],
+      "requiredIn": ["pilot", "release"],
       "currentRevision": null,
       "revisions": [
         {
@@ -282,7 +792,7 @@
       "category": "title",
       "source": { "type": "lesson", "lessonId": "numbers-01", "title": "अंक १" },
       "transcript": null,
-      "requiredIn": ["release"],
+      "requiredIn": ["pilot", "release"],
       "currentRevision": null,
       "revisions": [
         {
@@ -1392,7 +1902,7 @@
       "category": "word",
       "source": { "type": "item", "itemId": "colors.blue", "text": "निळा" },
       "transcript": "निळा",
-      "requiredIn": ["release"],
+      "requiredIn": ["pilot", "release"],
       "currentRevision": null,
       "revisions": [
         {
@@ -1452,7 +1962,7 @@
       "category": "word",
       "source": { "type": "item", "itemId": "colors.green", "text": "हिरवा" },
       "transcript": "हिरवा",
-      "requiredIn": ["release"],
+      "requiredIn": ["pilot", "release"],
       "currentRevision": null,
       "revisions": [
         {
@@ -1482,7 +1992,7 @@
       "category": "word",
       "source": { "type": "item", "itemId": "colors.orange", "text": "नारिंगी" },
       "transcript": "नारिंगी",
-      "requiredIn": ["release"],
+      "requiredIn": ["pilot", "release"],
       "currentRevision": null,
       "revisions": [
         {
@@ -1542,7 +2052,7 @@
       "category": "word",
       "source": { "type": "item", "itemId": "colors.red", "text": "लाल" },
       "transcript": "लाल",
-      "requiredIn": ["release"],
+      "requiredIn": ["pilot", "release"],
       "currentRevision": null,
       "revisions": [
         {
@@ -1602,7 +2112,7 @@
       "category": "word",
       "source": { "type": "item", "itemId": "colors.yellow", "text": "पिवळा" },
       "transcript": "पिवळा",
-      "requiredIn": ["release"],
+      "requiredIn": ["pilot", "release"],
       "currentRevision": null,
       "revisions": [
         {
@@ -1842,7 +2352,7 @@
       "category": "word",
       "source": { "type": "item", "itemId": "numbers.1", "text": "एक" },
       "transcript": "एक",
-      "requiredIn": ["release"],
+      "requiredIn": ["pilot", "release"],
       "currentRevision": null,
       "revisions": [
         {
@@ -1902,7 +2412,7 @@
       "category": "word",
       "source": { "type": "item", "itemId": "numbers.2", "text": "दोन" },
       "transcript": "दोन",
-      "requiredIn": ["release"],
+      "requiredIn": ["pilot", "release"],
       "currentRevision": null,
       "revisions": [
         {
@@ -1932,7 +2442,7 @@
       "category": "word",
       "source": { "type": "item", "itemId": "numbers.3", "text": "तीन" },
       "transcript": "तीन",
-      "requiredIn": ["release"],
+      "requiredIn": ["pilot", "release"],
       "currentRevision": null,
       "revisions": [
         {
@@ -1962,7 +2472,7 @@
       "category": "word",
       "source": { "type": "item", "itemId": "numbers.4", "text": "चार" },
       "transcript": "चार",
-      "requiredIn": ["release"],
+      "requiredIn": ["pilot", "release"],
       "currentRevision": null,
       "revisions": [
         {
@@ -1992,7 +2502,7 @@
       "category": "word",
       "source": { "type": "item", "itemId": "numbers.5", "text": "पाच" },
       "transcript": "पाच",
-      "requiredIn": ["release"],
+      "requiredIn": ["pilot", "release"],
       "currentRevision": null,
       "revisions": [
         {

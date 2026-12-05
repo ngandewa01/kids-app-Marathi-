@@ -360,7 +360,8 @@ describe('the real repository', () => {
 
   it('nothing is approved, recorded or promoted yet: no recordings were invented', () => {
     const manifest = parseManifest(JSON.parse(read('audio-src/mr-IN/manifest.json'))).manifest!;
-    expect(manifest.assets.length).toBe(curriculum.items.length + curriculum.lessons.length);
+    // item words and lesson titles from the content, plus the 17 planned prompts and Gajju lines of A3.2 (decision A95)
+    expect(manifest.assets.length).toBe(curriculum.items.length + curriculum.lessons.length + 17);
     for (const asset of manifest.assets) {
       expect(
         asset.revisions.every((r) => r.status === 'planned' && r.file === null && r.sha256 === null),
