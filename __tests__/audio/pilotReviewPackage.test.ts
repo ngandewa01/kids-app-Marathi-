@@ -27,13 +27,14 @@ const ownerRows = sheet
 const ownerLines = ownerRows.map((r) => r.marathi);
 
 describe('review package: banner, roles and status', () => {
-  it('is revision 7 and DRAFT at the top, owner language approved, NOT approved for recording', () => {
+  it('is revision 8 and DRAFT at the top, owner language approved, external review not required, NOT approved for recording', () => {
     const top = pkg.split('\n').slice(0, 4).join('\n');
     expect(top).toMatch(/DRAFT/);
     expect(top).toMatch(/explicit language approval, clip by clip, for the 28 pilot clips/);
     expect(top).toMatch(/NO line is approved for recording/);
-    expect(top).toMatch(/educator's educational review is pending/);
-    expect(pkg).toMatch(/Revision 7/);
+    expect(top).toMatch(/External educator review is no longer required/);
+    expect(top).toMatch(/confirmation of the added areas[^.]*is NOT yet given/);
+    expect(pkg).toMatch(/Revision 8/);
     expect(pkg).toMatch(/Recording is not authorised/);
   });
 
@@ -45,7 +46,7 @@ describe('review package: banner, roles and status', () => {
       expect(
         /^\| (Native Marathi Speaker \||Owner \(final confirmation\) \||[^|]+ \([a-z]+\) \|)/.test(line),
       ).toBe(true);
-    for (const line of lines.filter((l) => /^\| Qualified Marathi Educator \|/.test(l)))
+    for (const line of lines.filter((l) => /^\| External specialist \(optional; not required\) \|/.test(l)))
       expect(line).not.toMatch(/\[[xX]\]/);
     // exactly the nine confirmed questions carry an owner tick, each with its reference and date
     const ownerTicked = lines.filter((l) => /^\| Owner \(final confirmation\) \|.*\[x\]/.test(l));
@@ -64,13 +65,18 @@ describe('review package: banner, roles and status', () => {
     );
   });
 
-  it('keeps the three roles distinct', () => {
-    expect(pkg).toMatch(/The three roles stay distinct/);
-    expect(pkg).toMatch(/\*educational review\*/);
+  it('keeps the roles distinct: optional specialist, owner language feedback, owner confirmation', () => {
+    expect(pkg).toMatch(/The roles stay distinct/);
+    expect(pkg).toMatch(/\*specialist consultation\*/);
     expect(pkg).toMatch(/the owner's \*language feedback\*/);
     expect(pkg).toMatch(/\*owner confirmation and explicit approval\*/);
-    for (const role of ['Qualified Marathi Educator', 'Native Marathi Speaker', 'Owner (final confirmation)'])
+    for (const role of [
+      'External specialist (optional; not required)',
+      'Native Marathi Speaker',
+      'Owner (final confirmation)',
+    ])
       expect(pkg).toContain(role);
+    expect(pkg).not.toContain('| Qualified Marathi Educator |');
   });
 
   it('shows all 28 owner-selected Marathi lines exactly as recorded in the script sheet', () => {
@@ -225,13 +231,15 @@ describe("review package: the native speaker's answers (Part G) are recorded, no
     expect(g).toMatch(/Nothing is decided and nothing is changed/);
   });
 
-  it('lists what is still open: the educator review, O3, Q11.3 and recording approval', () => {
+  it('lists what is still open: the owner added-areas confirmation, O3, Q11.3, production authorisation and recording approval', () => {
     const rest = g.slice(g.indexOf('### G.5'), g.indexOf('### G.6'));
-    expect(rest).toMatch(/educator's educational review/);
+    expect(rest).toMatch(/confirmation of the added areas/);
+    expect(rest).toMatch(/No external educator review is required/);
     expect(rest).toMatch(/O3/);
     expect(rest).toMatch(/Q11\.3/);
     expect(rest).toMatch(/NOT YET/);
-    expect(rest).toMatch(/Recording approval: not authorised for any clip/);
+    expect(rest).toMatch(/Production authorisation/);
+    expect(rest).toMatch(/recording approval/);
   });
 });
 
@@ -279,9 +287,9 @@ describe('review package: Q10 native-speaker observations and Q11 owner decision
     expect(native).not.toMatch(/\[x\] Notes incomplete/);
     expect(native).toMatch(/COMPLETE from the native-speaker side/);
     expect(native).toMatch(/not qualified educator approval/);
-    expect(q10.split('\n').find((l) => l.startsWith('| Qualified Marathi Educator |'))).not.toMatch(
-      /\[[xX]\]/,
-    );
+    expect(
+      q10.split('\n').find((l) => l.startsWith('| External specialist (optional; not required) |')),
+    ).not.toMatch(/\[[xX]\]/);
     const owner = q10.split('\n').find((l) => l.startsWith('| Owner (final confirmation) |'))!;
     expect(owner).toMatch(/\[x\] Notes and references complete/);
     expect(owner).toMatch(/the educator keeps letter names, sounds and teaching conventions/);
@@ -328,21 +336,30 @@ describe('review package: approval roles (revision 6, decision A104)', () => {
   const partA = pkg.slice(pkg.indexOf('## Part A.'), pkg.indexOf('## Part B.'));
   const g8 = pkg.slice(pkg.indexOf('### G.8'));
 
-  it('Part A defines the three separate dimensions and the rules', () => {
-    expect(partA).toMatch(/native Marathi speaker from Maharashtra and a good Marathi orator/);
-    expect(partA).toMatch(/\*\*1\. Owner language approval\*\*/);
-    expect(partA).toMatch(/\*\*2\. Educator educational approval\*\*/);
-    expect(partA).toMatch(/\*\*3\. Recording approval\*\*/);
+  it('Part A defines the five gates and the rules (revision 8, decision A106)', () => {
     expect(partA).toMatch(
-      /No external educator approval is required for ordinary spoken-language naturalness once the owner has \*\*explicitly\*\* approved it/,
+      /native Marathi speaker from Maharashtra, a good Marathi orator and a qualified Marathi reviewer/,
     );
-    expect(partA).toMatch(/never inferred from being a native speaker/);
-    expect(partA).toMatch(/\*\*not\*\* claimed to be a formally qualified educator/);
-    expect(partA).toMatch(/both are given \*\*and\*\* recording is separately authorised/);
+    expect(partA).toMatch(/\*\*1\. Owner language approval\*\*/);
+    expect(partA).toMatch(/\*\*2\. Owner confirmation of the added areas\*\*/);
+    expect(partA).toMatch(/\*\*3\. External specialist consultation\*\*/);
+    expect(partA).toMatch(/\*\*4\. Production authorisation\*\*/);
+    expect(partA).toMatch(/\*\*5\. Recording approval\*\*/);
+    expect(partA).toMatch(/\*\*NOT YET GIVEN\*\*; a \*\*prerequisite for recording approval\*\*/);
+    expect(partA).toMatch(/\*\*NOT REQUIRED\*\*/);
+    expect(partA).toMatch(
+      /No external educator approval is required for any decision inside the owner's qualifications/,
+    );
+    expect(partA).toMatch(/never inferred from being a native speaker or a qualified reviewer/);
+    expect(partA).toMatch(/\*\*not\*\* described as a formally qualified Marathi educator/);
+    expect(partA).toMatch(/existing owner approvals are preserved exactly as given/);
+    expect(partA).toMatch(/not extended to the added areas by this change/);
+    expect(partA).toMatch(/gates 1 and 2 are given and production authorisation is separately given/);
+    expect(partA).toMatch(/Intonation and pause design \(O3\) stays open until actual recordings are heard/);
     expect(partA).toMatch(/both approvals for that line start again/);
   });
 
-  it('Part A maps every review question to a dimension, Q10 splitting pronunciation (owner) from letter sounds (educator)', () => {
+  it('Part A maps every review question to a gate, Q10 splitting pronunciation (approved as given) from letter sounds (owner confirmation pending)', () => {
     for (const q of ['Q1 ', 'Q2 ', 'Q3 ', 'Q4 ', 'Q5 ', 'Q6 ', 'Q9.1', 'Q10 ', 'Q11 ', 'Q12 '])
       expect(partA).toContain(`| ${q}`);
     const q10 = partA.split('\n').find((l) => l.startsWith('| Q10 '))!;
@@ -393,5 +410,88 @@ describe('review package: approval roles (revision 6, decision A104)', () => {
       'Sustain ई naturally as a long vowel without exaggeration.',
     ])
       expect(pkg).toContain(word);
+  });
+});
+
+describe('review package: reviewer authority (revision 8, decision A106)', () => {
+  const g10 = pkg.slice(pkg.indexOf('### G.10'));
+
+  it('Part A and the sheet show each gate in its exact state: 1 GIVEN; 2 NOT YET GIVEN; 3 NOT REQUIRED; 4 and 5 NOT GIVEN', () => {
+    const partA = pkg.slice(pkg.indexOf('## Part A.'), pkg.indexOf('## Part B.'));
+    const sheet0 = read('docs/audio-pilot-script-sheet.md');
+    const s02 = sheet0.slice(sheet0.indexOf('### 0.2'), sheet0.indexOf('### 0.3'));
+    for (const text of [partA, s02]) {
+      const row = (n: string) => text.split('\n').find((l) => l.startsWith(`| **${n}.`))!;
+      expect(row('1')).toMatch(/\*\*GIVEN\*\* for 28 of 28 clips and five proposed lines/);
+      expect(row('2')).toMatch(/\*\*NOT YET GIVEN\*\*/);
+      expect(row('3')).toMatch(/\*\*NOT REQUIRED\*\*/);
+      expect(row('4')).toMatch(/\*\*NOT GIVEN\*\* \|$/);
+      expect(row('5')).toMatch(/\*\*NOT GIVEN\*\* \|$/);
+    }
+  });
+
+  it('G.10 records the owner as native speaker, orator and qualified Marathi reviewer, not as a formally qualified educator', () => {
+    expect(g10).toMatch(
+      /native Marathi speaker from Maharashtra, a good Marathi orator and a qualified Marathi reviewer/,
+    );
+    expect(g10).toMatch(/\*\*not\*\* described as a formally qualified Marathi educator/);
+    expect(pkg).not.toMatch(/owner is a (formally )?qualified (Marathi )?(language )?educator/i);
+  });
+
+  it('G.10 lists the owner authority and removes mandatory external educator approval, keeping specialist consultation for specialised questions only', () => {
+    for (const area of [
+      'spoken Marathi naturalness and delivery',
+      'grammar, spelling and orthography',
+      'Marathi terminology and language correctness',
+      'pronunciation and articulation',
+      'age-appropriate Marathi wording and expressions',
+      "educational-language suitability within the owner's qualification",
+    ])
+      expect(g10).toContain(area);
+    expect(g10).toMatch(/Mandatory external Marathi educator approval is removed/);
+    expect(g10).toMatch(
+      /A \*\*specialist is consulted only\*\* for a genuinely specialised curriculum, pedagogy or phonetics question/,
+    );
+    expect(g10).toMatch(/may also decide the alphabet letter-sound convention \(D2, letters deferred\)/);
+    expect(g10).toMatch(/no D2 decision is made/);
+  });
+
+  it('G.10 preserves every existing owner approval, resets nothing, and keeps the added-areas confirmation, production authorisation and recording approval closed', () => {
+    expect(g10).toMatch(
+      /28 of 28 clips and the five proposed question lines\) are \*\*preserved exactly as given\*\*/,
+    );
+    expect(g10).toMatch(/not extended\*\* to the added areas/);
+    expect(g10).toMatch(/nothing was reset and no wording changed/);
+    expect(g10).toMatch(/NOT yet given\*\* and is a \*\*prerequisite for recording approval\*\*/);
+    expect(g10).toMatch(/\*\*production authorisation\*\* \(not given\)/);
+    expect(g10).toMatch(/\*\*recording approval\*\* \(not given\)/);
+    expect(g10).toMatch(
+      /O3 \(the intonation and pause design\) stays open until actual recordings are heard/,
+    );
+    expect(g10).toMatch(
+      /"not required for this pilot" as an external review, with no owner approval claimed/,
+    );
+  });
+
+  it('the former educator items E1 to E6 are now owner items with no approval claimed, and O7 is the pending owner confirmation', () => {
+    const g8 = pkg.slice(pkg.indexOf('### G.8'), pkg.indexOf('### G.9'));
+    expect(g8).toMatch(/moved to the owner by decision A106/);
+    for (const e of ['E1', 'E2', 'E3', 'E4', 'E5', 'E6']) {
+      const row = g8.split('\n').find((l) => l.startsWith(`| ${e} |`))!;
+      expect(row).toBeDefined();
+      expect(row).not.toMatch(/DONE|approved/i);
+    }
+    expect(g8.split('\n').find((l) => l.startsWith('| O7 |'))).toMatch(/not yet given/);
+  });
+
+  it('all 28 owner language approvals and the nine question-level owner ticks are intact', () => {
+    const lines = pkg.split('\n');
+    expect(lines.filter((l) => /^\| Owner \(final confirmation\) \|.*\[x\]/.test(l))).toHaveLength(9);
+    expect(pkg.slice(pkg.indexOf('### G.9'))).toMatch(/28 of 28 clips/);
+    expect(
+      lines
+        .filter((l) => /^\| External specialist \(optional; not required\) \|/.test(l))
+        .every((l) => !/\[[xX]\]/.test(l)),
+    ).toBe(true);
   });
 });

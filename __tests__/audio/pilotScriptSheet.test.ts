@@ -108,7 +108,7 @@ describe('A3.3: every clip is DRAFT / UNAPPROVED and complete', () => {
       row.cells.forEach((cell, i) => expect([row.id, i, cell.length > 0]).toEqual([row.id, i, true]));
       expect(row.cells[1]).toMatch(/OWNER LANGUAGE APPROVED/);
       expect(row.cells[1]).toMatch(
-        /educator educational review and recording approval pending; NOT approved for recording/,
+        /owner confirmation of the added areas and recording approval pending; external specialist consultation not required; NOT approved for recording/,
       );
     }
   });
@@ -131,7 +131,8 @@ describe('A3.3: every clip is DRAFT / UNAPPROVED and complete', () => {
     const top = sheet.split('\n').slice(0, 4).join('\n');
     expect(top).toMatch(/DRAFT/);
     expect(top).toMatch(/NO clip is approved for recording/);
-    expect(top).toMatch(/educator's educational review is pending/);
+    expect(top).toMatch(/External educator review is no longer required/);
+    expect(top).toMatch(/confirmation of the added areas[^.]*is NOT yet given/);
     expect(sheet).toMatch(/not approved translations/i);
     expect(sheet).toMatch(/NOT authoritative/);
     expect(sheet).toMatch(/Recording is not authorised/);
@@ -203,24 +204,25 @@ describe('A3.3: the review log', () => {
         isWord ? 'Accepted as spoken form' : 'Selected',
         isWord ? 'Spoken form accepted; pronunciation notes given' : 'Natural',
         'Approved', // owner language approval: explicit, clip by clip (A105)
-        'Pending', // educator educational review: independent, not given
+        'Pending', // owner added-areas confirmation (A106): not yet given
         'Pending, not authorised', // recording approval: not authorised
       ]);
     }
   });
 
-  it('tracks owner language approval, educator educational review and recording approval as separate columns; only the owner language approval is given', () => {
+  it('tracks owner language approval, owner added-areas confirmation and recording approval as separate columns; only the owner language approval is given', () => {
     const header = log.split('\n').find((l) => l.startsWith('| Asset id | Group |'))!;
     for (const column of [
       'Owner wording selection',
       'Owner language feedback on record',
       'Owner language approval',
-      'Educator educational review',
+      'Owner added-areas confirmation',
       'Recording approval',
     ])
       expect(header).toContain(column);
     expect(log).toMatch(/owner language approval 28 of 28/);
-    expect(log).toMatch(/educator educational review 0 of 28/);
+    expect(log).toMatch(/owner added-areas confirmation 0 of 28/);
+    expect(log).toMatch(/external specialist consultation not required/);
     expect(log).toMatch(/recording approval 0 of 28 and not authorised/);
     expect(log).toMatch(/NO clip is approved for recording/);
     expect(log).toMatch(/Nothing is approved because the owner is a native speaker/);
@@ -231,10 +233,11 @@ describe('A3.3: the review log', () => {
     }
   });
 
-  it('names the approval dimensions; the whole-sheet owner row records the approval, the educator and recording rows stay empty', () => {
+  it('names the gates; the whole-sheet owner row records the approval, the added-areas, production and recording rows stay empty', () => {
     for (const role of [
       'Owner language approval (native speaker and orator)',
-      'Qualified Marathi Educator, educational review',
+      'Owner added-areas confirmation',
+      'Production authorisation (separate gate, not given)',
       'Recording approval (later phase, not authorised)',
     ])
       expect(log).toContain(role);
@@ -249,7 +252,8 @@ describe('A3.3: the review log', () => {
     expect(owner[1]).toMatch(/Approved clip by clip, 28 of 28 clips/);
     expect(owner[1]).toMatch(/not educator approval; not recording approval/);
     for (const prefix of [
-      '| Qualified Marathi Educator, educational review |',
+      '| Owner added-areas confirmation (grammar',
+      '| Production authorisation (separate gate, not given) |',
       '| Recording approval (later phase, not authorised) |',
     ])
       expect(
@@ -331,16 +335,17 @@ describe("A3.3: the owner's wording decisions (A97) are consolidated exactly", (
     }
   });
 
-  it('each row records the owner language approval, and that educator review and recording approval are pending', () => {
+  it('each row records the owner language approval, and that the added-areas confirmation and recording approval are pending', () => {
     for (const row of sheetRows) {
       expect(row.cells[1]).toMatch(/OWNER LANGUAGE APPROVED/);
-      expect(row.cells[1]).toMatch(/educator educational review and recording approval pending/);
+      expect(row.cells[1]).toMatch(/owner confirmation of the added areas and recording approval pending/);
     }
     for (const row of sheetRows.filter((r) => /\.word\./.test(r.id)))
       expect(row.cells[1]).toMatch(/Q10 pronunciation notes confirmed by the owner/);
     expect(sheet).toMatch(/Owner language review \(native speaker and orator\)/);
     expect(sheet).toMatch(/explicit language APPROVAL given for all 28 clips/);
-    expect(sheet).toMatch(/Educator educational review: pending/);
+    expect(sheet).toMatch(/External educator review: not required/);
+    expect(sheet).toMatch(/NOT YET GIVEN/);
     expect(sheet).toMatch(/Production recording approval: pending and not authorised/);
   });
 
@@ -432,34 +437,47 @@ describe('A3.3: sheet revision 4 (decision A103): two lines changed by the owner
 describe('A3.3: approval roles (decision A104): three separate dimensions, no approval fabricated', () => {
   const s02 = sheet.slice(sheet.indexOf('### 0.2'), sheet.indexOf('Where the spoken line differs'));
 
-  it('the sheet defines the three dimensions and who decides each', () => {
-    expect(s02).toMatch(/Approval roles \(decision A104, 2026-12-09\)/);
-    expect(s02).toMatch(/native Marathi speaker from Maharashtra and a good Marathi orator/);
+  it('the sheet defines the five gates and who decides each, with the owner recorded as native speaker, orator and qualified reviewer', () => {
+    expect(s02).toMatch(/Approval roles \(decisions A104 and A106, 2026-12-09\)/);
+    expect(s02).toMatch(
+      /native Marathi speaker from Maharashtra, a good Marathi orator and a qualified Marathi reviewer/,
+    );
     expect(s02).toMatch(/1\. Owner language approval/);
-    expect(s02).toMatch(/2\. Educator educational approval/);
-    expect(s02).toMatch(/3\. Recording approval/);
+    expect(s02).toMatch(/2\. Owner confirmation of the added areas/);
+    expect(s02).toMatch(/3\. External specialist consultation/);
+    expect(s02).toMatch(/4\. Production authorisation/);
+    expect(s02).toMatch(/5\. Recording approval/);
     for (const topic of [
       'naturalness and fluency',
       'pronunciation and articulation',
       'intonation, stress, pauses and sentence rhythm',
       'regional Marathi usage',
-      'curriculum and age appropriateness',
-      'letter names, sounds and teaching conventions',
+      'grammar, spelling and orthography',
+      'Marathi terminology and language correctness',
+      'age-appropriate Marathi wording and expressions',
+      "educational-language suitability within the owner's qualification",
+      "genuinely specialised curriculum, pedagogy or phonetics question outside the owner's expertise",
     ])
       expect(s02).toContain(topic);
   });
 
-  it('keeps the rules: explicit approval only, never inferred, owner not a formally qualified educator, independent dimensions', () => {
+  it('keeps the rules: external educator approval not required, explicit approval only, existing approvals preserved, gates separate', () => {
     expect(s02).toMatch(
-      /No external educator approval is required for ordinary spoken-language naturalness once the owner has explicitly approved it/,
+      /No external educator approval is required for any decision inside the owner's qualifications/,
     );
-    expect(s02).toMatch(/nothing is approved because the owner is a native speaker/);
+    expect(s02).toMatch(/nothing is approved because the owner is a native speaker or a qualified reviewer/);
     expect(s02).toMatch(
       /feedback such as "natural" or "fine" is recorded as feedback until the owner approves/,
     );
-    expect(s02).toMatch(/not\*\* claimed to be a formally qualified educator/);
-    expect(s02).toMatch(/independent/);
-    expect(s02).toMatch(/ready for recording only when both are given/);
+    expect(s02).toMatch(/not\*\* described as a formally qualified Marathi educator/);
+    expect(s02).toMatch(/existing owner approvals are preserved exactly as given/);
+    expect(s02).toMatch(/not extended to the added areas by this change/);
+    expect(s02).toMatch(/gate 1 and gate 2 are given and production authorisation is separately given/);
+    expect(s02).toMatch(
+      /The owner may also decide the alphabet letter-sound convention \(D2, letters deferred\)/,
+    );
+    expect(s02).toMatch(/no D2 decision is made here/);
+    expect(s02).toMatch(/Intonation and pause design \(O3\) stays open until actual recordings are heard/);
     for (const doc of [sheet, log])
       expect(doc).not.toMatch(/owner is a (formally )?qualified (Marathi )?(language )?educator/i);
   });
@@ -516,5 +534,42 @@ describe('A3.3: owner language approval (decision A105): explicit, clip by clip,
     expect(manifest.assets.filter((a) => a.requiredIn.includes('pilot'))).toHaveLength(28);
     expect(manifest.assets.every((a) => a.currentRevision === null && a.history.length === 0)).toBe(true);
     expect(manifest.assets.every((a) => a.revisions.every((r) => r.status === 'planned'))).toBe(true);
+  });
+});
+
+describe('A3.3: reviewer authority (decision A106): the owner is a qualified Marathi reviewer; existing approvals preserved', () => {
+  it('the log and the sheet record revision 7 and the removal of mandatory external educator approval', () => {
+    expect(sheet).toMatch(/Revision 7 \(2026-12-09, decision A106\)/);
+    expect(sheet).toMatch(/no wording was changed and no existing approval was changed or reset/);
+    expect(sheet).toMatch(/No external educator approval is mandatory/);
+    expect(log).toMatch(/Sheet revision 7 \(2026-12-09, decision A106\)/);
+    expect(log).toMatch(/mandatory external educator approval is removed/);
+    expect(log).toMatch(/No existing approval was changed or reset/);
+    expect(sheet).toMatch(/Reviewer authority \(decision A106, 2026-12-09\)/);
+  });
+
+  it('exactly 28 clips keep the owner language approval; the added-areas confirmation is Pending for all; nothing else is given', () => {
+    expect(logRows.filter((r) => r.cells[5] === 'Approved')).toHaveLength(28);
+    expect(logRows.filter((r) => r.cells[6] === 'Pending')).toHaveLength(28);
+    expect(logRows.filter((r) => r.cells[7] === 'Pending, not authorised')).toHaveLength(28);
+    expect(log).toMatch(/Production authorisation \(separate gate, not given\)/);
+    expect(log).toMatch(
+      /\*\*Production authorisation\*\*: the owner's separate, explicit permission to start recording and production work \(\*\*not given\*\*\)/,
+    );
+    expect(log).toMatch(/\*\*External specialist consultation\*\*: \*\*not required\*\*/);
+  });
+
+  it('the sheet keeps the five proposed lines outside the manifest and the existing approvals as given', () => {
+    expect(sheet).toMatch(/existing owner approvals are preserved exactly as given/);
+    expect(sheet).toMatch(/\*\*not in the manifest\*\*/);
+    expect(sheet).toMatch(
+      /Decision A106 \(2026-12-09\):\*\* these approvals are preserved exactly as given and are \*\*spoken-language approvals\*\*/,
+    );
+    const ids = new Set(manifest.assets.map((a) => a.id));
+    for (const k of ['a', 'b', 'c', 'd', 'num-a', 'num-b'])
+      expect(ids.has(`mr-IN.narrator.prompt.pick-picture-suffix.${k}`)).toBe(false);
+    expect(manifest.assets).toHaveLength(153);
+    expect(manifest.assets.filter((a) => a.requiredIn.includes('pilot'))).toHaveLength(28);
+    expect(manifest.assets.every((a) => a.currentRevision === null && a.history.length === 0)).toBe(true);
   });
 });

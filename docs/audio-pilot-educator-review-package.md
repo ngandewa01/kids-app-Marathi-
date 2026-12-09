@@ -1,24 +1,28 @@
 # Marathi educator and native-speaker review package: pilot questions and instructions
 
-> **DRAFT. For review only.** Every Marathi line, every English gloss and every proposal in this package is a draft. **The owner has given explicit language approval, clip by clip, for the 28 pilot clips (decision A105, 2026-12-09); the educator's educational review is pending; NO line is approved for recording.** These are three separate dimensions (Part A, decision A104). The decisions below are blank until a reviewer fills them in; the Native Marathi Speaker rows hold the owner's language feedback, the nine question-level Owner (final confirmation) rows listed in G.9 hold the owner's explicit confirmation, and the Educator rows are still blank. Recording is not authorised. The English glosses were written by the engineer, who is **not** a qualified Marathi speaker; they are not authoritative and not approved translations.
+> **DRAFT. For review only.** Every Marathi line, every English gloss and every proposal in this package is a draft. **The owner has given explicit language approval, clip by clip, for the 28 pilot clips (decision A105, 2026-12-09), preserved exactly as given. External educator review is no longer required for decisions inside the owner's qualifications (decision A106); the owner's confirmation of the added areas (grammar, spelling and orthography, terminology, age-appropriate wording, educational-language suitability) is NOT yet given; NO line is approved for recording.** The gates are separate (Part A). The decisions below are blank until a reviewer fills them in; the Native Marathi Speaker rows hold the owner's language feedback, the nine question-level Owner (final confirmation) rows listed in G.9 hold the owner's explicit confirmation, and the External specialist rows are optional and blank. Recording is not authorised. The English glosses were written by the engineer, who is **not** a qualified Marathi speaker; they are not authoritative and not approved translations.
 
-Revision 7 (2026-12-09; revision 7 records the owner's approvals and decisions, G.9; revisions 2 to 6 were the same day, revision 1 was 2026-12-05; revision 6 clarifies the approval roles, Part A and G.8; revision 3 recorded the native speaker's answers, revision 4 the Q10 observations and the owner's Q11 decisions, revision 5 records the owner's two wording changes, `explore` and `retry.c`, the native speaker's Q10 notes marked complete, and the native speaker's naturalness answers for the prompts, cheers, wrong-answer lines and end lines, Part G). Prepared from `audio-pilot-language-review.md` (section 8, commit `7a7908f`), `audio-pilot-script-sheet.md` (revision 5) and decisions A96 to A104. **This package changes nothing else:** the current pilot is still **28 clips** in a **153-asset** manifest with **0 approved**; the script sheet, the review log, the manifest, the lesson mapping and the code are untouched. Roles only: no reviewer names, contact details or contracts belong in this document.
+Revision 8 (2026-12-09; revision 8 records the owner's reviewer authority, G.10; revision 7 recorded the owner's approvals and decisions, G.9; revisions 2 to 6 were the same day, revision 1 was 2026-12-05; revision 6 clarifies the approval roles, Part A and G.8; revision 3 recorded the native speaker's answers, revision 4 the Q10 observations and the owner's Q11 decisions, revision 5 records the owner's two wording changes, `explore` and `retry.c`, the native speaker's Q10 notes marked complete, and the native speaker's naturalness answers for the prompts, cheers, wrong-answer lines and end lines, Part G). Prepared from `audio-pilot-language-review.md` (section 8, commit `7a7908f`), `audio-pilot-script-sheet.md` (revision 5) and decisions A96 to A104. **This package changes nothing else:** the current pilot is still **28 clips** in a **153-asset** manifest with **0 approved**; the script sheet, the review log, the manifest, the lesson mapping and the code are untouched. Roles only: no reviewer names, contact details or contracts belong in this document.
 
 ## Part A. How to use this package
 
-**Who decides what (revision 6, decision A104).** The project owner is a **native Marathi speaker from Maharashtra and a good Marathi orator**, and is responsible for spoken-language quality and delivery. Not every Marathi-language decision needs an external reviewer. Three **separate** approval dimensions are tracked:
+**Who decides what (revisions 6 and 8, decisions A104 and A106).** The project owner is recorded as a **native Marathi speaker from Maharashtra, a good Marathi orator and a qualified Marathi reviewer** (as stated by the owner), responsible for the Marathi quality of the pilot. The owner is **not** described as a formally qualified Marathi educator. Not every Marathi-language decision needs an external reviewer. The gates are **separate**:
 
-| Dimension | Who | Covers |
-|---|---|---|
-| **1. Owner language approval** | the owner (native speaker and orator) | spoken Marathi naturalness and fluency; grammar and everyday usage; pronunciation and articulation; intonation, stress, pauses and sentence rhythm; regional usage for Maharashtra; child-friendly wording; narrator and Gajju delivery; naturalness alone and in complete sequences |
-| **2. Educator educational approval** | a qualified Marathi language educator | curriculum and age appropriateness; formal teaching terminology and pedagogical correctness; letter names, sounds and teaching conventions; educational sequencing and learning objectives; orthographic or curriculum decisions needing specialist validation |
-| **3. Recording approval** | the owner, later, per clip in the manifest | an actual recording; separately authorised; **not given by 1 or 2** |
+| Gate | Who | Covers | State |
+|---|---|---|---|
+| **1. Owner language approval** | the owner (native speaker and orator) | spoken Marathi naturalness and delivery; pronunciation and articulation; intonation, stress, pauses and sentence rhythm; regional usage for Maharashtra; child-friendly wording; narrator and Gajju delivery; naturalness alone and in complete sequences | **GIVEN** for 28 of 28 clips and five proposed lines (A105), preserved as given |
+| **2. Owner confirmation of the added areas** | the owner (qualified Marathi reviewer) | grammar, spelling and orthography; Marathi terminology and language correctness; age-appropriate Marathi wording and expressions; educational-language suitability within the owner's qualification | **NOT YET GIVEN**; a **prerequisite for recording approval** |
+| **3. External specialist consultation** | an outside specialist, only if the owner raises a question | a genuinely specialised curriculum, pedagogy or phonetics question outside the owner's expertise | **NOT REQUIRED** |
+| **4. Production authorisation** | the owner, explicit and separate | permission to start recording and production work (A3.4 and later) | **NOT GIVEN** |
+| **5. Recording approval** | the owner, per clip in the manifest, after recordings exist | approval of an actual recording | **NOT GIVEN** |
 
-**Rules.** No external educator approval is required for ordinary spoken-language naturalness once the owner has **explicitly** approved it. The owner's approval is never inferred from being a native speaker: feedback such as "natural" or "fine" stays **feedback** until the owner approves. The owner is **not** claimed to be a formally qualified educator, so dimension 2 stays. Dimensions 1 and 2 are independent and neither is recording approval; a clip is ready for recording only when both are given **and** recording is separately authorised. **Rows in the decision tables:** "Native Marathi Speaker" rows hold the owner's own **language feedback** as native speaker and orator (dimension 1); "Owner (final confirmation)" rows are where the owner's **explicit approval** is recorded; "Qualified Marathi Educator" rows are for **educational** review only (dimension 2). Each question has a decision box for each (Q11 is owner-only). **If a line's wording is changed after an approval, both approvals for that line start again.**
+**Rules.** No external educator approval is required for any decision inside the owner's qualifications. The owner's approval is **explicit** and never inferred from being a native speaker or a qualified reviewer: feedback such as "natural" or "fine" stays **feedback** until the owner approves. The **existing owner approvals are preserved exactly as given** (they are spoken-language approvals) and are **not extended to the added areas by this change**; nothing is reset. A clip is ready for recording approval only when gates 1 and 2 are given and production authorisation is separately given. The owner may also decide the alphabet letter-sound convention (D2, letters deferred), consulting a specialist only if the owner chooses; no D2 decision is made here. **Intonation and pause design (O3) stays open until actual recordings are heard.** **Rows in the decision tables:** "Native Marathi Speaker" rows hold the owner's own **language feedback** as native speaker and orator (gate 1); "Owner (final confirmation)" rows are where the owner's **explicit approval** is recorded; "External specialist" rows are **optional, blank and not required**. Each question has a decision box for each (Q11 is owner-only). **If a line's wording is changed after an approval, both approvals for that line start again.**
 
-**Which dimension each question belongs to** (the engineer's mapping of the owner's definition; **accepted by the owner on 2026-12-09, decision A105**):
+**Reviewer authority (decision A106, 2026-12-09):** where this package says "the educator" for a decision that falls inside the owner's qualifications (Part A), the **owner** decides; a specialist is consulted only for a genuinely specialised curriculum, pedagogy or phonetics question outside the owner's expertise. No external educator approval is mandatory.
 
-| Question | Spoken language (owner) | Educational (educator) |
+**Which gate each question belongs to** (the engineer's mapping, **accepted by the owner on 2026-12-09, decision A105**; since decision A106 the educational column is the owner's added-areas confirmation, with a specialist only if the owner raises a question):
+
+| Question | Spoken language (owner; approved as given) | Added areas (owner confirmation pending; specialist only if needed) |
 |---|---|---|
 | Q1 variation 2 | the form after each colour | none |
 | Q2 number commands | naturalness and clarity | terminology "अंक" or "संख्या"; numeral-versus-quantity clarity |
@@ -28,8 +32,8 @@ Revision 7 (2026-12-09; revision 7 records the owner's approvals and decisions, 
 | Q6 `explore` (Q6.1 to Q6.3) | the sentence, register, "चित्र" | age and lesson appropriateness, if raised |
 | Q9.1 to Q9.9 | naturalness and usage | Q9.9: terminology of the spoken titles |
 | Q10 pronunciation | pronunciation and articulation | letter names, sounds and teaching conventions |
-| Q11 | owner decisions (not a review dimension) | none |
-| Q12 pause and intonation | pauses, intonation, rhythm | none |
+| Q11 | owner decisions (not a review gate) | none |
+| Q12 pause and intonation | pauses, intonation, rhythm (O3 open) | none |
 
 **What you are asked to do:** read Part B (what the child sees and hears), then answer each question in Part C. You may accept the proposal, choose another option, or write your own wording. **Judge whole sentences as the child will hear them (Part D), not isolated phrases.** Where you are unsure, say so; do not guess.
 
@@ -37,7 +41,7 @@ Revision 7 (2026-12-09; revision 7 records the owner's approvals and decisions, 
 
 **Whole joined sequences, not isolated text.** Every clip is heard **with its neighbours**: a word clip, then a pause, then a question or command (or a Gajju reaction). **For Q1, Q2, Q3, Q6 and Q12 please judge the complete joined sequence as the child will hear it** (say the whole sequence aloud, with the pause), not the second phrase on its own. No recording exists yet, so this is judged by speaking it; the final sound of the pauses and the intonation can only be confirmed on real recordings in a later, separately authorised phase.
 
-**The owner's language feedback and approvals, the owner's Q11 decisions, the owner's two wording changes and the approval model are in Part G (revision 7).** **The three roles stay distinct.** The educator's decision is *educational review*; the native-speaker rows are the owner's *language feedback*; the owner's entry is *owner confirmation and explicit approval*. Filling one role's box never fills another's.
+**The owner's language feedback and approvals, the owner's Q11 decisions, the owner's two wording changes and the approval model are in Part G (revision 7).** **The roles stay distinct.** An external specialist's decision (optional, not required) is *specialist consultation*; the native-speaker rows are the owner's *language feedback*; the owner's entry is *owner confirmation and explicit approval*. Filling one role's box never fills another's.
 
 **Status vocabulary used in this package:** *owner-selected* (the owner chose this wording; not approved in any dimension); *proposal* (the engineer suggests it; the owner has not chosen it); *pending* (waiting for a reviewer).
 
@@ -96,7 +100,7 @@ Each question gives the context, the options, the engineer's **non-authoritative
 
 | Role | Decision | Changed wording or note | Reference | Date |
 |---|---|---|---|---|
-| Qualified Marathi Educator | [ ] A (दिसतंय) [ ] B (दिसतोय) [ ] C (drop) [ ] Other | | | |
+| External specialist (optional; not required) | [ ] A (दिसतंय) [ ] B (दिसतोय) [ ] C (drop) [ ] Other | | | |
 | Native Marathi Speaker | [x] A (दिसतंय) [x] B (दिसतोय) [ ] C (drop) [ ] Other | Both forms are natural after all five colours. Keep the owner-selected A; B is accepted as an alternative. One clip serves all five colours. | Native-speaker answer, interactive review, 2026-12-09 | 2026-12-09 |
 | Owner (final confirmation) | [x] A (दिसतंय) [ ] B (दिसतोय) [ ] C (drop) [ ] Other | Owner confirms option A, "कुठे दिसतंय?" (P1 approved; "दिसतोय" not approved) | Owner language approval, clip by clip, 2026-12-09 | 2026-12-09 |
 
@@ -125,7 +129,7 @@ Each question gives the context, the options, the engineer's **non-authoritative
 
 | Role | Decision | Changed wording or note | Reference | Date |
 |---|---|---|---|---|
-| Qualified Marathi Educator | [ ] Adopt N2 and N3 [ ] Also adopt N1 [ ] Change (write below) [ ] Reject | | | |
+| External specialist (optional; not required) | [ ] Adopt N2 and N3 [ ] Also adopt N1 [ ] Change (write below) [ ] Reject | | | |
 | Native Marathi Speaker | [x] Adopt N2 and N3 [ ] Also adopt N1 [ ] Change (write below) [ ] Reject | Both "हा अंक शोधून दाखव!" and "हा अंक दाखव बरं!" are natural and clear for the numeral. N1 was not selected. | Native-speaker answer, interactive review, 2026-12-09 | 2026-12-09 |
 | Owner (final confirmation) | [x] Adopt N2 and N3 [ ] Also adopt N1 [ ] Change (write below) [ ] Reject | Owner confirms N2 and N3 (P4 and P5 approved); N1 not adopted | Owner language approval, clip by clip, 2026-12-09 | 2026-12-09 |
 
@@ -151,7 +155,7 @@ Each question gives the context, the options, the engineer's **non-authoritative
 
 | Role | Decision | Changed wording or note | Reference | Date |
 |---|---|---|---|---|
-| Qualified Marathi Educator | [ ] Acceptable after all ten words [ ] Not after numbers [ ] Not after colours [ ] Change (write below) | | | |
+| External specialist (optional; not required) | [ ] Acceptable after all ten words [ ] Not after numbers [ ] Not after colours [ ] Change (write below) | | | |
 | Native Marathi Speaker | [x] Acceptable after all ten words [ ] Not after numbers [ ] Not after colours [ ] Change (write below) | Natural and clear after every number and every colour. | Native-speaker answer, interactive review, 2026-12-09 | 2026-12-09 |
 | Owner (final confirmation) | [x] Acceptable after all ten words [ ] Not after numbers [ ] Not after colours [ ] Change (write below) | Owner confirms (clip 4 approved) | Owner language approval, clip by clip, 2026-12-09 | 2026-12-09 |
 
@@ -164,7 +168,7 @@ Each question gives the context, the options, the engineer's **non-authoritative
 
 | Role | Decision | Changed wording or note | Reference | Date |
 |---|---|---|---|---|
-| Qualified Marathi Educator | [ ] Both acceptable [ ] Drop "शोधून दाखव!" [ ] Change (write below) [ ] Reject | | | |
+| External specialist (optional; not required) | [ ] Both acceptable [ ] Drop "शोधून दाखव!" [ ] Change (write below) [ ] Reject | | | |
 | Native Marathi Speaker | [x] Both acceptable [ ] Drop "शोधून दाखव!" [ ] Change (write below) [ ] Reject | Both colour lines are natural and easy for ages 2 to 8. | Native-speaker answer, interactive review, 2026-12-09 | 2026-12-09 |
 | Owner (final confirmation) | [x] Both acceptable [ ] Drop "शोधून दाखव!" [ ] Change (write below) [ ] Reject | Owner confirms (P2 and P3 approved) | Owner language approval, clip by clip, 2026-12-09 | 2026-12-09 |
 
@@ -177,7 +181,7 @@ Each question gives the context, the options, the engineer's **non-authoritative
 
 | Role | Decision | Changed wording or note | Reference | Date |
 |---|---|---|---|---|
-| Qualified Marathi Educator | [ ] Separate pools [ ] One common pool [ ] Other | | | |
+| External specialist (optional; not required) | [ ] Separate pools [ ] One common pool [ ] Other | | | |
 | Native Marathi Speaker | [x] Separate pools [ ] One common pool [ ] Other | Separate colour and number pools. | Native-speaker answer, interactive review, 2026-12-09 | 2026-12-09 |
 | Owner (final confirmation) | [x] Separate pools [ ] One common pool [ ] Other | Owner confirms separate pools (also Q11.2: 33 clips) | Owner language approval, clip by clip, 2026-12-09 | 2026-12-09 |
 
@@ -212,7 +216,7 @@ Each question gives the context, the options, the engineer's **non-authoritative
 
 | Role | Decision | Changed wording or note | Reference | Date |
 |---|---|---|---|---|
-| Qualified Marathi Educator | [ ] A [ ] B [ ] C [ ] D [ ] E (write below) | | | |
+| External specialist (optional; not required) | [ ] A [ ] B [ ] C [ ] D [ ] E (write below) | | | |
 | Native Marathi Speaker | [ ] A [x] B [ ] C [ ] D [ ] E (write below) | Option B: प्रत्येक चित्राला हात लावून बघ. A CHANGE to the owner-selected sentence (बघा becomes बघ); recorded as a recommendation, not yet applied (see Part G). | Native-speaker answer, interactive review, 2026-12-09 | 2026-12-09 |
 | Owner (final confirmation) | [ ] A [x] B [ ] C [ ] D [ ] E (write below) | Owner confirms B, informal "बघ" (clip 2 approved) | Owner language approval, clip by clip, 2026-12-09 | 2026-12-09 |
 
@@ -233,7 +237,7 @@ Each question gives the context, the options, the engineer's **non-authoritative
 
 | Role | Decision | Changed wording or note | Reference | Date |
 |---|---|---|---|---|
-| Qualified Marathi Educator | [ ] All informal (to the child) [ ] All polite or plural [ ] Keep the mix [ ] Other | | | |
+| External specialist (optional; not required) | [ ] All informal (to the child) [ ] All polite or plural [ ] Keep the mix [ ] Other | | | |
 | Native Marathi Speaker | [x] All informal (to the child) [ ] All polite or plural [ ] Keep the mix [ ] Other | All narrator direct commands informal; consistent with Q6.1 B. | Native-speaker answer, interactive review, 2026-12-09 | 2026-12-09 |
 | Owner (final confirmation) | [x] All informal (to the child) [ ] All polite or plural [ ] Keep the mix [ ] Other | Owner confirms all informal | Owner language approval, clip by clip, 2026-12-09 | 2026-12-09 |
 
@@ -246,7 +250,7 @@ Each question gives the context, the options, the engineer's **non-authoritative
 
 | Role | Decision | Changed wording or note | Reference | Date |
 |---|---|---|---|---|
-| Qualified Marathi Educator | [ ] Keep "चित्र" [ ] Neutral "प्रत्येकाला" [ ] Per lesson type (not proposed) [ ] Other | | | |
+| External specialist (optional; not required) | [ ] Keep "चित्र" [ ] Neutral "प्रत्येकाला" [ ] Per lesson type (not proposed) [ ] Other | | | |
 | Native Marathi Speaker | [x] Keep "चित्र" [ ] Neutral "प्रत्येकाला" [ ] Per lesson type (not proposed) [ ] Other | Keep "चित्र" in all lessons. | Native-speaker answer, interactive review, 2026-12-09 | 2026-12-09 |
 | Owner (final confirmation) | [x] Keep "चित्र" [ ] Neutral "प्रत्येकाला" [ ] Per lesson type (not proposed) [ ] Other | Owner confirms keep "चित्र" (clip 2 approved) | Owner language approval, clip by clip, 2026-12-09 | 2026-12-09 |
 
@@ -299,7 +303,7 @@ The engineer gives no pronunciation. Please state, in your own words, what the a
 
 | Role | Decision | Changed wording or note | Reference | Date |
 |---|---|---|---|---|
-| Qualified Marathi Educator | [ ] Notes and references complete [ ] Notes incomplete | | | |
+| External specialist (optional; not required) | [ ] Notes and references complete [ ] Notes incomplete | | | |
 | Native Marathi Speaker | [x] Notes and references complete [ ] Notes incomplete | COMPLETE from the native-speaker side (marked complete 2026-12-09, after being INCOMPLETE earlier the same day): observations and written comparisons only; **not qualified educator approval** | Native-speaker observation, interactive questionnaire, 2026-12-09 | 2026-12-09 |
 | Owner (final confirmation) | [x] Notes and references complete [ ] Notes incomplete | Owner confirms all seven pronunciation observations as spoken-language guidance (O2); the educator keeps letter names, sounds and teaching conventions (E4) | Owner language approval, clip by clip, 2026-12-09 | 2026-12-09 |
 
@@ -331,7 +335,7 @@ The engineer gives no pronunciation. Please state, in your own words, what the a
 
 | Role | Decision | Changed wording or note | Reference | Date |
 |---|---|---|---|---|
-| Qualified Marathi Educator | [ ] Pause natural as it is [ ] Change the pause (write below) [ ] Change some intonation (write below) [ ] Record whole sentences instead (design change) | | | |
+| External specialist (optional; not required) | [ ] Pause natural as it is [ ] Change the pause (write below) [ ] Change some intonation (write below) [ ] Record whole sentences instead (design change) | | | |
 | Native Marathi Speaker | [ ] Pause natural as it is [ ] Change the pause (write below) [x] Change some intonation (write below) [ ] Record whole sentences instead (design change) | Pause: cannot judge without recordings. Intonation: the word should have a level, unfinished tone before a question (see Part G.4). | Native-speaker answer, interactive review, 2026-12-09 | 2026-12-09 |
 | Owner (final confirmation) | [ ] Pause natural as it is [ ] Change the pause (write below) [ ] Change some intonation (write below) [ ] Record whole sentences instead (design change) | | | |
 
@@ -496,13 +500,13 @@ The existing id `mr-IN.narrator.prompt.pick-picture-suffix` (today's single "क
 
 | Role | Overall decision on this package (resolved / resolved with changes / not resolved) | Package reference | Date |
 |---|---|---|---|
-| Qualified Marathi Educator | | | |
+| External specialist (optional; not required) | | | |
 | Native Marathi Speaker | | | |
 | Owner (final confirmation) | | | |
 
 **How the answers are used:** after the reviewers have filled in Part C, a **separate, authorised step** would consolidate the decisions into the script sheet and the review log and, only if the owner then authorises it, change the manifest, the mapping and the code. **This package authorises none of that.** Nothing in it approves a line for recording; recording approval is a later per-clip phase.
 
-**Status of this package (revision 7): DRAFT. The owner's explicit language approval is given for 28 of 28 pilot clips and for the wording of five proposed question lines not in the manifest (G.9); the owner's Q10 observations are confirmed; Q11.4 is DECIDED (keep all screen texts); Q11.3 is NOT YET; O3 (intonation and pause design) is open until recordings can be heard; the educator's educational review is pending and has answered nothing; NO line is approved for recording and recording is not authorised. Q7 and Q8 were merged into Q6. A3.4 (casting and contracts) and M5 are not started.**
+**Status of this package (revision 8): DRAFT. The owner's explicit language approval is given for 28 of 28 pilot clips and for the wording of five proposed question lines not in the manifest, preserved exactly (G.9); the owner is recorded as a native Marathi speaker from Maharashtra, a good Marathi orator and a qualified Marathi reviewer, and external educator review is not required (G.10, decision A106); the owner's confirmation of the added areas is NOT yet given and is a prerequisite for recording approval; Q11.4 is DECIDED (keep all screen texts); Q11.3 is NOT YET; O3 (intonation and pause design) is open until actual recordings are heard; production authorisation and recording approval are separate gates and are not given; NO line is approved for recording and recording is not authorised. Q7 and Q8 were merged into Q6. A3.4 (casting and contracts) and M5 are not started.**
 
 ## Part G. Native Marathi Speaker's answers (recorded 2026-12-09)
 
@@ -553,9 +557,9 @@ The native speaker said the item word should have a **level, unfinished tone bef
 
 ### G.5 Still open
 
-- **The educator's educational review** of every question and every clip (E1 to E6 in G.8), including the two lines changed in revision 5. No educator has answered anything.
-- **O3 (Q12): the intonation and pause design**, open until recordings can be heard (G.4, G.9).
-- **Technical authorisation (Q11.3):** NOT YET. Recording approval: not authorised for any clip. A3.4 and M5: not started.
+- **The owner's confirmation of the added areas** (grammar, spelling and orthography, terminology, age-appropriate wording, educational-language suitability) for the 28 clips and the five proposed lines: not yet given; a prerequisite for recording approval (G.10). **No external educator review is required.**
+- **O3 (Q12): the intonation and pause design**, open until actual recordings are heard (G.4, G.9).
+- **Technical authorisation (Q11.3):** NOT YET. **Production authorisation** and **recording approval**: separate gates, not given. A3.4 and M5: not started.
 
 ### G.6 What did not change
 
@@ -595,9 +599,9 @@ The manifest still holds **28** pilot clips, **153** planned assets and **0** ap
 
 **What is preserved.** All the owner's earlier feedback is unchanged: the answers in G.1, the two wording changes (G.3: `explore` "प्रत्येक चित्राला हात लावून बघ." and `retry.c` "अरे, जवळजवळ जमलं! छान!"), and the Q10 pronunciation observations (G.7). The "Native Marathi Speaker" rows now read as the owner's **language feedback** (dimension 1). **No wording is marked approved**: the feedback ("natural", "fine", "spoken form accepted") has not been given as an explicit approval, so every approval is still pending.
 
-**Outstanding educator decisions (dimension 2; the engineer's mapping, the owner may reassign):**
+**Former educator items E1 to E6 (listed in revision 6; since decision A106 they are the owner's, see G.10):**
 
-| # | Educator decision |
+| # | Item (moved to the owner by decision A106; external review not required; the owner's confirmation not yet given) |
 |---|---|
 | E1 | Age appropriateness of the lines for ages 2 to 8, including "शोधून दाखव!" for ages 2 to 3 and the line lengths (Q4; `correct.a` is about 2.5 s) |
 | E2 | Formal terminology: "अंक" or "संख्या" in the number commands and the spoken titles (Q2, Q9.9) |
@@ -614,10 +618,11 @@ The manifest still holds **28** pilot clips, **153** planned assets and **0** ap
 | O2 | **DONE (A105, G.9):** the Q10 pronunciation notes are confirmed by the owner as spoken-language guidance |
 | O3 | **STILL OPEN (decide after hearing recordings; A105):** Q12: the **intonation design** (one compromise tone, record each word twice, or whole question sentences) and the **pause**, which needs recordings |
 | O4 | **DONE (A105, G.9):** Q11.4 decided: keep all six screen texts |
-| O5 | Q11.3 and later authorisations: technical changes (NOT YET), recording, A3.4 |
+| O5 | Q11.3 and later authorisations: technical changes (NOT YET), production authorisation, recording approval, A3.4 |
+| O7 | **NEW (A106):** the owner's confirmation of the added areas for the 28 clips and the five proposed lines (a prerequisite for recording approval); not yet given |
 | O6 | **DONE (A105, G.9):** the question-to-dimension mapping in Part A is accepted |
 
-**What did not change:** the wording (every line is exactly as before), the manifest (28 pilot clips, 153 planned assets, 0 approved), the lesson mapping, the code and the audio. (G.8 described revision 6, where no approval had been added yet; the approvals are recorded in G.9.)
+**What did not change:** the wording (every line is exactly as before), the manifest (28 pilot clips, 153 planned assets, 0 approved), the lesson mapping, the code and the audio. (G.8 described revision 6, where no approval had been added yet; the approvals are recorded in G.9 and the reviewer authority in G.10.)
 
 ### G.9 The owner's approvals and decisions (revision 7, decision A105, 2026-12-09)
 
@@ -635,4 +640,16 @@ Given by the owner in an interactive questionnaire, clip by clip, and confirmed 
 
 **Question-level confirmation.** Under "Owner (final confirmation)" exactly **nine** boxes are ticked: Q1 (A, "कुठे दिसतंय?"), Q2 (N2 and N3), Q3, Q4, Q5 (separate pools), Q6.1 (B), Q6.2 (all informal), Q6.3 (keep "चित्र") and Q10. **Q12 is not ticked** (O3 is open). Q9 is filled as "approved via clip N" in the owner column. These confirmations rest on the clip-level approvals above.
 
-**Boundaries.** Educator educational review: pending on everything (E1 to E6). Recording approval: not authorised for any clip. Q11.3: NOT YET. The manifest is unchanged (28 pilot clips, 153 planned assets, 0 approved); the 33-clip scope remains a proposal; ids, lesson mapping, code and audio are unchanged; no ElevenLabs audio, no educator or artist contact, no A3.4, no M5.
+**Boundaries (as recorded on 2026-12-09 under decision A105; the educator item below is superseded by decision A106, G.10).** Educator educational review: pending on everything (E1 to E6). Recording approval: not authorised for any clip. Q11.3: NOT YET. The manifest is unchanged (28 pilot clips, 153 planned assets, 0 approved); the 33-clip scope remains a proposal; ids, lesson mapping, code and audio are unchanged; no ElevenLabs audio, no educator or artist contact, no A3.4, no M5.
+
+### G.10 Reviewer authority (revision 8, decision A106, 2026-12-09)
+
+**The owner is recorded as** a native Marathi speaker from Maharashtra, a good Marathi orator and a qualified Marathi reviewer (as stated by the owner). The owner is **not** described as a formally qualified Marathi educator.
+
+**Authority.** The owner may review and approve: spoken Marathi naturalness and delivery; grammar, spelling and orthography; Marathi terminology and language correctness; pronunciation and articulation; age-appropriate Marathi wording and expressions; and educational-language suitability within the owner's qualification. **Mandatory external Marathi educator approval is removed** for decisions inside that qualification. A **specialist is consulted only** for a genuinely specialised curriculum, pedagogy or phonetics question outside the owner's expertise, **when the owner raises one**. The owner **may also decide the alphabet letter-sound convention (D2, letters deferred)**, consulting a specialist only if the owner chooses; **no D2 decision is made**, and the manifest's letters decision stays "deferred".
+
+**What is preserved and what is not decided.** All existing owner approvals (28 of 28 clips and the five proposed question lines) are **preserved exactly as given**; they are **spoken-language approvals** and are **not extended** to the added areas by this change; **nothing was reset and no wording changed**. The owner's **explicit confirmation of the added areas** (grammar, spelling and orthography, terminology, age-appropriate wording, educational-language suitability) is **NOT yet given** and is a **prerequisite for recording approval**. The former educator items E1 to E6 (G.8) are now the owner's items: **external review is not required** for them, and they are recorded as **"not required for this pilot" as an external review, with no owner approval claimed for them**; the owner's confirmation is the pending gate above.
+
+**Gates that stay separate and closed:** the owner's confirmation of the added areas (not given), **production authorisation** (not given), **recording approval** (not given). **O3 (the intonation and pause design) stays open until actual recordings are heard.** Q11.3 stays NOT YET.
+
+**What did not change:** the wording of every line; the manifest (28 pilot clips, 153 planned assets, 0 approved, the five proposed lines still outside it); the lesson mapping, the code, the ids and the audio. No ElevenLabs audio, no contact with any reviewer or artist, no recording authorisation, no A3.4, no M5.
