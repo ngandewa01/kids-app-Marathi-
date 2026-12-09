@@ -27,9 +27,9 @@ const ownerRows = sheet
 const ownerLines = ownerRows.map((r) => r.marathi);
 
 describe('review package: banner, roles and status', () => {
-  it('is revision 3 and DRAFT / UNAPPROVED at the top, with no tick or approval anywhere', () => {
+  it('is revision 4 and DRAFT / UNAPPROVED at the top, with no tick or approval anywhere', () => {
     expect(pkg.split('\n').slice(0, 4).join('\n')).toMatch(/DRAFT \/ UNAPPROVED/);
-    expect(pkg).toMatch(/Revision 3/);
+    expect(pkg).toMatch(/Revision 4/);
     // only the Native Marathi Speaker has answered so far (Part G): no Educator or Owner box is ticked
     const lines = pkg.split('\n');
     const ticked = lines.filter((l) => /\[[xX]\]/.test(l));
@@ -202,10 +202,102 @@ describe("review package: the native speaker's answers (Part G) are recorded, no
     expect(g).toMatch(/Nothing is decided and nothing is changed/);
   });
 
-  it('lists what is still unanswered: Q10, Q11, the educator and the owner', () => {
+  it('lists what is still open: Q10 (incomplete), Q11.4, the educator and the owner', () => {
     const rest = g.slice(g.indexOf('### G.5'), g.indexOf('### G.6'));
     expect(rest).toMatch(/Q10/);
-    expect(rest).toMatch(/Q11/);
+    expect(rest).toMatch(/INCOMPLETE/);
+    expect(rest).toMatch(/Q11\.4/);
+    expect(rest).toMatch(/UNDECIDED for every screen/);
     expect(rest).toMatch(/educator's review of every question/);
+  });
+});
+
+describe('review package: Q10 native-speaker observations and Q11 owner decisions (revision 4)', () => {
+  const q10 = section('### Q10.', '### Q11.');
+  const q11 = section('### Q11.', '### Q12.');
+  const g7 = pkg.slice(pkg.indexOf('### G.7'));
+  const tableRows = (text: string) =>
+    text
+      .split('\n')
+      .filter((l) => l.startsWith('|'))
+      .map((l) =>
+        l
+          .replace(/^\||\|\s*$/g, '')
+          .split('|')
+          .map((c) => c.trim()),
+      );
+
+  const OBSERVATIONS: Record<string, [string, string]> = {
+    चार: ['Pronounce initial च clearly; do not turn it into ज.', 'None'],
+    पाच: ['Pronounce final च clearly without adding an extra vowel.', 'None'],
+    निळा: [
+      'ळ is the Marathi retroflex lateral, clearly distinct from ल.',
+      'Written comparison: निळा with लाल',
+    ],
+    पिवळा: ['Preserve the middle व and pronounce ळ distinctly.', 'Written comparison: पिवळा with हिरवा'],
+    नारिंगी: ['Keep the अनुस्वार nasal natural before ग; do not make it a separate syllable.', 'None'],
+    तीन: ['Sustain ई naturally as a long vowel without exaggeration.', 'Written comparison: तीन with दोन'],
+    'other words': ['No additional special pronunciation notes.', 'None'],
+  };
+
+  it('Q10 records the native speaker observations exactly, with the educator columns blank', () => {
+    const rows = tableRows(q10);
+    for (const [word, [note, ref]] of Object.entries(OBSERVATIONS)) {
+      const row = rows.find((r) => r[0] === word && r.length === 5);
+      expect(row).toBeDefined();
+      expect([row![1], row![2]]).toEqual(['', '']); // educator note and reference stay blank
+      expect([row![3], row![4]]).toEqual([note, ref]);
+    }
+  });
+
+  it('Q10 is INCOMPLETE and not educator approval; no audio example or external reference is invented', () => {
+    const native = q10.split('\n').find((l) => l.startsWith('| Native Marathi Speaker |'))!;
+    expect(native).toMatch(/\[x\] Notes incomplete/);
+    expect(native).not.toMatch(/\[x\] Notes and references complete/);
+    expect(native).toMatch(/INCOMPLETE/);
+    expect(native).toMatch(/not qualified educator approval/);
+    for (const role of ['Qualified Marathi Educator', 'Owner (final confirmation)'])
+      expect(q10.split('\n').find((l) => l.startsWith(`| ${role} |`))).not.toMatch(/\[[xX]\]/);
+    expect(q10).not.toMatch(/https?:\/\//);
+    expect(g7).toMatch(/No audio example or external reference was given or invented/);
+  });
+
+  it('Q11 records the owner decisions: Option B, 33 without the optional question, NOT YET, Q11.4 undecided', () => {
+    const row = (id: string) => tableRows(q11).find((r) => r[0] === id)!;
+    expect(row('Q11.1')[3]).toMatch(/Option B/);
+    expect(row('Q11.1')[3]).toMatch(/\.num-a/);
+    expect(row('Q11.1')[3]).toMatch(/\.num-b/);
+    expect(row('Q11.1')[3]).toMatch(/only when implementation is separately authorised/);
+    expect(row('Q11.2')[3]).toMatch(/33 clips/);
+    expect(row('Q11.2')[3]).toMatch(/without\*\* the optional/);
+    expect(row('Q11.2')[3]).toMatch(/not changed \(28 pilot clips, 153 planned assets\)/);
+    expect(row('Q11.3')[3]).toMatch(/NOT YET/);
+    expect(row('Q11.3')[3]).toMatch(
+      /No change to the manifest, lesson mapping, application code or implementation tests/,
+    );
+    for (const screen of [
+      '`explore` undecided',
+      '`welcome` undecided',
+      '`try-again` undecided',
+      'lesson titles undecided',
+    ])
+      expect(row('Q11.4')[3]).toContain(screen);
+    expect(row('Q11.4')[3]).toMatch(/UNDECIDED for every screen/);
+    expect(row('Q11.4')[3]).toMatch(/existing spoken and on-screen wording is retained/);
+  });
+
+  it('the informal "बघ" is only a recommendation subject to educator review; Part D still has the owner-selected "बघा"', () => {
+    expect(g7).toMatch(/Recommendation, not a wording change/);
+    expect(g7).toMatch(/subject to educator review/);
+    const partD = pkg.slice(pkg.indexOf('## Part D.'), pkg.indexOf('## Part E.'));
+    expect(partD).toContain('प्रत्येक चित्राला हात लावून बघा.');
+  });
+
+  it('does not expand the manifest or approve anything: 28 pilot clips, 153 planned, none approved', () => {
+    expect(g7).toMatch(/the manifest still holds 28 pilot clips and 153 planned assets/);
+    expect(g7).toMatch(/Recording approval: not authorised for any clip/);
+    expect(manifest.assets).toHaveLength(153);
+    expect(manifest.assets.filter((a) => a.requiredIn.includes('pilot'))).toHaveLength(28);
+    expect(manifest.assets.every((a) => a.currentRevision === null && a.history.length === 0)).toBe(true);
   });
 });

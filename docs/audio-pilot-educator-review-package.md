@@ -1,8 +1,8 @@
 # Marathi educator and native-speaker review package: pilot questions and instructions
 
-> **DRAFT / UNAPPROVED. For review only.** Every Marathi line, every English gloss and every proposal in this package is a draft. **No line is approved by an educator, by a native speaker or by the owner, and no line is approved for recording. (Revision 3 records the native speaker's answers to part of the questions; those are **naturalness-review answers, not approvals**: the educator's review and the owner's confirmation are still pending. See Part G.)** The decisions below are blank until a reviewer fills them in; only the Native Marathi Speaker rows have been filled so far (Part G); the Educator and Owner rows are still blank. Recording is not authorised. The English glosses were written by the engineer, who is **not** a qualified Marathi speaker; they are not authoritative and not approved translations.
+> **DRAFT / UNAPPROVED. For review only.** Every Marathi line, every English gloss and every proposal in this package is a draft. **No line is approved by an educator, by a native speaker or by the owner, and no line is approved for recording. (Revision 3 records the native speaker's answers to part of the questions; those are **naturalness-review answers, not approvals**: the educator's review and the owner's confirmation are still pending. See Part G.)** The decisions below are blank until a reviewer fills them in; only the Native Marathi Speaker rows (and the owner's own Q11 decision column) have been filled so far (Part G); the Educator rows and the Owner (final confirmation) rows are still blank. Recording is not authorised. The English glosses were written by the engineer, who is **not** a qualified Marathi speaker; they are not authoritative and not approved translations.
 
-Revision 3 (2026-12-09; revision 2 was the same day, revision 1 was 2026-12-05; revision 3 records the native speaker's answers, Part G). Prepared from `audio-pilot-language-review.md` (section 8, commit `7a7908f`), `audio-pilot-script-sheet.md` (revision 3) and decisions A96 to A98. **This package changes nothing else:** the current pilot is still **28 clips** in a **153-asset** manifest with **0 approved**; the script sheet, the review log, the manifest, the lesson mapping and the code are untouched. Roles only: no reviewer names, contact details or contracts belong in this document.
+Revision 4 (2026-12-09; revisions 2 and 3 were the same day, revision 1 was 2026-12-05; revision 3 recorded the native speaker's answers, revision 4 records the native speaker's Q10 observations and the owner's Q11 decisions, Part G). Prepared from `audio-pilot-language-review.md` (section 8, commit `7a7908f`), `audio-pilot-script-sheet.md` (revision 3) and decisions A96 to A98. **This package changes nothing else:** the current pilot is still **28 clips** in a **153-asset** manifest with **0 approved**; the script sheet, the review log, the manifest, the lesson mapping and the code are untouched. Roles only: no reviewer names, contact details or contracts belong in this document.
 
 ## Part A. How to use this package
 
@@ -14,7 +14,7 @@ Revision 3 (2026-12-09; revision 2 was the same day, revision 1 was 2026-12-05; 
 
 **Whole joined sequences, not isolated text.** Every clip is heard **with its neighbours**: a word clip, then a pause, then a question or command (or a Gajju reaction). **For Q1, Q2, Q3, Q6 and Q12 please judge the complete joined sequence as the child will hear it** (say the whole sequence aloud, with the pause), not the second phrase on its own. No recording exists yet, so this is judged by speaking it; the final sound of the pauses and the intonation can only be confirmed on real recordings in a later, separately authorised phase.
 
-**Native-speaker answers are in Part G (revision 3).** **The three roles stay distinct.** The educator's decision is *qualified educator review*; the native speaker's decision is *native-speaker naturalness review*; the owner's entry is *owner confirmation*. Filling one role's box never fills another's.
+**Native-speaker answers and the owner's Q11 decisions are in Part G (revision 4).** **The three roles stay distinct.** The educator's decision is *qualified educator review*; the native speaker's decision is *native-speaker naturalness review*; the owner's entry is *owner confirmation*. Filling one role's box never fills another's.
 
 **Status vocabulary used in this package:** *owner-selected* (the owner chose this wording; not reviewed by anyone else yet); *proposal* (the engineer suggests it; the owner has not chosen it); *pending* (waiting for a reviewer).
 
@@ -264,30 +264,30 @@ The engineer gives no pronunciation. Please state, in your own words, what the a
 
 | Word | Educator's pronunciation note | Educator's example or audio reference | Native speaker's note | Native speaker's example or audio reference |
 |---|---|---|---|---|
-| चार | | | | |
-| पाच | | | | |
-| निळा | | | | |
-| पिवळा | | | | |
-| नारिंगी | | | | |
-| तीन | | | | |
-| other words | | | | |
+| चार | | | Pronounce initial च clearly; do not turn it into ज. | None |
+| पाच | | | Pronounce final च clearly without adding an extra vowel. | None |
+| निळा | | | ळ is the Marathi retroflex lateral, clearly distinct from ल. | Written comparison: निळा with लाल |
+| पिवळा | | | Preserve the middle व and pronounce ळ distinctly. | Written comparison: पिवळा with हिरवा |
+| नारिंगी | | | Keep the अनुस्वार nasal natural before ग; do not make it a separate syllable. | None |
+| तीन | | | Sustain ई naturally as a long vowel without exaggeration. | Written comparison: तीन with दोन |
+| other words | | | No additional special pronunciation notes. | None |
 
 **Decision and sign-off for Q10** (tick one per role; leave blank until the reviewer acts):
 
 | Role | Decision | Changed wording or note | Reference | Date |
 |---|---|---|---|---|
 | Qualified Marathi Educator | [ ] Notes and references complete [ ] Notes incomplete | | | |
-| Native Marathi Speaker | [ ] Notes and references complete [ ] Notes incomplete | | | |
+| Native Marathi Speaker | [ ] Notes and references complete [x] Notes incomplete | INCOMPLETE: preliminary native-speaker observations only; **not qualified educator approval** | Native-speaker observation, interactive questionnaire, 2026-12-09 | 2026-12-09 |
 | Owner (final confirmation) | [ ] Notes and references complete [ ] Notes incomplete | | | |
 
 ### Q11. Owner-only decisions (not language questions; no reviewer decision needed)
 
 | # | Decision | Options | Owner decision | Reference | Date |
 |---|---|---|---|---|---|
-| Q11.1 | The id structure (Part E) | Option B lettered ids with `num-a` and `num-b`, or another | | | |
-| Q11.2 | Pilot size | 28 today; 31 (one pool of four); **33 proposed**; 34 (with N1) | | | |
-| Q11.3 | Whether to authorise the manifest, mapping, code and test changes as a separate step | not authorised by this package | | | |
-| Q11.4 | **Spoken versus on-screen text** (moved here from Q9.10): the spoken lines for `welcome`, `explore`, `try-again` and the lesson titles differ from the app's current on-screen text (for example the screen says "प्रत्येकावर बोट ठेवा" and "पुन्हा प्रयत्न करा" and the titles "अंक १" and "रंग १"). Should the screen text later follow the spoken line, or stay as it is? A separate content decision; it changes no clip | follow the spoken line / keep the screen text / decide per screen | | | |
+| Q11.1 | The id structure (Part E) | Option B lettered ids with `num-a` and `num-b`, or another | **Option B**: lettered ids `.a` to `.d` plus `.num-a` and `.num-b`; the old unlettered id is retired **only when implementation is separately authorised** (Q11.3 is not yet) | Owner decision, interactive questionnaire, 2026-12-09 | 2026-12-09 |
+| Q11.2 | Pilot size | 28 today; 31 (one pool of four); **33 proposed**; 34 (with N1) | **33 clips** as the proposed scope, **without** the optional "हा अंक कुठे आहे?" question. A scope decision only: the current manifest is not changed (28 pilot clips, 153 planned assets) | Owner decision, interactive questionnaire, 2026-12-09 | 2026-12-09 |
+| Q11.3 | Whether to authorise the manifest, mapping, code and test changes as a separate step | not authorised by this package | **NOT YET.** No change to the manifest, lesson mapping, application code or implementation tests is authorised | Owner decision, interactive questionnaire, 2026-12-09 | 2026-12-09 |
+| Q11.4 | **Spoken versus on-screen text** (moved here from Q9.10): the spoken lines for `welcome`, `explore`, `try-again` and the lesson titles differ from the app's current on-screen text (for example the screen says "प्रत्येकावर बोट ठेवा" and "पुन्हा प्रयत्न करा" and the titles "अंक १" and "रंग १"). Should the screen text later follow the spoken line, or stay as it is? A separate content decision; it changes no clip | follow the spoken line / keep the screen text / decide per screen | **UNDECIDED for every screen**: `explore` undecided; `welcome` undecided; `try-again` undecided; lesson titles undecided. The existing spoken and on-screen wording is retained. Recorded as a recommendation only, subject to educator review and not an approved wording change: the informal spoken `explore` ending in "बघ" | Owner decision, interactive questionnaire, 2026-12-09 | 2026-12-09 |
 
 ### Q12. The pause between clips (reviewers) and the intonation of each clip
 
@@ -479,7 +479,7 @@ The existing id `mr-IN.narrator.prompt.pick-picture-suffix` (today's single "क
 
 **How the answers are used:** after the reviewers have filled in Part C, a **separate, authorised step** would consolidate the decisions into the script sheet and the review log and, only if the owner then authorises it, change the manifest, the mapping and the code. **This package authorises none of that.** Nothing in it approves a line for recording; recording approval is a later per-clip phase.
 
-**Status of this package (revision 3): DRAFT / UNAPPROVED. Native-speaker answers recorded for Q1 to Q6, Q9 and Q12 (Part G); Q10 (native-speaker notes) and all of Q11 (owner only, including Q11.4) are unanswered; the educator has answered nothing; owner confirmation is pending on everything (Q7 and Q8 were merged into Q6). Recording is not authorised. A3.4 (casting and contracts) and M5 are not started.**
+**Status of this package (revision 4): DRAFT / UNAPPROVED. Native-speaker answers recorded for Q1 to Q6, Q9 and Q12, and preliminary native-speaker observations for Q10, which is INCOMPLETE (Part G); the owner's Q11 decisions are recorded (Q11.3 is NOT YET; Q11.4 is UNDECIDED for every screen); the educator has answered nothing; owner confirmation of the reviewed questions is pending on everything (Q7 and Q8 were merged into Q6). Recording is not authorised. A3.4 (casting and contracts) and M5 are not started.**
 
 ## Part G. Native Marathi Speaker's answers (recorded 2026-12-09)
 
@@ -526,12 +526,42 @@ The owner-selected text in Part D stays exactly as recorded until the educator h
 
 The native speaker said the item word should have a **level, unfinished tone before a question**. The same word clip is also heard **alone** (flashcards, taps, answers), where a settled, falling tone is the plan. One clip cannot have both. Options, **for the educator and the owner to decide later, with recordings**: (a) one compromise tone for every word; (b) record the words twice (a plain version and a before-a-question version), which **adds clips beyond the proposed 33**; (c) record whole question sentences instead of joining a word to a question (a design change). **Nothing is decided and nothing is changed.** The pause (about half a second with clip edge silences) could not be judged without recordings.
 
-### G.5 Not yet answered
+### G.5 Still open
 
-- **Q10:** the native speaker's pronunciation notes and any example or audio reference (the educator's notes are also blank).
-- **Q11:** the owner-only decisions (id structure, pilot size, authorising any change, and Q11.4 spoken versus on-screen text).
-- **The educator's review of every question.** Owner confirmation of every question.
+- **Q10:** the native speaker's observations are recorded (G.7) but **INCOMPLETE**; the educator's notes and references are blank.
+- **Q11.4 (spoken versus on-screen text):** UNDECIDED for every screen (G.7).
+- **Recommended wording changes (G.3):** `explore` "बघ" and the new `retry.c` are still recommendations; neither is applied or confirmed.
+- **Q12 intonation (G.4):** an open design question.
+- **The educator's review of every question.** Owner confirmation of every reviewed question. Recording approval: not authorised for any clip.
 
 ### G.6 What did not change
 
 The manifest still holds **28** pilot clips, **153** planned assets and **0** approved; the proposed **33** is still a proposal; the script sheet, the review log, the lesson mapping, the code and every audio file are untouched; no recording is approved.
+
+### G.7 Q10 and Q11 recorded (revision 4, 2026-12-09)
+
+**Q10: preliminary native-speaker observations (INCOMPLETE).** Recorded in the Native Marathi Speaker columns of the Q10 table only. **They are native-speaker observations, not qualified educator approval;** the Educator columns are blank. No audio example or external reference was given or invented: the references are written comparisons between words of the set, or "None". The Q10 decision row is "Notes incomplete" for the native speaker; the Educator and Owner rows are blank. The educator may need to state which sound is wanted where the observation says only "clearly" (for example the च of चार and पाच); the engineer supplies no pronunciation.
+
+| Word | Native speaker's observation | Reference |
+|---|---|---|
+| चार | Pronounce initial च clearly; do not turn it into ज. | None |
+| पाच | Pronounce final च clearly without adding an extra vowel. | None |
+| निळा | ळ is the Marathi retroflex lateral, clearly distinct from ल. | Written comparison: निळा with लाल |
+| पिवळा | Preserve the middle व and pronounce ळ distinctly. | Written comparison: पिवळा with हिरवा |
+| नारिंगी | Keep the अनुस्वार nasal natural before ग; do not make it a separate syllable. | None |
+| तीन | Sustain ई naturally as a long vowel without exaggeration. | Written comparison: तीन with दोन |
+| other words | No additional special pronunciation notes. | None |
+| overall | **INCOMPLETE**: preliminary native-speaker observations only. | N/A |
+
+**Q11: the owner's decisions** (recorded in the Owner decision column of the Q11 table; each is the owner's own decision, separate from the educator review, the native-speaker review and recording approval):
+
+| # | Owner decision | Boundary |
+|---|---|---|
+| Q11.1 | Option B: lettered ids `.a` to `.d` plus `.num-a` and `.num-b`; the old unlettered id is retired when implementation is separately authorised | not applied; ids unchanged |
+| Q11.2 | 33 clips as the proposed scope, without the optional "हा अंक कुठे आहे?" question | a scope decision only; the manifest still holds 28 pilot clips and 153 planned assets |
+| Q11.3 | **NOT YET** | no change to the manifest, lesson mapping, application code or implementation tests is authorised |
+| Q11.4 | **UNDECIDED for every screen**: `explore`, `welcome`, `try-again` and the lesson titles are each undecided | the existing spoken and on-screen wording is retained |
+
+**Recommendation, not a wording change:** the informal spoken `explore` ending in "बघ" is recorded as a recommendation subject to educator review. The owner-selected "बघा" in Part D is unchanged.
+
+**What did not change:** every review status other than the entries above. Educator review: pending on everything. Native-speaker review: Q10 incomplete. Owner confirmation of the reviewed questions: pending. Recording approval: not authorised for any clip. No approval, no ElevenLabs audio, no artist contact, no A3.4, no M5.
