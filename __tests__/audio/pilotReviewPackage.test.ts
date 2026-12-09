@@ -27,23 +27,41 @@ const ownerRows = sheet
 const ownerLines = ownerRows.map((r) => r.marathi);
 
 describe('review package: banner, roles and status', () => {
-  it('is revision 6 and DRAFT / UNAPPROVED at the top, with no tick or approval anywhere', () => {
-    expect(pkg.split('\n').slice(0, 4).join('\n')).toMatch(/DRAFT \/ UNAPPROVED/);
-    expect(pkg).toMatch(/Revision 6/);
-    // only the Native Marathi Speaker has answered so far (Part G): no Educator or Owner box is ticked
+  it('is revision 7 and DRAFT at the top, owner language approved, NOT approved for recording', () => {
+    const top = pkg.split('\n').slice(0, 4).join('\n');
+    expect(top).toMatch(/DRAFT/);
+    expect(top).toMatch(/explicit language approval, clip by clip, for the 28 pilot clips/);
+    expect(top).toMatch(/NO line is approved for recording/);
+    expect(top).toMatch(/educator's educational review is pending/);
+    expect(pkg).toMatch(/Revision 7/);
+    expect(pkg).toMatch(/Recording is not authorised/);
+  });
+
+  it('ticks appear only in the Native speaker rows, the Q1 colour grid and exactly nine Owner (final confirmation) rows; never in Educator rows', () => {
     const lines = pkg.split('\n');
     const ticked = lines.filter((l) => /\[[xX]\]/.test(l));
     expect(ticked.length).toBeGreaterThan(0);
     for (const line of ticked)
-      expect(/^\| (Native Marathi Speaker \||[^|]+ \([a-z]+\) \|)/.test(line)).toBe(true);
-    for (const line of lines.filter((l) =>
-      /^\| (Qualified Marathi Educator|Owner \(final confirmation\)) \|/.test(l),
-    ))
+      expect(
+        /^\| (Native Marathi Speaker \||Owner \(final confirmation\) \||[^|]+ \([a-z]+\) \|)/.test(line),
+      ).toBe(true);
+    for (const line of lines.filter((l) => /^\| Qualified Marathi Educator \|/.test(l)))
       expect(line).not.toMatch(/\[[xX]\]/);
-    expect(pkg).toMatch(
-      /No line is approved by the owner for spoken language, by an educator for educational content, or for recording/,
+    // exactly the nine confirmed questions carry an owner tick, each with its reference and date
+    const ownerTicked = lines.filter((l) => /^\| Owner \(final confirmation\) \|.*\[x\]/.test(l));
+    expect(ownerTicked).toHaveLength(9);
+    for (const line of ownerTicked) {
+      expect(line).toMatch(/Owner language approval, clip by clip, 2026-12-09/);
+      expect(line).toMatch(/2026-12-09 \|$/);
+    }
+    // Q12 is not ticked by the owner (O3 is open)
+    const q12 = pkg.slice(pkg.indexOf('### Q12.'), pkg.indexOf('## Part D.'));
+    expect(q12.split('\n').find((l) => l.startsWith('| Owner (final confirmation) |'))).not.toMatch(
+      /\[[xX]\]/,
     );
-    expect(pkg).toMatch(/Recording is not authorised/);
+    expect(pkg).toMatch(
+      /No line is approved by the owner for spoken language, by an educator for educational content, or for recording|NO line is approved for recording/,
+    );
   });
 
   it('keeps the three roles distinct', () => {
@@ -207,13 +225,13 @@ describe("review package: the native speaker's answers (Part G) are recorded, no
     expect(g).toMatch(/Nothing is decided and nothing is changed/);
   });
 
-  it('lists what is still open: Q10 (not educator approval), Q11.4, the educator and the owner', () => {
+  it('lists what is still open: the educator review, O3, Q11.3 and recording approval', () => {
     const rest = g.slice(g.indexOf('### G.5'), g.indexOf('### G.6'));
-    expect(rest).toMatch(/Q10/);
-    expect(rest).toMatch(/not educator approval/);
-    expect(rest).toMatch(/Q11\.4/);
-    expect(rest).toMatch(/UNDECIDED for every screen/);
-    expect(rest).toMatch(/educator's review of every question/);
+    expect(rest).toMatch(/educator's educational review/);
+    expect(rest).toMatch(/O3/);
+    expect(rest).toMatch(/Q11\.3/);
+    expect(rest).toMatch(/NOT YET/);
+    expect(rest).toMatch(/Recording approval: not authorised for any clip/);
   });
 });
 
@@ -261,13 +279,17 @@ describe('review package: Q10 native-speaker observations and Q11 owner decision
     expect(native).not.toMatch(/\[x\] Notes incomplete/);
     expect(native).toMatch(/COMPLETE from the native-speaker side/);
     expect(native).toMatch(/not qualified educator approval/);
-    for (const role of ['Qualified Marathi Educator', 'Owner (final confirmation)'])
-      expect(q10.split('\n').find((l) => l.startsWith(`| ${role} |`))).not.toMatch(/\[[xX]\]/);
+    expect(q10.split('\n').find((l) => l.startsWith('| Qualified Marathi Educator |'))).not.toMatch(
+      /\[[xX]\]/,
+    );
+    const owner = q10.split('\n').find((l) => l.startsWith('| Owner (final confirmation) |'))!;
+    expect(owner).toMatch(/\[x\] Notes and references complete/);
+    expect(owner).toMatch(/the educator keeps letter names, sounds and teaching conventions/);
     expect(q10).not.toMatch(/https?:\/\//);
     expect(g7).toMatch(/No audio example or external reference was given or invented/);
   });
 
-  it('Q11 records the owner decisions: Option B, 33 without the optional question, NOT YET, Q11.4 undecided', () => {
+  it('Q11 records the owner decisions: Option B, 33 without the optional question, NOT YET, Q11.4 decided (keep all screen texts)', () => {
     const row = (id: string) => tableRows(q11).find((r) => r[0] === id)!;
     expect(row('Q11.1')[3]).toMatch(/Option B/);
     expect(row('Q11.1')[3]).toMatch(/\.num-a/);
@@ -280,16 +302,11 @@ describe('review package: Q10 native-speaker observations and Q11 owner decision
     expect(row('Q11.3')[3]).toMatch(
       /No change to the manifest, lesson mapping, application code or implementation tests/,
     );
-    for (const screen of [
-      '`explore` undecided',
-      '`welcome` undecided',
-      '`try-again` undecided',
-      'lesson titles undecided',
-    ])
+    expect(row('Q11.4')[3]).toMatch(/DECIDED \(2026-12-09, decision A105\): keep all six screen texts/);
+    for (const screen of ['explore', 'welcome', 'try again', 'lesson titles', 'right answer', 'completion'])
       expect(row('Q11.4')[3]).toContain(screen);
-    expect(row('Q11.4')[3]).toMatch(/UNDECIDED for every screen/);
-    expect(row('Q11.4')[3]).toMatch(/on-screen texts are retained/);
-    expect(row('Q11.4')[3]).toMatch(/spoken `explore` line is now the owner-selected informal "बघ"/);
+    expect(row('Q11.4')[3]).toMatch(/supersedes/);
+    expect(row('Q11.4')[3]).toMatch(/no screen text changes/);
   });
 
   it('the informal "बघ" is now the owner-selected explore wording (A103), still subject to educator review', () => {
@@ -333,22 +350,37 @@ describe('review package: approval roles (revision 6, decision A104)', () => {
     expect(q10).toMatch(/letter names, sounds and teaching conventions/);
   });
 
-  it("the Native Marathi Speaker rows are the owner's language feedback; the Owner (final confirmation) rows stay blank", () => {
+  it("the Native Marathi Speaker rows are the owner's language feedback; the Owner (final confirmation) rows carry the explicit approval, only for the nine confirmed questions", () => {
     expect(partA).toMatch(/"Native Marathi Speaker" rows hold the owner's own \*\*language feedback\*\*/);
     expect(partA).toMatch(
       /"Owner \(final confirmation\)" rows are where the owner's \*\*explicit approval\*\* is recorded/,
     );
-    for (const line of pkg.split('\n').filter((l) => l.startsWith('| Owner (final confirmation) |')))
-      expect(line).not.toMatch(/\[[xX]\]/);
+    const ownerRows = pkg.split('\n').filter((l) => l.startsWith('| Owner (final confirmation) |'));
+    expect(ownerRows.filter((l) => /\[x\]/.test(l))).toHaveLength(9);
   });
 
-  it('G.8 lists the outstanding educator decisions (E1 to E6) and owner decisions (O1 to O6), and marks nothing approved', () => {
+  it('G.8 lists E1 to E6 (educator, all pending) and O1 to O6; O1, O2, O4 and O6 are DONE and O3 is STILL OPEN', () => {
     for (const e of ['E1', 'E2', 'E3', 'E4', 'E5', 'E6']) expect(g8).toContain(`| ${e} |`);
     for (const o of ['O1', 'O2', 'O3', 'O4', 'O5', 'O6']) expect(g8).toContain(`| ${o} |`);
-    expect(g8).toMatch(/No wording is marked approved/);
-    expect(g8).toMatch(/has not been given as an explicit approval/);
-    expect(g8).toMatch(/No approval was added/);
-    expect(g8).toMatch(/Explicit language approval, clip by clip/);
+    const row = (id: string) => g8.split('\n').find((l) => l.startsWith(`| ${id} |`))!;
+    for (const done of ['O1', 'O2', 'O4', 'O6']) expect(row(done)).toMatch(/DONE \(A105, G\.9\)/);
+    expect(row('O3')).toMatch(/STILL OPEN/);
+    expect(row('O5')).not.toMatch(/DONE/);
+    for (const e of ['E1', 'E2', 'E3', 'E4', 'E5', 'E6']) expect(row(e)).not.toMatch(/DONE|approved/i);
+  });
+
+  it('G.9 records the approvals without crossing the boundaries', () => {
+    const g9 = pkg.slice(pkg.indexOf('### G.9'));
+    expect(g9).toMatch(/28 of 28 clips/);
+    expect(g9).toMatch(/It is not educator educational approval and not recording approval/);
+    expect(g9).toMatch(/\*\*not\*\* "कुठे दिसतोय\?"/);
+    expect(g9).toMatch(/\*\*not\*\* in the manifest/);
+    expect(g9).toMatch(/STILL OPEN/);
+    expect(g9).toMatch(/exactly \*\*nine\*\* boxes are ticked/);
+    expect(g9).toMatch(/Q12 is not ticked/);
+    expect(g9).toMatch(/Educator educational review: pending on everything \(E1 to E6\)/);
+    expect(g9).toMatch(/Recording approval: not authorised for any clip/);
+    expect(g9).toMatch(/Q11\.3: NOT YET/);
   });
 
   it('preserves the owner feedback and both A103 wordings, and never calls the owner a qualified educator', () => {

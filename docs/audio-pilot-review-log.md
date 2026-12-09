@@ -1,6 +1,6 @@
 # Pilot script review log (A3.3): per-clip status and sign-off
 
-> **DRAFT / UNAPPROVED.** The owner has **selected the wording** of all 28 pilot clips (decision A97) and has given **language feedback** (natural, or spoken form accepted); **no explicit owner language approval, no educator educational approval and no recording approval has been given.** (Decision A104: these are three separate dimensions.) This log records who (by role only) decided what about the **wording** of each of the 28 pilot clips in `audio-pilot-script-sheet.md` (revision 5). It holds **no wording** (the sheet does) and **no names, contact details, contracts or personal data**. It is not the manifest: nothing here makes an asset approved, and recording is not authorised.
+> **DRAFT.** The owner has **selected the wording** of all 28 pilot clips (decision A97), given **language feedback**, and given **explicit language approval clip by clip for all 28 (decision A105, 2026-12-09)**. **No educator educational approval and no recording approval has been given: NO clip is approved for recording.** (Decision A104: these are three separate dimensions.) This log records who (by role only) decided what about the **wording** of each of the 28 pilot clips in `audio-pilot-script-sheet.md` (revision 6). It holds **no wording** (the sheet does) and **no names, contact details, contracts or personal data**. It is not the manifest: nothing here makes an asset approved in the manifest, and recording is not authorised.
 
 ## How to use it
 
@@ -15,34 +15,34 @@
 
 | Asset id | Group | Current sheet rev. | Owner wording selection | Owner language feedback on record | Owner language approval | Educator educational review | Recording approval |
 |---|---|---|---|---|---|---|---|
-| `mr-IN.narrator.prompt.welcome` | narrator prompt | 5 | Selected | Natural | Pending | Pending | Pending, not authorised |
-| `mr-IN.narrator.prompt.explore` | narrator prompt | 5 | Selected | Natural | Pending | Pending | Pending, not authorised |
-| `mr-IN.narrator.prompt.pick-name` | narrator prompt | 5 | Selected | Natural | Pending | Pending | Pending, not authorised |
-| `mr-IN.narrator.prompt.pick-picture-suffix` | narrator prompt | 5 | Selected | Natural | Pending | Pending | Pending, not authorised |
-| `mr-IN.narrator.prompt.review` | narrator prompt | 5 | Selected | Natural | Pending | Pending | Pending, not authorised |
-| `mr-IN.narrator.prompt.try-again` | narrator prompt | 5 | Selected | Natural | Pending | Pending | Pending, not authorised |
-| `mr-IN.narrator.title.numbers-01` | lesson title | 5 | Selected | Natural | Pending | Pending | Pending, not authorised |
-| `mr-IN.narrator.title.colors-01` | lesson title | 5 | Selected | Natural | Pending | Pending | Pending, not authorised |
-| `mr-IN.narrator.word.numbers.1` | item word | 5 | Accepted as spoken form | Spoken form accepted; pronunciation notes given | Pending | Pending | Pending, not authorised |
-| `mr-IN.narrator.word.numbers.2` | item word | 5 | Accepted as spoken form | Spoken form accepted; pronunciation notes given | Pending | Pending | Pending, not authorised |
-| `mr-IN.narrator.word.numbers.3` | item word | 5 | Accepted as spoken form | Spoken form accepted; pronunciation notes given | Pending | Pending | Pending, not authorised |
-| `mr-IN.narrator.word.numbers.4` | item word | 5 | Accepted as spoken form | Spoken form accepted; pronunciation notes given | Pending | Pending | Pending, not authorised |
-| `mr-IN.narrator.word.numbers.5` | item word | 5 | Accepted as spoken form | Spoken form accepted; pronunciation notes given | Pending | Pending | Pending, not authorised |
-| `mr-IN.narrator.word.colors.red` | item word | 5 | Accepted as spoken form | Spoken form accepted; pronunciation notes given | Pending | Pending | Pending, not authorised |
-| `mr-IN.narrator.word.colors.blue` | item word | 5 | Accepted as spoken form | Spoken form accepted; pronunciation notes given | Pending | Pending | Pending, not authorised |
-| `mr-IN.narrator.word.colors.green` | item word | 5 | Accepted as spoken form | Spoken form accepted; pronunciation notes given | Pending | Pending | Pending, not authorised |
-| `mr-IN.narrator.word.colors.yellow` | item word | 5 | Accepted as spoken form | Spoken form accepted; pronunciation notes given | Pending | Pending | Pending, not authorised |
-| `mr-IN.narrator.word.colors.orange` | item word | 5 | Accepted as spoken form | Spoken form accepted; pronunciation notes given | Pending | Pending | Pending, not authorised |
-| `mr-IN.gajju.reaction.correct.a` | Gajju reaction | 5 | Selected | Natural | Pending | Pending | Pending, not authorised |
-| `mr-IN.gajju.reaction.correct.b` | Gajju reaction | 5 | Selected | Natural | Pending | Pending | Pending, not authorised |
-| `mr-IN.gajju.reaction.correct.c` | Gajju reaction | 5 | Selected | Natural | Pending | Pending | Pending, not authorised |
-| `mr-IN.gajju.reaction.correct.d` | Gajju reaction | 5 | Selected | Natural | Pending | Pending | Pending, not authorised |
-| `mr-IN.gajju.reaction.retry.a` | Gajju reaction | 5 | Selected | Natural | Pending | Pending | Pending, not authorised |
-| `mr-IN.gajju.reaction.retry.b` | Gajju reaction | 5 | Selected | Natural | Pending | Pending | Pending, not authorised |
-| `mr-IN.gajju.reaction.retry.c` | Gajju reaction | 5 | Selected | Natural | Pending | Pending | Pending, not authorised |
-| `mr-IN.gajju.reaction.finish.one-star` | Gajju reaction | 5 | Selected | Natural | Pending | Pending | Pending, not authorised |
-| `mr-IN.gajju.reaction.finish.two-stars` | Gajju reaction | 5 | Selected | Natural | Pending | Pending | Pending, not authorised |
-| `mr-IN.gajju.reaction.finish.three-stars` | Gajju reaction | 5 | Selected | Natural | Pending | Pending | Pending, not authorised |
+| `mr-IN.narrator.prompt.welcome` | narrator prompt | 6 | Selected | Natural | Approved | Pending | Pending, not authorised |
+| `mr-IN.narrator.prompt.explore` | narrator prompt | 6 | Selected | Natural | Approved | Pending | Pending, not authorised |
+| `mr-IN.narrator.prompt.pick-name` | narrator prompt | 6 | Selected | Natural | Approved | Pending | Pending, not authorised |
+| `mr-IN.narrator.prompt.pick-picture-suffix` | narrator prompt | 6 | Selected | Natural | Approved | Pending | Pending, not authorised |
+| `mr-IN.narrator.prompt.review` | narrator prompt | 6 | Selected | Natural | Approved | Pending | Pending, not authorised |
+| `mr-IN.narrator.prompt.try-again` | narrator prompt | 6 | Selected | Natural | Approved | Pending | Pending, not authorised |
+| `mr-IN.narrator.title.numbers-01` | lesson title | 6 | Selected | Natural | Approved | Pending | Pending, not authorised |
+| `mr-IN.narrator.title.colors-01` | lesson title | 6 | Selected | Natural | Approved | Pending | Pending, not authorised |
+| `mr-IN.narrator.word.numbers.1` | item word | 6 | Accepted as spoken form | Spoken form accepted; pronunciation notes given | Approved | Pending | Pending, not authorised |
+| `mr-IN.narrator.word.numbers.2` | item word | 6 | Accepted as spoken form | Spoken form accepted; pronunciation notes given | Approved | Pending | Pending, not authorised |
+| `mr-IN.narrator.word.numbers.3` | item word | 6 | Accepted as spoken form | Spoken form accepted; pronunciation notes given | Approved | Pending | Pending, not authorised |
+| `mr-IN.narrator.word.numbers.4` | item word | 6 | Accepted as spoken form | Spoken form accepted; pronunciation notes given | Approved | Pending | Pending, not authorised |
+| `mr-IN.narrator.word.numbers.5` | item word | 6 | Accepted as spoken form | Spoken form accepted; pronunciation notes given | Approved | Pending | Pending, not authorised |
+| `mr-IN.narrator.word.colors.red` | item word | 6 | Accepted as spoken form | Spoken form accepted; pronunciation notes given | Approved | Pending | Pending, not authorised |
+| `mr-IN.narrator.word.colors.blue` | item word | 6 | Accepted as spoken form | Spoken form accepted; pronunciation notes given | Approved | Pending | Pending, not authorised |
+| `mr-IN.narrator.word.colors.green` | item word | 6 | Accepted as spoken form | Spoken form accepted; pronunciation notes given | Approved | Pending | Pending, not authorised |
+| `mr-IN.narrator.word.colors.yellow` | item word | 6 | Accepted as spoken form | Spoken form accepted; pronunciation notes given | Approved | Pending | Pending, not authorised |
+| `mr-IN.narrator.word.colors.orange` | item word | 6 | Accepted as spoken form | Spoken form accepted; pronunciation notes given | Approved | Pending | Pending, not authorised |
+| `mr-IN.gajju.reaction.correct.a` | Gajju reaction | 6 | Selected | Natural | Approved | Pending | Pending, not authorised |
+| `mr-IN.gajju.reaction.correct.b` | Gajju reaction | 6 | Selected | Natural | Approved | Pending | Pending, not authorised |
+| `mr-IN.gajju.reaction.correct.c` | Gajju reaction | 6 | Selected | Natural | Approved | Pending | Pending, not authorised |
+| `mr-IN.gajju.reaction.correct.d` | Gajju reaction | 6 | Selected | Natural | Approved | Pending | Pending, not authorised |
+| `mr-IN.gajju.reaction.retry.a` | Gajju reaction | 6 | Selected | Natural | Approved | Pending | Pending, not authorised |
+| `mr-IN.gajju.reaction.retry.b` | Gajju reaction | 6 | Selected | Natural | Approved | Pending | Pending, not authorised |
+| `mr-IN.gajju.reaction.retry.c` | Gajju reaction | 6 | Selected | Natural | Approved | Pending | Pending, not authorised |
+| `mr-IN.gajju.reaction.finish.one-star` | Gajju reaction | 6 | Selected | Natural | Approved | Pending | Pending, not authorised |
+| `mr-IN.gajju.reaction.finish.two-stars` | Gajju reaction | 6 | Selected | Natural | Approved | Pending | Pending, not authorised |
+| `mr-IN.gajju.reaction.finish.three-stars` | Gajju reaction | 6 | Selected | Natural | Approved | Pending | Pending, not authorised |
 
 ## Sign-off record (empty until reviewers act)
 
@@ -56,7 +56,7 @@ One entry per decision, appended in order. Format: `asset id | role | status | s
 
 | Dimension and role | Decision on the wording of the whole sheet | Sheet rev. | Reference | Date |
 |---|---|---|---|---|
-| Owner language approval (native speaker and orator) | | | | |
+| Owner language approval (native speaker and orator) | **Approved clip by clip, 28 of 28 clips** (explicit; not educator approval; not recording approval) | 6 | Owner language approval, clip by clip, 2026-12-09 | 2026-12-09 |
 | Qualified Marathi Educator, educational review | | | | |
 | Recording approval (later phase, not authorised) | | | | |
 
@@ -66,12 +66,14 @@ One entry per decision, appended in order. Format: `asset id | role | status | s
 
 - **Sheet revision 5 (2026-12-09, decision A104):** the approval roles were clarified (owner language approval, educator educational review and recording approval are three separate dimensions). **No wording changed and no status was upgraded:** the owner's language feedback already given is shown as feedback only; every approval, including the owner's language approval, is `Pending`; recording approval is `Pending, not authorised`.
 
+- **Sheet revision 6 (2026-12-09, decision A105):** the owner gave **explicit language approval for each of the 28 clips** in an interactive questionnaire (the owner language approval column is now `Approved` for all 28). The educator educational review column stays `Pending` for all 28; recording approval stays `Pending, not authorised`. No wording changed. The approvals name sheet revision 6 wording; a later wording change resets both approvals for that clip.
+
 ## Proposed clips not yet in this log
 
-The owner approved four spoken variations of the picture-finding question (sheet section 3.1.1). Variation 1 is the existing `mr-IN.narrator.prompt.pick-picture-suffix` row above (owner wording selected: "कुठे आहे?"). Variations 2 to 4 ("कुठे दिसतंय?", "शोधून दाखव!", "दाखव बरं!") are **proposed assets that are not in the manifest**, so they have no row yet; the proposed pilot would be **31 clips**, the manifest and the lesson mapping hold **28**. Rows are added only when the assets exist (separate authorisation).
+The owner approved four spoken variations of the picture-finding question (sheet section 3.1.1). Variation 1 is the existing `mr-IN.narrator.prompt.pick-picture-suffix` row above (owner wording selected: "कुठे आहे?"). Variations 2 to 4 ("कुठे दिसतंय?", "शोधून दाखव!", "दाखव बरं!") and the two number commands ("हा अंक शोधून दाखव!", "हा अंक दाखव बरं!") are **proposed assets that are not in the manifest**, so they have no row yet; **the owner approved the language of these five wording lines on 2026-12-09 (A105; "कुठे दिसतंय?" only, not "दिसतोय")**; the proposed pilot would be **31 clips**, the manifest and the lesson mapping hold **28**. Rows are added only when the assets exist (separate authorisation).
 
 ## Questions still open
 
-The owner's feedback on most spoken-language questions is recorded in `audio-pilot-educator-review-package.md` (Part G). Still open: the owner's **explicit language approval** of every clip; the **educator's educational review** (age appropriateness, terminology, letter sounds and conventions, sequencing, specialist orthography); the owner's decisions on the pause and intonation design (Q12), spoken versus on-screen text (Q11.4) and technical authorisation (Q11.3, NOT YET).
+The owner's answers are recorded in `audio-pilot-educator-review-package.md` (Part G). Still open: the **educator's educational review** of every clip (age appropriateness, terminology, letter sounds and conventions, sequencing, specialist orthography); the owner's **intonation and pause design (O3)**, which waits for recordings; technical authorisation (Q11.3, NOT YET); and recording approval, which is not authorised.
 
-**Status: DRAFT / UNAPPROVED. Owner wording selected for 28 of 28 clips; owner language feedback on record for 28 of 28; owner language approval 0 of 28; educator educational review 0 of 28; recording approval 0 of 28 and not authorised.**
+**Status: DRAFT. Owner wording selected for 28 of 28 clips; owner language feedback on record for 28 of 28; owner language approval 28 of 28; educator educational review 0 of 28; recording approval 0 of 28 and not authorised. NO clip is approved for recording.**
