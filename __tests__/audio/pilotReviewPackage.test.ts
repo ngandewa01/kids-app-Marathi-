@@ -27,10 +27,19 @@ const ownerRows = sheet
 const ownerLines = ownerRows.map((r) => r.marathi);
 
 describe('review package: banner, roles and status', () => {
-  it('is revision 2 and DRAFT / UNAPPROVED at the top, with no tick or approval anywhere', () => {
+  it('is revision 3 and DRAFT / UNAPPROVED at the top, with no tick or approval anywhere', () => {
     expect(pkg.split('\n').slice(0, 4).join('\n')).toMatch(/DRAFT \/ UNAPPROVED/);
-    expect(pkg).toMatch(/Revision 2/);
-    expect(pkg).not.toMatch(/\[[xX]\]/); // no decision box is ticked
+    expect(pkg).toMatch(/Revision 3/);
+    // only the Native Marathi Speaker has answered so far (Part G): no Educator or Owner box is ticked
+    const lines = pkg.split('\n');
+    const ticked = lines.filter((l) => /\[[xX]\]/.test(l));
+    expect(ticked.length).toBeGreaterThan(0);
+    for (const line of ticked)
+      expect(/^\| (Native Marathi Speaker \||[^|]+ \([a-z]+\) \|)/.test(line)).toBe(true);
+    for (const line of lines.filter((l) =>
+      /^\| (Qualified Marathi Educator|Owner \(final confirmation\)) \|/.test(l),
+    ))
+      expect(line).not.toMatch(/\[[xX]\]/);
     expect(pkg).toMatch(/No line is approved by an educator, by a native speaker or by the owner/);
     expect(pkg).toMatch(/Recording is not authorised/);
   });
@@ -149,5 +158,54 @@ describe('review package: the proposal stays a proposal', () => {
   it('records roles only: no email address or link to a person', () => {
     expect(pkg).not.toMatch(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/);
     expect(pkg).not.toMatch(/https?:\/\//);
+  });
+});
+
+describe("review package: the native speaker's answers (Part G) are recorded, not approvals", () => {
+  const g = pkg.slice(pkg.indexOf('## Part G.'));
+
+  it('Part G exists, labels the answers as native-speaker only, out of order, and not approvals', () => {
+    expect(g.length).toBeGreaterThan(1500);
+    expect(g).toMatch(/recorded as the \*\*Native Marathi Speaker\*\* role only/);
+    expect(g).toMatch(/not recorded as educator review, and not as owner confirmation or recording approval/);
+    expect(g).toMatch(/before\*\* the educator, out of the planned order/);
+    expect(g).toMatch(/not approvals/);
+  });
+
+  it('records the answers given: Q1 both forms, Q2 both commands, Q5 separate pools, Q6.1 option B, Q6.2 informal, Q6.3 keep', () => {
+    for (const text of [
+      'Both "कुठे दिसतंय?" and "कुठे दिसतोय?" are fine',
+      '"हा अंक शोधून दाखव!" and "हा अंक दाखव बरं!" are both natural and clear',
+      'Separate colour and number pools',
+      'Option B: प्रत्येक चित्राला हात लावून बघ.',
+      'All narrator direct commands informal',
+      'Keep "चित्र" for all lessons',
+      'Cannot judge without recordings',
+      'level, unfinished tone before a question',
+    ])
+      expect(g).toContain(text);
+  });
+
+  it('the two recommended wording changes are recorded as recommendations and not applied to the owner-selected lines', () => {
+    expect(g).toMatch(/NOT applied/);
+    expect(g).toContain('अरे, जवळजवळ जमलं! छान!');
+    // the owner-selected text in Part D is unchanged
+    const partD = pkg.slice(pkg.indexOf('## Part D.'), pkg.indexOf('## Part E.'));
+    expect(partD).toContain('प्रत्येक चित्राला हात लावून बघा.');
+    expect(partD).toContain('हरकत नाही, पुन्हा करून बघ!');
+    expect(partD).not.toContain('अरे, जवळजवळ जमलं! छान!');
+  });
+
+  it('the intonation answer is recorded as an open design question that could add clips', () => {
+    expect(g).toMatch(/G\.4/);
+    expect(g).toMatch(/adds clips beyond the proposed 33/);
+    expect(g).toMatch(/Nothing is decided and nothing is changed/);
+  });
+
+  it('lists what is still unanswered: Q10, Q11, the educator and the owner', () => {
+    const rest = g.slice(g.indexOf('### G.5'), g.indexOf('### G.6'));
+    expect(rest).toMatch(/Q10/);
+    expect(rest).toMatch(/Q11/);
+    expect(rest).toMatch(/educator's review of every question/);
   });
 });

@@ -1,8 +1,8 @@
 # Marathi educator and native-speaker review package: pilot questions and instructions
 
-> **DRAFT / UNAPPROVED. For review only.** Every Marathi line, every English gloss and every proposal in this package is a draft. **No line is approved by an educator, by a native speaker or by the owner, and no line is approved for recording.** The decisions below are blank until a reviewer fills them in. Recording is not authorised. The English glosses were written by the engineer, who is **not** a qualified Marathi speaker; they are not authoritative and not approved translations.
+> **DRAFT / UNAPPROVED. For review only.** Every Marathi line, every English gloss and every proposal in this package is a draft. **No line is approved by an educator, by a native speaker or by the owner, and no line is approved for recording. (Revision 3 records the native speaker's answers to part of the questions; those are **naturalness-review answers, not approvals**: the educator's review and the owner's confirmation are still pending. See Part G.)** The decisions below are blank until a reviewer fills them in; only the Native Marathi Speaker rows have been filled so far (Part G); the Educator and Owner rows are still blank. Recording is not authorised. The English glosses were written by the engineer, who is **not** a qualified Marathi speaker; they are not authoritative and not approved translations.
 
-Revision 2 (2026-12-09; revision 1 was 2026-12-05). Prepared from `audio-pilot-language-review.md` (section 8, commit `7a7908f`), `audio-pilot-script-sheet.md` (revision 3) and decisions A96 to A98. **This package changes nothing else:** the current pilot is still **28 clips** in a **153-asset** manifest with **0 approved**; the script sheet, the review log, the manifest, the lesson mapping and the code are untouched. Roles only: no reviewer names, contact details or contracts belong in this document.
+Revision 3 (2026-12-09; revision 2 was the same day, revision 1 was 2026-12-05; revision 3 records the native speaker's answers, Part G). Prepared from `audio-pilot-language-review.md` (section 8, commit `7a7908f`), `audio-pilot-script-sheet.md` (revision 3) and decisions A96 to A98. **This package changes nothing else:** the current pilot is still **28 clips** in a **153-asset** manifest with **0 approved**; the script sheet, the review log, the manifest, the lesson mapping and the code are untouched. Roles only: no reviewer names, contact details or contracts belong in this document.
 
 ## Part A. How to use this package
 
@@ -14,7 +14,7 @@ Revision 2 (2026-12-09; revision 1 was 2026-12-05). Prepared from `audio-pilot-l
 
 **Whole joined sequences, not isolated text.** Every clip is heard **with its neighbours**: a word clip, then a pause, then a question or command (or a Gajju reaction). **For Q1, Q2, Q3, Q6 and Q12 please judge the complete joined sequence as the child will hear it** (say the whole sequence aloud, with the pause), not the second phrase on its own. No recording exists yet, so this is judged by speaking it; the final sound of the pauses and the intonation can only be confirmed on real recordings in a later, separately authorised phase.
 
-**The three roles stay distinct.** The educator's decision is *qualified educator review*; the native speaker's decision is *native-speaker naturalness review*; the owner's entry is *owner confirmation*. Filling one role's box never fills another's.
+**Native-speaker answers are in Part G (revision 3).** **The three roles stay distinct.** The educator's decision is *qualified educator review*; the native speaker's decision is *native-speaker naturalness review*; the owner's entry is *owner confirmation*. Filling one role's box never fills another's.
 
 **Status vocabulary used in this package:** *owner-selected* (the owner chose this wording; not reviewed by anyone else yet); *proposal* (the engineer suggests it; the owner has not chosen it); *pending* (waiting for a reviewer).
 
@@ -63,18 +63,18 @@ Each question gives the context, the options, the engineer's **non-authoritative
 
 | Colour word | Educator | Native speaker | Note |
 |---|---|---|---|
-| लाल (red) | [ ] दिसतंय [ ] दिसतोय [ ] either [ ] neither | [ ] दिसतंय [ ] दिसतोय [ ] either [ ] neither | |
-| निळा (blue) | [ ] दिसतंय [ ] दिसतोय [ ] either [ ] neither | [ ] दिसतंय [ ] दिसतोय [ ] either [ ] neither | |
-| हिरवा (green) | [ ] दिसतंय [ ] दिसतोय [ ] either [ ] neither | [ ] दिसतंय [ ] दिसतोय [ ] either [ ] neither | |
-| पिवळा (yellow) | [ ] दिसतंय [ ] दिसतोय [ ] either [ ] neither | [ ] दिसतंय [ ] दिसतोय [ ] either [ ] neither | |
-| नारिंगी (orange) | [ ] दिसतंय [ ] दिसतोय [ ] either [ ] neither | [ ] दिसतंय [ ] दिसतोय [ ] either [ ] neither | |
+| लाल (red) | [ ] दिसतंय [ ] दिसतोय [ ] either [ ] neither | [ ] दिसतंय [ ] दिसतोय [x] either [ ] neither | Native speaker: both forms fine |
+| निळा (blue) | [ ] दिसतंय [ ] दिसतोय [ ] either [ ] neither | [ ] दिसतंय [ ] दिसतोय [x] either [ ] neither | Native speaker: both forms fine |
+| हिरवा (green) | [ ] दिसतंय [ ] दिसतोय [ ] either [ ] neither | [ ] दिसतंय [ ] दिसतोय [x] either [ ] neither | Native speaker: both forms fine |
+| पिवळा (yellow) | [ ] दिसतंय [ ] दिसतोय [ ] either [ ] neither | [ ] दिसतंय [ ] दिसतोय [x] either [ ] neither | Native speaker: both forms fine |
+| नारिंगी (orange) | [ ] दिसतंय [ ] दिसतोय [ ] either [ ] neither | [ ] दिसतंय [ ] दिसतोय [x] either [ ] neither | Native speaker: both forms fine |
 
 **Decision and sign-off for Q1** (tick one per role; leave blank until the reviewer acts):
 
 | Role | Decision | Changed wording or note | Reference | Date |
 |---|---|---|---|---|
 | Qualified Marathi Educator | [ ] A (दिसतंय) [ ] B (दिसतोय) [ ] C (drop) [ ] Other | | | |
-| Native Marathi Speaker | [ ] A (दिसतंय) [ ] B (दिसतोय) [ ] C (drop) [ ] Other | | | |
+| Native Marathi Speaker | [x] A (दिसतंय) [x] B (दिसतोय) [ ] C (drop) [ ] Other | Both forms are natural after all five colours. Keep the owner-selected A; B is accepted as an alternative. One clip serves all five colours. | Native-speaker answer, interactive review, 2026-12-09 | 2026-12-09 |
 | Owner (final confirmation) | [ ] A (दिसतंय) [ ] B (दिसतोय) [ ] C (drop) [ ] Other | | | |
 
 
@@ -103,7 +103,7 @@ Each question gives the context, the options, the engineer's **non-authoritative
 | Role | Decision | Changed wording or note | Reference | Date |
 |---|---|---|---|---|
 | Qualified Marathi Educator | [ ] Adopt N2 and N3 [ ] Also adopt N1 [ ] Change (write below) [ ] Reject | | | |
-| Native Marathi Speaker | [ ] Adopt N2 and N3 [ ] Also adopt N1 [ ] Change (write below) [ ] Reject | | | |
+| Native Marathi Speaker | [x] Adopt N2 and N3 [ ] Also adopt N1 [ ] Change (write below) [ ] Reject | Both "हा अंक शोधून दाखव!" and "हा अंक दाखव बरं!" are natural and clear for the numeral. N1 was not selected. | Native-speaker answer, interactive review, 2026-12-09 | 2026-12-09 |
 | Owner (final confirmation) | [ ] Adopt N2 and N3 [ ] Also adopt N1 [ ] Change (write below) [ ] Reject | | | |
 
 
@@ -129,7 +129,7 @@ Each question gives the context, the options, the engineer's **non-authoritative
 | Role | Decision | Changed wording or note | Reference | Date |
 |---|---|---|---|---|
 | Qualified Marathi Educator | [ ] Acceptable after all ten words [ ] Not after numbers [ ] Not after colours [ ] Change (write below) | | | |
-| Native Marathi Speaker | [ ] Acceptable after all ten words [ ] Not after numbers [ ] Not after colours [ ] Change (write below) | | | |
+| Native Marathi Speaker | [x] Acceptable after all ten words [ ] Not after numbers [ ] Not after colours [ ] Change (write below) | Natural and clear after every number and every colour. | Native-speaker answer, interactive review, 2026-12-09 | 2026-12-09 |
 | Owner (final confirmation) | [ ] Acceptable after all ten words [ ] Not after numbers [ ] Not after colours [ ] Change (write below) | | | |
 
 
@@ -142,7 +142,7 @@ Each question gives the context, the options, the engineer's **non-authoritative
 | Role | Decision | Changed wording or note | Reference | Date |
 |---|---|---|---|---|
 | Qualified Marathi Educator | [ ] Both acceptable [ ] Drop "शोधून दाखव!" [ ] Change (write below) [ ] Reject | | | |
-| Native Marathi Speaker | [ ] Both acceptable [ ] Drop "शोधून दाखव!" [ ] Change (write below) [ ] Reject | | | |
+| Native Marathi Speaker | [x] Both acceptable [ ] Drop "शोधून दाखव!" [ ] Change (write below) [ ] Reject | Both colour lines are natural and easy for ages 2 to 8. | Native-speaker answer, interactive review, 2026-12-09 | 2026-12-09 |
 | Owner (final confirmation) | [ ] Both acceptable [ ] Drop "शोधून दाखव!" [ ] Change (write below) [ ] Reject | | | |
 
 
@@ -155,7 +155,7 @@ Each question gives the context, the options, the engineer's **non-authoritative
 | Role | Decision | Changed wording or note | Reference | Date |
 |---|---|---|---|---|
 | Qualified Marathi Educator | [ ] Separate pools [ ] One common pool [ ] Other | | | |
-| Native Marathi Speaker | [ ] Separate pools [ ] One common pool [ ] Other | | | |
+| Native Marathi Speaker | [x] Separate pools [ ] One common pool [ ] Other | Separate colour and number pools. | Native-speaker answer, interactive review, 2026-12-09 | 2026-12-09 |
 | Owner (final confirmation) | [ ] Separate pools [ ] One common pool [ ] Other | | | |
 
 
@@ -190,7 +190,7 @@ Each question gives the context, the options, the engineer's **non-authoritative
 | Role | Decision | Changed wording or note | Reference | Date |
 |---|---|---|---|---|
 | Qualified Marathi Educator | [ ] A [ ] B [ ] C [ ] D [ ] E (write below) | | | |
-| Native Marathi Speaker | [ ] A [ ] B [ ] C [ ] D [ ] E (write below) | | | |
+| Native Marathi Speaker | [ ] A [x] B [ ] C [ ] D [ ] E (write below) | Option B: प्रत्येक चित्राला हात लावून बघ. A CHANGE to the owner-selected sentence (बघा becomes बघ); recorded as a recommendation, not yet applied (see Part G). | Native-speaker answer, interactive review, 2026-12-09 | 2026-12-09 |
 | Owner (final confirmation) | [ ] A [ ] B [ ] C [ ] D [ ] E (write below) | | | |
 
 
@@ -211,7 +211,7 @@ Each question gives the context, the options, the engineer's **non-authoritative
 | Role | Decision | Changed wording or note | Reference | Date |
 |---|---|---|---|---|
 | Qualified Marathi Educator | [ ] All informal (to the child) [ ] All polite or plural [ ] Keep the mix [ ] Other | | | |
-| Native Marathi Speaker | [ ] All informal (to the child) [ ] All polite or plural [ ] Keep the mix [ ] Other | | | |
+| Native Marathi Speaker | [x] All informal (to the child) [ ] All polite or plural [ ] Keep the mix [ ] Other | All narrator direct commands informal; consistent with Q6.1 B. | Native-speaker answer, interactive review, 2026-12-09 | 2026-12-09 |
 | Owner (final confirmation) | [ ] All informal (to the child) [ ] All polite or plural [ ] Keep the mix [ ] Other | | | |
 
 
@@ -224,7 +224,7 @@ Each question gives the context, the options, the engineer's **non-authoritative
 | Role | Decision | Changed wording or note | Reference | Date |
 |---|---|---|---|---|
 | Qualified Marathi Educator | [ ] Keep "चित्र" [ ] Neutral "प्रत्येकाला" [ ] Per lesson type (not proposed) [ ] Other | | | |
-| Native Marathi Speaker | [ ] Keep "चित्र" [ ] Neutral "प्रत्येकाला" [ ] Per lesson type (not proposed) [ ] Other | | | |
+| Native Marathi Speaker | [x] Keep "चित्र" [ ] Neutral "प्रत्येकाला" [ ] Per lesson type (not proposed) [ ] Other | Keep "चित्र" in all lessons. | Native-speaker answer, interactive review, 2026-12-09 | 2026-12-09 |
 | Owner (final confirmation) | [ ] Keep "चित्र" [ ] Neutral "प्रत्येकाला" [ ] Per lesson type (not proposed) [ ] Other | | | |
 
 
@@ -242,15 +242,15 @@ These come from the script sheet and the earlier review. **Each point has its ow
 
 | # | Point | Where | Educator | Native speaker | Owner (final) |
 |---|---|---|---|---|---|
-| Q9.1 | `correct.c` "एकदम छान!" contains the letters of the number word "एक" (one), inside the different word "एकदम". Acceptable next to the number "एक"? | Gajju | | | |
-| Q9.2 | The title "चला, अंक शिकूया!" is followed by `welcome` "चला, आज काहीतरी नवीन शिकूया!": both start with "चला" and end with "शिकूया!". Repetitive? | opening | | | |
-| Q9.3 | "हरकत नाही" appears in `try-again`, `retry.b` and `retry.c`. Too close? | narrator and Gajju | | | |
-| Q9.4 | `pick-name` "हे काय आहे, सांग बरं?" is also used for numerals and colour swatches. Is "काय" natural for a number or a colour? | questions | | | |
-| Q9.5 | `review` uses "पाहूया" while Gajju's `retry.a` uses "बघूया". One verb? | review and retry | | | |
-| Q9.6 | `correct.a` "अगदी बरोबर! वा, छान केलंस!" is the longest cheer (about 2.5 s). Acceptable? | Gajju | | | |
-| Q9.7 | `retry.c` "हरकत नाही, पुन्हा करून बघ!": is "करून बघ" an instruction the child needs (Gajju should only encourage), or only encouragement? | Gajju | | | |
-| Q9.8 | `finish.three-stars` "शाबास! तू हा धडा खूप छान पूर्ण केलास!" is one spoken line made from two on-screen texts (the title "शाबास!" and the message). One sentence, or two? (The owner has kept it as one clip.) | end of lesson | | | |
-| Q9.9 | The titles are spoken as sentences ("चला, अंक शिकूया!", "चला, रंग शिकूया!") while the screen shows "अंक १" and "रंग १". Right as spoken titles? | opening | | | |
+| Q9.1 | `correct.c` "एकदम छान!" contains the letters of the number word "एक" (one), inside the different word "एकदम". Acceptable next to the number "एक"? | Gajju | | ok (no problem) | |
+| Q9.2 | The title "चला, अंक शिकूया!" is followed by `welcome` "चला, आज काहीतरी नवीन शिकूया!": both start with "चला" and end with "शिकूया!". Repetitive? | opening | | ok | |
+| Q9.3 | "हरकत नाही" appears in `try-again`, `retry.b` and `retry.c`. Too close? | narrator and Gajju | | ok | |
+| Q9.4 | `pick-name` "हे काय आहे, सांग बरं?" is also used for numerals and colour swatches. Is "काय" natural for a number or a colour? | questions | | ok (natural for numerals and colours) | |
+| Q9.5 | `review` uses "पाहूया" while Gajju's `retry.a` uses "बघूया". One verb? | review and retry | | ok | |
+| Q9.6 | `correct.a` "अगदी बरोबर! वा, छान केलंस!" is the longest cheer (about 2.5 s). Acceptable? | Gajju | | ok (acceptable) | |
+| Q9.7 | `retry.c` "हरकत नाही, पुन्हा करून बघ!": is "करून बघ" an instruction the child needs (Gajju should only encourage), or only encouragement? | Gajju | | CHANGE: replace with "अरे, जवळजवळ जमलं! छान!" (a recommendation, see Part G.3) | |
+| Q9.8 | `finish.three-stars` "शाबास! तू हा धडा खूप छान पूर्ण केलास!" is one spoken line made from two on-screen texts (the title "शाबास!" and the message). One sentence, or two? (The owner has kept it as one clip.) | end of lesson | | ok (keep as one clip) | |
+| Q9.9 | The titles are spoken as sentences ("चला, अंक शिकूया!", "चला, रंग शिकूया!") while the screen shows "अंक १" and "रंग १". Right as spoken titles? | opening | | ok | |
 
 *(Q9.10, spoken versus on-screen text, was moved to the owner-only decisions as Q11.4 in revision 2.)*
 
@@ -295,12 +295,12 @@ The engineer gives no pronunciation. Please state, in your own words, what the a
 
 | Joined sequence | Example | Pause natural? | Different pause needed? (shorter, longer, how much) | Intonation to change? (for example the first clip should not end in a falling tone) |
 |---|---|---|---|---|
-| Title, then welcome | "चला, अंक शिकूया!" → "चला, आज काहीतरी नवीन शिकूया!" | | | |
-| Review, then question | "चला, आता पुन्हा एकदा पाहूया!" → "हे काय आहे, सांग बरं?" | | | |
-| Colour word, then question or command | "लाल" → "कुठे आहे?" / "शोधून दाखव!" / "दाखव बरं!" | | | |
-| Number word, then question or command | "तीन" → "कुठे आहे?" / "हा अंक शोधून दाखव!" | | | |
-| Tapped word, then Gajju's reaction | "तीन" → "अगदी बरोबर! वा, छान केलंस!" | | | |
-| Explore instruction, then a touched word | "प्रत्येक चित्राला हात लावून बघा." … "तीन" | | | |
+| Title, then welcome | "चला, अंक शिकूया!" → "चला, आज काहीतरी नवीन शिकूया!" | Native speaker: cannot judge without recordings | |  |
+| Review, then question | "चला, आता पुन्हा एकदा पाहूया!" → "हे काय आहे, सांग बरं?" | Native speaker: cannot judge without recordings | |  |
+| Colour word, then question or command | "लाल" → "कुठे आहे?" / "शोधून दाखव!" / "दाखव बरं!" | Native speaker: cannot judge without recordings | | Native speaker: the word should have a level, unfinished tone before a question |
+| Number word, then question or command | "तीन" → "कुठे आहे?" / "हा अंक शोधून दाखव!" | Native speaker: cannot judge without recordings | | Native speaker: the word should have a level, unfinished tone before a question |
+| Tapped word, then Gajju's reaction | "तीन" → "अगदी बरोबर! वा, छान केलंस!" | Native speaker: cannot judge without recordings | |  |
+| Explore instruction, then a touched word | "प्रत्येक चित्राला हात लावून बघा." … "तीन" | Native speaker: cannot judge without recordings | |  |
 
 **Also please say:** should any **individual clip** be recorded with a particular intonation or end (for example the plain item word with a level, unfinished tone when a question follows, and a settled, falling tone when it is heard alone)? A word that is heard both alone and before a question may need a compromise; if the word and the question cannot be joined naturally, the alternative is to record whole question sentences (a design change that is **not** proposed here).
 
@@ -309,7 +309,7 @@ The engineer gives no pronunciation. Please state, in your own words, what the a
 | Role | Decision | Changed wording or note | Reference | Date |
 |---|---|---|---|---|
 | Qualified Marathi Educator | [ ] Pause natural as it is [ ] Change the pause (write below) [ ] Change some intonation (write below) [ ] Record whole sentences instead (design change) | | | |
-| Native Marathi Speaker | [ ] Pause natural as it is [ ] Change the pause (write below) [ ] Change some intonation (write below) [ ] Record whole sentences instead (design change) | | | |
+| Native Marathi Speaker | [ ] Pause natural as it is [ ] Change the pause (write below) [x] Change some intonation (write below) [ ] Record whole sentences instead (design change) | Pause: cannot judge without recordings. Intonation: the word should have a level, unfinished tone before a question (see Part G.4). | Native-speaker answer, interactive review, 2026-12-09 | 2026-12-09 |
 | Owner (final confirmation) | [ ] Pause natural as it is [ ] Change the pause (write below) [ ] Change some intonation (write below) [ ] Record whole sentences instead (design change) | | | |
 
 ## Part D. The complete owner-selected wording, in context (fixed text for review)
@@ -479,4 +479,59 @@ The existing id `mr-IN.narrator.prompt.pick-picture-suffix` (today's single "क
 
 **How the answers are used:** after the reviewers have filled in Part C, a **separate, authorised step** would consolidate the decisions into the script sheet and the review log and, only if the owner then authorises it, change the manifest, the mapping and the code. **This package authorises none of that.** Nothing in it approves a line for recording; recording approval is a later per-clip phase.
 
-**Status of this package (revision 2): DRAFT / UNAPPROVED. Decisions pending: Q1 to Q6, Q9, Q10 and Q12 (reviewers; Q7 and Q8 were merged into Q6), Q11 (owner only, including Q11.4). Recording is not authorised. A3.4 (casting and contracts) and M5 are not started.**
+**Status of this package (revision 3): DRAFT / UNAPPROVED. Native-speaker answers recorded for Q1 to Q6, Q9 and Q12 (Part G); Q10 (native-speaker notes) and all of Q11 (owner only, including Q11.4) are unanswered; the educator has answered nothing; owner confirmation is pending on everything (Q7 and Q8 were merged into Q6). Recording is not authorised. A3.4 (casting and contracts) and M5 are not started.**
+
+## Part G. Native Marathi Speaker's answers (recorded 2026-12-09)
+
+**How these were collected.** An interactive questionnaire in the project chat on 2026-12-09. The person answering said they are a native Marathi speaker; their answers are recorded as the **Native Marathi Speaker** role only. **They are not recorded as educator review, and not as owner confirmation or recording approval.** (If the same person is also the owner, the owner's confirmation must still be given explicitly, per question, after the educator's review.) The native speaker answered **before** the educator, out of the planned order (educator, then native speaker, then owner): the educator's review remains required and may confirm, refine or overturn any answer below. The answers are naturalness-review answers, **not approvals**; every line stays DRAFT / UNAPPROVED.
+
+### G.1 The answers
+
+| Question | Native speaker's answer | Effect on the owner-selected wording |
+|---|---|---|
+| Q1 | Both "कुठे दिसतंय?" and "कुठे दिसतोय?" are fine after all five colours | none (owner-selected "कुठे दिसतंय?" kept; "दिसतोय" accepted as an alternative) |
+| Q2 | "हा अंक शोधून दाखव!" and "हा अंक दाखव बरं!" are both natural and clear | the two proposed number commands are accepted from the native-speaker side |
+| Q3 | "कुठे आहे?" is natural and clear after all ten words | none |
+| Q4 | "शोधून दाखव!" and "दाखव बरं!" are both fine for ages 2 to 8 | none |
+| Q5 | Separate colour and number pools | supports the proposed 33-clip pilot (still a proposal) |
+| Q6.1 | Option B: प्रत्येक चित्राला हात लावून बघ. | **recommended change to `explore`** (G.3) |
+| Q6.2 | All narrator direct commands informal (to the child) | consistent with the owner's other lines; changes only `explore` |
+| Q6.3 | Keep "चित्र" for all lessons | none |
+| Q9.1 | "एकदम छान!" next to the number "एक": no problem | none |
+| Q9.2 | Title then welcome, both "चला … शिकूया!": fine | none |
+| Q9.3 | "हरकत नाही" in three lines: fine | none |
+| Q9.4 | "हे काय आहे, सांग बरं?" natural for numerals and colours | none |
+| Q9.5 | "पाहूया" (review) and "बघूया" (retry.a): fine | none |
+| Q9.6 | The long cheer `correct.a` is acceptable | none |
+| Q9.7 | `retry.c` sounds like an instruction; replace it | **recommended change to `retry.c`** (G.3) |
+| Q9.8 | The three-star line stays one clip | none |
+| Q9.9 | The titles as spoken sentences: fine | none |
+| Q12 pause | Cannot judge without recordings | none; decide on recordings |
+| Q12 tone | The word should have a level, unfinished tone before a question | **design question** (G.4) |
+
+### G.2 Where the answers are filled in
+
+The Native Marathi Speaker rows and cells of Q1 to Q6, Q9 and Q12 above carry these answers (reference "Native-speaker answer, interactive review, 2026-12-09"). The Educator and Owner rows are blank.
+
+### G.3 Wording changes recommended by the native speaker (NOT applied)
+
+The owner-selected text in Part D stays exactly as recorded until the educator has reviewed and the owner has confirmed. **A change to a selected line restarts that line's later review stages.**
+
+| Line | Owner-selected (unchanged in Part D) | Native speaker's recommended change | Notes for the educator and the owner |
+|---|---|---|---|
+| `prompt.explore` | प्रत्येक चित्राला हात लावून बघा. | प्रत्येक चित्राला हात लावून बघ. | informal singular; keeps "चित्र" |
+| `reaction.retry.c` (Gajju) | हरकत नाही, पुन्हा करून बघ! | अरे, जवळजवळ जमलं! छान! | gloss (engineer): Oh, almost got it! Nice! The replacement contains no item word and no instruction. **Check:** Gajju says it after a **wrong** tap, so "almost" may not suit every wrong answer; and `retry.b` ("काही हरकत नाही! छान प्रयत्न!") and the new `retry.c` would both end in "छान". The replacement was chosen from two options offered by the engineer; the native speaker may prefer other wording. |
+
+### G.4 Design question raised by the intonation answer
+
+The native speaker said the item word should have a **level, unfinished tone before a question**. The same word clip is also heard **alone** (flashcards, taps, answers), where a settled, falling tone is the plan. One clip cannot have both. Options, **for the educator and the owner to decide later, with recordings**: (a) one compromise tone for every word; (b) record the words twice (a plain version and a before-a-question version), which **adds clips beyond the proposed 33**; (c) record whole question sentences instead of joining a word to a question (a design change). **Nothing is decided and nothing is changed.** The pause (about half a second with clip edge silences) could not be judged without recordings.
+
+### G.5 Not yet answered
+
+- **Q10:** the native speaker's pronunciation notes and any example or audio reference (the educator's notes are also blank).
+- **Q11:** the owner-only decisions (id structure, pilot size, authorising any change, and Q11.4 spoken versus on-screen text).
+- **The educator's review of every question.** Owner confirmation of every question.
+
+### G.6 What did not change
+
+The manifest still holds **28** pilot clips, **153** planned assets and **0** approved; the proposed **33** is still a proposal; the script sheet, the review log, the lesson mapping, the code and every audio file are untouched; no recording is approved.
