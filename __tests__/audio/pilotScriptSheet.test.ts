@@ -263,7 +263,7 @@ describe('A3.3: nothing leaks into the manifest', () => {
 
 const OWNER_WORDING: Record<string, string> = {
   'narrator.prompt.welcome': 'चला, आज काहीतरी नवीन शिकूया!',
-  'narrator.prompt.explore': 'प्रत्येक चित्राला हात लावून बघा.',
+  'narrator.prompt.explore': 'प्रत्येक चित्राला हात लावून बघ.',
   'narrator.prompt.pick-name': 'हे काय आहे, सांग बरं?',
   'narrator.prompt.pick-picture-suffix': 'कुठे आहे?',
   'narrator.prompt.review': 'चला, आता पुन्हा एकदा पाहूया!',
@@ -286,7 +286,7 @@ const OWNER_WORDING: Record<string, string> = {
   'gajju.reaction.correct.d': 'वा! खूप छान जमलं!',
   'gajju.reaction.retry.a': 'चल, पुन्हा बघूया!',
   'gajju.reaction.retry.b': 'काही हरकत नाही! छान प्रयत्न!',
-  'gajju.reaction.retry.c': 'हरकत नाही, पुन्हा करून बघ!',
+  'gajju.reaction.retry.c': 'अरे, जवळजवळ जमलं! छान!',
   'gajju.reaction.finish.one-star': 'छान प्रयत्न केलास! चल, पुन्हा खेळूया!',
   'gajju.reaction.finish.two-stars': 'वा! खूपच छान केलंस! चल, आणखी छान करूया!',
   'gajju.reaction.finish.three-stars': 'शाबास! तू हा धडा खूप छान पूर्ण केलास!',
@@ -372,5 +372,28 @@ describe('A3.3: four picture-finding variations are PROPOSED (31 clips), the man
     expect(manifest.assets.every((a) => a.currentRevision === null && a.history.length === 0)).toBe(true);
     const manifestText = read('audio-src/mr-IN/manifest.json');
     for (const v of VARIATIONS.slice(1)) expect(manifestText).not.toContain(v);
+  });
+});
+
+describe('A3.3: sheet revision 4 (decision A103): two lines changed by the owner, nothing else', () => {
+  it('records the two changes, keeps them DRAFT, and leaves every review status Pending', () => {
+    expect(sheet).toMatch(/revision 4/);
+    expect(sheet).toMatch(/A103/);
+    expect(sheet).toMatch(/Revision 4 \(2026-12-09, decision A103\): two lines changed by the owner/);
+    expect(sheet).toMatch(/Both remain DRAFT \/ UNAPPROVED; educator review is pending/);
+    expect(log).toMatch(/Sheet revision 4 \(2026-12-09, decision A103\)/);
+    expect(log).toMatch(/native-speaker review remains Pending for all rows in this log/);
+    for (const row of logRows) {
+      expect(row.cells[2]).toBe('4');
+      expect(row.cells.slice(4)).toEqual(['Pending', 'Pending', 'Pending', 'Pending, not authorised']);
+    }
+  });
+
+  it('the old wording of the two changed lines is gone from the sheet rows (kept only as history in the source notes)', () => {
+    const explore = sheetRows.find((r) => r.id === `${L}.narrator.prompt.explore`)!;
+    const retryC = sheetRows.find((r) => r.id === `${L}.gajju.reaction.retry.c`)!;
+    expect(explore.cells[4]).toBe('प्रत्येक चित्राला हात लावून बघ.');
+    expect(retryC.cells[4]).toBe('अरे, जवळजवळ जमलं! छान!');
+    expect(retryC.cells[8]).toMatch(/replaces the earlier selection/);
   });
 });

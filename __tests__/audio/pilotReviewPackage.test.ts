@@ -27,9 +27,9 @@ const ownerRows = sheet
 const ownerLines = ownerRows.map((r) => r.marathi);
 
 describe('review package: banner, roles and status', () => {
-  it('is revision 4 and DRAFT / UNAPPROVED at the top, with no tick or approval anywhere', () => {
+  it('is revision 5 and DRAFT / UNAPPROVED at the top, with no tick or approval anywhere', () => {
     expect(pkg.split('\n').slice(0, 4).join('\n')).toMatch(/DRAFT \/ UNAPPROVED/);
-    expect(pkg).toMatch(/Revision 4/);
+    expect(pkg).toMatch(/Revision 5/);
     // only the Native Marathi Speaker has answered so far (Part G): no Educator or Owner box is ticked
     const lines = pkg.split('\n');
     const ticked = lines.filter((l) => /\[[xX]\]/.test(l));
@@ -186,14 +186,17 @@ describe("review package: the native speaker's answers (Part G) are recorded, no
       expect(g).toContain(text);
   });
 
-  it('the two recommended wording changes are recorded as recommendations and not applied to the owner-selected lines', () => {
-    expect(g).toMatch(/NOT applied/);
-    expect(g).toContain('अरे, जवळजवळ जमलं! छान!');
-    // the owner-selected text in Part D is unchanged
+  it('the two wording changes are the owner-selected wording now (revision 5): Part D shows the new lines, not the old', () => {
+    expect(g).toMatch(/Wording changes, now the owner's selected wording/);
+    expect(g).toMatch(/adopted by the owner as the selected `explore` wording/);
+    expect(g).toMatch(/adopted by the owner as the selected `retry\.c` wording/);
+    expect(g).toMatch(/still DRAFT \/ UNAPPROVED; educator review is pending/);
     const partD = pkg.slice(pkg.indexOf('## Part D.'), pkg.indexOf('## Part E.'));
-    expect(partD).toContain('प्रत्येक चित्राला हात लावून बघा.');
-    expect(partD).toContain('हरकत नाही, पुन्हा करून बघ!');
-    expect(partD).not.toContain('अरे, जवळजवळ जमलं! छान!');
+    expect(partD).toContain('प्रत्येक चित्राला हात लावून बघ.');
+    expect(partD).not.toContain('प्रत्येक चित्राला हात लावून बघा.');
+    expect(partD).toContain('अरे, जवळजवळ जमलं! छान!');
+    expect(partD).not.toContain('हरकत नाही, पुन्हा करून बघ!');
+    expect(g).toMatch(/native-speaker status for every clip stays Pending/);
   });
 
   it('the intonation answer is recorded as an open design question that could add clips', () => {
@@ -202,10 +205,10 @@ describe("review package: the native speaker's answers (Part G) are recorded, no
     expect(g).toMatch(/Nothing is decided and nothing is changed/);
   });
 
-  it('lists what is still open: Q10 (incomplete), Q11.4, the educator and the owner', () => {
+  it('lists what is still open: Q10 (not educator approval), Q11.4, the educator and the owner', () => {
     const rest = g.slice(g.indexOf('### G.5'), g.indexOf('### G.6'));
     expect(rest).toMatch(/Q10/);
-    expect(rest).toMatch(/INCOMPLETE/);
+    expect(rest).toMatch(/not educator approval/);
     expect(rest).toMatch(/Q11\.4/);
     expect(rest).toMatch(/UNDECIDED for every screen/);
     expect(rest).toMatch(/educator's review of every question/);
@@ -250,11 +253,11 @@ describe('review package: Q10 native-speaker observations and Q11 owner decision
     }
   });
 
-  it('Q10 is INCOMPLETE and not educator approval; no audio example or external reference is invented', () => {
+  it('Q10 is complete on the native-speaker side only, is not educator approval, and invents no audio example or reference', () => {
     const native = q10.split('\n').find((l) => l.startsWith('| Native Marathi Speaker |'))!;
-    expect(native).toMatch(/\[x\] Notes incomplete/);
-    expect(native).not.toMatch(/\[x\] Notes and references complete/);
-    expect(native).toMatch(/INCOMPLETE/);
+    expect(native).toMatch(/\[x\] Notes and references complete/);
+    expect(native).not.toMatch(/\[x\] Notes incomplete/);
+    expect(native).toMatch(/COMPLETE from the native-speaker side/);
     expect(native).toMatch(/not qualified educator approval/);
     for (const role of ['Qualified Marathi Educator', 'Owner (final confirmation)'])
       expect(q10.split('\n').find((l) => l.startsWith(`| ${role} |`))).not.toMatch(/\[[xX]\]/);
@@ -283,14 +286,14 @@ describe('review package: Q10 native-speaker observations and Q11 owner decision
     ])
       expect(row('Q11.4')[3]).toContain(screen);
     expect(row('Q11.4')[3]).toMatch(/UNDECIDED for every screen/);
-    expect(row('Q11.4')[3]).toMatch(/existing spoken and on-screen wording is retained/);
+    expect(row('Q11.4')[3]).toMatch(/on-screen texts are retained/);
+    expect(row('Q11.4')[3]).toMatch(/spoken `explore` line is now the owner-selected informal "बघ"/);
   });
 
-  it('the informal "बघ" is only a recommendation subject to educator review; Part D still has the owner-selected "बघा"', () => {
-    expect(g7).toMatch(/Recommendation, not a wording change/);
+  it('the informal "बघ" is now the owner-selected explore wording (A103), still subject to educator review', () => {
+    expect(g7).toMatch(/Update \(revision 5, 2026-12-09\)/);
     expect(g7).toMatch(/subject to educator review/);
-    const partD = pkg.slice(pkg.indexOf('## Part D.'), pkg.indexOf('## Part E.'));
-    expect(partD).toContain('प्रत्येक चित्राला हात लावून बघा.');
+    expect(g7).toMatch(/on-screen text "प्रत्येकावर बोट ठेवा" is unchanged/);
   });
 
   it('does not expand the manifest or approve anything: 28 pilot clips, 153 planned, none approved', () => {

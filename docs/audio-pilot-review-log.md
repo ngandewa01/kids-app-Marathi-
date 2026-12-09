@@ -15,34 +15,34 @@
 
 | Asset id | Group | Current sheet rev. | Owner wording selection | Educator review | Native-speaker review | Owner final confirmation | Recording approval |
 |---|---|---|---|---|---|---|---|
-| `mr-IN.narrator.prompt.welcome` | narrator prompt | 3 | Selected | Pending | Pending | Pending | Pending, not authorised |
-| `mr-IN.narrator.prompt.explore` | narrator prompt | 3 | Selected | Pending | Pending | Pending | Pending, not authorised |
-| `mr-IN.narrator.prompt.pick-name` | narrator prompt | 3 | Selected | Pending | Pending | Pending | Pending, not authorised |
-| `mr-IN.narrator.prompt.pick-picture-suffix` | narrator prompt | 3 | Selected | Pending | Pending | Pending | Pending, not authorised |
-| `mr-IN.narrator.prompt.review` | narrator prompt | 3 | Selected | Pending | Pending | Pending | Pending, not authorised |
-| `mr-IN.narrator.prompt.try-again` | narrator prompt | 3 | Selected | Pending | Pending | Pending | Pending, not authorised |
-| `mr-IN.narrator.title.numbers-01` | lesson title | 3 | Selected | Pending | Pending | Pending | Pending, not authorised |
-| `mr-IN.narrator.title.colors-01` | lesson title | 3 | Selected | Pending | Pending | Pending | Pending, not authorised |
-| `mr-IN.narrator.word.numbers.1` | item word | 3 | Accepted as spoken form | Pending | Pending | Pending | Pending, not authorised |
-| `mr-IN.narrator.word.numbers.2` | item word | 3 | Accepted as spoken form | Pending | Pending | Pending | Pending, not authorised |
-| `mr-IN.narrator.word.numbers.3` | item word | 3 | Accepted as spoken form | Pending | Pending | Pending | Pending, not authorised |
-| `mr-IN.narrator.word.numbers.4` | item word | 3 | Accepted as spoken form | Pending | Pending | Pending | Pending, not authorised |
-| `mr-IN.narrator.word.numbers.5` | item word | 3 | Accepted as spoken form | Pending | Pending | Pending | Pending, not authorised |
-| `mr-IN.narrator.word.colors.red` | item word | 3 | Accepted as spoken form | Pending | Pending | Pending | Pending, not authorised |
-| `mr-IN.narrator.word.colors.blue` | item word | 3 | Accepted as spoken form | Pending | Pending | Pending | Pending, not authorised |
-| `mr-IN.narrator.word.colors.green` | item word | 3 | Accepted as spoken form | Pending | Pending | Pending | Pending, not authorised |
-| `mr-IN.narrator.word.colors.yellow` | item word | 3 | Accepted as spoken form | Pending | Pending | Pending | Pending, not authorised |
-| `mr-IN.narrator.word.colors.orange` | item word | 3 | Accepted as spoken form | Pending | Pending | Pending | Pending, not authorised |
-| `mr-IN.gajju.reaction.correct.a` | Gajju reaction | 3 | Selected | Pending | Pending | Pending | Pending, not authorised |
-| `mr-IN.gajju.reaction.correct.b` | Gajju reaction | 3 | Selected | Pending | Pending | Pending | Pending, not authorised |
-| `mr-IN.gajju.reaction.correct.c` | Gajju reaction | 3 | Selected | Pending | Pending | Pending | Pending, not authorised |
-| `mr-IN.gajju.reaction.correct.d` | Gajju reaction | 3 | Selected | Pending | Pending | Pending | Pending, not authorised |
-| `mr-IN.gajju.reaction.retry.a` | Gajju reaction | 3 | Selected | Pending | Pending | Pending | Pending, not authorised |
-| `mr-IN.gajju.reaction.retry.b` | Gajju reaction | 3 | Selected | Pending | Pending | Pending | Pending, not authorised |
-| `mr-IN.gajju.reaction.retry.c` | Gajju reaction | 3 | Selected | Pending | Pending | Pending | Pending, not authorised |
-| `mr-IN.gajju.reaction.finish.one-star` | Gajju reaction | 3 | Selected | Pending | Pending | Pending | Pending, not authorised |
-| `mr-IN.gajju.reaction.finish.two-stars` | Gajju reaction | 3 | Selected | Pending | Pending | Pending | Pending, not authorised |
-| `mr-IN.gajju.reaction.finish.three-stars` | Gajju reaction | 3 | Selected | Pending | Pending | Pending | Pending, not authorised |
+| `mr-IN.narrator.prompt.welcome` | narrator prompt | 4 | Selected | Pending | Pending | Pending | Pending, not authorised |
+| `mr-IN.narrator.prompt.explore` | narrator prompt | 4 | Selected | Pending | Pending | Pending | Pending, not authorised |
+| `mr-IN.narrator.prompt.pick-name` | narrator prompt | 4 | Selected | Pending | Pending | Pending | Pending, not authorised |
+| `mr-IN.narrator.prompt.pick-picture-suffix` | narrator prompt | 4 | Selected | Pending | Pending | Pending | Pending, not authorised |
+| `mr-IN.narrator.prompt.review` | narrator prompt | 4 | Selected | Pending | Pending | Pending | Pending, not authorised |
+| `mr-IN.narrator.prompt.try-again` | narrator prompt | 4 | Selected | Pending | Pending | Pending | Pending, not authorised |
+| `mr-IN.narrator.title.numbers-01` | lesson title | 4 | Selected | Pending | Pending | Pending | Pending, not authorised |
+| `mr-IN.narrator.title.colors-01` | lesson title | 4 | Selected | Pending | Pending | Pending | Pending, not authorised |
+| `mr-IN.narrator.word.numbers.1` | item word | 4 | Accepted as spoken form | Pending | Pending | Pending | Pending, not authorised |
+| `mr-IN.narrator.word.numbers.2` | item word | 4 | Accepted as spoken form | Pending | Pending | Pending | Pending, not authorised |
+| `mr-IN.narrator.word.numbers.3` | item word | 4 | Accepted as spoken form | Pending | Pending | Pending | Pending, not authorised |
+| `mr-IN.narrator.word.numbers.4` | item word | 4 | Accepted as spoken form | Pending | Pending | Pending | Pending, not authorised |
+| `mr-IN.narrator.word.numbers.5` | item word | 4 | Accepted as spoken form | Pending | Pending | Pending | Pending, not authorised |
+| `mr-IN.narrator.word.colors.red` | item word | 4 | Accepted as spoken form | Pending | Pending | Pending | Pending, not authorised |
+| `mr-IN.narrator.word.colors.blue` | item word | 4 | Accepted as spoken form | Pending | Pending | Pending | Pending, not authorised |
+| `mr-IN.narrator.word.colors.green` | item word | 4 | Accepted as spoken form | Pending | Pending | Pending | Pending, not authorised |
+| `mr-IN.narrator.word.colors.yellow` | item word | 4 | Accepted as spoken form | Pending | Pending | Pending | Pending, not authorised |
+| `mr-IN.narrator.word.colors.orange` | item word | 4 | Accepted as spoken form | Pending | Pending | Pending | Pending, not authorised |
+| `mr-IN.gajju.reaction.correct.a` | Gajju reaction | 4 | Selected | Pending | Pending | Pending | Pending, not authorised |
+| `mr-IN.gajju.reaction.correct.b` | Gajju reaction | 4 | Selected | Pending | Pending | Pending | Pending, not authorised |
+| `mr-IN.gajju.reaction.correct.c` | Gajju reaction | 4 | Selected | Pending | Pending | Pending | Pending, not authorised |
+| `mr-IN.gajju.reaction.correct.d` | Gajju reaction | 4 | Selected | Pending | Pending | Pending | Pending, not authorised |
+| `mr-IN.gajju.reaction.retry.a` | Gajju reaction | 4 | Selected | Pending | Pending | Pending | Pending, not authorised |
+| `mr-IN.gajju.reaction.retry.b` | Gajju reaction | 4 | Selected | Pending | Pending | Pending | Pending, not authorised |
+| `mr-IN.gajju.reaction.retry.c` | Gajju reaction | 4 | Selected | Pending | Pending | Pending | Pending, not authorised |
+| `mr-IN.gajju.reaction.finish.one-star` | Gajju reaction | 4 | Selected | Pending | Pending | Pending | Pending, not authorised |
+| `mr-IN.gajju.reaction.finish.two-stars` | Gajju reaction | 4 | Selected | Pending | Pending | Pending | Pending, not authorised |
+| `mr-IN.gajju.reaction.finish.three-stars` | Gajju reaction | 4 | Selected | Pending | Pending | Pending | Pending, not authorised |
 
 ## Sign-off record (empty until reviewers act)
 
@@ -59,6 +59,10 @@ One entry per decision, appended in order. Format: `asset id | role | status | s
 | Qualified Marathi Educator | | | | |
 | Native Marathi Speaker | | | | |
 | Owner (final confirmation) | | | | |
+
+## Revision notes
+
+- **Sheet revision 4 (2026-12-09, decision A103):** the owner changed the selected wording of **`mr-IN.narrator.prompt.explore`** (informal "बघ" instead of "बघा") and **`mr-IN.gajju.reaction.retry.c`** (replaced by "अरे, जवळजवळ जमलं! छान!"). Per the reset rule, every later stage for those two lines is **Pending** (they were all Pending already). No status of any clip was changed otherwise: **native-speaker review remains Pending for all rows in this log**, educator review is Pending, owner final confirmation is Pending, recording approval is Pending, not authorised.
 
 ## Proposed clips not yet in this log
 
