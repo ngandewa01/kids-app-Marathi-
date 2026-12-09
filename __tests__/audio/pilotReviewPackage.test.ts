@@ -27,9 +27,9 @@ const ownerRows = sheet
 const ownerLines = ownerRows.map((r) => r.marathi);
 
 describe('review package: banner, roles and status', () => {
-  it('is revision 5 and DRAFT / UNAPPROVED at the top, with no tick or approval anywhere', () => {
+  it('is revision 6 and DRAFT / UNAPPROVED at the top, with no tick or approval anywhere', () => {
     expect(pkg.split('\n').slice(0, 4).join('\n')).toMatch(/DRAFT \/ UNAPPROVED/);
-    expect(pkg).toMatch(/Revision 5/);
+    expect(pkg).toMatch(/Revision 6/);
     // only the Native Marathi Speaker has answered so far (Part G): no Educator or Owner box is ticked
     const lines = pkg.split('\n');
     const ticked = lines.filter((l) => /\[[xX]\]/.test(l));
@@ -40,15 +40,17 @@ describe('review package: banner, roles and status', () => {
       /^\| (Qualified Marathi Educator|Owner \(final confirmation\)) \|/.test(l),
     ))
       expect(line).not.toMatch(/\[[xX]\]/);
-    expect(pkg).toMatch(/No line is approved by an educator, by a native speaker or by the owner/);
+    expect(pkg).toMatch(
+      /No line is approved by the owner for spoken language, by an educator for educational content, or for recording/,
+    );
     expect(pkg).toMatch(/Recording is not authorised/);
   });
 
   it('keeps the three roles distinct', () => {
     expect(pkg).toMatch(/The three roles stay distinct/);
-    expect(pkg).toMatch(/qualified educator review/);
-    expect(pkg).toMatch(/native-speaker naturalness review/);
-    expect(pkg).toMatch(/owner confirmation/);
+    expect(pkg).toMatch(/\*educational review\*/);
+    expect(pkg).toMatch(/the owner's \*language feedback\*/);
+    expect(pkg).toMatch(/\*owner confirmation and explicit approval\*/);
     for (const role of ['Qualified Marathi Educator', 'Native Marathi Speaker', 'Owner (final confirmation)'])
       expect(pkg).toContain(role);
   });
@@ -302,5 +304,62 @@ describe('review package: Q10 native-speaker observations and Q11 owner decision
     expect(manifest.assets).toHaveLength(153);
     expect(manifest.assets.filter((a) => a.requiredIn.includes('pilot'))).toHaveLength(28);
     expect(manifest.assets.every((a) => a.currentRevision === null && a.history.length === 0)).toBe(true);
+  });
+});
+
+describe('review package: approval roles (revision 6, decision A104)', () => {
+  const partA = pkg.slice(pkg.indexOf('## Part A.'), pkg.indexOf('## Part B.'));
+  const g8 = pkg.slice(pkg.indexOf('### G.8'));
+
+  it('Part A defines the three separate dimensions and the rules', () => {
+    expect(partA).toMatch(/native Marathi speaker from Maharashtra and a good Marathi orator/);
+    expect(partA).toMatch(/\*\*1\. Owner language approval\*\*/);
+    expect(partA).toMatch(/\*\*2\. Educator educational approval\*\*/);
+    expect(partA).toMatch(/\*\*3\. Recording approval\*\*/);
+    expect(partA).toMatch(
+      /No external educator approval is required for ordinary spoken-language naturalness once the owner has \*\*explicitly\*\* approved it/,
+    );
+    expect(partA).toMatch(/never inferred from being a native speaker/);
+    expect(partA).toMatch(/\*\*not\*\* claimed to be a formally qualified educator/);
+    expect(partA).toMatch(/both are given \*\*and\*\* recording is separately authorised/);
+    expect(partA).toMatch(/both approvals for that line start again/);
+  });
+
+  it('Part A maps every review question to a dimension, Q10 splitting pronunciation (owner) from letter sounds (educator)', () => {
+    for (const q of ['Q1 ', 'Q2 ', 'Q3 ', 'Q4 ', 'Q5 ', 'Q6 ', 'Q9.1', 'Q10 ', 'Q11 ', 'Q12 '])
+      expect(partA).toContain(`| ${q}`);
+    const q10 = partA.split('\n').find((l) => l.startsWith('| Q10 '))!;
+    expect(q10).toMatch(/pronunciation and articulation/);
+    expect(q10).toMatch(/letter names, sounds and teaching conventions/);
+  });
+
+  it("the Native Marathi Speaker rows are the owner's language feedback; the Owner (final confirmation) rows stay blank", () => {
+    expect(partA).toMatch(/"Native Marathi Speaker" rows hold the owner's own \*\*language feedback\*\*/);
+    expect(partA).toMatch(
+      /"Owner \(final confirmation\)" rows are where the owner's \*\*explicit approval\*\* is recorded/,
+    );
+    for (const line of pkg.split('\n').filter((l) => l.startsWith('| Owner (final confirmation) |')))
+      expect(line).not.toMatch(/\[[xX]\]/);
+  });
+
+  it('G.8 lists the outstanding educator decisions (E1 to E6) and owner decisions (O1 to O6), and marks nothing approved', () => {
+    for (const e of ['E1', 'E2', 'E3', 'E4', 'E5', 'E6']) expect(g8).toContain(`| ${e} |`);
+    for (const o of ['O1', 'O2', 'O3', 'O4', 'O5', 'O6']) expect(g8).toContain(`| ${o} |`);
+    expect(g8).toMatch(/No wording is marked approved/);
+    expect(g8).toMatch(/has not been given as an explicit approval/);
+    expect(g8).toMatch(/No approval was added/);
+    expect(g8).toMatch(/Explicit language approval, clip by clip/);
+  });
+
+  it('preserves the owner feedback and both A103 wordings, and never calls the owner a qualified educator', () => {
+    expect(g8).toContain('प्रत्येक चित्राला हात लावून बघ.');
+    expect(g8).toContain('अरे, जवळजवळ जमलं! छान!');
+    expect(g8).toMatch(/Q10 pronunciation observations/);
+    expect(pkg).not.toMatch(/owner is a (formally )?qualified (Marathi )?(language )?educator/i);
+    for (const word of [
+      'Pronounce initial च clearly; do not turn it into ज.',
+      'Sustain ई naturally as a long vowel without exaggeration.',
+    ])
+      expect(pkg).toContain(word);
   });
 });

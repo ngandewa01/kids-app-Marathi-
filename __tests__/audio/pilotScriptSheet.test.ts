@@ -188,39 +188,51 @@ describe('A3.3: Gajju lines contain no item-word teaching content', () => {
 });
 
 describe('A3.3: the review log', () => {
-  it('has the same 28 clips as the sheet: owner wording selected, everything else pending', () => {
+  it('has the same 28 clips as the sheet: wording selected, language feedback on record, every approval pending', () => {
     expect(logRows.map((r) => r.id).sort()).toEqual(sheetRows.map((r) => r.id).sort());
     for (const row of logRows) {
       expect(row.cells).toHaveLength(8);
       const isWord = /\.word\./.test(row.id);
       expect(row.cells.slice(3)).toEqual([
         isWord ? 'Accepted as spoken form' : 'Selected',
-        'Pending',
-        'Pending',
-        'Pending',
-        'Pending, not authorised',
+        isWord ? 'Spoken form accepted; pronunciation notes given' : 'Natural',
+        'Pending', // owner language approval (explicit, not inferred from the feedback)
+        'Pending', // educator educational review
+        'Pending, not authorised', // recording approval
       ]);
     }
   });
 
-  it('distinguishes the four statuses and claims no educator, native-speaker or recording approval', () => {
-    expect(log).toMatch(/Owner wording selection/);
-    expect(log).toMatch(/Educator review/);
-    expect(log).toMatch(/Native-speaker review/);
-    expect(log).toMatch(/Recording approval/);
-    expect(log).toMatch(/educator review 0 of 28/);
-    expect(log).toMatch(/native-speaker review 0 of 28/);
+  it('tracks owner language approval, educator educational review and recording approval as separate columns, none approved', () => {
+    const header = log.split('\n').find((l) => l.startsWith('| Asset id | Group |'))!;
+    for (const column of [
+      'Owner wording selection',
+      'Owner language feedback on record',
+      'Owner language approval',
+      'Educator educational review',
+      'Recording approval',
+    ])
+      expect(header).toContain(column);
+    expect(log).toMatch(/owner language approval 0 of 28/);
+    expect(log).toMatch(/educator educational review 0 of 28/);
     expect(log).toMatch(/recording approval 0 of 28 and not authorised/);
+    expect(log).toMatch(/Nothing is approved because the owner is a native speaker/);
     expect(log).not.toMatch(/\| (Approved|Approved with changes) \|/);
   });
 
-  it('names the three roles and keeps the whole-sheet sign-off fields empty', () => {
-    for (const role of ['Qualified Marathi Educator', 'Native Marathi Speaker', 'Owner'])
+  it('names the approval dimensions and keeps the whole-sheet sign-off fields empty', () => {
+    for (const role of [
+      'Owner language approval (native speaker and orator)',
+      'Qualified Marathi Educator, educational review',
+      'Recording approval (later phase, not authorised)',
+    ])
       expect(log).toContain(role);
     const whole = log
       .split('\n')
       .filter((l) =>
-        /^\| (Qualified Marathi Educator|Native Marathi Speaker|Owner \(final confirmation\)) \|/.test(l),
+        /^\| (Owner language approval \(native speaker and orator\)|Qualified Marathi Educator, educational review|Recording approval \(later phase, not authorised\)) \|/.test(
+          l,
+        ),
       );
     expect(whole).toHaveLength(3);
     for (const line of whole) {
@@ -232,12 +244,15 @@ describe('A3.3: the review log', () => {
     }
   });
 
-  it('states the order and the reset rule in both documents', () => {
+  it('states the reset rule in both documents: a wording change resets both approvals', () => {
     for (const doc of [sheet, log]) {
       expect(doc).toMatch(/educator/i);
       expect(doc).toMatch(/reset/i);
     }
-    expect(sheet).toMatch(/any change to a clip's wording after a review stage resets every later approval/);
+    expect(sheet).toMatch(
+      /any change to a clip's wording after an approval resets both approvals for that clip/,
+    );
+    expect(log).toMatch(/resets \*\*both\*\* approvals/);
   });
 
   it('records roles only: no email address, phone number or link to a person', () => {
@@ -301,15 +316,18 @@ describe("A3.3: the owner's wording decisions (A97) are consolidated exactly", (
     }
   });
 
-  it('each row records that the owner selected the wording and that reviews and recording approval are pending', () => {
+  it('each row records that the owner selected the wording and that the approvals are pending', () => {
     for (const row of sheetRows) {
       expect(row.cells[1]).toMatch(/owner (wording selected|accepted the spoken form)/);
-      expect(row.cells[1]).toMatch(/pending/);
+      expect(row.cells[1]).toMatch(
+        /owner language approval, educator educational review and recording approval pending/,
+      );
     }
     for (const row of sheetRows.filter((r) => /\.word\./.test(r.id)))
       expect(row.cells[1]).toMatch(/not a pronunciation sign-off/);
-    expect(sheet).toMatch(/Educator review: pending/);
-    expect(sheet).toMatch(/Native-speaker naturalness review: pending/);
+    expect(sheet).toMatch(/Owner language review \(native speaker and orator\)/);
+    expect(sheet).toMatch(/explicit language approval is pending/);
+    expect(sheet).toMatch(/Educator educational review: pending/);
     expect(sheet).toMatch(/Production recording approval: pending and not authorised/);
   });
 
@@ -330,7 +348,7 @@ describe("A3.3: the owner's wording decisions (A97) are consolidated exactly", (
   it('English glosses are still labelled non-authoritative and the reset rule is kept', () => {
     expect(sheet).toMatch(/NOT authoritative/);
     expect(sheet).toMatch(/not approved translations/i);
-    expect(sheet).toMatch(/any change to a clip's wording after a review stage resets every later approval/);
+    expect(sheet).toMatch(/resets both approvals for that clip/);
   });
 });
 
@@ -376,16 +394,16 @@ describe('A3.3: four picture-finding variations are PROPOSED (31 clips), the man
 });
 
 describe('A3.3: sheet revision 4 (decision A103): two lines changed by the owner, nothing else', () => {
-  it('records the two changes, keeps them DRAFT, and leaves every review status Pending', () => {
+  it('records the two changes, keeps them DRAFT, and leaves every approval Pending', () => {
     expect(sheet).toMatch(/revision 4/);
     expect(sheet).toMatch(/A103/);
     expect(sheet).toMatch(/Revision 4 \(2026-12-09, decision A103\): two lines changed by the owner/);
     expect(sheet).toMatch(/Both remain DRAFT \/ UNAPPROVED; educator review is pending/);
     expect(log).toMatch(/Sheet revision 4 \(2026-12-09, decision A103\)/);
-    expect(log).toMatch(/native-speaker review remains Pending for all rows in this log/);
+    expect(log).toMatch(/native-speaker review remains Pending for all rows in this log/); // history of revision 4
     for (const row of logRows) {
-      expect(row.cells[2]).toBe('4');
-      expect(row.cells.slice(4)).toEqual(['Pending', 'Pending', 'Pending', 'Pending, not authorised']);
+      expect(row.cells[2]).toBe('5');
+      expect(row.cells.slice(5)).toEqual(['Pending', 'Pending', 'Pending, not authorised']);
     }
   });
 
@@ -395,5 +413,56 @@ describe('A3.3: sheet revision 4 (decision A103): two lines changed by the owner
     expect(explore.cells[4]).toBe('प्रत्येक चित्राला हात लावून बघ.');
     expect(retryC.cells[4]).toBe('अरे, जवळजवळ जमलं! छान!');
     expect(retryC.cells[8]).toMatch(/replaces the earlier selection/);
+  });
+});
+
+describe('A3.3: approval roles (decision A104): three separate dimensions, no approval fabricated', () => {
+  const s02 = sheet.slice(sheet.indexOf('### 0.2'), sheet.indexOf('Where the spoken line differs'));
+
+  it('the sheet defines the three dimensions and who decides each', () => {
+    expect(s02).toMatch(/Approval roles \(decision A104, 2026-12-09\)/);
+    expect(s02).toMatch(/native Marathi speaker from Maharashtra and a good Marathi orator/);
+    expect(s02).toMatch(/1\. Owner language approval/);
+    expect(s02).toMatch(/2\. Educator educational approval/);
+    expect(s02).toMatch(/3\. Recording approval/);
+    for (const topic of [
+      'naturalness and fluency',
+      'pronunciation and articulation',
+      'intonation, stress, pauses and sentence rhythm',
+      'regional Marathi usage',
+      'curriculum and age appropriateness',
+      'letter names, sounds and teaching conventions',
+    ])
+      expect(s02).toContain(topic);
+  });
+
+  it('keeps the rules: explicit approval only, never inferred, owner not a formally qualified educator, independent dimensions', () => {
+    expect(s02).toMatch(
+      /No external educator approval is required for ordinary spoken-language naturalness once the owner has explicitly approved it/,
+    );
+    expect(s02).toMatch(/nothing is approved because the owner is a native speaker/);
+    expect(s02).toMatch(
+      /feedback such as "natural" or "fine" is recorded as feedback until the owner approves/,
+    );
+    expect(s02).toMatch(/not\*\* claimed to be a formally qualified educator/);
+    expect(s02).toMatch(/independent/);
+    expect(s02).toMatch(/ready for recording only when both are given/);
+    for (const doc of [sheet, log])
+      expect(doc).not.toMatch(/owner is a (formally )?qualified (Marathi )?(language )?educator/i);
+  });
+
+  it('no approval is fabricated: no row or status in the sheet or the log says approved', () => {
+    expect(sheet).not.toMatch(/\*\*approved\*\*|status: approved/i);
+    for (const row of sheetRows) expect(row.cells[1]).not.toMatch(/\bapproved\b(?! translations)/i);
+    expect(log).not.toMatch(/\| (Approved|Approved with changes) \|/);
+    expect(log).toMatch(/Sheet revision 5 \(2026-12-09, decision A104\)/);
+    expect(log).toMatch(/no status was upgraded/);
+  });
+
+  it('the wording is unchanged by A104: both A103 lines and all 28 owner lines are as before', () => {
+    for (const [key, text] of Object.entries(OWNER_WORDING)) {
+      const row = sheetRows.find((r) => r.id === `${L}.${key}`);
+      expect([key, row?.cells[4]]).toEqual([key, text]);
+    }
   });
 });
