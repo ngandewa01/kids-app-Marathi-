@@ -1,0 +1,153 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { parseManifest } from '../../scripts/audio/manifest';
+
+/**
+ * Documentation consistency for the educator and native-speaker review package (revision 2, decision A100):
+ * the owner's wording is shown exactly, every question has its decision fields, nothing is ticked or approved,
+ * and the manifest still holds 28 pilot clips, 153 planned assets and none approved.
+ */
+const ROOT = join(__dirname, '..', '..');
+const read = (p: string) => readFileSync(join(ROOT, p), 'utf8');
+const pkg = read('docs/audio-pilot-educator-review-package.md');
+const sheet = read('docs/audio-pilot-script-sheet.md');
+const manifest = parseManifest(JSON.parse(read('audio-src/mr-IN/manifest.json'))).manifest!;
+
+const section = (from: string, to: string) => pkg.slice(pkg.indexOf(from), pkg.indexOf(to));
+const ownerRows = sheet
+  .split('\n')
+  .filter((l) => /^\| `mr-IN\./.test(l))
+  .map((l) => {
+    const cells = l
+      .replace(/^\||\|\s*$/g, '')
+      .split('|')
+      .map((c) => c.trim());
+    return { id: cells[0].replace(/`/g, ''), marathi: cells[4] };
+  });
+const ownerLines = ownerRows.map((r) => r.marathi);
+
+describe('review package: banner, roles and status', () => {
+  it('is revision 2 and DRAFT / UNAPPROVED at the top, with no tick or approval anywhere', () => {
+    expect(pkg.split('\n').slice(0, 4).join('\n')).toMatch(/DRAFT \/ UNAPPROVED/);
+    expect(pkg).toMatch(/Revision 2/);
+    expect(pkg).not.toMatch(/\[[xX]\]/); // no decision box is ticked
+    expect(pkg).toMatch(/No line is approved by an educator, by a native speaker or by the owner/);
+    expect(pkg).toMatch(/Recording is not authorised/);
+  });
+
+  it('keeps the three roles distinct', () => {
+    expect(pkg).toMatch(/The three roles stay distinct/);
+    expect(pkg).toMatch(/qualified educator review/);
+    expect(pkg).toMatch(/native-speaker naturalness review/);
+    expect(pkg).toMatch(/owner confirmation/);
+    for (const role of ['Qualified Marathi Educator', 'Native Marathi Speaker', 'Owner (final confirmation)'])
+      expect(pkg).toContain(role);
+  });
+
+  it('shows all 28 owner-selected Marathi lines exactly as recorded in the script sheet', () => {
+    expect(ownerLines).toHaveLength(28);
+    for (const line of ownerLines) expect(pkg).toContain(line);
+    // and each id's own row in Part D carries exactly that line (a change in one place is caught)
+    for (const { id, marathi } of ownerRows) {
+      const row = pkg.split('\n').find((l) => l.startsWith(`| \`${id}\` |`));
+      expect([id, row?.includes(`| ${marathi} |`)]).toEqual([id, true]);
+    }
+    expect(pkg).not.toContain('केशरी');
+  });
+});
+
+describe('review package: the revision-2 changes', () => {
+  it('Q1, Q2 and Q3 require judging the complete joined sequence', () => {
+    for (const [from, to] of [
+      ['### Q1.', '### Q2.'],
+      ['### Q2.', '### Q3.'],
+      ['### Q3.', '### Q4.'],
+    ]) {
+      const q = section(from, to);
+      expect(q).toMatch(/COMPLETE joined sequence/);
+      expect(q).toMatch(/→ \(pause\) →/);
+    }
+  });
+
+  it('Q1 keeps both forms of variation 2 as alternatives for educator review', () => {
+    const q = section('### Q1.', '### Q2.');
+    expect(q).toContain('कुठे दिसतंय?');
+    expect(q).toContain('कुठे दिसतोय?');
+    expect(q).toMatch(/alternative requiring educator review/);
+  });
+
+  it('Q6 consolidates the explore instruction: full sentence, three contexts, one recommended sentence, explicit register', () => {
+    const q = section('### Q6.', '### Q7.');
+    expect(q).toContain('प्रत्येक चित्राला हात लावून बघा.');
+    for (const context of ['Picture lessons', 'Numbers lesson', 'Colours lesson'])
+      expect(q).toContain(context);
+    expect(q).toMatch(/recommend ONE natural sentence that works for picture, number and colour lessons/);
+    expect(q).toMatch(/#### Q6\.1/);
+    expect(q).toMatch(/#### Q6\.2 Register/);
+    expect(q).toMatch(/#### Q6\.3 Is "चित्र"/);
+    expect(q).toMatch(/register decision is its own decision/);
+    expect(q).toContain('बघ.');
+    expect(q).toContain('बघा.');
+  });
+
+  it('Q7 and Q8 are kept only as pointers to Q6, so earlier references stay valid', () => {
+    expect(section('### Q7.', '### Q8.')).toMatch(/merged into Q6/);
+    expect(section('### Q8.', '### Q9.')).toMatch(/merged into Q6/);
+  });
+
+  it('Q9.10 is no longer a reviewer question and is owner-only Q11.4', () => {
+    const q9 = section('### Q9.', '### Q10.');
+    expect(q9).not.toMatch(/\| Q9\.10 \|/);
+    expect(q9).toMatch(/moved to the owner-only decisions as Q11\.4/);
+    const q11 = section('### Q11.', '### Q12.');
+    expect(q11).toMatch(/\| Q11\.4 \|/);
+    expect(q11).toMatch(/Spoken versus on-screen text/);
+  });
+
+  it('Q10 has explicit fields for pronunciation examples or audio references, kept outside the repository', () => {
+    const q = section('### Q10.', '### Q11.');
+    expect(q).toMatch(/Pronunciation examples or audio references/);
+    expect(q).toMatch(/Educator's example or audio reference/);
+    expect(q).toMatch(/Native speaker's example or audio reference/);
+    expect(q).toMatch(/no audio file/);
+    expect(q).not.toMatch(/https?:\/\//);
+  });
+
+  it('Q12 asks whether the 250 ms gap sounds natural and whether any clip needs a different pause or intonation', () => {
+    const q = section('### Q12.', '## Part D.');
+    expect(q).toMatch(/250 ms/);
+    expect(q).toMatch(/Pause natural\?/);
+    expect(q).toMatch(/Different pause needed\?/);
+    expect(q).toMatch(/Intonation to change\?/);
+    expect(q).toMatch(/Decision and sign-off for Q12/);
+  });
+
+  it('every reviewer question has a decision and sign-off block, and Q11 is owner-only', () => {
+    for (const ref of ['Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6.1', 'Q6.2', 'Q6.3', 'Q10', 'Q12'])
+      expect(pkg).toContain(`**Decision and sign-off for ${ref}`);
+    expect(section('### Q11.', '### Q12.')).toMatch(/Owner decision/);
+  });
+});
+
+describe('review package: the proposal stays a proposal', () => {
+  it('states 28 pilot clips, 153 assets and none approved today, and 33 only as a proposal', () => {
+    expect(pkg).toMatch(/\*\*28\*\* pilot clips \(153 assets, none approved\)/);
+    expect(pkg).toMatch(/\*\*33\*\*/);
+    expect(pkg).toMatch(/does not change until a separate authorisation/);
+    expect(pkg).toMatch(/This package authorises none of that/);
+  });
+
+  it('the manifest is unchanged: 28 pilot clips, 153 planned assets, none approved, no proposed id', () => {
+    expect(manifest.assets).toHaveLength(153);
+    expect(manifest.assets.filter((a) => a.requiredIn.includes('pilot'))).toHaveLength(28);
+    expect(manifest.assets.every((a) => a.currentRevision === null && a.history.length === 0)).toBe(true);
+    const ids = new Set(manifest.assets.map((a) => a.id));
+    for (const k of ['a', 'b', 'c', 'd', 'num-a', 'num-b'])
+      expect(ids.has(`mr-IN.narrator.prompt.pick-picture-suffix.${k}`)).toBe(false);
+  });
+
+  it('records roles only: no email address or link to a person', () => {
+    expect(pkg).not.toMatch(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/);
+    expect(pkg).not.toMatch(/https?:\/\//);
+  });
+});
