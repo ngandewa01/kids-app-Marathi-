@@ -108,7 +108,7 @@ describe('A3.3: every clip is DRAFT / UNAPPROVED and complete', () => {
       row.cells.forEach((cell, i) => expect([row.id, i, cell.length > 0]).toEqual([row.id, i, true]));
       expect(row.cells[1]).toMatch(/OWNER LANGUAGE APPROVED/);
       expect(row.cells[1]).toMatch(
-        /owner confirmation of the added areas and recording approval pending; external specialist consultation not required; NOT approved for recording/,
+        /owner added-areas confirmation given \(O7, 2026-12-10\); production authorisation and recording approval pending; external specialist consultation not required; NOT approved for recording/,
       );
     }
   });
@@ -132,7 +132,8 @@ describe('A3.3: every clip is DRAFT / UNAPPROVED and complete', () => {
     expect(top).toMatch(/DRAFT/);
     expect(top).toMatch(/NO clip is approved for recording/);
     expect(top).toMatch(/External educator review is no longer required/);
-    expect(top).toMatch(/confirmation of the added areas[^.]*is NOT yet given/);
+    expect(top).toMatch(/confirmation of the added areas[^.]*is GIVEN for all 28 clips/);
+    expect(top).toMatch(/production authorisation and recording approval are NOT given/);
     expect(sheet).toMatch(/not approved translations/i);
     expect(sheet).toMatch(/NOT authoritative/);
     expect(sheet).toMatch(/Recording is not authorised/);
@@ -204,7 +205,7 @@ describe('A3.3: the review log', () => {
         isWord ? 'Accepted as spoken form' : 'Selected',
         isWord ? 'Spoken form accepted; pronunciation notes given' : 'Natural',
         'Approved', // owner language approval: explicit, clip by clip (A105)
-        'Pending', // owner added-areas confirmation (A106): not yet given
+        'Approved', // owner added-areas confirmation (O7, A108, 2026-12-10)
         'Pending, not authorised', // recording approval: not authorised
       ]);
     }
@@ -221,19 +222,19 @@ describe('A3.3: the review log', () => {
     ])
       expect(header).toContain(column);
     expect(log).toMatch(/owner language approval 28 of 28/);
-    expect(log).toMatch(/owner added-areas confirmation 0 of 28/);
+    expect(log).toMatch(/owner added-areas confirmation 28 of 28/);
     expect(log).toMatch(/external specialist consultation not required/);
     expect(log).toMatch(/recording approval 0 of 28 and not authorised/);
     expect(log).toMatch(/NO clip is approved for recording/);
     expect(log).toMatch(/Nothing is approved because the owner is a native speaker/);
     // the educator and recording columns never say Approved
     for (const row of logRows) {
-      expect(row.cells[6]).toBe('Pending');
+      expect(row.cells[6]).toBe('Approved'); // owner added-areas confirmation (A108); the educator column no longer exists
       expect(row.cells[7]).toBe('Pending, not authorised');
     }
   });
 
-  it('names the gates; the whole-sheet owner row records the approval, the added-areas, production and recording rows stay empty', () => {
+  it('names the gates; the whole-sheet rows record the owner language approval and the O7 confirmation; production and recording rows stay empty', () => {
     for (const role of [
       'Owner language approval (native speaker and orator)',
       'Owner added-areas confirmation',
@@ -251,8 +252,11 @@ describe('A3.3: the review log', () => {
     const owner = cellsOf('| Owner language approval (native speaker and orator) |');
     expect(owner[1]).toMatch(/Approved clip by clip, 28 of 28 clips/);
     expect(owner[1]).toMatch(/not educator approval; not recording approval/);
+    const added = cellsOf('| Owner added-areas confirmation (grammar');
+    expect(added[1]).toMatch(/Approved, 28 of 28 clips and the five proposed lines/);
+    expect(added[1]).toMatch(/not recording approval; not production authorisation/);
+    expect(added[3]).toMatch(/Owner O7 decision, row by row, confirmed 2026-12-10/);
     for (const prefix of [
-      '| Owner added-areas confirmation (grammar',
       '| Production authorisation (separate gate, not given) |',
       '| Recording approval (later phase, not authorised) |',
     ])
@@ -338,14 +342,16 @@ describe("A3.3: the owner's wording decisions (A97) are consolidated exactly", (
   it('each row records the owner language approval, and that the added-areas confirmation and recording approval are pending', () => {
     for (const row of sheetRows) {
       expect(row.cells[1]).toMatch(/OWNER LANGUAGE APPROVED/);
-      expect(row.cells[1]).toMatch(/owner confirmation of the added areas and recording approval pending/);
+      expect(row.cells[1]).toMatch(
+        /owner added-areas confirmation given \(O7, 2026-12-10\); production authorisation and recording approval pending/,
+      );
     }
     for (const row of sheetRows.filter((r) => /\.word\./.test(r.id)))
       expect(row.cells[1]).toMatch(/Q10 pronunciation notes confirmed by the owner/);
     expect(sheet).toMatch(/Owner language review \(native speaker and orator\)/);
     expect(sheet).toMatch(/explicit language APPROVAL given for all 28 clips/);
     expect(sheet).toMatch(/External educator review: not required/);
-    expect(sheet).toMatch(/NOT YET GIVEN/);
+    expect(sheet).toMatch(/GIVEN for all 28 clips\*\* \(O7, decision A108, 2026-12-10\)/);
     expect(sheet).toMatch(/Production recording approval: pending and not authorised/);
   });
 
@@ -420,8 +426,8 @@ describe('A3.3: sheet revision 4 (decision A103): two lines changed by the owner
     expect(log).toMatch(/Sheet revision 4 \(2026-12-09, decision A103\)/);
     expect(log).toMatch(/native-speaker review remains Pending for all rows in this log/); // history of revision 4
     for (const row of logRows) {
-      expect(row.cells[2]).toBe('6');
-      expect(row.cells.slice(5)).toEqual(['Approved', 'Pending', 'Pending, not authorised']);
+      expect(row.cells[2]).toBe('8');
+      expect(row.cells.slice(5)).toEqual(['Approved', 'Approved', 'Pending, not authorised']);
     }
   });
 
@@ -471,7 +477,8 @@ describe('A3.3: approval roles (decision A104): three separate dimensions, no ap
     );
     expect(s02).toMatch(/not\*\* described as a formally qualified Marathi educator/);
     expect(s02).toMatch(/existing owner approvals are preserved exactly as given/);
-    expect(s02).toMatch(/not extended to the added areas by this change/);
+    expect(s02).toMatch(/not extended to the added areas by decision A106/);
+    expect(s02).toMatch(/confirmed separately by the owner \(O7, A108\)/);
     expect(s02).toMatch(/gate 1 and gate 2 are given and production authorisation is separately given/);
     expect(s02).toMatch(
       /The owner may also decide the alphabet letter-sound convention \(D2, letters deferred\)/,
@@ -523,7 +530,7 @@ describe('A3.3: owner language approval (decision A105): explicit, clip by clip,
 
   it('exactly 28 clips are language approved, none has educator or recording approval, and the proposed lines are not rows', () => {
     expect(logRows.filter((r) => r.cells[5] === 'Approved')).toHaveLength(28);
-    expect(logRows.filter((r) => r.cells[6] !== 'Pending')).toHaveLength(0);
+    expect(logRows.filter((r) => r.cells[6] !== 'Approved')).toHaveLength(0); // owner added-areas confirmation (A108)
     expect(logRows.filter((r) => r.cells[7] !== 'Pending, not authorised')).toHaveLength(0);
     expect(log).toMatch(/proposed assets that are not in the manifest/);
     expect(sheetRows).toHaveLength(28);
@@ -548,9 +555,9 @@ describe('A3.3: reviewer authority (decision A106): the owner is a qualified Mar
     expect(sheet).toMatch(/Reviewer authority \(decision A106, 2026-12-09\)/);
   });
 
-  it('exactly 28 clips keep the owner language approval; the added-areas confirmation is Pending for all; nothing else is given', () => {
+  it('exactly 28 clips keep the owner language approval and now have the added-areas confirmation; production authorisation and recording approval are not given', () => {
     expect(logRows.filter((r) => r.cells[5] === 'Approved')).toHaveLength(28);
-    expect(logRows.filter((r) => r.cells[6] === 'Pending')).toHaveLength(28);
+    expect(logRows.filter((r) => r.cells[6] === 'Approved')).toHaveLength(28);
     expect(logRows.filter((r) => r.cells[7] === 'Pending, not authorised')).toHaveLength(28);
     expect(log).toMatch(/Production authorisation \(separate gate, not given\)/);
     expect(log).toMatch(

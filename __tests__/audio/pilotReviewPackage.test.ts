@@ -27,14 +27,17 @@ const ownerRows = sheet
 const ownerLines = ownerRows.map((r) => r.marathi);
 
 describe('review package: banner, roles and status', () => {
-  it('is revision 8 and DRAFT at the top, owner language approved, external review not required, NOT approved for recording', () => {
+  it('is revision 9 and DRAFT at the top, owner language and added-areas approved, external review not required, NOT approved for recording', () => {
     const top = pkg.split('\n').slice(0, 4).join('\n');
     expect(top).toMatch(/DRAFT/);
     expect(top).toMatch(/explicit language approval, clip by clip, for the 28 pilot clips/);
     expect(top).toMatch(/NO line is approved for recording/);
     expect(top).toMatch(/External educator review is no longer required/);
-    expect(top).toMatch(/confirmation of the added areas[^.]*is NOT yet given/);
-    expect(pkg).toMatch(/Revision 8/);
+    expect(top).toMatch(
+      /confirmation of the added areas[^.]*is GIVEN for all 28 clips and the five proposed lines/,
+    );
+    expect(top).toMatch(/production authorisation and recording approval are NOT given/);
+    expect(pkg).toMatch(/Revision 9/);
     expect(pkg).toMatch(/Recording is not authorised/);
   });
 
@@ -345,7 +348,9 @@ describe('review package: approval roles (revision 6, decision A104)', () => {
     expect(partA).toMatch(/\*\*3\. External specialist consultation\*\*/);
     expect(partA).toMatch(/\*\*4\. Production authorisation\*\*/);
     expect(partA).toMatch(/\*\*5\. Recording approval\*\*/);
-    expect(partA).toMatch(/\*\*NOT YET GIVEN\*\*; a \*\*prerequisite for recording approval\*\*/);
+    expect(partA).toMatch(
+      /\*\*GIVEN\*\* for 28 of 28 clips and five proposed lines \(O7, A108, 2026-12-10\); a \*\*prerequisite for recording approval\*\*/,
+    );
     expect(partA).toMatch(/\*\*NOT REQUIRED\*\*/);
     expect(partA).toMatch(
       /No external educator approval is required for any decision inside the owner's qualifications/,
@@ -353,7 +358,9 @@ describe('review package: approval roles (revision 6, decision A104)', () => {
     expect(partA).toMatch(/never inferred from being a native speaker or a qualified reviewer/);
     expect(partA).toMatch(/\*\*not\*\* described as a formally qualified Marathi educator/);
     expect(partA).toMatch(/existing owner approvals are preserved exactly as given/);
-    expect(partA).toMatch(/not extended to the added areas by this change/);
+    expect(partA).toMatch(/not extended to the added areas by decision A106/);
+    expect(partA).toMatch(/confirmed separately by the owner \(O7, A108, 2026-12-10\)/);
+    expect(partA).toMatch(/production authorisation is not given, so no clip is ready/);
     expect(partA).toMatch(/gates 1 and 2 are given and production authorisation is separately given/);
     expect(partA).toMatch(/Intonation and pause design \(O3\) stays open until actual recordings are heard/);
     expect(partA).toMatch(/both approvals for that line start again/);
@@ -416,14 +423,16 @@ describe('review package: approval roles (revision 6, decision A104)', () => {
 describe('review package: reviewer authority (revision 8, decision A106)', () => {
   const g10 = pkg.slice(pkg.indexOf('### G.10'));
 
-  it('Part A and the sheet show each gate in its exact state: 1 GIVEN; 2 NOT YET GIVEN; 3 NOT REQUIRED; 4 and 5 NOT GIVEN', () => {
+  it('Part A and the sheet show each gate in its exact state: 1 and 2 GIVEN; 3 NOT REQUIRED; 4 and 5 NOT GIVEN', () => {
     const partA = pkg.slice(pkg.indexOf('## Part A.'), pkg.indexOf('## Part B.'));
     const sheet0 = read('docs/audio-pilot-script-sheet.md');
     const s02 = sheet0.slice(sheet0.indexOf('### 0.2'), sheet0.indexOf('### 0.3'));
     for (const text of [partA, s02]) {
       const row = (n: string) => text.split('\n').find((l) => l.startsWith(`| **${n}.`))!;
       expect(row('1')).toMatch(/\*\*GIVEN\*\* for 28 of 28 clips and five proposed lines/);
-      expect(row('2')).toMatch(/\*\*NOT YET GIVEN\*\*/);
+      expect(row('2')).toMatch(
+        /\*\*GIVEN\*\* for 28 of 28 clips and five proposed lines \(O7, A108, 2026-12-10\)/,
+      );
       expect(row('3')).toMatch(/\*\*NOT REQUIRED\*\*/);
       expect(row('4')).toMatch(/\*\*NOT GIVEN\*\* \|$/);
       expect(row('5')).toMatch(/\*\*NOT GIVEN\*\* \|$/);
@@ -473,7 +482,7 @@ describe('review package: reviewer authority (revision 8, decision A106)', () =>
     );
   });
 
-  it('the former educator items E1 to E6 are now owner items with no approval claimed, and O7 is the pending owner confirmation', () => {
+  it('the former educator items E1 to E6 are owner items settled by O7 (no external approval claimed), and O7 is DONE', () => {
     const g8 = pkg.slice(pkg.indexOf('### G.8'), pkg.indexOf('### G.9'));
     expect(g8).toMatch(/moved to the owner by decision A106/);
     for (const e of ['E1', 'E2', 'E3', 'E4', 'E5', 'E6']) {
@@ -481,7 +490,8 @@ describe('review package: reviewer authority (revision 8, decision A106)', () =>
       expect(row).toBeDefined();
       expect(row).not.toMatch(/DONE|approved/i);
     }
-    expect(g8.split('\n').find((l) => l.startsWith('| O7 |'))).toMatch(/not yet given/);
+    expect(g8.split('\n').find((l) => l.startsWith('| O7 |'))).toMatch(/DONE \(A108, G\.11\)/);
+    expect(g8).toMatch(/the owner's confirmation was given in O7, decision A108, 2026-12-10/);
   });
 
   it('all 28 owner language approvals and the nine question-level owner ticks are intact', () => {
@@ -493,5 +503,38 @@ describe('review package: reviewer authority (revision 8, decision A106)', () =>
         .filter((l) => /^\| External specialist \(optional; not required\) \|/.test(l))
         .every((l) => !/\[[xX]\]/.test(l)),
     ).toBe(true);
+  });
+});
+
+describe('review package: O7 confirmation recorded (revision 9, decision A108)', () => {
+  const g11 = pkg.slice(pkg.indexOf('### G.11'));
+
+  it('G.11 records Approve on all 33 rows in all five areas, no revisions, the attention rows approved as written', () => {
+    expect(g11).toMatch(/approved all 33 rows in all five areas, with no revisions and no corrections/);
+    expect(g11).toMatch(/\(2, 7, 19, 24, 25, P1, P2, P4, P5\) were approved \*\*as written\*\*/);
+    for (const area of [
+      'grammar and sentence construction',
+      'spelling and orthography',
+      'Marathi terminology and word choice',
+      'age-appropriate language for ages 2 to 8',
+      'educational-language suitability',
+    ])
+      expect(g11).toContain(area);
+    expect(g11).toMatch(/owner then confirmed the consolidated decisions and authorised recording them/);
+  });
+
+  it('G.11 keeps every other gate closed and every earlier approval intact', () => {
+    expect(g11).toMatch(/Gate 2[^.]*is \*\*given\*\*/);
+    expect(g11).toMatch(/it does not give recording approval/);
+    expect(g11).toMatch(
+      /\*\*production authorisation\*\* \(not given\), \*\*recording approval\*\* \(not given; no recording exists\)/,
+    );
+    expect(g11).toMatch(
+      /O3 \(the intonation and pause design\) stays open until actual recordings are heard/,
+    );
+    expect(g11).toMatch(/Q11\.3 stays NOT YET/);
+    expect(g11).toMatch(/outside the manifest\*\* \(28 pilot clips, 153 planned assets, 0 approved\)/);
+    expect(g11).toMatch(/nothing was reset/);
+    expect(g11).toMatch(/No ElevenLabs audio|no ElevenLabs audio/i);
   });
 });

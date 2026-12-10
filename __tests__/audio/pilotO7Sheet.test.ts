@@ -3,8 +3,9 @@ import { join } from 'node:path';
 import { parseManifest } from '../../scripts/audio/manifest';
 
 /**
- * O7 owner review and confirmation sheet (decision A107): additional-area confirmation only. Nothing is selected,
- * every existing approval is preserved, the five proposed lines stay outside the manifest, and no gate is opened.
+ * O7 owner review and confirmation sheet (decisions A107 and A108): additional-area confirmation only. The owner's
+ * decisions are recorded (Approve on all 33 rows, no revisions); every existing approval is preserved, the five proposed
+ * lines stay outside the manifest, and no recording or production gate is opened.
  */
 const ROOT = join(__dirname, '..', '..');
 const read = (p: string) => readFileSync(join(ROOT, p), 'utf8');
@@ -77,45 +78,64 @@ describe('O7 sheet: structure and wording', () => {
   });
 });
 
-describe('O7 sheet: nothing is pre-selected or approved', () => {
-  it('every decision cell of every row is Pending, and every comment is empty', () => {
+describe('O7 sheet: the owner decisions are recorded exactly (decision A108)', () => {
+  it('every one of the 33 rows records Approve in all five areas and overall, with no correction', () => {
+    expect(clipRows).toHaveLength(28);
+    expect(lineRows).toHaveLength(5);
     for (const row of [...clipRows, ...lineRows]) {
-      for (const i of [4, 5, 6, 7, 8, 9]) expect([row[0], i, row[i]]).toEqual([row[0], i, 'Pending']);
-      expect(row[10]).toBe('');
+      for (const i of [4, 5, 6, 7, 8, 9]) expect([row[0], i, row[i]]).toEqual([row[0], i, 'Approve']);
+      expect(row[10]).toBe('None');
     }
+    for (const row of [...clipRows, ...lineRows]) expect(row.join('|')).not.toMatch(/Needs revision|Pending/);
   });
 
-  it('no row says Approve or Needs revision, no box is ticked, and the whole-sheet decisions are Pending', () => {
-    for (const row of [...clipRows, ...lineRows])
-      expect(row.join('|')).not.toMatch(/Needs revision|Approve(?!d)/);
-    expect(o7).not.toMatch(/\[[xX]\]/);
+  it('the whole-sheet decisions are Approve with the owner reference and date; no box is ticked', () => {
     const whole = o7.split('\n').filter((l) => l.startsWith('| O7 additional-area confirmation'));
     expect(whole).toHaveLength(2);
-    for (const line of whole) expect(cellsOf(line)[1]).toBe('Pending');
-    expect(o7).toMatch(/Nothing is pre-selected: every cell starts at \*\*Pending\*\*/);
+    for (const line of whole) {
+      const c = cellsOf(line);
+      expect(c[1]).toBe('Approve');
+      expect(c[2]).toBe('Owner O7 decision, row by row, confirmed 2026-12-10');
+      expect(c[3]).toBe('2026-12-10');
+    }
+    expect(o7).not.toMatch(/\[[xX]\]/);
   });
 
-  it('is labelled additional-area confirmation only, does not re-ask naturalness, and stays pending until the owner responds', () => {
+  it('is still additional-area confirmation only: no naturalness re-asked, not recording approval, not production authorisation', () => {
     const top = o7.split('\n').slice(0, 4).join('\n');
     expect(top).toMatch(/DRAFT/);
     expect(top).toMatch(/ADDITIONAL-AREA CONFIRMATION ONLY/);
-    expect(top).toMatch(/does not re-ask any naturalness decision/);
-    expect(top).toMatch(/O7 stays pending until the owner explicitly responds/);
+    expect(top).toMatch(/Approve for all five areas on all 33 rows/);
+    expect(top).toMatch(/did not re-ask any naturalness decision/);
+    expect(top).toMatch(
+      /NOT recording approval and NOT production authorisation: NO clip is approved for recording/,
+    );
     expect(o7).toMatch(/Not a repeat of the naturalness review/);
-    expect(o7).toMatch(/before\*\* any repository file is changed/);
+  });
+
+  it('section 8 records the decisions, the attention-point rows approved as written, and the unchanged gates', () => {
+    const s8 = o7.slice(o7.indexOf('## 8.'));
+    expect(s8).toMatch(/Record of the owner's O7 decisions \(decision A108, 2026-12-10\)/);
+    expect(s8).toMatch(/rows 1 to 28 and P1 to P5/);
+    expect(s8).toMatch(/No row was marked Needs revision or left Pending, and no correction was given/);
+    expect(s8).toMatch(/\(2, 7, 19, 24, 25, P1, P2, P4, P5\) were approved \*\*as written\*\*/);
+    expect(s8).toMatch(/Gate 2[^.]*is \*\*given\*\*/);
+    expect(s8).toMatch(/production authorisation and recording approval are not given\*\*/);
+    expect(s8).toMatch(/O3 stays open\*\*/);
+    expect(s8).toMatch(/Q11\.3 \(technical changes\) is NOT YET/);
   });
 });
 
 describe('O7 sheet: preserved approvals and closed gates', () => {
-  it('all 28 existing language approvals are intact and the added-areas confirmation is still Pending in the log', () => {
+  it('all 28 existing language approvals are intact, and the log records the added-areas confirmation (A108) with recording approval still pending', () => {
     const rows = log
       .split('\n')
       .filter((l) => /^\| `mr-IN\./.test(l))
       .map(cellsOf);
     expect(rows).toHaveLength(28);
-    for (const r of rows) expect(r.slice(5)).toEqual(['Approved', 'Pending', 'Pending, not authorised']);
+    for (const r of rows) expect(r.slice(5)).toEqual(['Approved', 'Approved', 'Pending, not authorised']);
     expect(log).toMatch(/owner language approval 28 of 28/);
-    expect(log).toMatch(/owner added-areas confirmation 0 of 28/);
+    expect(log).toMatch(/owner added-areas confirmation 28 of 28/);
   });
 
   it('the five proposed lines stay outside the manifest, which is unchanged: 28 pilot, 153 planned, 0 approved', () => {
